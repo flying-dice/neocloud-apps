@@ -35,6 +35,8 @@
     body { background: var(--wallpaper); background-attachment: fixed; }
     /* clip, not hidden: a window reaching past the edge must never scroll the desktop to show its iframe */
     #app { position: fixed; inset: 0; overflow: clip; }
+    /* the wallpaper on Framework7's root too: its dark theme would paint the root solid black over the body */
+    #app, #app.framework7-root { background: var(--wallpaper); }
 
     /* status bar */
     .status-bar { position: absolute; inset: 0 0 auto 0; height: var(--status-height); display: flex; align-items: center;
@@ -62,12 +64,9 @@
     .home-empty { color: #fff; text-align: center; max-width: 420px; font: 15px/1.45 -apple-system, system-ui, sans-serif;
       text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
     .home-empty code { background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
-    .search-pill { display: flex; align-items: center; gap: 6px; width: min(300px, 80vw); height: 34px; padding: 0 12px;
-      border-radius: 17px; background: rgb(255 255 255 / 0.22); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      color: #fff; box-sizing: border-box; }
-    .search-pill input { all: unset; flex: 1; font: 15px -apple-system, system-ui, sans-serif; color: #fff; }
-    .search-pill input::placeholder { color: rgb(255 255 255 / 0.75); }
-    .search-pill .f7-icons { font-size: 16px; opacity: 0.85; }
+    /* the Home Screen's search is Framework7's Searchbar: its input is Liquid Glass over the wallpaper */
+    .home-search.searchbar { width: min(320px, 80vw); background: none; box-shadow: none; --f7-searchbar-bg-color: transparent; }
+    .home-search .searchbar-inner { padding: 0; }
 
     /* windows */
     /* the stage runs under the status bar, so a window's shadow (the darkening behind a full-screen app) reaches the
@@ -102,16 +101,9 @@
       transition: opacity 0.15s ease, transform 0.15s ease, left 0.15s ease, top 0.15s ease, width 0.15s ease, height 0.15s ease; }
     .snap-preview.shown { opacity: 1; transform: none; }
 
-    /* the multitasking menu (as vOS draws it): the layouts as a row of icons, then the actions */
-    /* Framework7's own glass layers and radius off: the menu is one material, 14 px round */
-    .popover.desk-menu { --f7-popover-border-radius: 14px; --f7-popover-bg-color: transparent; --f7-popover-box-shadow: none; }
-    .popover.desk-menu::before, .popover.desk-menu::after, .popover.desk-menu .popover-inner::before,
-    .popover.desk-menu .popover-inner::after { content: none !important; display: none !important; }
-    .popover.desk-menu .popover-inner { border-radius: 14px; }
-    .popover.desk-menu { width: 250px; border-radius: 14px; overflow: hidden; border: 0; background: rgb(246 246 248 / 0.82);
-      backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8);
-      box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 14px 40px rgb(0 0 0 / 0.22); }
-    .popover.desk-menu .popover-inner { background: none; }
+    /* the multitasking menu (laid out as vOS does: the layouts as a row of icons, then the actions) on Framework7's own
+       Liquid Glass popover; only its size and corner radius are set here */
+    .popover.desk-menu { --f7-popover-width: 250px; --f7-popover-border-radius: 22px; width: 250px; }
     .desk-menu .layouts { display: flex; justify-content: space-between; padding: 8px; }
     .desk-menu .layout { all: unset; box-sizing: border-box; width: 52px; height: 40px; display: grid; place-items: center;
       border-radius: 9px; color: rgb(60 60 67 / 0.6); cursor: pointer; }
@@ -127,16 +119,17 @@
     .desk-menu .action .f7-icons { font-size: 17px; }
     .desk-menu .action.destructive { color: #ff3b30; }
     @media (prefers-color-scheme: dark) {
-      .popover.desk-menu { background: rgb(44 44 46 / 0.82); box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 14px 40px rgb(0 0 0 / 0.5); }
       .desk-menu .layout { color: rgb(235 235 245 / 0.6); }
       .desk-menu .layout:hover { color: #fff; }
       .desk-menu .layout.current { color: #0a84ff; }
       .desk-menu .action { color: #fff; box-shadow: 0 -0.5px 0 rgb(84 84 88 / 0.6); }
       .desk-menu .action.destructive { color: #ff453a; }
     }
-    .home-bar { position: absolute; left: 50%; bottom: 15px; width: 134px; height: 5px; border-radius: 3px; transform: translateX(-50%);
+    /* 7 px tall, centred in the 36 px bottom band; the ::before is a taller, invisible place to press */
+    .home-bar { position: absolute; left: 50%; bottom: 14px; width: 134px; height: 7px; border-radius: 4px; transform: translateX(-50%);
       background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
     .home-bar.hidden { display: none; }
+    .home-bar::before { content: ""; position: absolute; inset: -12px -8px; }
     .notice { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
       background: rgb(0 0 0 / 0.55); color: #fff; font: 13px -apple-system, system-ui, sans-serif; z-index: 6000; }
 
@@ -164,7 +157,11 @@
     </div>
     <main class="home" data-testid="home-screen">
       <div class="home-grid" role="list" aria-label="Apps" data-testid="home"></div>
-      <label class="search-pill" data-testid="home-search"><i class="f7-icons">search</i><input type="search" placeholder="Search" aria-label="Search apps"></label>
+      <form class="searchbar searchbar-inline home-search" data-testid="home-search" onsubmit="return false">
+        <div class="searchbar-inner"><div class="searchbar-input-wrap">
+          <input type="search" placeholder="Search" aria-label="Search apps" autocomplete="off"><i class="searchbar-icon"></i><span class="input-clear-button"></span>
+        </div></div>
+      </form>
     </main>
     <section class="stage" aria-label="Windows" data-testid="desktop-stage"><div class="snap-preview" aria-hidden="true" data-testid="snap-preview"></div></section>
     <button type="button" class="home-bar hidden" aria-label="Home Screen" data-testid="home-bar"></button>
@@ -233,11 +230,19 @@
       next.tabIndex = 0;
       next.focus();
     });
-    const searchInput = $(".search-pill input");
-    searchInput.addEventListener("input", () => { query = searchInput.value.trim().toLowerCase(); renderHome(); });
+    const searchInput = $(".home-search input");
+    f7.searchbar.create({
+      el: ".home-search",
+      customSearch: true,
+      disableButton: false,
+      on: {
+        search: (sb, value) => { query = value.trim().toLowerCase(); renderHome(); },
+        clear: () => { query = ""; renderHome(); },
+      },
+    });
     searchInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { const first = $(".home-app"); if (first) open(first.dataset.app); }
-      if (e.key === "Escape") { searchInput.value = ""; query = ""; renderHome(); searchInput.blur(); }
+      if (e.key === "Escape") { f7.searchbar.get(".home-search")?.clear(); query = ""; renderHome(); searchInput.blur(); }
     });
     function openSearch() { goHome(); searchInput.focus(); }
     $(".open-search").addEventListener("click", openSearch);

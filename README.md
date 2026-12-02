@@ -3,8 +3,9 @@
 A Framework7 desktop: every app that registers itself, on a Home Screen, opened in windows (each an iframe of the app).
 Kept simple: a window floats, goes full screen, or takes half the screen.
 
-- **Home Screen:** the registered apps as icons, with a Search capsule (Cmd/Ctrl+K from anywhere).
-- **Windows:** no title, just a bar to move the window by and a ••• menu, drawn as vOS draws it: the layouts as a row
+- **Home Screen:** the registered apps as icons, with Framework7's Searchbar (Liquid Glass; Cmd/Ctrl+K from anywhere).
+- **Windows:** no title, just a bar to move the window by and a ••• menu, laid out as vOS lays it out on Framework7's
+  Liquid Glass popover: the layouts as a row
   of icons (Window, Full Screen, Split View Left, Split View Right; the current one tinted), then Reload and Close.
   Resize a floating window by the arc in its corner; double-click its bar for full screen.
 - **Snap by dragging:** drag a window by its bar to the top edge for full screen, to the left or right edge for that
