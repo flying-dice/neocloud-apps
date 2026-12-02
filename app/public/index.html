@@ -72,14 +72,14 @@
     /* windows */
     .stage { position: absolute; inset: var(--status-height) 0 0 0; overflow: clip; }
     .window { position: absolute; display: flex; flex-direction: column; border-radius: var(--window-radius); overflow: hidden;
-      background: var(--f7-page-bg-color, #f2f2f7); box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
+      background: #fff; box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
       transition: box-shadow 0.15s; }
     .window.front { box-shadow: 0 24px 70px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.3); }
     .window.minimized { display: none; }
     .window.animating { transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease, box-shadow 0.15s; }
     .grabber { flex: none; height: var(--grabber-height); display: flex; align-items: center; justify-content: center;
       padding: 0 10px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
-      background: var(--f7-bars-bg-color, rgb(248 248 248 / 0.92)); border-bottom: 0.5px solid var(--f7-bars-border-color, rgb(0 0 0 / 0.15));
+      background: #fff;   /* the bar is part of the window: the app's white, no line between them */
       font: 600 13px -apple-system, system-ui, sans-serif; color: var(--f7-text-color, #000); }
     .window-menu { all: unset; cursor: pointer; padding: 2px 8px; border-radius: 9px; line-height: 1;
       color: var(--f7-text-color-secondary, rgb(60 60 67 / 0.6)); }
@@ -139,6 +139,7 @@
       .window .resize { display: none; }
     }
     @media (prefers-color-scheme: dark) {
+      .grabber, .window { background: #000; }
       .window iframe { background: #000; }
     }
   </style>
