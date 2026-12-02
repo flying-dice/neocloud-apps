@@ -125,11 +125,11 @@
       .desk-menu .action { color: #fff; box-shadow: 0 -0.5px 0 rgb(84 84 88 / 0.6); }
       .desk-menu .action.destructive { color: #ff453a; }
     }
-    /* 7 px tall, centred in the 36 px bottom band; the ::before is a taller, invisible place to press */
-    .home-bar { position: absolute; left: 50%; bottom: 14px; width: 134px; height: 7px; border-radius: 4px; transform: translateX(-50%);
+    /* 14 px tall, centred in the 36 px bottom band; the ::before is a taller, invisible place to press */
+    .home-bar { position: absolute; left: 50%; bottom: 11px; width: 134px; height: 14px; border-radius: 7px; transform: translateX(-50%);
       background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
     .home-bar.hidden { display: none; }
-    .home-bar::before { content: ""; position: absolute; inset: -12px -8px; }
+    .home-bar::before { content: ""; position: absolute; inset: -11px -10px; }   /* the whole band above and below it */
     .notice { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
       background: rgb(0 0 0 / 0.55); color: #fff; font: 13px -apple-system, system-ui, sans-serif; z-index: 6000; }
 
