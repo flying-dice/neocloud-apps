@@ -1,0 +1,13 @@
+{
+  "name": "Apps",
+  "version": "0.0.0-dev",
+  "description": "The NeoCloud desktop: every app that registers itself, in windows, iPadOS Stage Manager style.",
+  "resources": {
+    "kv": {
+      "registry": { "share": "*" }
+    }
+  },
+  "bindings": {
+    "REGISTRY": { "kv": "registry" }
+  }
+}

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Apps</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@9/framework7-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7-icons@5/css/framework7-icons.css">
+  <!--
+    The NeoCloud desktop, iPadOS Stage Manager style, in Framework7 (iOS theme):
+
+    - a status bar (the time, search) over a wallpaper;
+    - the Home Screen: every app registered in this app's `registry` KV namespace, as a grid of icons with a Search
+      capsule; an app registers itself by binding the namespace (see main.luau);
+    - windows: each app opens in its own window, an iframe of its URL. A window is moved by its title bar, resized
+      from its corner, brought to the front by a press, and has a ••• menu: Full Screen, Split Left, Split Right,
+      Minimize, Close. A window that is minimized or behind keeps its page loaded;
+    - the stage strip on the left: the other open windows, to bring one to the front;
+    - on a compact screen (a phone) every window is full screen, one at a time, with a home bar to go back to the
+      Home Screen.
+
+    Where the windows were is kept in this browser (localStorage), so a reload puts them back.
+  -->
+  <style>
+    :root {
+      --wallpaper: radial-gradient(120% 90% at 15% 10%, #6d5dfc 0%, transparent 55%),
+                   radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),
+                   radial-gradient(120% 100% at 60% 100%, #ffb057 0%, transparent 60%), #2a1f5c;
+      --status-height: 28px;
+      --strip-width: 92px;
+      --window-radius: 14px;
+      --grabber-height: 34px;
+    }
+    html, body { height: 100%; margin: 0; overflow: clip; }
+    body { background: var(--wallpaper); background-attachment: fixed; }
+    /* clip, not hidden: a window reaching past the edge must never scroll the desktop to show its iframe */
+    #app { position: fixed; inset: 0; overflow: clip; }
+
+    /* status bar */
+    .status-bar { position: absolute; inset: 0 0 auto 0; height: var(--status-height); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 16px; color: #fff; font: 600 13px/1 -apple-system, system-ui, sans-serif;
+      text-shadow: 0 1px 2px rgb(0 0 0 / 0.25); z-index: 5000; pointer-events: none; }
+    .status-bar .right { display: flex; gap: 14px; align-items: center; pointer-events: auto; }
+    .status-bar button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .status-bar .f7-icons { font-size: 15px; }
+    .status-bar .version { opacity: 0.7; font-weight: 500; }
+
+    /* the Home Screen */
+    .home { position: absolute; inset: var(--status-height) 0 0 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 28px; padding: 24px; box-sizing: border-box; transition: opacity 0.2s, transform 0.2s; }
+    .home.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    .home-grid { display: flex; flex-wrap: wrap; gap: 26px 22px; justify-content: center; width: min(720px, 100%); }
+    .home-app { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 96px;
+      border-radius: 16px; outline-offset: 4px; }
+    .home-app:focus-visible { outline: 2px solid #fff; }
+    .home-app .label { color: #fff; font: 500 12px/1.2 -apple-system, system-ui, sans-serif; text-align: center;
+      text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-icon { width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 32px; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
+      background: linear-gradient(160deg, color-mix(in srgb, var(--icon) 75%, #fff), var(--icon)); }
+    .home-app:active .app-icon { transform: scale(0.94); filter: brightness(0.9); }
+    .home-empty { color: #fff; text-align: center; max-width: 420px; font: 15px/1.45 -apple-system, system-ui, sans-serif;
+      text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+    .home-empty code { background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+    .search-pill { display: flex; align-items: center; gap: 6px; width: min(300px, 80vw); height: 34px; padding: 0 12px;
+      border-radius: 17px; background: rgb(255 255 255 / 0.22); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      color: #fff; box-sizing: border-box; }
+    .search-pill input { all: unset; flex: 1; font: 15px -apple-system, system-ui, sans-serif; color: #fff; }
+    .search-pill input::placeholder { color: rgb(255 255 255 / 0.75); }
+    .search-pill .f7-icons { font-size: 16px; opacity: 0.85; }
+
+    /* windows */
+    .stage { position: absolute; inset: var(--status-height) 0 0 var(--strip-width); overflow: clip; }
+    .window { position: absolute; display: flex; flex-direction: column; border-radius: var(--window-radius); overflow: hidden;
+      background: var(--f7-page-bg-color, #f2f2f7); box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
+      transition: box-shadow 0.15s; }
+    .window.front { box-shadow: 0 24px 70px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.3); }
+    .window.minimized { display: none; }
+    .window.animating { transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease, box-shadow 0.15s; }
+    .grabber { flex: none; height: var(--grabber-height); display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0 10px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
+      background: var(--f7-bars-bg-color, rgb(248 248 248 / 0.92)); border-bottom: 0.5px solid var(--f7-bars-border-color, rgb(0 0 0 / 0.15));
+      font: 600 13px -apple-system, system-ui, sans-serif; color: var(--f7-text-color, #000); }
+    .window:not(.front) .grabber { color: var(--f7-text-color-secondary, rgb(60 60 67 / 0.6)); }
+    .grabber .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .grabber .mini-icon { width: 18px; height: 18px; border-radius: 5px; font-size: 11px; box-shadow: none; flex: none; }
+    .window-menu { all: unset; cursor: pointer; padding: 2px 8px; border-radius: 9px; line-height: 1;
+      color: var(--f7-text-color-secondary, rgb(60 60 67 / 0.6)); }
+    .window-menu:hover, .window-menu:focus-visible { background: rgb(120 120 128 / 0.16); }
+    .window-menu .f7-icons { font-size: 20px; }
+    .window iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    .window.dragging iframe, .stage.busy iframe { pointer-events: none; }
+    .resize { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; cursor: nwse-resize; touch-action: none; }
+    .resize::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 9px; height: 9px;
+      border-right: 2px solid rgb(120 120 128 / 0.5); border-bottom: 2px solid rgb(120 120 128 / 0.5); border-bottom-right-radius: 4px; }
+    .window.fullscreen .resize, .window.split .resize { display: none; }
+
+    /* the stage strip: the other open windows */
+    .strip { position: absolute; inset: var(--status-height) auto 0 0; width: var(--strip-width); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px; padding: 12px 0; box-sizing: border-box; }
+    .strip-item { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 76px;
+      border-radius: 12px; outline-offset: 3px; }
+    .strip-item:focus-visible { outline: 2px solid #fff; }
+    .strip-item .thumb { width: 62px; height: 46px; border-radius: 9px; background: rgb(255 255 255 / 0.85);
+      box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); display: flex; align-items: center; justify-content: center; position: relative; }
+    .strip-item .thumb .app-icon { width: 28px; height: 28px; border-radius: 7px; font-size: 15px; }
+    .strip-item .label { color: #fff; font: 500 11px -apple-system, system-ui, sans-serif; text-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+      max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .home-bar { display: none; }
+    .notice { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
+      background: rgb(0 0 0 / 0.55); color: #fff; font: 13px -apple-system, system-ui, sans-serif; z-index: 6000; }
+
+    /* compact: one app at a time, full screen, and a home bar to go back */
+    @media (max-width: 699px) {
+      .strip { display: none; }
+      .stage { inset: var(--status-height) 0 0 0; }
+      .window { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - 22px) !important; border-radius: 0; }
+      .window:not(.front) { display: none; }
+      .window .resize { display: none; }
+      .home-bar { display: block; position: absolute; left: 50%; bottom: 7px; width: 134px; height: 5px; border-radius: 3px;
+        transform: translateX(-50%); background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
+      .home-bar.hidden { display: none; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .strip-item .thumb { background: rgb(40 40 44 / 0.9); }
+      .window iframe { background: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="status-bar" data-testid="status-bar">
+      <span class="clock" aria-live="off"></span>
+      <div class="right">
+        <span class="version">v0.0.0-dev</span>
+        <button type="button" class="open-search" aria-label="Search apps"><i class="f7-icons">search</i></button>
+      </div>
+    </div>
+    <nav class="strip" aria-label="Open windows" data-testid="stage-strip"></nav>
+    <main class="home" data-testid="home-screen">
+      <div class="home-grid" role="list" aria-label="Apps" data-testid="home"></div>
+      <label class="search-pill" data-testid="home-search"><i class="f7-icons">search</i><input type="search" placeholder="Search" aria-label="Search apps"></label>
+    </main>
+    <section class="stage" aria-label="Windows" data-testid="desktop-stage"></section>
+    <button type="button" class="home-bar hidden" aria-label="Home Screen"></button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/framework7@9/framework7-bundle.min.js"></script>
+  <script>
+    const f7 = new Framework7({ el: "#app", theme: "ios", darkMode: "auto" });
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const compact = () => matchMedia("(max-width: 699px)").matches;
+    const STORE = "neocloud:desktop";
+
+    // ---- the registry: who is on the Home Screen -------------------------------------------------------------------
+
+    let apps = [];      // { id, title, url, icon, color, description }
+    async function loadApps() {
+      try {
+        const response = await fetch("api/apps");
+        if (!response.ok) throw new Error(`the registry answered ${response.status}`);
+        const entries = await response.json();
+        apps = entries
+          .filter((e) => e.value && typeof e.value.url === "string")
+          .map((e) => ({
+            id: e.key, title: e.value.title || e.key, url: e.value.url, icon: e.value.icon || "app",
+            color: e.value.color || "#8e8e93", description: e.value.description || "",
+          }))
+          .sort((a, b) => a.title.localeCompare(b.title));
+        renderHome();
+        renderStrip();
+      } catch (error) {
+        notice(`Couldn't load the apps: ${error.message}`);
+      }
+    }
+    const appOf = (id) => apps.find((a) => a.id === id);
+    const iconHtml = (app, extra = "") => `<span class="app-icon ${extra}" style="--icon:${esc(app.color)}"><i class="f7-icons">${esc(app.icon)}</i></span>`;
+
+    let query = "";
+    function renderHome() {
+      const grid = $(".home-grid");
+      const shown = apps.filter((a) => (a.title + " " + a.description).toLowerCase().includes(query));
+      if (apps.length === 0) {
+        grid.innerHTML = `<p class="home-empty" style="width: 100%">No apps yet. An app appears here when it binds this desktop's
+          <code>registry</code> namespace and writes its entry: see the Apps README.</p>`;
+        return;
+      }
+      grid.innerHTML = shown.length === 0
+        ? `<p class="home-empty" style="width: 100%">No apps match “${esc(query)}”.</p>`
+        : shown.map((a, i) => `<button type="button" role="listitem" class="home-app" data-app="${esc(a.id)}" data-testid="home-${esc(a.id)}"
+              tabindex="${i === 0 ? 0 : -1}" title="${esc(a.description)}">${iconHtml(a)}<span class="label">${esc(a.title)}</span></button>`).join("");
+    }
+    $(".home-grid").addEventListener("click", (e) => {
+      const button = e.target.closest(".home-app");
+      if (button) open(button.dataset.app);
+    });
+    // arrow keys move between icons; Enter opens
+    $(".home-grid").addEventListener("keydown", (e) => {
+      const buttons = [...document.querySelectorAll(".home-app")];
+      const at = buttons.indexOf(document.activeElement);
+      if (at < 0) return;
+      const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: Math.max(1, Math.floor($(".home-grid").clientWidth / 118)),
+        ArrowUp: -Math.max(1, Math.floor($(".home-grid").clientWidth / 118)) }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = buttons[Math.min(buttons.length - 1, Math.max(0, at + step))];
+      buttons.forEach((b) => (b.tabIndex = -1));
+      next.tabIndex = 0;
+      next.focus();
+    });
+    const searchInput = $(".search-pill input");
+    searchInput.addEventListener("input", () => { query = searchInput.value.trim().toLowerCase(); renderHome(); });
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { const first = $(".home-app"); if (first) open(first.dataset.app); }
+      if (e.key === "Escape") { searchInput.value = ""; query = ""; renderHome(); searchInput.blur(); }
+    });
+    function openSearch() { goHome(); searchInput.focus(); }
+    $(".open-search").addEventListener("click", openSearch);
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+    });
+
+    // ---- windows ---------------------------------------------------------------------------------------------------
+
+    // id → { id, x, y, w, h, z, mode: "float" | "fullscreen" | "left" | "right", minimized, el }
+    const windows = new Map();
+    let zTop = 10;
+    const stage = $(".stage");
+    const bounds = () => ({ w: stage.clientWidth, h: stage.clientHeight });
+
+    function save() {
+      const state = [...windows.values()].map(({ el, ...w }) => w);
+      localStorage.setItem(STORE, JSON.stringify(state));
+    }
+
+    function open(id) {
+      const existing = windows.get(id);
+      if (existing) { existing.minimized = false; focus(id); return; }
+      const app = appOf(id);
+      if (!app) return;
+      const { w: W, h: H } = bounds();
+      const n = windows.size;
+      const w = { id, w: Math.min(900, W - 80), h: Math.min(640, H - 60), z: ++zTop, mode: "float", minimized: false };
+      w.x = Math.max(10, (W - w.w) / 2 + n * 28 - 40);
+      w.y = Math.max(10, (H - w.h) / 2 + n * 24 - 20);
+      create(w);
+      focus(id);
+    }
+
+    function create(w) {
+      const app = appOf(w.id);
+      const el = document.createElement("article");
+      el.className = "window";
+      el.dataset.testid = `window-${w.id}`;
+      el.setAttribute("aria-label", app ? app.title : w.id);
+      el.innerHTML = `
+        <header class="grabber">
+          ${app ? iconHtml(app, "mini-icon") : ""}<span class="title">${esc(app ? app.title : w.id)}</span>
+          <button type="button" class="window-menu" aria-label="Window menu" aria-haspopup="menu"><i class="f7-icons">ellipsis</i></button>
+        </header>
+        <iframe src="${esc(app ? app.url : "about:blank")}" title="${esc(app ? app.title : w.id)}"
+          allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"></iframe>
+        <div class="resize" aria-hidden="true"></div>`;
+      w.el = el;
+      windows.set(w.id, w);
+      stage.appendChild(el);
+      el.addEventListener("pointerdown", () => focus(w.id), true);
+      $(".window-menu", el).addEventListener("click", (e) => { e.stopPropagation(); menu(w.id, e.currentTarget); });
+      $(".grabber", el).addEventListener("dblclick", (e) => { if (!e.target.closest(".window-menu")) setMode(w.id, w.mode === "fullscreen" ? "float" : "fullscreen"); });
+      drag($(".grabber", el), w, "move");
+      drag($(".resize", el), w, "resize");
+      place(w);
+    }
+
+    /** Put a window where its state says, clamped to the stage. */
+    function place(w) {
+      const { w: W, h: H } = bounds();
+      const el = w.el;
+      el.classList.toggle("minimized", w.minimized);
+      el.classList.toggle("fullscreen", w.mode === "fullscreen");
+      el.classList.toggle("split", w.mode === "left" || w.mode === "right");
+      const gap = 10;
+      let box;
+      if (w.mode === "fullscreen") box = { x: gap, y: gap, w: W - 2 * gap, h: H - 2 * gap };
+      else if (w.mode === "left") box = { x: gap, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap };
+      else if (w.mode === "right") box = { x: W / 2 + gap / 2, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap };
+      else {
+        w.w = Math.min(Math.max(320, w.w), W);
+        w.h = Math.min(Math.max(240, w.h), H);
+        w.x = Math.min(Math.max(-w.w + 120, w.x), W - 120);
+        w.y = Math.min(Math.max(0, w.y), H - 40);
+        box = { x: w.x, y: w.y, w: w.w, h: w.h };
+      }
+      Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px`, zIndex: w.z });
+    }
+
+    function focus(id) {
+      const w = windows.get(id);
+      if (!w) return;
+      w.minimized = false;
+      w.z = ++zTop;
+      for (const other of windows.values()) other.el.classList.toggle("front", other === w);
+      place(w);
+      sync();
+    }
+
+    function front() {
+      const visible = [...windows.values()].filter((w) => !w.minimized);
+      return visible.sort((a, b) => b.z - a.z)[0];
+    }
+
+    function setMode(id, mode) {
+      const w = windows.get(id);
+      if (!w) return;
+      w.el.classList.add("animating");
+      // a split takes the other half from whichever window had it
+      if (mode === "left" || mode === "right") {
+        for (const other of windows.values()) if (other !== w && other.mode === mode) other.mode = "float";
+      }
+      w.mode = mode;
+      focus(id);
+      for (const other of windows.values()) place(other);
+      setTimeout(() => w.el.classList.remove("animating"), 260);
+      save();
+    }
+
+    function minimize(id) {
+      const w = windows.get(id);
+      if (!w) return;
+      w.minimized = true;
+      place(w);
+      const next = front();
+      if (next) focus(next.id); else sync();
+    }
+
+    function close(id) {
+      const w = windows.get(id);
+      if (!w) return;
+      w.el.remove();
+      windows.delete(id);
+      const next = front();
+      if (next) focus(next.id); else sync();
+    }
+
+    function goHome() {
+      for (const w of windows.values()) { w.minimized = true; place(w); }
+      sync();
+    }
+
+    function menu(id, target) {
+      const w = windows.get(id);
+      const item = (action, icon, label, extra = "") =>
+        `<li><a class="list-button item-link ${extra}" href="#" data-action="${action}"><i class="f7-icons" style="font-size:18px;margin-right:8px">${icon}</i>${label}</a></li>`;
+      const popover = f7.popover.create({
+        targetEl: target,
+        content: `<div class="popover window-popover" role="menu"><div class="popover-inner"><div class="list no-chevron"><ul>
+          ${item(w.mode === "fullscreen" ? "float" : "fullscreen", w.mode === "fullscreen" ? "arrow_down_right_arrow_up_left" : "arrow_up_left_arrow_down_right", w.mode === "fullscreen" ? "Exit Full Screen" : "Enter Full Screen")}
+          ${compact() ? "" : item("left", "rectangle_lefthalf_fill", "Split Left") + item("right", "rectangle_righthalf_fill", "Split Right")}
+          ${w.mode !== "float" && w.mode !== "fullscreen" ? item("float", "macwindow", "Float") : ""}
+          ${item("minimize", "minus", "Minimize")}
+          ${item("reload", "arrow_clockwise", "Reload")}
+          ${item("close", "xmark", "Close", "color-red")}
+        </ul></div></div></div>`,
+        on: { closed: (p) => p.destroy() },
+      });
+      popover.open();
+      popover.el.addEventListener("click", (e) => {
+        const a = e.target.closest("[data-action]");
+        if (!a) return;
+        e.preventDefault();
+        popover.close();
+        const action = a.dataset.action;
+        if (action === "minimize") minimize(id);
+        else if (action === "close") close(id);
+        else if (action === "reload") { const frame = $("iframe", w.el); frame.src = frame.src; }
+        else setMode(id, action);
+      });
+    }
+
+    /** Move a window by its title bar, or resize it from its corner. Iframes don't take the pointer meanwhile. */
+    function drag(handle, w, kind) {
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || e.target.closest(".window-menu") || compact()) return;
+        e.preventDefault();
+        const start = { x: e.clientX, y: e.clientY, wx: w.x, wy: w.y, ww: w.w, wh: w.h };
+        // dragging a full-screen or split window out of place floats it again, under the pointer
+        if (kind === "move" && w.mode !== "float") {
+          const rect = w.el.getBoundingClientRect();
+          w.mode = "float";
+          w.w = Math.min(w.w || 900, rect.width);
+          w.h = Math.min(w.h || 640, rect.height);
+          start.wx = w.x = e.clientX - stage.getBoundingClientRect().left - w.w / 2;
+          start.wy = w.y = rect.top - stage.getBoundingClientRect().top;
+          start.ww = w.w; start.wh = w.h;
+        }
+        handle.setPointerCapture(e.pointerId);
+        w.el.classList.add("dragging");
+        stage.classList.add("busy");
+        const moveTo = (ev) => {
+          const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+          if (kind === "move") { w.x = start.wx + dx; w.y = start.wy + dy; }
+          else { w.w = start.ww + dx; w.h = start.wh + dy; }
+          place(w);
+        };
+        const end = () => {
+          handle.removeEventListener("pointermove", moveTo);
+          w.el.classList.remove("dragging");
+          stage.classList.remove("busy");
+          save();
+        };
+        handle.addEventListener("pointermove", moveTo);
+        handle.addEventListener("pointerup", end, { once: true });
+        handle.addEventListener("pointercancel", end, { once: true });
+      });
+    }
+
+    // ---- the strip, the Home Screen and the home bar follow the windows ----------------------------------------------
+
+    function renderStrip() {
+      const top = front();
+      // a split partner is on screen beside the front window: only the windows out of sight go in the strip
+      const split = (w) => w.mode === "left" || w.mode === "right";
+      const onScreen = (w) => w === top || (top && split(top) && split(w) && !w.minimized);
+      const others = [...windows.values()].filter((w) => !onScreen(w)).sort((a, b) => b.z - a.z).slice(0, 6);
+      $(".strip").innerHTML = others.map((w) => {
+        const app = appOf(w.id) || { title: w.id, icon: "app", color: "#8e8e93" };
+        return `<button type="button" class="strip-item" data-app="${esc(w.id)}" data-testid="stage-strip-${esc(w.id)}" aria-label="${esc(app.title)}">
+          <span class="thumb">${iconHtml(app)}</span><span class="label">${esc(app.title)}</span></button>`;
+      }).join("");
+    }
+    $(".strip").addEventListener("click", (e) => {
+      const item = e.target.closest(".strip-item");
+      if (item) focus(item.dataset.app);
+    });
+
+    function sync() {
+      const top = front();
+      $(".home").classList.toggle("hidden", Boolean(top));
+      $(".home-bar").classList.toggle("hidden", !top);
+      renderStrip();
+      save();
+    }
+    $(".home-bar").addEventListener("click", goHome);
+    // the stage lets presses through to the Home Screen; only its windows take them
+    stage.style.pointerEvents = "none";
+    new MutationObserver(() => { for (const el of stage.children) el.style.pointerEvents = "auto"; }).observe(stage, { childList: true });
+    window.addEventListener("resize", () => { for (const w of windows.values()) place(w); });
+    // and if anything scrolls the desktop anyway (focus moving into an iframe), put it back
+    for (const el of [document.documentElement, document.body, $("#app"), stage]) {
+      el.addEventListener("scroll", () => { el.scrollTop = 0; el.scrollLeft = 0; });
+    }
+
+    function notice(text) {
+      const el = document.createElement("div");
+      el.className = "notice";
+      el.setAttribute("role", "status");
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    // ---- the clock, and start --------------------------------------------------------------------------------------
+
+    function tick() {
+      const now = new Date();
+      $(".clock").textContent = `${now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })}  ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+    }
+    tick();
+    setInterval(tick, 15000);
+
+    (async () => {
+      await loadApps();
+      // put back the windows of the last visit, for apps that are still registered
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE) || "[]");
+        for (const w of saved.sort((a, b) => a.z - b.z)) {
+          if (!appOf(w.id)) continue;
+          zTop = Math.max(zTop, w.z);
+          create(w);
+        }
+        const top = front();
+        if (top) focus(top.id); else sync();
+      } catch { sync(); }
+      // new registrations show up without a reload
+      setInterval(loadApps, 20000);
+    })();
+  </script>
+</body>
+</html>
