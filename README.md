@@ -1,13 +1,14 @@
 # Apps, the NeoCloud desktop
 
-A Framework7 desktop in the style of iPadOS Stage Manager: every app that registers itself, on a Home Screen, opened
-in windows (each an iframe of the app).
+A Framework7 desktop: every app that registers itself, on a Home Screen, opened in windows (each an iframe of the app).
+Kept simple: a window floats, goes full screen, or takes half the screen.
 
 - **Home Screen:** the registered apps as icons, with a Search capsule (Cmd/Ctrl+K from anywhere).
-- **Windows:** move one by its title bar, resize it from its corner, double-click the title bar for full screen. The
-  ••• menu: Full Screen, Split Left, Split Right, Minimize, Reload, Close. A window that is minimized or behind keeps
-  its page loaded; the strip on the left brings it back. The layout is kept in the browser across reloads.
-- **Compact screens:** one app at a time, full screen, with a home bar.
+- **Windows:** no title, just a bar to move the window by and a ••• menu: Full Screen (or Float), Split Left, Split
+  Right, Reload, Close. Resize a floating window from its corner; double-click its bar for full screen.
+- **Home bar:** goes back to the Home Screen. The windows stay loaded; an open app's icon brings them all back, that
+  one in front. The layout is kept in the browser across reloads.
+- **Compact screens:** one app at a time, full screen.
 
 ## How apps get here: a binding
 

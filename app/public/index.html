@@ -8,17 +8,17 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@9/framework7-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7-icons@5/css/framework7-icons.css">
   <!--
-    The NeoCloud desktop, iPadOS Stage Manager style, in Framework7 (iOS theme):
+    The NeoCloud desktop, in Framework7 (iOS theme). Kept simple: windows float, go full screen, or split the screen.
 
     - a status bar (the time, search) over a wallpaper;
     - the Home Screen: every app registered in this app's `registry` KV namespace, as a grid of icons with a Search
       capsule; an app registers itself by binding the namespace (see main.luau);
-    - windows: each app opens in its own window, an iframe of its URL. A window is moved by its title bar, resized
-      from its corner, brought to the front by a press, and has a ••• menu: Full Screen, Split Left, Split Right,
-      Minimize, Close. A window that is minimized or behind keeps its page loaded;
-    - the stage strip on the left: the other open windows, to bring one to the front;
-    - on a compact screen (a phone) every window is full screen, one at a time, with a home bar to go back to the
-      Home Screen.
+    - windows: each app opens in its own window, an iframe of its URL, with no title: a bar to move it by, and a •••
+      menu: Full Screen (or Float), Split Left, Split Right, Reload, Close. A window is resized from its corner and
+      brought to the front by a press; a double-click on its bar toggles full screen;
+    - the home bar at the bottom goes back to the Home Screen; the windows stay loaded, and an app's icon brings its
+      window back;
+    - on a compact screen (a phone) every window is full screen, one at a time.
 
     Where the windows were is kept in this browser (localStorage), so a reload puts them back.
   -->
@@ -28,9 +28,8 @@
                    radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),
                    radial-gradient(120% 100% at 60% 100%, #ffb057 0%, transparent 60%), #2a1f5c;
       --status-height: 28px;
-      --strip-width: 92px;
       --window-radius: 14px;
-      --grabber-height: 34px;
+      --grabber-height: 24px;
     }
     html, body { height: 100%; margin: 0; overflow: clip; }
     body { background: var(--wallpaper); background-attachment: fixed; }
@@ -71,20 +70,17 @@
     .search-pill .f7-icons { font-size: 16px; opacity: 0.85; }
 
     /* windows */
-    .stage { position: absolute; inset: var(--status-height) 0 0 var(--strip-width); overflow: clip; }
+    .stage { position: absolute; inset: var(--status-height) 0 0 0; overflow: clip; }
     .window { position: absolute; display: flex; flex-direction: column; border-radius: var(--window-radius); overflow: hidden;
       background: var(--f7-page-bg-color, #f2f2f7); box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
       transition: box-shadow 0.15s; }
     .window.front { box-shadow: 0 24px 70px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.3); }
     .window.minimized { display: none; }
     .window.animating { transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease, box-shadow 0.15s; }
-    .grabber { flex: none; height: var(--grabber-height); display: flex; align-items: center; justify-content: center; gap: 8px;
+    .grabber { flex: none; height: var(--grabber-height); display: flex; align-items: center; justify-content: center;
       padding: 0 10px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
       background: var(--f7-bars-bg-color, rgb(248 248 248 / 0.92)); border-bottom: 0.5px solid var(--f7-bars-border-color, rgb(0 0 0 / 0.15));
       font: 600 13px -apple-system, system-ui, sans-serif; color: var(--f7-text-color, #000); }
-    .window:not(.front) .grabber { color: var(--f7-text-color-secondary, rgb(60 60 67 / 0.6)); }
-    .grabber .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .grabber .mini-icon { width: 18px; height: 18px; border-radius: 5px; font-size: 11px; box-shadow: none; flex: none; }
     .window-menu { all: unset; cursor: pointer; padding: 2px 8px; border-radius: 9px; line-height: 1;
       color: var(--f7-text-color-secondary, rgb(60 60 67 / 0.6)); }
     .window-menu:hover, .window-menu:focus-visible { background: rgb(120 120 128 / 0.16); }
@@ -96,35 +92,19 @@
       border-right: 2px solid rgb(120 120 128 / 0.5); border-bottom: 2px solid rgb(120 120 128 / 0.5); border-bottom-right-radius: 4px; }
     .window.fullscreen .resize, .window.split .resize { display: none; }
 
-    /* the stage strip: the other open windows */
-    .strip { position: absolute; inset: var(--status-height) auto 0 0; width: var(--strip-width); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 18px; padding: 12px 0; box-sizing: border-box; }
-    .strip-item { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 76px;
-      border-radius: 12px; outline-offset: 3px; }
-    .strip-item:focus-visible { outline: 2px solid #fff; }
-    .strip-item .thumb { width: 62px; height: 46px; border-radius: 9px; background: rgb(255 255 255 / 0.85);
-      box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); display: flex; align-items: center; justify-content: center; position: relative; }
-    .strip-item .thumb .app-icon { width: 28px; height: 28px; border-radius: 7px; font-size: 15px; }
-    .strip-item .label { color: #fff; font: 500 11px -apple-system, system-ui, sans-serif; text-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
-      max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    .home-bar { display: none; }
+    .home-bar { position: absolute; left: 50%; bottom: 7px; width: 134px; height: 5px; border-radius: 3px; transform: translateX(-50%);
+      background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
+    .home-bar.hidden { display: none; }
     .notice { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
       background: rgb(0 0 0 / 0.55); color: #fff; font: 13px -apple-system, system-ui, sans-serif; z-index: 6000; }
 
     /* compact: one app at a time, full screen, and a home bar to go back */
     @media (max-width: 699px) {
-      .strip { display: none; }
-      .stage { inset: var(--status-height) 0 0 0; }
       .window { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - 22px) !important; border-radius: 0; }
       .window:not(.front) { display: none; }
       .window .resize { display: none; }
-      .home-bar { display: block; position: absolute; left: 50%; bottom: 7px; width: 134px; height: 5px; border-radius: 3px;
-        transform: translateX(-50%); background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
-      .home-bar.hidden { display: none; }
     }
     @media (prefers-color-scheme: dark) {
-      .strip-item .thumb { background: rgb(40 40 44 / 0.9); }
       .window iframe { background: #000; }
     }
   </style>
@@ -138,13 +118,12 @@
         <button type="button" class="open-search" aria-label="Search apps"><i class="f7-icons">search</i></button>
       </div>
     </div>
-    <nav class="strip" aria-label="Open windows" data-testid="stage-strip"></nav>
     <main class="home" data-testid="home-screen">
       <div class="home-grid" role="list" aria-label="Apps" data-testid="home"></div>
       <label class="search-pill" data-testid="home-search"><i class="f7-icons">search</i><input type="search" placeholder="Search" aria-label="Search apps"></label>
     </main>
     <section class="stage" aria-label="Windows" data-testid="desktop-stage"></section>
-    <button type="button" class="home-bar hidden" aria-label="Home Screen"></button>
+    <button type="button" class="home-bar hidden" aria-label="Home Screen" data-testid="home-bar"></button>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/framework7@9/framework7-bundle.min.js"></script>
@@ -171,7 +150,6 @@
           }))
           .sort((a, b) => a.title.localeCompare(b.title));
         renderHome();
-        renderStrip();
       } catch (error) {
         notice(`Couldn't load the apps: ${error.message}`);
       }
@@ -225,7 +203,7 @@
 
     // ---- windows ---------------------------------------------------------------------------------------------------
 
-    // id → { id, x, y, w, h, z, mode: "float" | "fullscreen" | "left" | "right", minimized, el }
+    // id → { id, x, y, w, h, z, mode: "float" | "fullscreen" | "left" | "right", minimized (waiting behind the Home Screen), el }
     const windows = new Map();
     let zTop = 10;
     const stage = $(".stage");
@@ -238,7 +216,12 @@
 
     function open(id) {
       const existing = windows.get(id);
-      if (existing) { existing.minimized = false; focus(id); return; }
+      // an open app's icon brings back every window from behind the Home Screen, this one in front
+      if (existing) {
+        for (const w of windows.values()) { w.minimized = false; place(w); }
+        focus(id);
+        return;
+      }
       const app = appOf(id);
       if (!app) return;
       const { w: W, h: H } = bounds();
@@ -258,8 +241,7 @@
       el.setAttribute("aria-label", app ? app.title : w.id);
       el.innerHTML = `
         <header class="grabber">
-          ${app ? iconHtml(app, "mini-icon") : ""}<span class="title">${esc(app ? app.title : w.id)}</span>
-          <button type="button" class="window-menu" aria-label="Window menu" aria-haspopup="menu"><i class="f7-icons">ellipsis</i></button>
+          <button type="button" class="window-menu" aria-label="${esc(app ? app.title : w.id)}: window menu" aria-haspopup="menu"><i class="f7-icons">ellipsis</i></button>
         </header>
         <iframe src="${esc(app ? app.url : "about:blank")}" title="${esc(app ? app.title : w.id)}"
           allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"></iframe>
@@ -282,11 +264,11 @@
       el.classList.toggle("minimized", w.minimized);
       el.classList.toggle("fullscreen", w.mode === "fullscreen");
       el.classList.toggle("split", w.mode === "left" || w.mode === "right");
-      const gap = 10;
+      const gap = 10, homeBar = 14;  // room at the bottom for the home bar
       let box;
-      if (w.mode === "fullscreen") box = { x: gap, y: gap, w: W - 2 * gap, h: H - 2 * gap };
-      else if (w.mode === "left") box = { x: gap, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap };
-      else if (w.mode === "right") box = { x: W / 2 + gap / 2, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap };
+      if (w.mode === "fullscreen") box = { x: gap, y: gap, w: W - 2 * gap, h: H - 2 * gap - homeBar };
+      else if (w.mode === "left") box = { x: gap, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap - homeBar };
+      else if (w.mode === "right") box = { x: W / 2 + gap / 2, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap - homeBar };
       else {
         w.w = Math.min(Math.max(320, w.w), W);
         w.h = Math.min(Math.max(240, w.h), H);
@@ -327,15 +309,6 @@
       save();
     }
 
-    function minimize(id) {
-      const w = windows.get(id);
-      if (!w) return;
-      w.minimized = true;
-      place(w);
-      const next = front();
-      if (next) focus(next.id); else sync();
-    }
-
     function close(id) {
       const w = windows.get(id);
       if (!w) return;
@@ -357,10 +330,9 @@
       const popover = f7.popover.create({
         targetEl: target,
         content: `<div class="popover window-popover" role="menu"><div class="popover-inner"><div class="list no-chevron"><ul>
-          ${item(w.mode === "fullscreen" ? "float" : "fullscreen", w.mode === "fullscreen" ? "arrow_down_right_arrow_up_left" : "arrow_up_left_arrow_down_right", w.mode === "fullscreen" ? "Exit Full Screen" : "Enter Full Screen")}
+          ${w.mode === "fullscreen" ? "" : item("fullscreen", "arrow_up_left_arrow_down_right", "Full Screen")}
+          ${w.mode === "float" ? "" : item("float", "macwindow", "Float")}
           ${compact() ? "" : item("left", "rectangle_lefthalf_fill", "Split Left") + item("right", "rectangle_righthalf_fill", "Split Right")}
-          ${w.mode !== "float" && w.mode !== "fullscreen" ? item("float", "macwindow", "Float") : ""}
-          ${item("minimize", "minus", "Minimize")}
           ${item("reload", "arrow_clockwise", "Reload")}
           ${item("close", "xmark", "Close", "color-red")}
         </ul></div></div></div>`,
@@ -373,8 +345,7 @@
         e.preventDefault();
         popover.close();
         const action = a.dataset.action;
-        if (action === "minimize") minimize(id);
-        else if (action === "close") close(id);
+        if (action === "close") close(id);
         else if (action === "reload") { const frame = $("iframe", w.el); frame.src = frame.src; }
         else setMode(id, action);
       });
@@ -417,30 +388,12 @@
       });
     }
 
-    // ---- the strip, the Home Screen and the home bar follow the windows ----------------------------------------------
-
-    function renderStrip() {
-      const top = front();
-      // a split partner is on screen beside the front window: only the windows out of sight go in the strip
-      const split = (w) => w.mode === "left" || w.mode === "right";
-      const onScreen = (w) => w === top || (top && split(top) && split(w) && !w.minimized);
-      const others = [...windows.values()].filter((w) => !onScreen(w)).sort((a, b) => b.z - a.z).slice(0, 6);
-      $(".strip").innerHTML = others.map((w) => {
-        const app = appOf(w.id) || { title: w.id, icon: "app", color: "#8e8e93" };
-        return `<button type="button" class="strip-item" data-app="${esc(w.id)}" data-testid="stage-strip-${esc(w.id)}" aria-label="${esc(app.title)}">
-          <span class="thumb">${iconHtml(app)}</span><span class="label">${esc(app.title)}</span></button>`;
-      }).join("");
-    }
-    $(".strip").addEventListener("click", (e) => {
-      const item = e.target.closest(".strip-item");
-      if (item) focus(item.dataset.app);
-    });
+    // ---- the Home Screen and the home bar follow the windows -------------------------------------------------------------
 
     function sync() {
       const top = front();
       $(".home").classList.toggle("hidden", Boolean(top));
       $(".home-bar").classList.toggle("hidden", !top);
-      renderStrip();
       save();
     }
     $(".home-bar").addEventListener("click", goHome);
