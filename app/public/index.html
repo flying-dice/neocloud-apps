@@ -70,7 +70,9 @@
     .search-pill .f7-icons { font-size: 16px; opacity: 0.85; }
 
     /* windows */
-    .stage { position: absolute; inset: var(--status-height) 0 0 0; overflow: clip; }
+    /* the stage runs under the status bar, so a window's shadow (the darkening behind a full-screen app) reaches the
+       top of the screen with no edge; windows are placed below the status bar */
+    .stage { position: absolute; inset: 0; overflow: clip; }
     .window { position: absolute; display: flex; flex-direction: column; border-radius: var(--window-radius); overflow: hidden;
       background: #fff; box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
       transition: box-shadow 0.15s; }
@@ -140,7 +142,8 @@
 
     /* compact: one app at a time, full screen, and a home bar to go back */
     @media (max-width: 699px) {
-      .window { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - 22px) !important; border-radius: 0; }
+      .window { left: 0 !important; top: var(--status-height) !important; width: 100% !important;
+        height: calc(100% - var(--status-height) - 22px) !important; border-radius: 0; }
       .window:not(.front) { display: none; }
       .window .resize { display: none; }
     }
@@ -248,7 +251,9 @@
     const windows = new Map();
     let zTop = 10;
     const stage = $(".stage");
-    const bounds = () => ({ w: stage.clientWidth, h: stage.clientHeight });
+    // windows are placed in the area below the status bar: STATUS is where that area starts in the stage
+    const STATUS = 28;
+    const bounds = () => ({ w: stage.clientWidth, h: stage.clientHeight - STATUS });
 
     function save() {
       const state = [...windows.values()].map(({ el, ...w }) => w);
@@ -350,7 +355,7 @@
         w.y = Math.min(Math.max(0, w.y), H - 40);
         box = { x: w.x, y: w.y, w: w.w, h: w.h };
       }
-      Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px`, zIndex: w.z });
+      Object.assign(el.style, { left: `${box.x}px`, top: `${box.y + STATUS}px`, width: `${box.w}px`, height: `${box.h}px`, zIndex: w.z });
     }
 
     function focus(id) {
@@ -457,7 +462,7 @@
           w.w = Math.min(w.w || 900, rect.width);
           w.h = Math.min(w.h || 640, rect.height);
           start.wx = w.x = e.clientX - stage.getBoundingClientRect().left - w.w / 2;
-          start.wy = w.y = rect.top - stage.getBoundingClientRect().top;
+          start.wy = w.y = rect.top - stage.getBoundingClientRect().top - STATUS;
           start.ww = w.w; start.wh = w.h;
         }
         handle.setPointerCapture(e.pointerId);
@@ -472,10 +477,10 @@
           if (kind === "move") {
             w.x = start.wx + dx; w.y = start.wy + dy;
             const r = stage.getBoundingClientRect();
-            zone = zoneAt(ev.clientX - r.left, ev.clientY - r.top, r.width, r.height);
-            const box = zone && snapBox(zone, r.width, r.height);
+            zone = zoneAt(ev.clientX - r.left, ev.clientY - r.top - STATUS, r.width, r.height - STATUS);
+            const box = zone && snapBox(zone, r.width, r.height - STATUS);
             preview.classList.toggle("shown", Boolean(box));
-            if (box) Object.assign(preview.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
+            if (box) Object.assign(preview.style, { left: `${box.x}px`, top: `${box.y + STATUS}px`, width: `${box.w}px`, height: `${box.h}px` });
           } else { w.w = start.ww + dx; w.h = start.wh + dy; }
           place(w);
         };
