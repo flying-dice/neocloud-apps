@@ -4,8 +4,9 @@ A Framework7 desktop: every app that registers itself, on a Home Screen, opened 
 Kept simple: a window floats, goes full screen, or takes half the screen.
 
 - **Home Screen:** the registered apps as icons, with a Search capsule (Cmd/Ctrl+K from anywhere).
-- **Windows:** no title, just a bar to move the window by and a ••• menu: Full Screen (or Float), Split Left, Split
-  Right, Reload, Close. Resize a floating window from its corner; double-click its bar for full screen.
+- **Windows:** no title, just a bar to move the window by and a ••• menu, drawn as vOS draws it: the layouts as a row
+  of icons (Window, Full Screen, Split View Left, Split View Right; the current one tinted), then Reload and Close.
+  Resize a floating window by the arc in its corner; double-click its bar for full screen.
 - **Home bar:** goes back to the Home Screen. The windows stay loaded; an open app's icon brings them all back, that
   one in front. The layout is kept in the browser across reloads.
 - **Compact screens:** one app at a time, full screen.

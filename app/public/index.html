@@ -87,11 +87,45 @@
     .window-menu .f7-icons { font-size: 20px; }
     .window iframe { flex: 1; width: 100%; border: 0; background: #fff; }
     .window.dragging iframe, .stage.busy iframe { pointer-events: none; }
-    .resize { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; cursor: nwse-resize; touch-action: none; }
-    .resize::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 9px; height: 9px;
-      border-right: 2px solid rgb(120 120 128 / 0.5); border-bottom: 2px solid rgb(120 120 128 / 0.5); border-bottom-right-radius: 4px; }
+    /* the iPadOS corner grip (as vOS draws it): a short, bold arc that follows the window's corner, 4 px inside it */
+    .resize { position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; cursor: nwse-resize; touch-action: none; z-index: 2; }
+    .resize::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 24px; height: 24px;
+      border-right: 5px solid #757579; border-bottom: 5px solid #757579; border-bottom-right-radius: calc(var(--window-radius) - 4px);
+      box-sizing: border-box; pointer-events: none; }
     .window.fullscreen .resize, .window.split .resize { display: none; }
 
+    /* the multitasking menu (as vOS draws it): the layouts as a row of icons, then the actions */
+    /* Framework7's own glass layers and radius off: the menu is one material, 14 px round */
+    .popover.desk-menu { --f7-popover-border-radius: 14px; --f7-popover-bg-color: transparent; --f7-popover-box-shadow: none; }
+    .popover.desk-menu::before, .popover.desk-menu::after, .popover.desk-menu .popover-inner::before,
+    .popover.desk-menu .popover-inner::after { content: none !important; display: none !important; }
+    .popover.desk-menu .popover-inner { border-radius: 14px; }
+    .popover.desk-menu { width: 250px; border-radius: 14px; overflow: hidden; border: 0; background: rgb(246 246 248 / 0.82);
+      backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8);
+      box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 14px 40px rgb(0 0 0 / 0.22); }
+    .popover.desk-menu .popover-inner { background: none; }
+    .desk-menu .layouts { display: flex; justify-content: space-between; padding: 8px; }
+    .desk-menu .layout { all: unset; box-sizing: border-box; width: 52px; height: 40px; display: grid; place-items: center;
+      border-radius: 9px; color: rgb(60 60 67 / 0.6); cursor: pointer; }
+    .desk-menu .layout:hover { background: rgb(118 118 128 / 0.12); color: #000; }
+    .desk-menu .layout:focus-visible { outline: 3px solid #0a84ff; outline-offset: -1px; }
+    .desk-menu .layout.current { color: #007aff; }
+    .desk-menu .layout svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .desk-menu .action { all: unset; box-sizing: border-box; width: 100%; height: 44px; padding: 0 16px; display: flex;
+      align-items: center; justify-content: space-between; cursor: pointer; color: #000;
+      font: 17px/1.3 -apple-system, system-ui, sans-serif; letter-spacing: -0.4px; box-shadow: 0 -0.5px 0 rgb(60 60 67 / 0.29); }
+    .desk-menu .action:hover { background: rgb(118 118 128 / 0.08); }
+    .desk-menu .action:focus-visible { outline: 3px solid #0a84ff; outline-offset: -3px; }
+    .desk-menu .action .f7-icons { font-size: 17px; }
+    .desk-menu .action.destructive { color: #ff3b30; }
+    @media (prefers-color-scheme: dark) {
+      .popover.desk-menu { background: rgb(44 44 46 / 0.82); box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 14px 40px rgb(0 0 0 / 0.5); }
+      .desk-menu .layout { color: rgb(235 235 245 / 0.6); }
+      .desk-menu .layout:hover { color: #fff; }
+      .desk-menu .layout.current { color: #0a84ff; }
+      .desk-menu .action { color: #fff; box-shadow: 0 -0.5px 0 rgb(84 84 88 / 0.6); }
+      .desk-menu .action.destructive { color: #ff453a; }
+    }
     .home-bar { position: absolute; left: 50%; bottom: 7px; width: 134px; height: 5px; border-radius: 3px; transform: translateX(-50%);
       background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
     .home-bar.hidden { display: none; }
@@ -323,31 +357,50 @@
       sync();
     }
 
+    // the layout icons vOS uses (its icon set, `layout.*`)
+    const LAYOUTS = [
+      { mode: "float", label: "Window", svg: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><rect x="7" y="8.5" width="10" height="7" rx="1" fill="currentColor" stroke="none"/>' },
+      { mode: "fullscreen", label: "Full Screen", svg: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><rect x="5" y="7.5" width="14" height="9" rx="1" fill="currentColor" stroke="none"/>' },
+      { mode: "left", label: "Split View Left", split: true, svg: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><rect x="5" y="7.5" width="6" height="9" rx="1" fill="currentColor" stroke="none"/><rect x="13" y="7.5" width="6" height="9" rx="1" opacity="0.35" fill="currentColor" stroke="none"/>' },
+      { mode: "right", label: "Split View Right", split: true, svg: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><rect x="5" y="7.5" width="6" height="9" rx="1" opacity="0.35" fill="currentColor" stroke="none"/><rect x="13" y="7.5" width="6" height="9" rx="1" fill="currentColor" stroke="none"/>' },
+    ];
+
+    /** The ••• menu: the layouts as a row of icons (the current one tinted), then Reload and Close. */
     function menu(id, target) {
       const w = windows.get(id);
-      const item = (action, icon, label, extra = "") =>
-        `<li><a class="list-button item-link ${extra}" href="#" data-action="${action}"><i class="f7-icons" style="font-size:18px;margin-right:8px">${icon}</i>${label}</a></li>`;
+      const app = appOf(id);
+      const layouts = LAYOUTS.filter((l) => !(l.split && compact())).map((l) =>
+        `<button type="button" role="menuitemradio" class="layout ${w.mode === l.mode ? "current" : ""}" aria-checked="${w.mode === l.mode}"
+           data-action="${l.mode}" aria-label="${l.label}" title="${l.label}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.svg}</svg></button>`).join("");
+      const action = (name, label, icon, extra = "") =>
+        `<button type="button" role="menuitem" class="action ${extra}" data-action="${name}"><span>${label}</span><i class="f7-icons" aria-hidden="true">${icon}</i></button>`;
       const popover = f7.popover.create({
         targetEl: target,
-        content: `<div class="popover window-popover" role="menu"><div class="popover-inner"><div class="list no-chevron"><ul>
-          ${w.mode === "fullscreen" ? "" : item("fullscreen", "arrow_up_left_arrow_down_right", "Full Screen")}
-          ${w.mode === "float" ? "" : item("float", "macwindow", "Float")}
-          ${compact() ? "" : item("left", "rectangle_lefthalf_fill", "Split Left") + item("right", "rectangle_righthalf_fill", "Split Right")}
-          ${item("reload", "arrow_clockwise", "Reload")}
-          ${item("close", "xmark", "Close", "color-red")}
-        </ul></div></div></div>`,
-        on: { closed: (p) => p.destroy() },
+        arrow: false,
+        backdrop: false,
+        content: `<div class="popover desk-menu" role="menu" aria-label="${esc(app ? app.title : id)} multitasking"><div class="popover-inner">
+          <div class="layouts" role="group" aria-label="Layout">${layouts}</div>
+          ${action("reload", "Reload", "arrow_clockwise")}${action("close", "Close", "xmark", "destructive")}
+        </div></div>`,
+        on: { closed: (p) => p.destroy(), opened: (p) => p.el.querySelector(".layout")?.focus() },
       });
       popover.open();
+      popover.el.addEventListener("keydown", (e) => {
+        const items = [...popover.el.querySelectorAll("[data-action]")];
+        const at = items.indexOf(document.activeElement);
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step && at >= 0) { e.preventDefault(); items[Math.min(items.length - 1, Math.max(0, at + step))].focus(); }
+        if (e.key === "Escape") popover.close();
+      });
       popover.el.addEventListener("click", (e) => {
         const a = e.target.closest("[data-action]");
         if (!a) return;
         e.preventDefault();
         popover.close();
-        const action = a.dataset.action;
-        if (action === "close") close(id);
-        else if (action === "reload") { const frame = $("iframe", w.el); frame.src = frame.src; }
-        else setMode(id, action);
+        const choice = a.dataset.action;
+        if (choice === "close") close(id);
+        else if (choice === "reload") { const frame = $("iframe", w.el); frame.src = frame.src; }
+        else if (choice !== w.mode) setMode(id, choice);
       });
     }
 
