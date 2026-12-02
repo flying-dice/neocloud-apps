@@ -134,9 +134,8 @@
       background: rgb(0 0 0 / 0.55); color: #fff; font: 13px -apple-system, system-ui, sans-serif; z-index: 6000; }
 
     /* compact: one app at a time, full screen, and a home bar to go back */
+    /* compact: one app at a time, laid out exactly like a full-screen window on a wide screen (see place) */
     @media (max-width: 699px) {
-      .window { left: 0 !important; top: var(--status-height) !important; width: 100% !important;
-        height: calc(100% - var(--status-height) - 22px) !important; border-radius: 0; }
       .window:not(.front) { display: none; }
       .window .resize { display: none; }
     }
@@ -354,7 +353,8 @@
       el.classList.toggle("minimized", w.minimized);
       el.classList.toggle("fullscreen", w.mode === "fullscreen");
       el.classList.toggle("split", w.mode !== "float" && w.mode !== "fullscreen");
-      let box = snapBox(w.mode, W, H);
+      // on a compact screen every window is full screen, the same box as on a wide one
+      let box = snapBox(compact() ? "fullscreen" : w.mode, W, H);
       if (!box) {
         w.w = Math.min(Math.max(320, w.w), W);
         w.h = Math.min(Math.max(240, w.h), H);
@@ -522,6 +522,7 @@
     stage.style.pointerEvents = "none";
     new MutationObserver(() => { for (const el of stage.children) el.style.pointerEvents = "auto"; }).observe(stage, { childList: true });
     window.addEventListener("resize", () => { for (const w of windows.values()) place(w); });
+    matchMedia("(max-width: 699px)").addEventListener("change", () => { for (const w of windows.values()) place(w); });
     // and if anything scrolls the desktop anyway (focus moving into an iframe), put it back
     for (const el of [document.documentElement, document.body, $("#app"), stage]) {
       el.addEventListener("scroll", () => { el.scrollTop = 0; el.scrollLeft = 0; });
