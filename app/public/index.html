@@ -93,6 +93,12 @@
       border-right: 5px solid #757579; border-bottom: 5px solid #757579; border-bottom-right-radius: calc(var(--window-radius) - 4px);
       box-sizing: border-box; pointer-events: none; }
     .window.fullscreen .resize, .window.split .resize { display: none; }
+    /* where a dragged window will snap, shown before it is let go */
+    .snap-preview { position: absolute; box-sizing: border-box; border-radius: var(--window-radius); pointer-events: none !important;
+      background: rgb(255 255 255 / 0.22); border: 1px solid rgb(255 255 255 / 0.5); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transform: scale(0.97);
+      transition: opacity 0.15s ease, transform 0.15s ease, left 0.15s ease, top 0.15s ease, width 0.15s ease, height 0.15s ease; }
+    .snap-preview.shown { opacity: 1; transform: none; }
 
     /* the multitasking menu (as vOS draws it): the layouts as a row of icons, then the actions */
     /* Framework7's own glass layers and radius off: the menu is one material, 14 px round */
@@ -157,7 +163,7 @@
       <div class="home-grid" role="list" aria-label="Apps" data-testid="home"></div>
       <label class="search-pill" data-testid="home-search"><i class="f7-icons">search</i><input type="search" placeholder="Search" aria-label="Search apps"></label>
     </main>
-    <section class="stage" aria-label="Windows" data-testid="desktop-stage"></section>
+    <section class="stage" aria-label="Windows" data-testid="desktop-stage"><div class="snap-preview" aria-hidden="true" data-testid="snap-preview"></div></section>
     <button type="button" class="home-bar hidden" aria-label="Home Screen" data-testid="home-bar"></button>
   </div>
 
@@ -292,19 +298,52 @@
       place(w);
     }
 
+    /**
+     * Where a snapped window goes: full screen, a half, or a quarter of the stage, with room at the bottom for the home
+     * bar. `null` for a floating window.
+     */
+    function snapBox(mode, W, H) {
+      const gap = 10, homeBar = 14, h = H - 2 * gap - homeBar, halfW = W / 2 - gap * 1.5, halfH = h / 2 - gap / 2;
+      const right = W / 2 + gap / 2, lower = gap + halfH + gap;
+      switch (mode) {
+        case "fullscreen": return { x: gap, y: gap, w: W - 2 * gap, h };
+        case "left": return { x: gap, y: gap, w: halfW, h };
+        case "right": return { x: right, y: gap, w: halfW, h };
+        case "top-left": return { x: gap, y: gap, w: halfW, h: halfH };
+        case "bottom-left": return { x: gap, y: lower, w: halfW, h: halfH };
+        case "top-right": return { x: right, y: gap, w: halfW, h: halfH };
+        case "bottom-right": return { x: right, y: lower, w: halfW, h: halfH };
+        default: return null;
+      }
+    }
+
+    /**
+     * The snap zone under the pointer while a window is dragged (stage coordinates): the top edge is full screen, the
+     * left and right edges a half, and the corners (the ends of each edge) a quarter.
+     */
+    function zoneAt(x, y, W, H) {
+      const edge = 24, corner = Math.min(140, H / 4, W / 4);
+      const nearLeft = x <= edge, nearRight = x >= W - edge, nearTop = y <= edge, nearBottom = y >= H - edge;
+      if (nearLeft || nearRight) {
+        const side = nearLeft ? "left" : "right";
+        if (y < corner) return `top-${side}`;
+        if (y > H - corner) return `bottom-${side}`;
+        return side;
+      }
+      if (nearTop) return x < corner ? "top-left" : x > W - corner ? "top-right" : "fullscreen";
+      if (nearBottom && (x < corner || x > W - corner)) return x < corner ? "bottom-left" : "bottom-right";
+      return null;
+    }
+
     /** Put a window where its state says, clamped to the stage. */
     function place(w) {
       const { w: W, h: H } = bounds();
       const el = w.el;
       el.classList.toggle("minimized", w.minimized);
       el.classList.toggle("fullscreen", w.mode === "fullscreen");
-      el.classList.toggle("split", w.mode === "left" || w.mode === "right");
-      const gap = 10, homeBar = 14;  // room at the bottom for the home bar
-      let box;
-      if (w.mode === "fullscreen") box = { x: gap, y: gap, w: W - 2 * gap, h: H - 2 * gap - homeBar };
-      else if (w.mode === "left") box = { x: gap, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap - homeBar };
-      else if (w.mode === "right") box = { x: W / 2 + gap / 2, y: gap, w: W / 2 - gap * 1.5, h: H - 2 * gap - homeBar };
-      else {
+      el.classList.toggle("split", w.mode !== "float" && w.mode !== "fullscreen");
+      let box = snapBox(w.mode, W, H);
+      if (!box) {
         w.w = Math.min(Math.max(320, w.w), W);
         w.h = Math.min(Math.max(240, w.h), H);
         w.x = Math.min(Math.max(-w.w + 120, w.x), W - 120);
@@ -334,7 +373,7 @@
       if (!w) return;
       w.el.classList.add("animating");
       // a split takes the other half from whichever window had it
-      if (mode === "left" || mode === "right") {
+      if (mode !== "float" && mode !== "fullscreen") {
         for (const other of windows.values()) if (other !== w && other.mode === mode) other.mode = "float";
       }
       w.mode = mode;
@@ -424,16 +463,32 @@
         handle.setPointerCapture(e.pointerId);
         w.el.classList.add("dragging");
         stage.classList.add("busy");
+        let zone = null;
+        const preview = $(".snap-preview");
+        // under the window being dragged (it comes first in the stage, so the same layer draws it below), over the rest
+        preview.style.zIndex = String(w.z);
         const moveTo = (ev) => {
           const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
-          if (kind === "move") { w.x = start.wx + dx; w.y = start.wy + dy; }
-          else { w.w = start.ww + dx; w.h = start.wh + dy; }
+          if (kind === "move") {
+            w.x = start.wx + dx; w.y = start.wy + dy;
+            const r = stage.getBoundingClientRect();
+            zone = zoneAt(ev.clientX - r.left, ev.clientY - r.top, r.width, r.height);
+            const box = zone && snapBox(zone, r.width, r.height);
+            preview.classList.toggle("shown", Boolean(box));
+            if (box) Object.assign(preview.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
+          } else { w.w = start.ww + dx; w.h = start.wh + dy; }
           place(w);
         };
         const end = () => {
           handle.removeEventListener("pointermove", moveTo);
           w.el.classList.remove("dragging");
           stage.classList.remove("busy");
+          preview.classList.remove("shown");
+          if (zone) {
+            // it floats again where it was picked up
+            w.x = start.wx; w.y = start.wy;
+            setMode(w.id, zone);
+          }
           save();
         };
         handle.addEventListener("pointermove", moveTo);

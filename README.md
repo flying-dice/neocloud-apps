@@ -7,6 +7,9 @@ Kept simple: a window floats, goes full screen, or takes half the screen.
 - **Windows:** no title, just a bar to move the window by and a ••• menu, drawn as vOS draws it: the layouts as a row
   of icons (Window, Full Screen, Split View Left, Split View Right; the current one tinted), then Reload and Close.
   Resize a floating window by the arc in its corner; double-click its bar for full screen.
+- **Snap by dragging:** drag a window by its bar to the top edge for full screen, to the left or right edge for that
+  half, or into a corner (top left, bottom left, top right, bottom right) for that quarter. A preview shows where it
+  will go before you let go; drag it away again and it floats where it was.
 - **Home bar:** goes back to the Home Screen. The windows stay loaded; an open app's icon brings them all back, that
   one in front. The layout is kept in the browser across reloads.
 - **Compact screens:** one app at a time, full screen.
