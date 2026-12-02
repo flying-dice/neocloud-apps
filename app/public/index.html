@@ -134,7 +134,7 @@
       .desk-menu .action { color: #fff; box-shadow: 0 -0.5px 0 rgb(84 84 88 / 0.6); }
       .desk-menu .action.destructive { color: #ff453a; }
     }
-    .home-bar { position: absolute; left: 50%; bottom: 7px; width: 134px; height: 5px; border-radius: 3px; transform: translateX(-50%);
+    .home-bar { position: absolute; left: 50%; bottom: 6px; width: 134px; height: 5px; border-radius: 3px; transform: translateX(-50%);
       background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
     .home-bar.hidden { display: none; }
     .notice { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
@@ -308,15 +308,16 @@
      * bar. `null` for a floating window.
      */
     function snapBox(mode, W, H) {
-      const gap = 10, homeBar = 14, h = H - 2 * gap - homeBar, halfW = W / 2 - gap * 1.5, halfH = h / 2 - gap / 2;
-      const right = W / 2 + gap / 2, lower = gap + halfH + gap;
+      // the same gap above and below (the home bar sits in the bottom one), 10 px at the sides and between windows
+      const gap = 10, edge = 18, h = H - 2 * edge, halfW = W / 2 - gap * 1.5, halfH = h / 2 - gap / 2;
+      const right = W / 2 + gap / 2, lower = edge + halfH + gap;
       switch (mode) {
-        case "fullscreen": return { x: gap, y: gap, w: W - 2 * gap, h };
-        case "left": return { x: gap, y: gap, w: halfW, h };
-        case "right": return { x: right, y: gap, w: halfW, h };
-        case "top-left": return { x: gap, y: gap, w: halfW, h: halfH };
+        case "fullscreen": return { x: gap, y: edge, w: W - 2 * gap, h };
+        case "left": return { x: gap, y: edge, w: halfW, h };
+        case "right": return { x: right, y: edge, w: halfW, h };
+        case "top-left": return { x: gap, y: edge, w: halfW, h: halfH };
         case "bottom-left": return { x: gap, y: lower, w: halfW, h: halfH };
-        case "top-right": return { x: right, y: gap, w: halfW, h: halfH };
+        case "top-right": return { x: right, y: edge, w: halfW, h: halfH };
         case "bottom-right": return { x: right, y: lower, w: halfW, h: halfH };
         default: return null;
       }
