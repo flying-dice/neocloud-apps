@@ -15,40 +15,36 @@ Kept simple: a window floats, goes full screen, or takes half the screen.
   one in front. The layout is kept in the browser across reloads.
 - **Compact screens:** one app at a time, full screen.
 
-## How apps get here: a binding
+## Desktop registration
 
-This app owns a KV namespace, `registry`, and shares it with every app (`app/neocloud.json`):
+Install this repository as the app `apps`. It shares the KV namespace at `kv://apps/registry`. To appear on the
+desktop, include `"resource_allowlist": ["kv://apps/registry"]` in your manifest and write an entry under your app name.
 
-```json
-"resources": { "kv": { "registry": { "share": "*" } } },
-"bindings": { "REGISTRY": { "kv": "registry" } }
-```
-
-An app shows up by binding it and writing its entry under its own name, for example when it loads:
-
-```json
-"bindings": { "APPS": { "kv": "apps/registry", "optional": true } }
-```
-
-```lua
-require("neocloud:kv").bind("APPS"):put("notes", {
-  title = "Notes",                 -- the icon's label and the window's title
-  url = "/apps/notes/",            -- what the window opens
-  icon = "square_pencil",          -- a Framework7 icon name (https://framework7.io/icons/)
-  color = "#f5b400",               -- the icon's background
-  description = "Notes in folders", -- shown on hover, and searched
+```luau
+require("kv://apps/registry"):put("notes", {
+  title = "Notes",
+  url = "/apps/notes/",
+  icon = "square_pencil",
+  color = "#f5b400",
+  description = "Notes in folders",
 })
 ```
 
-`"optional": true` lets the app deploy on a node without this desktop; the write then fails, and the app can carry
-on. Deleting the key takes the app off the desktop.
+Catch an unavailable registry when your app also runs without the desktop. Deleting a registry entry removes its icon.
+
+## Install
+
+In NeoCloud, use **Projects → Add from releases**. Choose GitHub, keep the default host, use app name `apps`, enter
+`flying-dice/neocloud-apps`, and set the asset pattern to `apps-*.tar.gz`. The repository is public. Use a
+NeoCloud build with support for [resource URIs](https://github.com/flying-dice/neoc/commit/c652650ae0ad04b4f53b92e7b239993484e1ecb4)
+and accept the declared modules when installing the first release.
 
 ## Releasing
 
-A tag `vX.Y.Z` runs the pipeline: it stamps the version into the manifest and the status bar, tars `app/` into
-`apps-X.Y.Z.tar.gz`, uploads it to the package registry and creates a release linking it. On a NeoCloud node:
-**Projects → Add from releases**, GitLab, this project, asset `apps-*.tar.gz`.
+Push a version tag to GitHub. GitHub Actions validates the app archive and publishes
+`apps-<version>.tar.gz` as a release asset. A tag such as `v1.2.0-rc.1` publishes a prerelease.
 
 ```sh
-git tag v1.0.1 && git push origin v1.0.1
+git tag v1.2.0
+git push origin v1.2.0
 ```

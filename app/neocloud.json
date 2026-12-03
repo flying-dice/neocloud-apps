@@ -3,8 +3,7 @@
   "version": "0.0.0-dev",
   "description": "The NeoCloud desktop: every app that registers itself, in windows, iPadOS Stage Manager style.",
   "apis": [
-    "neocloud:http",
-    "neocloud:kv"
+    "neocloud:http"
   ],
   "resources": {
     "kv": {
@@ -13,9 +12,7 @@
       }
     }
   },
-  "bindings": {
-    "REGISTRY": {
-      "kv": "registry"
-    }
-  }
+  "resource_allowlist": [
+    "kv://apps/registry"
+  ]
 }
