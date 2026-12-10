@@ -35,6 +35,12 @@ def main():
     if not (source / "public" / "index.html").is_file():
         parser.error("the app is missing public/index.html")
 
+    if args.app == "apps":
+        for name in ("desktop.css", "desktop.js", "uikit.js", "uikit-notices.txt"):
+            asset = source / "public" / name
+            if not asset.is_file() or not asset.stat().st_size:
+                parser.error(f"the app is missing public/{name}; run npm ci --ignore-scripts and npm run build")
+
     version = args.tag[1:]
     manifest["version"] = version
     args.output.mkdir(parents=True, exist_ok=True)
