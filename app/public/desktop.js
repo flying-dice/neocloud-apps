@@ -32,15 +32,16 @@ const symbol = (name, size) => `<ui-image-view image="${esc(name)}" point-size="
 let query = "";
 function renderHome() {
   const grid = $(".home-grid");
+  const empty = $(".home-empty");
   const shown = apps.filter((a) => (a.title + " " + a.description).toLowerCase().includes(query));
   if (apps.length === 0) {
-    grid.innerHTML = `<p class="home-empty" style="width: 100%">No apps yet. An app appears here when it binds this desktop's
-      <code>registry</code> namespace and writes its entry: see the Apps README.</p>`;
+    grid.replaceChildren();
+    empty.innerHTML = `No apps yet. An app appears here when it binds this desktop's
+      <code>registry</code> namespace and writes its entry. See the Apps README.`;
     return;
   }
-  grid.innerHTML = shown.length === 0
-    ? `<p class="home-empty" style="width: 100%">No apps match “${esc(query)}”.</p>`
-    : shown.map((a, i) => `<button type="button" role="listitem" class="home-app" data-app="${esc(a.id)}" data-testid="home-${esc(a.id)}"
+  empty.textContent = shown.length ? "" : `No apps match “${searchField.text.trim()}”.`;
+  grid.innerHTML = shown.map((a, i) => `<button type="button" role="listitem" class="home-app" data-app="${esc(a.id)}" data-testid="home-${esc(a.id)}"
           tabindex="${i === 0 ? 0 : -1}" title="${esc(a.description)}"><span class="app-icon">${symbol(appSymbol(a.icon), 32)}</span><span class="label">${esc(a.title)}</span></button>`).join("");
   for (const button of grid.querySelectorAll(".home-app")) {
     const color = appOf(button.dataset.app).color;
@@ -49,7 +50,7 @@ function renderHome() {
 }
 $(".home-grid").addEventListener("click", (e) => {
   const button = e.target.closest(".home-app");
-  if (button) open(button.dataset.app);
+  if (button) open(button.dataset.app, e.detail === 0);
 });
 // arrow keys move between icons; Enter opens
 $(".home-grid").addEventListener("keydown", (e) => {
@@ -66,23 +67,78 @@ $(".home-grid").addEventListener("keydown", (e) => {
   next.focus();
 });
 const searchField = $(".home-search");
+const searchOpen = $(".search-open");
+const searchClear = $(".search-clear");
+const searchControls = $(".search-controls");
+const homeScreen = $(".home");
+const visualViewport = window.visualViewport;
+
 function filterHome(text) {
   query = text.trim().toLowerCase();
+  homeScreen.classList.toggle("filtering", Boolean(query));
+  searchClear.hidden = text.length === 0;
+  $(".home-results").scrollTop = 0;
   renderHome();
 }
-searchField.addEventListener("editingChanged", (e) => filterHome(e.detail.text));
-searchField.addEventListener("primaryActionTriggered", () => {
-  const first = $(".home-app");
-  if (first) open(first.dataset.app);
-});
-searchField.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
+
+// On phones the keyboard can shrink the visual viewport while leaving the layout viewport in place.
+function positionSearch() {
+  const adjusting = !searchControls.hidden && visualViewport?.scale === 1;
+  const top = adjusting ? visualViewport.offsetTop : 0;
+  const bottom = adjusting ? Math.max(0, document.documentElement.clientHeight - visualViewport.height - top) : 0;
+  homeScreen.style.setProperty("--visual-top", `${top}px`);
+  homeScreen.style.setProperty("--visual-bottom", `${bottom}px`);
+}
+visualViewport?.addEventListener("resize", positionSearch);
+visualViewport?.addEventListener("scroll", positionSearch);
+
+function openSearch() {
+  goHome();
+  searchControls.hidden = false;
+  searchOpen.setAttribute("aria-expanded", "true");
+  searchOpen.hidden = true;
+  positionSearch();
+  // Focus during the activating gesture so iOS can open its keyboard.
+  searchField.becomeFirstResponder();
+}
+
+function clearSearch() {
   searchField.text = "";
   filterHome("");
+}
+
+function dismissSearch(restoreFocus = true) {
+  if (searchControls.hidden) return;
   searchField.resignFirstResponder();
+  searchControls.hidden = true;
+  searchOpen.hidden = false;
+  searchOpen.setAttribute("aria-expanded", "false");
+  clearSearch();
+  positionSearch();
+  if (restoreFocus) searchOpen.focus();
+}
+
+searchField.addEventListener("editingChanged", (e) => filterHome(e.detail.text));
+searchField.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  // Consume Enter before UIKit handles it so it cannot activate the newly focused window button.
+  e.stopPropagation();
+  if (e.isComposing) return;
+  e.preventDefault();
+  const first = $(".home-app");
+  if (first) open(first.dataset.app, true);
+}, { capture: true });
+homeScreen.addEventListener("keydown", (e) => {
+  if (searchControls.hidden || e.key !== "Escape") return;
+  e.preventDefault();
+  dismissSearch();
 });
-function openSearch() { goHome(); searchField.becomeFirstResponder(); }
-$(".open-search").addEventListener("click", openSearch);
+searchOpen.addEventListener("click", openSearch);
+searchClear.addEventListener("click", () => {
+  clearSearch();
+  searchField.becomeFirstResponder();
+});
+$(".search-cancel").addEventListener("click", () => dismissSearch());
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
 });
@@ -93,21 +149,21 @@ document.addEventListener("keydown", (e) => {
 const windows = new Map();
 let zTop = 10;
 const stage = $(".stage");
-// windows are placed in the area below the status bar: STATUS is where that area starts in the stage
-const STATUS = 28;
-const bounds = () => ({ w: stage.clientWidth, h: stage.clientHeight - STATUS });
+const bounds = () => ({ w: stage.clientWidth, h: stage.clientHeight });
 
 function save() {
   const state = [...windows.values()].map(({ el, ...w }) => w);
   localStorage.setItem(STORE, JSON.stringify(state));
 }
 
-function open(id) {
+function open(id, focusMenu) {
+  dismissSearch(false);
   const existing = windows.get(id);
   // an open app's icon brings back every window from behind the Home Screen, this one in front
   if (existing) {
     for (const w of windows.values()) { w.minimized = false; place(w); }
     focus(id);
+    if (focusMenu) $(".window-menu", existing.el).focus();
     return;
   }
   const app = appOf(id);
@@ -119,6 +175,7 @@ function open(id) {
   w.y = Math.max(10, (H - w.h) / 2 + n * 24 - 20);
   create(w);
   focus(id);
+  if (focusMenu) $(".window-menu", w.el).focus();
 }
 
 function create(w) {
@@ -150,9 +207,7 @@ function create(w) {
  * bar. `null` for a floating window.
  */
 function snapBox(mode, W, H) {
-  // Equal bands of wallpaper above and below, measured from the screen's edges: the top one holds the status bar,
-  // the bottom one the home bar. 10 px at the sides and between windows.
-  const gap = 10, band = 36, top = band - STATUS, h = H - top - band, halfW = W / 2 - gap * 1.5, halfH = h / 2 - gap / 2;
+  const gap = 10, top = gap, h = H - top, halfW = W / 2 - gap * 1.5, halfH = h / 2 - gap / 2;
   const right = W / 2 + gap / 2, lower = top + halfH + gap;
   switch (mode) {
     case "fullscreen": return { x: gap, y: top, w: W - 2 * gap, h };
@@ -200,7 +255,7 @@ function place(w) {
     w.y = Math.min(Math.max(0, w.y), H - 40);
     box = { x: w.x, y: w.y, w: w.w, h: w.h };
   }
-  Object.assign(el.style, { left: `${box.x}px`, top: `${box.y + STATUS}px`, width: `${box.w}px`, height: `${box.h}px`, zIndex: w.z });
+  Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px`, zIndex: w.z });
 }
 
 function focus(id) {
@@ -329,7 +384,7 @@ function drag(handle, w, kind) {
       w.w = Math.min(w.w || 900, rect.width);
       w.h = Math.min(w.h || 640, rect.height);
       start.wx = w.x = e.clientX - stage.getBoundingClientRect().left - w.w / 2;
-      start.wy = w.y = rect.top - stage.getBoundingClientRect().top - STATUS;
+      start.wy = w.y = rect.top - stage.getBoundingClientRect().top;
       start.ww = w.w; start.wh = w.h;
     }
     handle.setPointerCapture(e.pointerId);
@@ -344,10 +399,10 @@ function drag(handle, w, kind) {
       if (kind === "move") {
         w.x = start.wx + dx; w.y = start.wy + dy;
         const r = stage.getBoundingClientRect();
-        zone = zoneAt(ev.clientX - r.left, ev.clientY - r.top - STATUS, r.width, r.height - STATUS);
-        const box = zone && snapBox(zone, r.width, r.height - STATUS);
+        zone = zoneAt(ev.clientX - r.left, ev.clientY - r.top, r.width, r.height);
+        const box = zone && snapBox(zone, r.width, r.height);
         preview.classList.toggle("shown", Boolean(box));
-        if (box) Object.assign(preview.style, { left: `${box.x}px`, top: `${box.y + STATUS}px`, width: `${box.w}px`, height: `${box.h}px` });
+        if (box) Object.assign(preview.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
       } else { w.w = start.ww + dx; w.h = start.wh + dy; }
       place(w);
     };
@@ -382,7 +437,13 @@ function sync() {
   $(".home-bar").classList.toggle("hidden", !top);
   save();
 }
-$(".home-bar").addEventListener("click", goHome);
+$(".home-bar").addEventListener("click", (e) => {
+  const appId = front()?.id;
+  goHome();
+  if (e.detail !== 0) return;
+  const tile = $(`.home-app[data-app="${CSS.escape(appId ?? "")}"]`);
+  (tile ?? searchOpen).focus();
+});
 window.addEventListener("resize", () => { for (const w of windows.values()) place(w); });
 matchMedia("(max-width: 699px)").addEventListener("change", () => { for (const w of windows.values()) place(w); });
 // and if anything scrolls the desktop anyway (focus moving into an iframe), put it back
@@ -398,15 +459,6 @@ function notice(text) {
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 4000);
 }
-
-// ---- the clock, and start --------------------------------------------------------------------------------------
-
-function tick() {
-  const now = new Date();
-  $(".clock").textContent = `${now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })}  ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
-}
-tick();
-setInterval(tick, 15000);
 
 (async () => {
   await loadApps();

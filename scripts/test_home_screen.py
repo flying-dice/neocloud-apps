@@ -70,7 +70,8 @@ class HomeScreen(unittest.TestCase):
                 for name in local_assets:
                     self.assertEqual(archive.extractfile(f"public/{name}").read(), (PUBLIC / name).read_bytes())
                 page = archive.extractfile("public/index.html").read().decode("utf-8")
-                self.assertIn("v0.0.0-test", page)
+                release = json.loads(archive.extractfile("neocloud.json").read())
+                self.assertEqual(release["version"], "0.0.0-test")
                 self.assertIn('import "./desktop.js";', page)
                 self.assertIn('href="./desktop.css"', page)
                 manifest = json.loads(archive.extractfile("public/manifest.json").read())

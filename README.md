@@ -5,7 +5,8 @@ Kept simple: a window floats, goes full screen, or takes half the screen.
 
 In Safari, open the launcher and choose **Share → Add to Home Screen** to save Apps with its grid icon. VOS serves the icon from the launcher itself. The text-only alpha.2 catalog archive loads the same artwork from the matching GitHub commit.
 
-- **Home Screen:** the registered apps as icons, with the UIKit search field (Cmd/Ctrl+K from the desktop).
+- **Home Screen** shows the registered apps as icons. Tap Search near the bottom or press Cmd/Ctrl+K from the desktop.
+  Type an app name or description and press Enter to open the first match. Cancel or Escape restores the full grid.
 - **Windows:** no title, just a bar to move the window by and a ••• menu, in a UIKit popover: the layouts as a row
   of icons (Window, Full Screen, Split View Left, Split View Right; the current one tinted), then Reload and Close.
   Resize a floating window by the arc in its corner; double-click its bar for full screen.

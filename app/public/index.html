@@ -21,17 +21,25 @@
 </head>
 <body>
   <div id="app">
-    <div class="status-bar" data-testid="status-bar">
-      <span class="clock" aria-live="off"></span>
-      <div class="right">
-        <span class="version">v0.0.0-dev</span>
-        <button type="button" class="open-search" aria-label="Search apps"><ui-image-view image="magnifyingglass" point-size="16" rendering-mode="alwaysOriginal" aria-hidden="true"></ui-image-view></button>
-      </div>
-    </div>
     <main class="home" data-testid="home-screen">
-      <div class="home-grid" role="list" aria-label="Apps" data-testid="home"></div>
-      <ui-search-text-field class="home-search" data-testid="home-search" placeholder="Search"
-        accessibility-label="Search apps"></ui-search-text-field>
+      <div class="home-results" data-testid="home-results">
+        <p class="home-empty" role="status"></p>
+        <div class="home-grid" role="list" aria-label="Apps" data-testid="home"></div>
+      </div>
+      <button type="button" class="search-open" data-testid="search-open" aria-controls="search-controls" aria-expanded="false">
+        <ui-image-view image="magnifyingglass" point-size="16" rendering-mode="alwaysOriginal" aria-hidden="true"></ui-image-view>
+        Search
+      </button>
+      <div class="search-controls" id="search-controls" role="search" aria-label="Apps" hidden>
+        <div class="search-entry">
+          <ui-search-text-field class="home-search" data-testid="home-search" placeholder="Search apps"
+            accessibility-label="Search apps" clear-button-mode="never" autocorrection-type="no" spell-checking-type="no"></ui-search-text-field>
+          <button type="button" class="search-clear" data-testid="search-clear" aria-label="Clear search" hidden>
+            <ui-image-view image="xmark.circle.fill" point-size="20" rendering-mode="alwaysOriginal" aria-hidden="true"></ui-image-view>
+          </button>
+        </div>
+        <button type="button" class="search-cancel" data-testid="search-cancel">Cancel</button>
+      </div>
     </main>
     <section class="stage" aria-label="Windows" data-testid="desktop-stage"><div class="snap-preview" aria-hidden="true" data-testid="snap-preview"></div></section>
     <button type="button" class="home-bar hidden" aria-label="Home Screen" data-testid="home-bar"></button>

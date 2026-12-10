@@ -2,7 +2,11 @@
   --wallpaper: radial-gradient(120% 90% at 15% 10%, #6d5dfc 0%, transparent 55%),
                radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),
                radial-gradient(120% 100% at 60% 100%, #ffb057 0%, transparent 60%), #2a1f5c;
-  --status-height: 28px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --control-size: 44px;
   --window-radius: 14px;
   --grabber-height: 24px;
 }
@@ -12,20 +16,22 @@ body { background: var(--wallpaper); background-attachment: fixed; }
 #app { position: fixed; inset: 0; overflow: clip; }
 #app { background: var(--wallpaper); }
 
-/* status bar */
-.status-bar { position: absolute; inset: 0 0 auto 0; height: var(--status-height); display: flex; align-items: center;
-  justify-content: space-between; padding: 0 16px; color: #fff; font: 600 13px/1 Geist, system-ui, sans-serif;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.25); z-index: 5000; pointer-events: none; }
-.status-bar .right { display: flex; gap: 14px; align-items: center; pointer-events: auto; }
-.status-bar button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 4px; min-width: 32px; min-height: 28px; justify-content: center; }
-.status-bar .version { opacity: 0.7; font-weight: 500; }
 ui-image-view[rendering-mode="alwaysOriginal"] { color: inherit; }
 
 /* the Home Screen */
-.home { position: absolute; inset: var(--status-height) 0 0 0; display: flex; flex-direction: column; align-items: center;
-  justify-content: safe center; gap: 20px; padding: 24px; overflow: auto; box-sizing: border-box; transition: opacity 0.2s, transform 0.2s; }
+.home { position: absolute; inset: var(--visual-top, 0px) var(--safe-right) var(--visual-bottom, 0px) var(--safe-left);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding-block-end: max(12px, calc(var(--safe-bottom) + 10px - var(--visual-bottom, 0px)));
+  transition: opacity 0.2s, transform 0.2s; }
 .home.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.home-results { flex: 1; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain;
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+  padding: max(16px, calc(var(--safe-top) + 16px - var(--visual-top, 0px))) 12px 18px;
+  scrollbar-width: thin; }
 .home-grid { display: flex; flex-wrap: wrap; gap: 26px 22px; justify-content: center; flex: none; width: min(720px, 100%); }
+.home-grid:empty { display: none; }
+.home:not(.filtering) .home-grid { margin-block: auto; }
+.home.filtering .home-grid, .home.filtering .home-empty:not(:empty) { margin-block-start: auto; }
 .home-app { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 96px;
   border-radius: 16px; outline-offset: 4px; }
 .home-app:focus-visible { outline: 2px solid #fff; }
@@ -37,17 +43,41 @@ ui-image-view[rendering-mode="alwaysOriginal"] { color: inherit; }
 .home-app:active .app-icon { transform: scale(0.94); filter: brightness(0.9); }
 .home-empty { color: #fff; text-align: center; max-width: 420px; font: 15px/1.45 Geist, system-ui, sans-serif;
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+.home-empty:empty { margin: 0; }
 .home-empty code { background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
-.home-search {
-  flex: none;
-  width: min(320px, 80vw);
+.search-open, .search-cancel, .search-clear { min-height: var(--control-size); min-width: var(--control-size);
+  display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer;
+  font: 600 15px/1 Geist, system-ui, sans-serif; border-radius: 100px; }
+.search-open, .search-cancel {
+  padding: 0 16px; gap: 6px; color: #241c31; background: rgb(255 250 255 / 0.72);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.46), 0 4px 16px rgb(36 21 64 / 0.14);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
 }
-.home-search::part(background) { opacity: 0.93; }
+.search-open { flex: none; }
+.search-open:focus-visible, .search-cancel:focus-visible, .search-clear:focus-visible {
+  outline: 3px solid CanvasText; outline-offset: -4px;
+}
+.search-controls { flex: none; display: flex; align-items: center; gap: 8px; width: min(420px, calc(100% - 24px)); }
+.search-open[hidden], .search-controls[hidden], .search-clear[hidden] { display: none; }
+.search-entry { position: relative; flex: 1; min-width: 0; }
+.home-search { box-sizing: border-box; height: var(--control-size); padding-inline: 14px var(--control-size);
+  border-radius: 100px; overflow: hidden; background: rgb(255 250 255 / 0.9);
+  --ui-color-placeholder-text: #61566b; --ui-color-label: #241c31; --ui-color-secondary-label: #61566b; }
+.home-search:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
+.home-search::part(background) { display: none; }
+.home-search::part(input) { min-width: 0; font-size: 16px !important; }
+.search-clear { position: absolute; inset: 0 0 0 auto; padding: 0; background: transparent; color: #61566b; }
+@media (prefers-color-scheme: dark) {
+  .search-open, .search-cancel { background: rgb(44 29 55 / 0.76); color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), 0 4px 16px rgb(36 21 64 / 0.14); }
+  .home-search { background: rgb(44 29 55 / 0.94);
+    --ui-color-placeholder-text: #d5cadd; --ui-color-label: #fff; --ui-color-secondary-label: #d5cadd; }
+  .search-clear { color: #d5cadd; }
+}
 
 /* windows */
-/* the stage runs under the status bar, so a window's shadow (the darkening behind a full-screen app) reaches the
-   top of the screen with no edge; windows are placed below the status bar */
-.stage { position: absolute; pointer-events: none; inset: 0; overflow: clip; }
+.stage { position: absolute; pointer-events: none; overflow: clip;
+  inset: var(--safe-top) var(--safe-right) calc(var(--safe-bottom) + var(--control-size)) var(--safe-left); }
 .window { position: absolute; pointer-events: auto; display: flex; flex-direction: column; border-radius: var(--window-radius); overflow: hidden;
   background: #fff; box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
   transition: box-shadow 0.15s; }
@@ -101,19 +131,20 @@ ui-popover { z-index: 5600; }
   .desk-menu .action { color: #fff; box-shadow: 0 -0.5px 0 rgb(84 84 88 / 0.6); }
   .desk-menu .action.destructive { color: #ff453a; }
 }
-/* 14 px tall, centred in the 36 px bottom band; the ::before is a taller, invisible place to press */
-.home-bar { position: absolute; left: 50%; bottom: 11px; width: 134px; height: 14px; border-radius: 7px; transform: translateX(-50%);
-  background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
+.home-bar { position: absolute; inset: auto var(--safe-right) var(--safe-bottom) var(--safe-left);
+  display: grid; place-items: center; margin-inline: auto; width: 154px; height: var(--control-size);
+  background: transparent; border: 0; padding: 0; border-radius: 100px; cursor: pointer; z-index: 5500; }
 .home-bar.hidden { display: none; }
 .home-bar:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.home-bar::before { content: ""; position: absolute; inset: -11px -10px; }   /* the whole band above and below it */
-.notice { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
+.home-bar::before { content: ""; width: 134px; height: 8px; border-radius: 100px; background: rgb(255 255 255 / 0.9); }
+.notice { position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 64px); transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
   background: rgb(0 0 0 / 0.55); color: #fff; font: 13px Geist, system-ui, sans-serif; z-index: 6000; }
 
 /* compact: one app at a time, full screen, and a home bar to go back */
 /* compact: one app at a time, laid out exactly like a full-screen window on a wide screen (see place) */
 @media (max-width: 699px) {
   .window:not(.front) { display: none; }
+  .window.front { box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.28); }
   .window .resize { display: none; }
 }
 @media (prefers-color-scheme: dark) {
