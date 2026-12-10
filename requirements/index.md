@@ -10,6 +10,7 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 
 ## Find and open apps
 
+- The launcher loads its UI, registry, and Home Screen assets from its own mount when opened at either `/apps/apps` or `/apps/apps/`, including a revision mount. It also works at the root of a dedicated app host. Opening a slashless URL preserves its path, query, and fragment.
 - The launcher lists registered apps in title order, refreshes the registry without a reload, and filters by title or description. Search is available from the Home Screen, the status bar, and Cmd/Ctrl+K. Enter opens the first match and Escape clears the filter.
 - The Home Screen uses the Fleet UIKit search field, system typography and symbols. Existing registry icon names still show matching glyphs. Unknown names use the generic app glyph.
 - App colors and the launcher wallpaper carry through to the UIKit desktop. Controls are legible in light and dark appearance, at desktop and phone widths.
@@ -28,4 +29,4 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 
 ## Verification
 
-The browser acceptance checks passed in Chromium and WebKit at desktop and phone widths. The Home Screen asset and catalog archive checks passed.
+The browser acceptance checks passed in Chromium and WebKit at desktop and phone widths, including both forms of the app and revision mount and the root of a dedicated app host. The Home Screen asset and catalog archive checks passed.

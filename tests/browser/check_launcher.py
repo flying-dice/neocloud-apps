@@ -16,6 +16,48 @@ REGISTRY = [
 ]
 
 
+def check_mount(browser, mount, entry):
+    origin = "https://desktop.example.test"
+    opened_url = f"{origin}{entry}?source=bookmark#home"
+    requested = set()
+    page = browser.new_page()
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        requested.add(url.path)
+        if url.path == entry:
+            path = PUBLIC / "index.html"
+        elif url.path == f"{mount}/api/apps":
+            route.fulfill(json=REGISTRY)
+            return
+        elif url.path.startswith(f"{mount}/"):
+            path = PUBLIC / url.path.removeprefix(f"{mount}/")
+        else:
+            route.fulfill(status=404)
+            return
+        if path.is_file():
+            route.fulfill(path=path, content_type=guess_type(path)[0] or "application/octet-stream")
+        else:
+            route.fulfill(status=404)
+
+    try:
+        page.route("**/*", serve)
+        page.goto(opened_url)
+        expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
+        expect(page.get_by_test_id("status-bar")).to_have_css("display", "flex")
+        expect(page).to_have_url(opened_url)
+
+        expected_resources = {"desktop.css", "desktop.js", "uikit.js", "api/apps"}
+        assert {f"{mount}/{path}" for path in expected_resources} <= requested, requested
+        for rel, asset in (("manifest", "manifest.json"), ("apple-touch-icon", "icons/apps-180.png"),
+                           ("icon", "icons/apps-192.png")):
+            link = page.locator(f'link[rel="{rel}"]')
+            assert link.evaluate("(link) => link.href") == f"{origin}{mount}/{asset}"
+            assert page.evaluate("async (url) => (await fetch(url)).ok", f"{origin}{mount}/{asset}")
+    finally:
+        page.close()
+
+
 def run(browser):
     requests = {"notes": 0, "tasks": 0}
     errors = []
@@ -121,5 +163,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with sync_playwright() as playwright:
         browser = getattr(playwright, args.browser).launch()
+        for mount in ("/apps/apps", "/apps/apps@revision"):
+            for entry in (mount, f"{mount}/"):
+                check_mount(browser, mount, entry)
+        check_mount(browser, "", "/")
         run(browser)
         print(f"Apps launcher passed in {args.browser}")

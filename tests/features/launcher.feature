@@ -1,4 +1,11 @@
 Feature: UIKit Apps desktop
+  Scenario: Open the launcher at its mount root
+    Given NeoCloud serves the launcher HTML at both forms of a path mount and at the root of an app host
+    When I visit the app or revision mount with or without a trailing slash, or visit the app host
+    Then the launcher renders its styled UI and loads apps from the registry on that mount
+    And its Home Screen metadata and artwork resolve within that mount
+    And the opened URL is preserved
+
   Scenario: Find and open a registered app
     Given the app registry has entries with titles, descriptions and legacy icons
     When I search with a title or description fragment
