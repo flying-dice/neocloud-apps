@@ -67,7 +67,7 @@ def assert_mount(page, origin, mount, entry, requested):
     opened_url = f"{origin}{entry}?source=bookmark#home"
     page.goto(opened_url)
     expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
-    expect(page.get_by_test_id("search-open")).to_be_visible()
+    expect(page.get_by_role("textbox", name="Search apps")).to_be_visible()
     expect(page.locator(".status-bar")).to_have_count(0)
     expect(page).to_have_url(opened_url)
 
@@ -155,8 +155,8 @@ def run(browser):
 
     home.press("Enter")
     expect(notes).to_be_focused()
-    expect(page.get_by_test_id("search-open")).to_be_visible()
-    expect(search).to_have_count(0)
+    expect(search).to_be_visible()
+    expect(search).to_have_value("")
     expect(tasks).to_be_visible()
 
     before = requests["notes"]
@@ -228,10 +228,9 @@ def check_phone(browser, appearance, screenshots):
     expect(grid_items).to_have_count(15)
     expect(page.locator(".status-bar")).to_have_count(0)
     assert grid_items.first.bounding_box()["y"] >= 47
-    trigger = page.get_by_test_id("search-open")
     search = page.get_by_role("textbox", name="Search apps")
+    field = page.get_by_test_id("home-search")
     clear = page.get_by_test_id("search-clear")
-    cancel = page.get_by_test_id("search-cancel")
 
     def capture(state):
         if screenshots:
@@ -243,17 +242,26 @@ def check_phone(browser, appearance, screenshots):
         assert result["width"] >= 44 and result["height"] >= 44, result
         return result
 
-    trigger_box = box(trigger)
-    assert trigger_box["y"] + trigger_box["height"] <= 810
-    assert abs(trigger_box["x"] + trigger_box["width"] / 2 - 195) <= 1
-    expect(search).to_have_count(0)
+    field_box = box(field)
+    assert field_box["y"] + field_box["height"] <= 810
+    assert abs(field_box["x"] + field_box["width"] / 2 - 195) <= 1
+    last = grid_items.last.bounding_box()
+    assert 12 <= field_box["y"] - (last["y"] + last["height"]) <= 24
+    expect(search).to_have_count(1)
+    expect(clear).to_be_hidden()
+    expect(field).to_have_css("border-radius", "22px")
+    expect(field).to_have_css("box-shadow", "none")
+    styles = field.evaluate("""(field) => {
+        const style = getComputedStyle(field);
+        return [style.backgroundColor, style.backgroundImage, style.borderTopStyle,
+            style.getPropertyValue("backdrop-filter") || style.getPropertyValue("-webkit-backdrop-filter") || "none"];
+    }""")
+    assert styles[0].startswith("rgb(") and styles[1:] == ["none", "solid", "none"], styles
+    expect(field.locator('ui-image-view[image="magnifyingglass"]')).to_be_visible()
     capture("home")
-    trigger.tap()
+    field.tap(position={"x": 20, "y": 22})
     expect(search).to_be_focused()
     expect(search).to_have_attribute("placeholder", "Search apps")
-    field_box = box(page.get_by_test_id("home-search"))
-    cancel_box = box(cancel)
-    assert field_box["x"] >= 14 and cancel_box["x"] + cancel_box["width"] <= 376
     capture("search")
     search.fill("NOTES")
     expect(grid_items).to_have_count(1)
@@ -261,8 +269,8 @@ def check_phone(browser, appearance, screenshots):
     capture("match")
     search.fill("no matching app")
     expect(page.get_by_role("status")).to_contain_text("No apps match")
-    assert box(page.get_by_test_id("home-search")) == field_box
-    assert box(cancel) == cancel_box
+    filtered_box = box(field)
+    assert all(abs(filtered_box[edge] - field_box[edge]) <= 1 for edge in field_box)
     capture("empty")
     box(clear)
     search.press("Tab")
@@ -276,32 +284,32 @@ def check_phone(browser, appearance, screenshots):
     expect(search).to_have_value("")
     expect(search).to_be_focused()
     page.evaluate("visualViewport.height = 490; visualViewport.dispatchEvent(new Event('resize'))")
-    field = box(page.get_by_test_id("home-search"))
-    assert field["y"] + field["height"] <= 490, field
+    reduced_field_box = box(field)
+    assert reduced_field_box["y"] + reduced_field_box["height"] <= 490, reduced_field_box
     scroller = page.get_by_test_id("home-results")
     scroller.evaluate("(element) => element.scrollTop = element.scrollHeight")
     assert scroller.evaluate("(element) => element.scrollTop") > 0
     last = grid_items.last.bounding_box()
-    assert last["y"] + last["height"] <= field["y"]
+    assert last["y"] + last["height"] <= reduced_field_box["y"]
     capture("reduced-viewport")
-    cancel.tap()
-    expect(trigger).to_be_focused()
-    expect(search).to_have_count(0)
+    page.evaluate("visualViewport.height = innerHeight; visualViewport.dispatchEvent(new Event('resize'))")
+    search.evaluate("(element) => element.blur()")
     page.keyboard.press("Meta+k")
     expect(search).to_be_focused()
     search.fill("ideas")
     result = page.get_by_test_id("home-notes")
     result.focus()
     result.press("Escape")
-    expect(trigger).to_be_focused()
+    expect(search).to_be_focused()
     expect(grid_items).to_have_count(15)
+    expect(search).to_have_value("")
 
     expect(page.get_by_test_id("desktop-stage")).to_have_css("overflow", "clip")
     page.get_by_test_id("home-notes").click()
     window = page.get_by_test_id("window-notes")
     expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
     window_box = window.bounding_box()
-    home_box = box(page.get_by_test_id("home-bar"))
+    home_box = page.get_by_test_id("home-bar").bounding_box()
     assert 47 <= window_box["y"] < 75, window_box
     assert window_box["x"] >= 14 and window_box["x"] + window_box["width"] <= 376
     assert window_box["y"] + window_box["height"] <= home_box["y"]

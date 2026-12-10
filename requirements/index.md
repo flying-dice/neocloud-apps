@@ -12,11 +12,11 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 
 - The launcher loads its UI, registry, and Home Screen assets from its own mount when opened at either `/apps/apps` or `/apps/apps/`, including a revision mount. It also works at the root of a dedicated app host. Opening a slashless URL preserves its path, query, and fragment. The browser sends all launcher asset requests, including speculative preloads, to the launcher mount.
 - As a launcher user, I want to find an app from Home quickly so I can open it without scanning every icon.
-- The launcher lists registered apps in title order and refreshes the registry without a reload. A centered Search pill near the bottom of Home expands into a focused “Search apps” field on activation. Cmd/Ctrl+K also opens and focuses search.
-- Results scroll above the search controls and filter by title or description. The field stays in place as results change, including when no app matches. On a phone, the field stays above the virtual keyboard and the results remain scrollable in the available space.
-- Enter opens the first match. Clear resets the filter and keeps the field focused. Cancel or Escape closes search, restores the full grid and returns focus to the Search button. Opening an app ends the search.
+- The launcher lists registered apps in title order and refreshes the registry without a reload. A single directly editable “Search apps” field sits centered beneath the original Home Screen grid. Cmd/Ctrl+K focuses it.
+- Results filter by title or description. The field stays in place as results change, including when no app matches. On a phone, the field stays above the virtual keyboard and results scroll above it when space is limited.
+- Enter opens the first match. The inline Clear button appears when there is text. Clear and Escape reset the filter and give focus to the field. Opening an app resets the search.
 - Opening an app from the keyboard moves focus to its window menu button. Returning Home from the keyboard focuses the front app's tile, or Search if its tile is absent.
-- The Search, Clear and Cancel controls have visible keyboard focus and touch targets at least 44 CSS pixels in both dimensions.
+- The Search field and inline Clear control have visible keyboard focus and touch targets at least 44 CSS pixels in both dimensions.
 - The Home Screen uses the Fleet UIKit search field, system typography and symbols. Existing registry icon names still show matching glyphs. Unknown names use the generic app glyph.
 - App colors and the launcher wallpaper carry through to the UIKit desktop. Controls are legible in light and dark appearance, at desktop and phone widths.
 
@@ -30,7 +30,7 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 
 ### Search layout
 
-Keep the app grid and wallpaper visible in both states. Place a translucent Search pill in its own row below the scrolling grid. In active search, use the same row for the UIKit field and Cancel, with a clear button inside the field. This keeps the controls reachable with one hand and gives the results the remaining height.
+Keep the existing wallpaper, icons and window styling. Under the app grid, use an opaque UIKit search field with a magnifier, 22-pixel rounded ends and a neutral border in both appearances.
 
 ## Build and install
 

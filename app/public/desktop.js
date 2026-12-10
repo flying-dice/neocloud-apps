@@ -67,23 +67,25 @@ $(".home-grid").addEventListener("keydown", (e) => {
   next.focus();
 });
 const searchField = $(".home-search");
-const searchOpen = $(".search-open");
 const searchClear = $(".search-clear");
-const searchControls = $(".search-controls");
+const searchEntry = $(".search-entry");
+const results = $(".home-results");
 const homeScreen = $(".home");
 const visualViewport = window.visualViewport;
 
 function filterHome(text) {
-  query = text.trim().toLowerCase();
-  homeScreen.classList.toggle("filtering", Boolean(query));
+  const next = text.trim().toLowerCase();
+  if (next && !query) results.style.setProperty("--results-height", `${results.scrollHeight}px`);
+  if (!next) results.style.removeProperty("--results-height");
+  query = next;
   searchClear.hidden = text.length === 0;
-  $(".home-results").scrollTop = 0;
+  results.scrollTop = 0;
   renderHome();
 }
 
 // On phones the keyboard can shrink the visual viewport while leaving the layout viewport in place.
 function positionSearch() {
-  const adjusting = !searchControls.hidden && visualViewport?.scale === 1;
+  const adjusting = searchEntry.matches(":focus-within") && visualViewport?.scale === 1;
   const top = adjusting ? visualViewport.offsetTop : 0;
   const bottom = adjusting ? Math.max(0, document.documentElement.clientHeight - visualViewport.height - top) : 0;
   homeScreen.style.setProperty("--visual-top", `${top}px`);
@@ -91,31 +93,18 @@ function positionSearch() {
 }
 visualViewport?.addEventListener("resize", positionSearch);
 visualViewport?.addEventListener("scroll", positionSearch);
+searchEntry.addEventListener("focusin", positionSearch);
+searchEntry.addEventListener("focusout", () => queueMicrotask(positionSearch));
+searchField.addEventListener("click", () => searchField.becomeFirstResponder());
 
 function openSearch() {
   goHome();
-  searchControls.hidden = false;
-  searchOpen.setAttribute("aria-expanded", "true");
-  searchOpen.hidden = true;
-  positionSearch();
-  // Focus during the activating gesture so iOS can open its keyboard.
   searchField.becomeFirstResponder();
 }
 
 function clearSearch() {
   searchField.text = "";
   filterHome("");
-}
-
-function dismissSearch(restoreFocus = true) {
-  if (searchControls.hidden) return;
-  searchField.resignFirstResponder();
-  searchControls.hidden = true;
-  searchOpen.hidden = false;
-  searchOpen.setAttribute("aria-expanded", "false");
-  clearSearch();
-  positionSearch();
-  if (restoreFocus) searchOpen.focus();
 }
 
 searchField.addEventListener("editingChanged", (e) => filterHome(e.detail.text));
@@ -129,16 +118,15 @@ searchField.addEventListener("keydown", (e) => {
   if (first) open(first.dataset.app, true);
 }, { capture: true });
 homeScreen.addEventListener("keydown", (e) => {
-  if (searchControls.hidden || e.key !== "Escape") return;
+  if (e.key !== "Escape" || !searchField.text) return;
   e.preventDefault();
-  dismissSearch();
+  clearSearch();
+  searchField.becomeFirstResponder();
 });
-searchOpen.addEventListener("click", openSearch);
 searchClear.addEventListener("click", () => {
   clearSearch();
   searchField.becomeFirstResponder();
 });
-$(".search-cancel").addEventListener("click", () => dismissSearch());
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
 });
@@ -157,7 +145,8 @@ function save() {
 }
 
 function open(id, focusMenu) {
-  dismissSearch(false);
+  searchField.resignFirstResponder();
+  if (searchField.text) clearSearch();
   const existing = windows.get(id);
   // an open app's icon brings back every window from behind the Home Screen, this one in front
   if (existing) {
@@ -207,7 +196,7 @@ function create(w) {
  * bar. `null` for a floating window.
  */
 function snapBox(mode, W, H) {
-  const gap = 10, top = gap, h = H - top, halfW = W / 2 - gap * 1.5, halfH = h / 2 - gap / 2;
+  const gap = 10, top = gap, homeBand = 36, h = H - top - homeBand, halfW = W / 2 - gap * 1.5, halfH = h / 2 - gap / 2;
   const right = W / 2 + gap / 2, lower = top + halfH + gap;
   switch (mode) {
     case "fullscreen": return { x: gap, y: top, w: W - 2 * gap, h };
@@ -442,7 +431,7 @@ $(".home-bar").addEventListener("click", (e) => {
   goHome();
   if (e.detail !== 0) return;
   const tile = $(`.home-app[data-app="${CSS.escape(appId ?? "")}"]`);
-  (tile ?? searchOpen).focus();
+  (tile ?? searchField).focus();
 });
 window.addEventListener("resize", () => { for (const w of windows.values()) place(w); });
 matchMedia("(max-width: 699px)").addEventListener("change", () => { for (const w of windows.values()) place(w); });
