@@ -52,6 +52,7 @@ def run(browser):
     tasks = page.get_by_test_id("home-tasks")
     search = page.get_by_role("textbox", name="Search apps")
     expect(notes.locator("ui-image-view svg")).to_have_count(1)
+    expect(notes.locator("ui-image-view svg")).to_have_css("color", "rgb(255, 255, 255)")
     expect(tasks.locator('[image="app"] svg')).to_have_count(1)
     page.keyboard.press("Control+k")
     expect(search).to_be_focused()
