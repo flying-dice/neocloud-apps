@@ -3,6 +3,8 @@
 A Framework7 desktop: every app that registers itself, on a Home Screen, opened in windows (each an iframe of the app).
 Kept simple: a window floats, goes full screen, or takes half the screen.
 
+In Safari, open the launcher and choose **Share → Add to Home Screen** to save Apps with its grid icon. VOS serves the icon from the launcher itself. The text-only alpha.2 catalog archive loads the same artwork from the matching GitHub commit.
+
 - **Home Screen:** the registered apps as icons, with Framework7's Searchbar (Liquid Glass; Cmd/Ctrl+K from anywhere).
 - **Windows:** no title, just a bar to move the window by and a ••• menu, laid out as vOS lays it out on Framework7's
   Liquid Glass popover: the layouts as a row
