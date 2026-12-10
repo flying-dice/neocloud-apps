@@ -71,7 +71,7 @@ class HomeScreen(unittest.TestCase):
                     self.assertEqual(archive.extractfile(f"public/{name}").read(), (PUBLIC / name).read_bytes())
                 page = archive.extractfile("public/index.html").read().decode("utf-8")
                 self.assertIn("v0.0.0-test", page)
-                self.assertIn('src="./desktop.js"', page)
+                self.assertIn('import "./desktop.js";', page)
                 self.assertIn('href="./desktop.css"', page)
                 manifest = json.loads(archive.extractfile("public/manifest.json").read())
                 raw = f"https://raw.githubusercontent.com/flying-dice/neocloud-apps/{commit}/app/public/icons/"
