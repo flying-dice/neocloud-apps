@@ -5,9 +5,28 @@ const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&am
 const compact = () => matchMedia("(max-width: 699px)").matches;
 const STORE = "neocloud:desktop";
 
+const swatch = Object.assign(document.createElement("canvas"), { width: 1, height: 1 })
+  .getContext("2d", { willReadFrequently: true });
+
+function iconColors(color) {
+  // Resolve CSS colors to an opaque sRGB swatch, including registrations with alpha.
+  swatch.fillStyle = "#858c9e";
+  swatch.fillRect(0, 0, 1, 1);
+  swatch.fillStyle = color;
+  swatch.fillRect(0, 0, 1, 1);
+  const [red, green, blue] = swatch.getImageData(0, 0, 1, 1).data;
+  const linear = (channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
+  // Choose whichever of black and white gives the higher WCAG contrast.
+  return { tile: `rgb(${red}, ${green}, ${blue})`, glyph: luminance >= 0.179 ? "#000" : "#fff" };
+}
+
 // ---- the registry: who is on the Home Screen -------------------------------------------------------------------
 
-let apps = [];      // { id, title, url, icon, color, description }
+let apps = [];      // { id, title, url, icon, palette, description }
 async function loadApps() {
   try {
     const response = await fetch("api/apps");
@@ -17,7 +36,7 @@ async function loadApps() {
       .filter((e) => e.value && typeof e.value.url === "string")
       .map((e) => ({
         id: e.key, title: e.value.title || e.key, url: e.value.url, icon: e.value.icon || "app",
-        color: e.value.color || "#8e8e93", description: e.value.description || "",
+        palette: iconColors(e.value.color), description: e.value.description || "",
       }))
       .sort((a, b) => a.title.localeCompare(b.title));
     renderHome();
@@ -42,10 +61,12 @@ function renderHome() {
   }
   empty.textContent = shown.length ? "" : `No apps match “${searchField.text.trim()}”.`;
   grid.innerHTML = shown.map((a, i) => `<button type="button" role="listitem" class="home-app" data-app="${esc(a.id)}" data-testid="home-${esc(a.id)}"
-          tabindex="${i === 0 ? 0 : -1}" title="${esc(a.description)}"><span class="app-icon">${symbol(appSymbol(a.icon), 32)}</span><span class="label">${esc(a.title)}</span></button>`).join("");
+          tabindex="${i === 0 ? 0 : -1}" title="${esc(a.description)}"><span class="app-icon">${symbol(appSymbol(a.icon), 24)}</span><span class="label">${esc(a.title)}</span></button>`).join("");
   for (const button of grid.querySelectorAll(".home-app")) {
-    const color = appOf(button.dataset.app).color;
-    $(".app-icon", button).style.setProperty("--icon", CSS.supports("color", color) ? color : "#8e8e93");
+    const { tile, glyph } = appOf(button.dataset.app).palette;
+    const icon = $(".app-icon", button);
+    icon.style.setProperty("--icon", tile);
+    icon.style.setProperty("--glyph", glyph);
   }
 }
 $(".home-grid").addEventListener("click", (e) => {
@@ -57,8 +78,8 @@ $(".home-grid").addEventListener("keydown", (e) => {
   const buttons = [...document.querySelectorAll(".home-app")];
   const at = buttons.indexOf(document.activeElement);
   if (at < 0) return;
-  const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: Math.max(1, Math.floor($(".home-grid").clientWidth / 118)),
-    ArrowUp: -Math.max(1, Math.floor($(".home-grid").clientWidth / 118)) }[e.key];
+  const columns = getComputedStyle(e.currentTarget).gridTemplateColumns.split(" ").length;
+  const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[e.key];
   if (!step) return;
   e.preventDefault();
   const next = buttons[Math.min(buttons.length - 1, Math.max(0, at + step))];
@@ -323,6 +344,7 @@ function menu(id, target) {
     `<button type="button" role="menuitem" class="action ${extra}" data-action="${name}"><span>${label}</span>${symbol(icon, 17)}</button>`;
   const popover = document.createElement("ui-popover");
   popover.source = target;
+  popover.popoverBackgroundColor = "transparent";
   popover.preferredContentWidth = Math.min(250, document.documentElement.clientWidth - 32);
   popover.preferredContentHeight = 144;
   if (target.getBoundingClientRect().bottom + popover.preferredContentHeight + 20 > window.innerHeight) {

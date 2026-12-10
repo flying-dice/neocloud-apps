@@ -1,6 +1,6 @@
 # Apps, the NeoCloud desktop
 
-A Fleet UIKit desktop: every app that registers itself, on a Home Screen, opened in windows (each an iframe of the app).
+A Fleet UIKit desktop with a flat light or dark canvas. Registered apps appear on Home and open in windows (one iframe per app).
 Kept simple: a window floats, goes full screen, or takes half the screen.
 
 In Safari, open the launcher and choose **Share → Add to Home Screen** to save Apps with its grid icon. VOS serves the icon from the launcher itself. The text-only alpha.2 catalog archive loads the same artwork from the matching GitHub commit.

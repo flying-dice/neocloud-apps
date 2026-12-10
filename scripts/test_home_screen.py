@@ -19,11 +19,14 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = {}
+        self.themes = {}
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == "link":
             self.links[values.get("rel")] = values
+        if tag == "meta" and values.get("name") == "theme-color":
+            self.themes[values.get("media")] = values.get("content")
 
 
 class HomeScreen(unittest.TestCase):
@@ -48,6 +51,9 @@ class HomeScreen(unittest.TestCase):
         manifest = json.loads(self.asset(manifest_url))
         self.assertEqual(manifest["name"], "Apps")
         self.assertEqual(manifest["display"], "standalone")
+        self.assertEqual(set(links.themes), {"(prefers-color-scheme: light)", "(prefers-color-scheme: dark)"})
+        self.assertEqual(manifest["theme_color"], links.themes["(prefers-color-scheme: dark)"])
+        self.assertEqual(manifest["background_color"], manifest["theme_color"])
         for key in ("start_url", "scope"):
             self.assertEqual(urljoin(manifest_url, manifest[key]), BASE)
         icons = {icon["sizes"]: icon for icon in manifest["icons"]}

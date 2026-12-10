@@ -9,7 +9,7 @@ Feature: UIKit Apps desktop
 
   Scenario: Find and open a registered app
     Given the app registry has entries with titles, descriptions and legacy icons
-    When I activate the Search pill or press Cmd/Ctrl+K
+    When I activate Search or press Cmd/Ctrl+K
     Then the UIKit search field receives focus
     When I type a title or description fragment
     Then the grid shows matching apps only
@@ -25,7 +25,16 @@ Feature: UIKit Apps desktop
     When I activate Clear
     Then all apps return and the UIKit search field stays focused
     When I activate Cancel or press Escape
-    Then search closes and focus returns to the Search pill
+    Then search closes and focus returns to Search
+
+  Scenario: See a flat launcher in light and dark
+    Given I open Home in either appearance
+    Then the canvas, Search and app tiles use opaque solid backgrounds
+    And light and dark app colors have readable symbol contrast
+    And Search aligns with the centered grid at tablet widths
+    When I activate Search or open a window menu
+    Then controls use flat surfaces and visible focus or selection accents
+    And the window preview uses an outline
 
   Scenario: Use the device safe areas
     Given the device has top, side and bottom safe area insets

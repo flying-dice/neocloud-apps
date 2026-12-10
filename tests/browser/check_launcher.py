@@ -119,7 +119,7 @@ def run(browser):
     tasks = page.get_by_test_id("home-tasks")
     search = page.get_by_role("textbox", name="Search apps")
     expect(notes.locator("ui-image-view svg")).to_have_count(1)
-    expect(notes.locator("ui-image-view svg")).to_have_css("color", "rgb(255, 255, 255)")
+    expect(notes.locator("ui-image-view svg")).to_have_css("color", "rgb(0, 0, 0)")
     expect(tasks.locator('[image="app"] svg')).to_have_count(1)
     page.keyboard.press("Control+k")
     expect(search).to_be_focused()
@@ -150,6 +150,7 @@ def run(browser):
     page.mouse.down()
     page.mouse.move(5, 40, steps=6)
     expect(page.get_by_test_id("snap-preview")).to_have_class("snap-preview shown")
+    expect(page.get_by_test_id("snap-preview")).to_have_css("outline-style", "solid")
     page.mouse.up()
     assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].mode') == "top-left"
 
@@ -185,7 +186,16 @@ def run(browser):
     assert not external, external
 
 
-def check_phone(browser, appearance, screenshots):
+def assert_flat_surface(target):
+    styles = target.evaluate("""(element) => {
+        const style = getComputedStyle(element);
+        const backdrop = style.getPropertyValue("backdrop-filter") || style.getPropertyValue("-webkit-backdrop-filter");
+        return [style.backgroundColor, style.backgroundImage, backdrop || "none", style.boxShadow];
+    }""")
+    assert styles[0].startswith("rgb(") and styles[1:] == ["none", "none", "none"], styles
+
+
+def check_phone(browser, appearance, screenshots, *, tablet=False):
     extra_apps = [
         ("Agents", "shield_check", "#4f6ce9"), ("Calculator", "plus_slash_minus", "#ff9500"),
         ("Containers", "cube_box", "#3c7bf0"), ("DNS", "globe", "#326ce5"),
@@ -199,7 +209,8 @@ def check_phone(browser, appearance, screenshots):
         {"key": title.lower(), "value": {"title": title, "icon": icon, "color": color, "url": "/apps/notes/"}}
         for title, icon, color in extra_apps
     ]
-    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
+    width, height = (820, 1180) if tablet else (390, 844)
+    page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=True, has_touch=True,
                             color_scheme=appearance)
     # Model a keyboard resizing the visual viewport while leaving the layout viewport unchanged.
     page.add_init_script("""
@@ -228,6 +239,11 @@ def check_phone(browser, appearance, screenshots):
     expect(grid_items).to_have_count(15)
     expect(page.locator(".status-bar")).to_have_count(0)
     assert grid_items.first.bounding_box()["y"] >= 47
+    assert_flat_surface(page.locator("#app"))
+    for app, glyph in (("notes", "rgb(0, 0, 0)"), ("terminal", "rgb(255, 255, 255)")):
+        icon = page.get_by_test_id(f"home-{app}").locator(".app-icon")
+        assert_flat_surface(icon)
+        expect(icon.locator("svg")).to_have_css("color", glyph)
     trigger = page.get_by_test_id("search-open")
     search = page.get_by_role("textbox", name="Search apps")
     clear = page.get_by_test_id("search-clear")
@@ -235,7 +251,8 @@ def check_phone(browser, appearance, screenshots):
 
     def capture(state):
         if screenshots:
-            page.screenshot(path=screenshots / f"{browser.browser_type.name}-{appearance}-{state}.png",
+            device = "tablet" if tablet else "phone"
+            page.screenshot(path=screenshots / f"{browser.browser_type.name}-{device}-{appearance}-{state}.png",
                             animations="disabled")
 
     def box(target):
@@ -244,16 +261,27 @@ def check_phone(browser, appearance, screenshots):
         return result
 
     trigger_box = box(trigger)
-    assert trigger_box["y"] + trigger_box["height"] <= 810
-    assert abs(trigger_box["x"] + trigger_box["width"] / 2 - 195) <= 1
+    assert trigger_box["y"] + trigger_box["height"] <= height - 34
+    assert abs(trigger_box["x"] + trigger_box["width"] / 2 - width / 2) <= 1
+    if tablet:
+        last_tile = grid_items.last.bounding_box()
+        assert 0 < trigger_box["y"] - (last_tile["y"] + last_tile["height"]) <= 48
+        assert abs(trigger_box["x"] - grid_items.first.bounding_box()["x"]) <= 1
+    assert_flat_surface(trigger)
     expect(search).to_have_count(0)
     capture("home")
+    grid_items.first.focus()
+    grid_items.first.press("ArrowDown")
+    expect(grid_items.nth(5 if tablet else 3)).to_be_focused()
     trigger.tap()
     expect(search).to_be_focused()
     expect(search).to_have_attribute("placeholder", "Search apps")
     field_box = box(page.get_by_test_id("home-search"))
     cancel_box = box(cancel)
-    assert field_box["x"] >= 14 and cancel_box["x"] + cancel_box["width"] <= 376
+    assert field_box["x"] >= 14 and cancel_box["x"] + cancel_box["width"] <= width - 14
+    assert_flat_surface(page.get_by_test_id("home-search"))
+    assert_flat_surface(cancel)
+    expect(page.get_by_test_id("home-search")).to_have_css("border-radius", "6px")
     capture("search")
     search.fill("NOTES")
     expect(grid_items).to_have_count(1)
@@ -275,9 +303,13 @@ def check_phone(browser, appearance, screenshots):
     clear.tap()
     expect(search).to_have_value("")
     expect(search).to_be_focused()
-    page.evaluate("visualViewport.height = 490; visualViewport.dispatchEvent(new Event('resize'))")
+    keyboard_top = 305 if tablet else 490
+    page.evaluate("""(top) => {
+        visualViewport.height = top;
+        visualViewport.dispatchEvent(new Event('resize'));
+    }""", keyboard_top)
     field = box(page.get_by_test_id("home-search"))
-    assert field["y"] + field["height"] <= 490, field
+    assert field["y"] + field["height"] <= keyboard_top, field
     scroller = page.get_by_test_id("home-results")
     scroller.evaluate("(element) => element.scrollTop = element.scrollHeight")
     assert scroller.evaluate("(element) => element.scrollTop") > 0
@@ -302,11 +334,20 @@ def check_phone(browser, appearance, screenshots):
     expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
     window_box = window.bounding_box()
     home_box = box(page.get_by_test_id("home-bar"))
-    assert 47 <= window_box["y"] < 75, window_box
-    assert window_box["x"] >= 14 and window_box["x"] + window_box["width"] <= 376
+    assert window_box["y"] >= 47 and (tablet or window_box["y"] < 75), window_box
+    assert window_box["x"] >= 14 and window_box["x"] + window_box["width"] <= width - 14
     assert window_box["y"] + window_box["height"] <= home_box["y"]
-    assert home_box["y"] + home_box["height"] <= 810
+    assert home_box["y"] + home_box["height"] <= height - 34
+    assert_flat_surface(window)
+    assert_flat_surface(window.locator(".grabber"))
     capture("window")
+    window_menu = window.get_by_role("button", name="Notes: window menu")
+    box(window_menu)
+    window_menu.tap()
+    popover = page.locator("ui-popover")
+    expect(popover.locator('[part="popover"]')).to_have_css("filter", "none")
+    assert_flat_surface(popover.locator(".desk-menu"))
+    capture("menu")
     page.close()
 
 
@@ -324,4 +365,5 @@ if __name__ == "__main__":
         run(browser)
         for appearance in ("light", "dark"):
             check_phone(browser, appearance, args.screenshots)
+            check_phone(browser, appearance, args.screenshots, tablet=True)
         print(f"Apps launcher passed in {args.browser}")

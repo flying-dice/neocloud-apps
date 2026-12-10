@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#edf0f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191c24" media="(prefers-color-scheme: dark)">
   <title>Apps</title>
   <base href="./">
   <template id="desktop-style"><link rel="stylesheet" href="./desktop.css"></template>
@@ -42,7 +44,10 @@
       </div>
     </main>
     <section class="stage" aria-label="Windows" data-testid="desktop-stage"><div class="snap-preview" aria-hidden="true" data-testid="snap-preview"></div></section>
-    <button type="button" class="home-bar hidden" aria-label="Home Screen" data-testid="home-bar"></button>
+    <button type="button" class="home-bar hidden" aria-label="Home Screen" data-testid="home-bar">
+      <ui-image-view image="square_grid_2x2" point-size="16" rendering-mode="alwaysOriginal" aria-hidden="true"></ui-image-view>
+      Home
+    </button>
   </div>
 
   <script type="module">
