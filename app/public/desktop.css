@@ -1,0 +1,121 @@
+:root {
+  --wallpaper: radial-gradient(120% 90% at 15% 10%, #6d5dfc 0%, transparent 55%),
+               radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),
+               radial-gradient(120% 100% at 60% 100%, #ffb057 0%, transparent 60%), #2a1f5c;
+  --status-height: 28px;
+  --window-radius: 14px;
+  --grabber-height: 24px;
+}
+html, body { height: 100%; margin: 0; overflow: clip; }
+body { background: var(--wallpaper); background-attachment: fixed; }
+/* clip, not hidden: a window reaching past the edge must never scroll the desktop to show its iframe */
+#app { position: fixed; inset: 0; overflow: clip; }
+#app { background: var(--wallpaper); }
+
+/* status bar */
+.status-bar { position: absolute; inset: 0 0 auto 0; height: var(--status-height); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 16px; color: #fff; font: 600 13px/1 Geist, system-ui, sans-serif;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.25); z-index: 5000; pointer-events: none; }
+.status-bar .right { display: flex; gap: 14px; align-items: center; pointer-events: auto; }
+.status-bar button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 4px; min-width: 32px; min-height: 28px; justify-content: center; }
+.status-bar .version { opacity: 0.7; font-weight: 500; }
+
+/* the Home Screen */
+.home { position: absolute; inset: var(--status-height) 0 0 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: safe center; gap: 20px; padding: 24px; overflow: auto; box-sizing: border-box; transition: opacity 0.2s, transform 0.2s; }
+.home.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.home-grid { display: flex; flex-wrap: wrap; gap: 26px 22px; justify-content: center; flex: none; width: min(720px, 100%); }
+.home-app { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 96px;
+  border-radius: 16px; outline-offset: 4px; }
+.home-app:focus-visible { outline: 2px solid #fff; }
+.home-app .label { color: #fff; font: 500 12px/1.2 Geist, system-ui, sans-serif; text-align: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-icon { width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+  color: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--icon) 75%, #fff), var(--icon)); }
+.home-app:active .app-icon { transform: scale(0.94); filter: brightness(0.9); }
+.home-empty { color: #fff; text-align: center; max-width: 420px; font: 15px/1.45 Geist, system-ui, sans-serif;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+.home-empty code { background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+.home-search {
+  flex: none;
+  width: min(320px, 80vw);
+}
+.home-search::part(background) { opacity: 0.93; }
+
+/* windows */
+/* the stage runs under the status bar, so a window's shadow (the darkening behind a full-screen app) reaches the
+   top of the screen with no edge; windows are placed below the status bar */
+.stage { position: absolute; pointer-events: none; inset: 0; overflow: clip; }
+.window { position: absolute; pointer-events: auto; display: flex; flex-direction: column; border-radius: var(--window-radius); overflow: hidden;
+  background: #fff; box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
+  transition: box-shadow 0.15s; }
+.window.front { box-shadow: 0 24px 70px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.3); }
+.window.minimized { display: none; }
+.window.animating { transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease, box-shadow 0.15s; }
+.grabber { flex: none; height: var(--grabber-height); display: flex; align-items: center; justify-content: center;
+  padding: 0 10px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
+  background: #fff;   /* the bar is part of the window: the app's white, no line between them */
+  font: 600 13px Geist, system-ui, sans-serif; color: var(--ui-color-label, CanvasText); }
+.window-menu { all: unset; cursor: pointer; padding: 2px 8px; border-radius: 9px; line-height: 1;
+  color: currentColor; }
+.window-menu:hover, .window-menu:focus-visible { background: rgb(120 120 128 / 0.16); }
+.window-menu ui-image-view { display: block; }
+.window iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+.window.dragging iframe, .stage.busy iframe { pointer-events: none; }
+/* the iPadOS corner grip (as vOS draws it): a short, bold arc that follows the window's corner, 4 px inside it */
+.resize { position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; cursor: nwse-resize; touch-action: none; z-index: 2; }
+.resize::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 24px; height: 24px;
+  border-right: 5px solid #757579; border-bottom: 5px solid #757579; border-bottom-right-radius: calc(var(--window-radius) - 4px);
+  box-sizing: border-box; pointer-events: none; }
+.window.fullscreen .resize, .window.split .resize { display: none; }
+/* where a dragged window will snap, shown before it is let go */
+.snap-preview { position: absolute; box-sizing: border-box; border-radius: var(--window-radius); pointer-events: none !important;
+  background: rgb(255 255 255 / 0.22); border: 1px solid rgb(255 255 255 / 0.5); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transform: scale(0.97);
+  transition: opacity 0.15s ease, transform 0.15s ease, left 0.15s ease, top 0.15s ease, width 0.15s ease, height 0.15s ease; }
+.snap-preview.shown { opacity: 1; transform: none; }
+
+/* Layout choices occupy one row above the window actions. */
+ui-popover { z-index: 5600; }
+.desk-menu { color: var(--ui-color-label, CanvasText); }
+.desk-menu .layouts { display: flex; justify-content: space-between; padding: 8px; }
+.desk-menu .layout { all: unset; box-sizing: border-box; width: 52px; height: 40px; display: grid; place-items: center;
+  border-radius: 9px; color: rgb(60 60 67 / 0.6); cursor: pointer; }
+.desk-menu .layout:hover { background: rgb(118 118 128 / 0.12); color: #000; }
+.desk-menu .layout:focus-visible { outline: 3px solid #0a84ff; outline-offset: -1px; }
+.desk-menu .layout[aria-checked="true"] { color: #007aff; }
+.desk-menu .layout svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.desk-menu .action { all: unset; box-sizing: border-box; width: 100%; height: 44px; padding: 0 16px; display: flex;
+  align-items: center; justify-content: space-between; cursor: pointer; color: #000;
+  font: 17px/1.3 Geist, system-ui, sans-serif; letter-spacing: -0.4px; box-shadow: 0 -0.5px 0 rgb(60 60 67 / 0.29); }
+.desk-menu .action:hover { background: rgb(118 118 128 / 0.08); }
+.desk-menu .action:focus-visible { outline: 3px solid #0a84ff; outline-offset: -3px; }
+
+.desk-menu .action.destructive { color: #ff3b30; }
+@media (prefers-color-scheme: dark) {
+  .desk-menu .layout { color: rgb(235 235 245 / 0.6); }
+  .desk-menu .layout:hover { color: #fff; }
+  .desk-menu .layout[aria-checked="true"] { color: #0a84ff; }
+  .desk-menu .action { color: #fff; box-shadow: 0 -0.5px 0 rgb(84 84 88 / 0.6); }
+  .desk-menu .action.destructive { color: #ff453a; }
+}
+/* 14 px tall, centred in the 36 px bottom band; the ::before is a taller, invisible place to press */
+.home-bar { position: absolute; left: 50%; bottom: 11px; width: 134px; height: 14px; border-radius: 7px; transform: translateX(-50%);
+  background: rgb(255 255 255 / 0.9); border: 0; padding: 0; cursor: pointer; z-index: 5500; }
+.home-bar.hidden { display: none; }
+.home-bar:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.home-bar::before { content: ""; position: absolute; inset: -11px -10px; }   /* the whole band above and below it */
+.notice { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
+  background: rgb(0 0 0 / 0.55); color: #fff; font: 13px Geist, system-ui, sans-serif; z-index: 6000; }
+
+/* compact: one app at a time, full screen, and a home bar to go back */
+/* compact: one app at a time, laid out exactly like a full-screen window on a wide screen (see place) */
+@media (max-width: 699px) {
+  .window:not(.front) { display: none; }
+  .window .resize { display: none; }
+}
+@media (prefers-color-scheme: dark) {
+  .grabber, .window { background: #000; color: #fff; }
+  .window iframe { background: #000; }
+}

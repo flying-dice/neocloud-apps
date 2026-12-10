@@ -1,0 +1,15 @@
+{
+  "name": "neocloud-apps-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:ui",
+    "build:ui": "tsc --project node_modules/uikit-lit/tsconfig.json && node scripts/build-uikit.mjs"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "typescript": "7.0.2",
+    "uikit-lit": "https://codeload.github.com/flying-dice/uikit-lit/tar.gz/904e14b16f0b84da1bf3c8f07dd8afbb04c22c50",
+    "vite": "8.4.0"
+  }
+}

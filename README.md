@@ -1,13 +1,12 @@
 # Apps, the NeoCloud desktop
 
-A Framework7 desktop: every app that registers itself, on a Home Screen, opened in windows (each an iframe of the app).
+A Fleet UIKit desktop: every app that registers itself, on a Home Screen, opened in windows (each an iframe of the app).
 Kept simple: a window floats, goes full screen, or takes half the screen.
 
 In Safari, open the launcher and choose **Share → Add to Home Screen** to save Apps with its grid icon. VOS serves the icon from the launcher itself. The text-only alpha.2 catalog archive loads the same artwork from the matching GitHub commit.
 
-- **Home Screen:** the registered apps as icons, with Framework7's Searchbar (Liquid Glass; Cmd/Ctrl+K from anywhere).
-- **Windows:** no title, just a bar to move the window by and a ••• menu, laid out as vOS lays it out on Framework7's
-  Liquid Glass popover: the layouts as a row
+- **Home Screen:** the registered apps as icons, with the UIKit search field (Cmd/Ctrl+K from the desktop).
+- **Windows:** no title, just a bar to move the window by and a ••• menu, in a UIKit popover: the layouts as a row
   of icons (Window, Full Screen, Split View Left, Split View Right; the current one tinted), then Reload and Close.
   Resize a floating window by the arc in its corner; double-click its bar for full screen.
 - **Snap by dragging:** drag a window by its bar to the top edge for full screen, to the left or right edge for that
@@ -32,7 +31,7 @@ require("kv://apps/registry"):put("notes", {
 })
 ```
 
-Catch an unavailable registry when your app also runs without the desktop. Deleting a registry entry removes its icon.
+The launcher accepts the fleet’s existing icon names and shows a generic app symbol for unfamiliar names. Catch an unavailable registry when your app also runs without the desktop. Deleting a registry entry removes its icon.
 
 ## Install
 
@@ -40,6 +39,10 @@ In NeoCloud, use **Projects → Add from releases**. Choose GitHub, keep the def
 `flying-dice/neocloud-apps`, and set the asset pattern to `apps-*.tar.gz`. The repository is public. Use a
 NeoCloud build with support for [resource URIs](https://github.com/flying-dice/neoc/commit/c652650ae0ad04b4f53b92e7b239993484e1ecb4)
 and accept the declared modules when installing the first release.
+
+## Building the UI
+
+Run `npm ci --ignore-scripts` and `npm run build` from the repository root. This rebuilds the checked-in `app/public/uikit.js` and its license notices from the pinned Fleet UIKit revision. The launcher serves the bundle and its fonts from its own app path.
 
 ## Releasing
 

@@ -3,6 +3,10 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import struct
+import subprocess
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import urljoin
 
@@ -51,6 +55,30 @@ class HomeScreen(unittest.TestCase):
             icon = icons[f"{size}x{size}"]
             self.assertEqual(icon["type"], "image/png")
             self.assert_png(urljoin(manifest_url, icon["src"]), size)
+
+
+    def test_catalog_archive_keeps_the_local_ui_and_uses_tagged_icons(self):
+        root = PUBLIC.parents[1]
+        commit = "1" * 40
+        with TemporaryDirectory() as output:
+            subprocess.run([
+                sys.executable, str(root / "scripts" / "package_release.py"), "apps",
+                "v0.0.0-test", output, "--source-commit", commit,
+            ], check=True, capture_output=True)
+            with tarfile.open(Path(output) / "apps-0.0.0-test.tar.gz", "r:gz") as archive:
+                local_assets = ("desktop.css", "desktop.js", "uikit.js", "uikit-notices.txt")
+                for name in local_assets:
+                    self.assertEqual(archive.extractfile(f"public/{name}").read(), (PUBLIC / name).read_bytes())
+                page = archive.extractfile("public/index.html").read().decode("utf-8")
+                self.assertIn("v0.0.0-test", page)
+                self.assertIn('src="./desktop.js"', page)
+                self.assertIn('href="./desktop.css"', page)
+                manifest = json.loads(archive.extractfile("public/manifest.json").read())
+                raw = f"https://raw.githubusercontent.com/flying-dice/neocloud-apps/{commit}/app/public/icons/"
+                self.assertIn(raw + "apps-180.png", page)
+                self.assertEqual({icon["src"] for icon in manifest["icons"]},
+                                 {raw + "apps-192.png", raw + "apps-512.png"})
+                self.assertTrue(all(not member.name.endswith(".png") for member in archive.getmembers()))
 
 
 if __name__ == "__main__":

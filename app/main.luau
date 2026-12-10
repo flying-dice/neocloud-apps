@@ -1,4 +1,4 @@
--- The NeoCloud desktop (Framework7, in public/index.html): every app that registers itself, opened in windows.
+-- The NeoCloud desktop (Fleet UIKit, in public/index.html): every app that registers itself, opened in windows.
 --
 -- This app owns the `registry` KV namespace and shares it with every app ("share": "*" in neocloud.json). An app
 -- appears on the desktop by allowlisting the registry URI and writing its entry under its own name:
@@ -7,7 +7,7 @@
 --
 --   require("kv://apps/registry"):put("notes", { title = "Notes", url = "/apps/notes/", icon = "pencil", color = "#f7b500" })
 --
--- An entry: `title` and `url` (where its window opens), and optionally `icon` (a Framework7 icon name), `color` (the
+-- An entry: `title` and `url` (where its window opens), and optionally `icon` (a launcher symbol name such as pencil or square_pencil), `color` (the
 -- icon's background, any CSS colour) and `description`. Deleting the key takes the app off the desktop.
 local http = require("neocloud:http")
 local registry = require("kv://apps/registry")

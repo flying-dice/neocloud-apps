@@ -15,11 +15,20 @@ env:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Reproduce the packaged Fleet UI
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          git diff --exit-code -- app/public/uikit.js app/public/uikit-notices.txt
+          node --check app/public/desktop.js
       - name: Test the launcher’s Home Screen assets
         run: python3 scripts/test_home_screen.py
       - name: Validate the app archive
@@ -27,9 +36,31 @@ jobs:
           TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0-ci' }}
         run: python3 scripts/package_release.py "$APP" "$TAG" "$RUNNER_TEMP"
 
+  browser:
+    strategy:
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install Playwright and the browser
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          python3 -m venv .browser-venv
+          .browser-venv/bin/pip install -r tests/browser/requirements.txt
+          .browser-venv/bin/python -m playwright install --with-deps "$ENGINE"
+      - name: Exercise the launcher
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: .browser-venv/bin/python tests/browser/check_launcher.py --browser "$ENGINE"
+
   publish:
     if: github.ref_type == 'tag'
-    needs: verify
+    needs: [verify, browser]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
