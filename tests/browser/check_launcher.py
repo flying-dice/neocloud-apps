@@ -67,7 +67,8 @@ def assert_mount(page, origin, mount, entry, requested):
     opened_url = f"{origin}{entry}?source=bookmark#home"
     page.goto(opened_url)
     expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
-    expect(page.get_by_test_id("status-bar")).to_have_css("display", "flex")
+    expect(page.get_by_test_id("search-open")).to_be_visible()
+    expect(page.locator(".status-bar")).to_have_count(0)
     expect(page).to_have_url(opened_url)
 
     required = {f"{mount}/{path}" for path in ("desktop.css", "desktop.js", "uikit.js", "api/apps")}
@@ -130,6 +131,8 @@ def run(browser):
     menu = window.get_by_role("button", name="Notes: window menu")
     home = page.get_by_test_id("home-bar")
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
+    expect(menu).to_be_focused()
+    expect(menu).to_have_attribute("aria-expanded", "false")
     menu.click()
     expect(page.locator("ui-popover")).to_have_attribute("presented", "")
     page.keyboard.press("Escape")
@@ -150,9 +153,10 @@ def run(browser):
     page.mouse.up()
     assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].mode') == "top-left"
 
-    home.click()
-    search.focus()
-    search.press("Escape")
+    home.press("Enter")
+    expect(notes).to_be_focused()
+    expect(page.get_by_test_id("search-open")).to_be_visible()
+    expect(search).to_have_count(0)
     expect(tasks).to_be_visible()
 
     before = requests["notes"]
@@ -181,9 +185,135 @@ def run(browser):
     assert not external, external
 
 
+def check_phone(browser, appearance, screenshots):
+    extra_apps = [
+        ("Agents", "shield_check", "#4f6ce9"), ("Calculator", "plus_slash_minus", "#ff9500"),
+        ("Containers", "cube_box", "#3c7bf0"), ("DNS", "globe", "#326ce5"),
+        ("Keychain", "lock_shield", "#ad7af3"), ("Notebooks", "book_closed", "#ff618f"),
+        ("Pages", "square_pencil", "#ef7e3c"), ("Processes", "speedometer", "#ff6360"),
+        ("Projects", "square_grid_2x2", "#7659e9"), ("Services", "gear_alt", "#1b9aac"),
+        ("Skills", "checkmark_seal", "#a32dc1"), ("Telemetry", "chart_bar_alt_fill", "#26a269"),
+        ("Terminal", "terminal", "#26262d"),
+    ]
+    registry = REGISTRY + [
+        {"key": title.lower(), "value": {"title": title, "icon": icon, "color": color, "url": "/apps/notes/"}}
+        for title, icon, color in extra_apps
+    ]
+    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
+                            color_scheme=appearance)
+    # Model a keyboard resizing the visual viewport while leaving the layout viewport unchanged.
+    page.add_init_script("""
+        const viewport = Object.assign(new EventTarget(), {height: innerHeight, offsetTop: 0, scale: 1});
+        Object.defineProperty(window, 'visualViewport', {value: viewport});
+    """)
+
+    def serve(route):
+        relative = urlsplit(route.request.url).path.removeprefix("/apps/apps/")
+        if relative == "api/apps":
+            route.fulfill(json=registry)
+        elif relative == "/apps/notes/":
+            route.fulfill(content_type="text/html", body="<h1>Notes</h1>")
+        else:
+            path = PUBLIC / (relative or "index.html")
+            if path.is_file():
+                route.fulfill(path=path, content_type=guess_type(path)[0] or "application/octet-stream")
+            else:
+                route.fulfill(status=404)
+
+    page.route("**/*", serve)
+    page.goto(URL)
+    page.add_style_tag(content=":root { --safe-top: 47px; --safe-bottom: 34px; --safe-left: 14px; --safe-right: 14px; }")
+    page.evaluate("visualViewport.height = innerHeight")
+    grid_items = page.locator("[data-app]")
+    expect(grid_items).to_have_count(15)
+    expect(page.locator(".status-bar")).to_have_count(0)
+    assert grid_items.first.bounding_box()["y"] >= 47
+    trigger = page.get_by_test_id("search-open")
+    search = page.get_by_role("textbox", name="Search apps")
+    clear = page.get_by_test_id("search-clear")
+    cancel = page.get_by_test_id("search-cancel")
+
+    def capture(state):
+        if screenshots:
+            page.screenshot(path=screenshots / f"{browser.browser_type.name}-{appearance}-{state}.png",
+                            animations="disabled")
+
+    def box(target):
+        result = target.bounding_box()
+        assert result["width"] >= 44 and result["height"] >= 44, result
+        return result
+
+    trigger_box = box(trigger)
+    assert trigger_box["y"] + trigger_box["height"] <= 810
+    assert abs(trigger_box["x"] + trigger_box["width"] / 2 - 195) <= 1
+    expect(search).to_have_count(0)
+    capture("home")
+    trigger.tap()
+    expect(search).to_be_focused()
+    expect(search).to_have_attribute("placeholder", "Search apps")
+    field_box = box(page.get_by_test_id("home-search"))
+    cancel_box = box(cancel)
+    assert field_box["x"] >= 14 and cancel_box["x"] + cancel_box["width"] <= 376
+    capture("search")
+    search.fill("NOTES")
+    expect(grid_items).to_have_count(1)
+    expect(page.get_by_test_id("home-notes")).to_be_visible()
+    capture("match")
+    search.fill("no matching app")
+    expect(page.get_by_role("status")).to_contain_text("No apps match")
+    assert box(page.get_by_test_id("home-search")) == field_box
+    assert box(cancel) == cancel_box
+    capture("empty")
+    box(clear)
+    search.press("Tab")
+    expect(clear).to_be_focused()
+    clear.press("Enter")
+    expect(grid_items).to_have_count(15)
+    expect(search).to_be_focused()
+    expect(search).to_have_value("")
+    search.fill("Notes")
+    clear.tap()
+    expect(search).to_have_value("")
+    expect(search).to_be_focused()
+    page.evaluate("visualViewport.height = 490; visualViewport.dispatchEvent(new Event('resize'))")
+    field = box(page.get_by_test_id("home-search"))
+    assert field["y"] + field["height"] <= 490, field
+    scroller = page.get_by_test_id("home-results")
+    scroller.evaluate("(element) => element.scrollTop = element.scrollHeight")
+    assert scroller.evaluate("(element) => element.scrollTop") > 0
+    last = grid_items.last.bounding_box()
+    assert last["y"] + last["height"] <= field["y"]
+    capture("reduced-viewport")
+    cancel.tap()
+    expect(trigger).to_be_focused()
+    expect(search).to_have_count(0)
+    page.keyboard.press("Meta+k")
+    expect(search).to_be_focused()
+    search.fill("ideas")
+    result = page.get_by_test_id("home-notes")
+    result.focus()
+    result.press("Escape")
+    expect(trigger).to_be_focused()
+    expect(grid_items).to_have_count(15)
+
+    expect(page.get_by_test_id("desktop-stage")).to_have_css("overflow", "clip")
+    page.get_by_test_id("home-notes").click()
+    window = page.get_by_test_id("window-notes")
+    expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
+    window_box = window.bounding_box()
+    home_box = box(page.get_by_test_id("home-bar"))
+    assert 47 <= window_box["y"] < 75, window_box
+    assert window_box["x"] >= 14 and window_box["x"] + window_box["width"] <= 376
+    assert window_box["y"] + window_box["height"] <= home_box["y"]
+    assert home_box["y"] + home_box["height"] <= 810
+    capture("window")
+    page.close()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
+    parser.add_argument("--screenshots", type=Path, help="capture the phone states in this directory")
     args = parser.parse_args()
     with sync_playwright() as playwright:
         browser = getattr(playwright, args.browser).launch()
@@ -192,4 +322,6 @@ if __name__ == "__main__":
                 check_mount(browser, mount, entry)
         check_mount(browser, "", "/")
         run(browser)
+        for appearance in ("light", "dark"):
+            check_phone(browser, appearance, args.screenshots)
         print(f"Apps launcher passed in {args.browser}")

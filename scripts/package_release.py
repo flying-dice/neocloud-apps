@@ -49,10 +49,6 @@ def main():
         app = Path(scratch) / "app"
         shutil.copytree(source, app)
         (app / "neocloud.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        page = app / "public" / "index.html"
-        html = page.read_text(encoding="utf-8")
-        if "v0.0.0-dev" in html:
-            page.write_text(html.replace("v0.0.0-dev", args.tag), encoding="utf-8")
         prepare_catalog_icons(app, args.source_commit, source.parent)
         with tarfile.open(archive, "w:gz") as release:
             for child in sorted(app.iterdir()):
