@@ -9,23 +9,28 @@ Feature: UIKit Apps desktop
 
   Scenario: Find and open a registered app
     Given the app registry has entries with titles, descriptions and legacy icons
-    When I activate the Search pill or press Cmd/Ctrl+K
+    When I tap the field below the app grid or press Cmd/Ctrl+K
     Then the UIKit search field receives focus
     When I type a title or description fragment
     Then the grid shows matching apps only
     And pressing Enter opens the first match in a window
     And the window menu button receives keyboard focus
-    And returning Home shows all apps with search collapsed
+    And returning Home shows all apps with an empty search field
     And returning Home from the keyboard focuses the front app's tile
 
-  Scenario: Clear or dismiss search without moving the controls
+  Scenario: Clear search without moving the field
     Given I have opened search on a phone with more apps than fit on screen
     When I type a query with no matches
-    Then the launcher shows an empty result and the search controls stay in place
+    Then the launcher shows an empty result and the field stays in place
     When I activate Clear
     Then all apps return and the UIKit search field stays focused
-    When I activate Cancel or press Escape
-    Then search closes and focus returns to the Search pill
+    When I press Escape with a query
+    Then the full grid returns and the field is focused
+
+  Scenario: See the search field beneath the original Home grid
+    Given I open Home in either appearance
+    Then Search is a single editable rounded field directly below the icons
+    And the field is opaque with a neutral border and a magnifier
 
   Scenario: Use the device safe areas
     Given the device has top, side and bottom safe area insets
