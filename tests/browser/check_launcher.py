@@ -1,8 +1,11 @@
 """Exercise the Apps desktop against a registry and iframe fixture in a real browser."""
 
 import argparse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
 from mimetypes import guess_type
 from pathlib import Path
+from threading import Thread
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
@@ -17,45 +20,66 @@ REGISTRY = [
 
 
 def check_mount(browser, mount, entry):
-    origin = "https://desktop.example.test"
-    opened_url = f"{origin}{entry}?source=bookmark#home"
     requested = set()
-    page = browser.new_page()
 
-    def serve(route):
-        url = urlsplit(route.request.url)
-        requested.add(url.path)
-        if url.path == entry:
-            path = PUBLIC / "index.html"
-        elif url.path == f"{mount}/api/apps":
-            route.fulfill(json=REGISTRY)
-            return
-        elif url.path.startswith(f"{mount}/"):
-            path = PUBLIC / url.path.removeprefix(f"{mount}/")
-        else:
-            route.fulfill(status=404)
-            return
-        if path.is_file():
-            route.fulfill(path=path, content_type=guess_type(path)[0] or "application/octet-stream")
-        else:
-            route.fulfill(status=404)
+    class LauncherHandler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            path = urlsplit(self.path).path
+            requested.add(path)
+            if path == f"{mount}/api/apps":
+                self.send_content("application/json", json.dumps(REGISTRY).encode())
+                return
+            if path == entry:
+                file = PUBLIC / "index.html"
+            elif path.startswith(f"{mount}/"):
+                file = PUBLIC / path.removeprefix(f"{mount}/")
+            else:
+                self.send_error(404)
+                return
+            if file.is_file():
+                self.send_content(guess_type(file)[0] or "application/octet-stream", file.read_bytes())
+            else:
+                self.send_error(404)
 
-    try:
-        page.route("**/*", serve)
-        page.goto(opened_url)
-        expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
-        expect(page.get_by_test_id("status-bar")).to_have_css("display", "flex")
-        expect(page).to_have_url(opened_url)
+        def send_content(self, content_type, content):
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.end_headers()
+            self.wfile.write(content)
 
-        expected_resources = {"desktop.css", "desktop.js", "uikit.js", "api/apps"}
-        assert {f"{mount}/{path}" for path in expected_resources} <= requested, requested
-        for rel, asset in (("manifest", "manifest.json"), ("apple-touch-icon", "icons/apps-180.png"),
-                           ("icon", "icons/apps-192.png")):
-            link = page.locator(f'link[rel="{rel}"]')
-            assert link.evaluate("(link) => link.href") == f"{origin}{mount}/{asset}"
-            assert page.evaluate("async (url) => (await fetch(url)).ok", f"{origin}{mount}/{asset}")
-    finally:
-        page.close()
+        def log_message(self, format, *args):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), LauncherHandler) as server:
+        page = browser.new_page()
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            origin = f"http://127.0.0.1:{server.server_port}"
+            assert_mount(page, origin, mount, entry, requested)
+        finally:
+            page.close()
+            server.shutdown()
+            thread.join()
+
+
+def assert_mount(page, origin, mount, entry, requested):
+    opened_url = f"{origin}{entry}?source=bookmark#home"
+    page.goto(opened_url)
+    expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
+    expect(page.get_by_test_id("status-bar")).to_have_css("display", "flex")
+    expect(page).to_have_url(opened_url)
+
+    required = {f"{mount}/{path}" for path in ("desktop.css", "desktop.js", "uikit.js", "api/apps")}
+    assert required <= requested, requested
+    for rel, asset in (("manifest", "manifest.json"), ("apple-touch-icon", "icons/apps-180.png"),
+                       ("icon", "icons/apps-192.png")):
+        link = page.locator(f'link[rel="{rel}"]')
+        assert link.evaluate("(link) => link.href") == f"{origin}{mount}/{asset}"
+        assert page.evaluate("async (url) => (await fetch(url)).ok", f"{origin}{mount}/{asset}")
+    unexpected = {path for path in requested.copy() if path not in (entry, "/favicon.ico") and
+                  not path.startswith(f"{mount}/")}
+    assert not unexpected, f"Requests outside {mount}: {unexpected}"
 
 
 def run(browser):

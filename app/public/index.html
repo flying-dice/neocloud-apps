@@ -6,16 +6,18 @@
   <meta name="color-scheme" content="light dark">
   <title>Apps</title>
   <base href="./">
+  <template id="desktop-style"><link rel="stylesheet" href="./desktop.css"></template>
   <script>
     // NeoCloud serves this page at the mount root with or without a trailing slash.
     if (/^\/apps\/[^/]+$/.test(location.pathname)) {
       document.querySelector("base").href = location.pathname + "/";
     }
+    // Keep the stylesheet inert until its URL can resolve against the mount.
+    document.head.append(document.querySelector("#desktop-style").content);
   </script>
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apps-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/apps-192.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./desktop.css">
 </head>
 <body>
   <div id="app">
@@ -35,6 +37,8 @@
     <button type="button" class="home-bar hidden" aria-label="Home Screen" data-testid="home-bar"></button>
   </div>
 
-  <script type="module" src="./desktop.js"></script>
+  <script type="module">
+    import "./desktop.js";
+  </script>
 </body>
 </html>

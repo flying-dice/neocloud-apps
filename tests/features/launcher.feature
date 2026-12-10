@@ -3,6 +3,7 @@ Feature: UIKit Apps desktop
     Given NeoCloud serves the launcher HTML at both forms of a path mount and at the root of an app host
     When I visit the app or revision mount with or without a trailing slash, or visit the app host
     Then the launcher renders its styled UI and loads apps from the registry on that mount
+    And the browser makes no launcher asset requests outside that mount
     And its Home Screen metadata and artwork resolve within that mount
     And the opened URL is preserved
 
