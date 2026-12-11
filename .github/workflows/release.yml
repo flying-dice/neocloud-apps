@@ -31,10 +31,22 @@ jobs:
           node --check app/public/desktop.js
       - name: Test the launcher’s Home Screen assets
         run: python3 scripts/test_home_screen.py
-      - name: Validate the app archive
+      - name: Build the source and sealed archives
         env:
           TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0-ci' }}
-        run: python3 scripts/package_release.py "$APP" "$TAG" "$RUNNER_TEMP"
+        run: |
+          neoc="$RUNNER_TEMP/neoc"
+          curl --retry 3 -fsSL https://github.com/flying-dice/neoc/releases/download/v0.4.0-alpha.2/neoc-x86_64-unknown-linux-gnu -o "$neoc"
+          printf '%s  %s\n' '6b0840c21e73bf29e868f3c9cf2e9a1f5de8a90fc727f3e46badb45c22534dd4' "$neoc" | sha256sum --check --strict
+          chmod +x "$neoc"
+          output="$RUNNER_TEMP/apps-release"
+          python3 scripts/package_release.py "$APP" "$TAG" "$output"
+          python3 scripts/package_release.py "$APP" "$TAG" "$output" --neoc "$neoc"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: apps-release
+          path: ${{ runner.temp }}/apps-release/
+          if-no-files-found: error
 
   browser:
     strategy:
@@ -69,25 +81,31 @@ jobs:
       group: publish-${{ github.ref }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          persist-credentials: false
-      - name: Publish the GitHub release
+          name: apps-release
+          path: ${{ runner.temp }}/apps-release
+      - name: Publish the verified GitHub release assets
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
           tag="$GITHUB_REF_NAME"
-          archive=$(python3 scripts/package_release.py "$APP" "$tag" "$RUNNER_TEMP")
+          version="${tag#v}"
+          source="$RUNNER_TEMP/apps-release/$APP-$version.tar.gz"
+          sealed="$RUNNER_TEMP/apps-release/$APP-$version-linux_x64.app.ntar"
           if release=$(gh release view "$tag" --json isDraft,assets); then
             if jq -e '.isDraft' <<<"$release" >/dev/null; then
-              gh release upload "$tag" "$archive" --clobber
+              gh release upload "$tag" "$source" "$sealed" --clobber
               gh release edit "$tag" --draft=false
             else
-              jq -e --arg name "$(basename "$archive")" 'any(.assets[]; .name == $name)' <<<"$release" >/dev/null
+              jq -e --arg source "$(basename "$source")" --arg sealed "$(basename "$sealed")" \
+                'any(.assets[]; .name == $source) and any(.assets[]; .name == $sealed)' <<<"$release" >/dev/null
             fi
             exit
           fi
           flags=()
           if [[ "$tag" == *-* ]]; then flags+=(--prerelease); fi
-          gh release create "$tag" "$archive" --verify-tag "${flags[@]}"             --title "Apps $tag" --notes "NeoCloud app archive for Apps $tag."
+          gh release create "$tag" "$source" "$sealed" --verify-tag "${flags[@]}" \
+            --title "Apps $tag" --notes "NeoCloud source and Linux x64 sealed archives for Apps $tag."

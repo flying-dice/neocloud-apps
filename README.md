@@ -41,14 +41,18 @@ In NeoCloud, use **Projects → Add from releases**. Choose GitHub, keep the def
 NeoCloud build with support for [resource URIs](https://github.com/flying-dice/neoc/commit/c652650ae0ad04b4f53b92e7b239993484e1ecb4)
 and accept the declared modules when installing the first release.
 
+On Linux x64, use the sealed `apps-<version>-linux_x64.app.ntar` release asset for direct NeoCloud deployment.
+It contains the original Home Screen PNGs and serves them from the launcher mount, alongside the manifest and UI bundle.
+The text-only catalog asset uses commit-pinned artwork URLs. [Deploying a sealed app](https://github.com/flying-dice/neoc/blob/afe4969dc75ecfc71e8b46db492b4e381dd45bf3/crates/neocloud/requirements/stories/040-deploy-a-sealed-app.md).
+
 ## Building the UI
 
 Run `npm ci --ignore-scripts` and `npm run build` from the repository root. This rebuilds the checked-in `app/public/uikit.js` and its license notices from the pinned Fleet UIKit revision. The launcher serves the bundle and its fonts from its own app path.
 
 ## Releasing
 
-Push a version tag to GitHub. GitHub Actions validates the app archive and publishes
-`apps-<version>.tar.gz` as a release asset. A tag such as `v1.2.0-rc.1` publishes a prerelease.
+Push a version tag to GitHub. GitHub Actions builds and verifies the text-only source archive and the Linux x64
+sealed archive. The release publishes the same files verified by CI. A tag such as `v1.2.0-rc.1` publishes a prerelease.
 
 ```sh
 git tag v1.2.0

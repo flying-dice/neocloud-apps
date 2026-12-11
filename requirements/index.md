@@ -35,7 +35,8 @@ Keep the existing wallpaper, icons and window styling. Under the app grid, use a
 ## Build and install
 
 - Use the pinned Fleet UIKit source to reproduce the launcher bundle. Package the bundle with the launcher so its controls work without a CDN.
-- Keep the existing PWA artwork and the text-only catalog release compatibility.
+- Release the launcher as a sealed Linux x64 package with its original Home Screen PNGs and relative HTML and manifest links. Checks must compare the packaged public assets to the app source.
+- Also publish the text-only source archive for existing catalog installs. The source archive keeps its commit-pinned Home Screen icon URLs where the catalog can only import text.
 
 ## Verification
 

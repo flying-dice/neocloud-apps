@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
@@ -20,6 +21,7 @@ def main():
     parser.add_argument("tag")
     parser.add_argument("output", type=Path)
     parser.add_argument("--source-commit", help="commit containing the published Home Screen icons")
+    parser.add_argument("--neoc", type=Path, help="NeoC alpha.2 builder for a Linux x64 sealed package")
     args = parser.parse_args()
 
     number = r"(?:0|[1-9][0-9]*)"
@@ -29,7 +31,8 @@ def main():
 
     source = Path(__file__).resolve().parents[1] / "app"
     manifest = json.loads((source / "neocloud.json").read_text(encoding="utf-8"))
-    entry = (source / manifest.get("entry", "main.luau")).resolve()
+    entry_name = manifest.get("entry", "main.luau")
+    entry = (source / entry_name).resolve()
     if not entry.is_relative_to(source) or not entry.is_file():
         parser.error("the app entry must be a file under app/")
     if not (source / "public" / "index.html").is_file():
@@ -44,16 +47,47 @@ def main():
     version = args.tag[1:]
     manifest["version"] = version
     args.output.mkdir(parents=True, exist_ok=True)
-    archive = (args.output / f"{args.app}-{version}.tar.gz").resolve()
+    output = args.output.resolve()
     with TemporaryDirectory() as scratch:
         app = Path(scratch) / "app"
         shutil.copytree(source, app)
         (app / "neocloud.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        prepare_catalog_icons(app, args.source_commit, source.parent)
-        with tarfile.open(archive, "w:gz") as release:
-            for child in sorted(app.iterdir()):
-                release.add(child, arcname=child.name)
+        if args.neoc:
+            archive = package_sealed(app, args.app, version, entry_name, output, args.neoc.resolve())
+        else:
+            archive = output / f"{args.app}-{version}.tar.gz"
+            prepare_catalog_icons(app, args.source_commit, source.parent)
+            with tarfile.open(archive, "w:gz") as release:
+                for child in sorted(app.iterdir()):
+                    release.add(child, arcname=child.name)
     print(archive)
+
+
+def package_sealed(app, name, version, entry, output, neoc):
+    """Seal the original app assets, including the PNGs, for direct NeoCloud deployment."""
+    config = (
+        "return {\n"
+        f'    package = {{ name = "{name}", version = "{version}" }},\n'
+        '    neoc = { runtime = "0.4.0-alpha.2", '
+        f'entry = {json.dumps(entry)}, targets = {{ "linux_x64" }} }},\n'
+        "}\n"
+    )
+    (app / "loom.config.luau").write_text(config, encoding="utf-8")
+    subprocess.run([neoc, "build", "--project", app, "--target", "linux_x64", "--out", output],
+                   check=True, stdout=sys.stderr)
+
+    seal = output / f"{name}-{version}-linux_x64.app.ntar"
+    public = {"public/" + path.relative_to(app / "public").as_posix(): path
+              for path in (app / "public").rglob("*") if path.is_file()}
+    with tarfile.open(seal) as archive:
+        packaged = {member.name for member in archive if member.isfile() and member.name.startswith("public/")}
+        if packaged != public.keys():
+            absent, unexpected = sorted(public.keys() - packaged), sorted(packaged - public.keys())
+            raise ValueError(f"sealed browser assets differ: missing {absent}, unexpected {unexpected}")
+        for member, path in public.items():
+            if archive.extractfile(member).read() != path.read_bytes():
+                raise ValueError(f"sealed asset differs from the original: {member}")
+    return seal
 
 
 def prepare_catalog_icons(staged_app, commit, repository):
