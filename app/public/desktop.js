@@ -161,8 +161,9 @@ function open(id, focusMenu) {
   const { w: W, h: H } = bounds();
   const n = windows.size;
   const w = { id, w: Math.min(900, W - 80), h: Math.min(640, H - 60), z: ++zTop, mode: "float", minimized: false };
-  w.x = Math.max(10, (W - w.w) / 2 + n * 28 - 40);
-  w.y = Math.max(10, (H - w.h) / 2 + n * 24 - 20);
+  const margin = 10;
+  w.x = Math.min(W - w.w - margin, Math.max(margin, (W - w.w) / 2 + n * 28 - 40));
+  w.y = Math.min(H - w.h - margin, Math.max(margin, (H - w.h) / 2 + n * 24 - 20));
   create(w);
   focus(id);
   if (focusMenu) $(".window-menu", w.el).focus();
@@ -248,6 +249,10 @@ function place(w) {
   Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px`, zIndex: w.z });
 }
 
+function placeWindows() {
+  for (const w of windows.values()) place(w);
+}
+
 function focus(id) {
   const w = windows.get(id);
   if (!w) return;
@@ -273,7 +278,7 @@ function setMode(id, mode) {
   }
   w.mode = mode;
   focus(id);
-  for (const other of windows.values()) place(other);
+  placeWindows();
   setTimeout(() => w.el.classList.remove("animating"), 260);
   save();
 }
@@ -434,8 +439,12 @@ $(".home-bar").addEventListener("click", (e) => {
   const tile = $(`.home-app[data-app="${CSS.escape(appId ?? "")}"]`);
   (tile ?? searchField).focus();
 });
-window.addEventListener("resize", () => { for (const w of windows.values()) place(w); });
-compactViewport.addEventListener("change", () => $("ui-popover[presented]")?.dismiss());
+window.addEventListener("resize", placeWindows);
+compactViewport.addEventListener("change", () => {
+  // WebKit can dispatch resize before the media query reflects the new layout.
+  placeWindows();
+  $("ui-popover[presented]")?.dismiss();
+});
 // and if anything scrolls the desktop anyway (focus moving into an iframe), put it back
 for (const el of [document.documentElement, document.body, $("#app"), stage]) {
   el.addEventListener("scroll", () => { el.scrollTop = 0; el.scrollLeft = 0; });

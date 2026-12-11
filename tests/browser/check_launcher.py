@@ -160,6 +160,15 @@ def run(browser):
     menu.press("Enter")
     page.get_by_role("menuitemradio", name="Split View Left").click()
     expect(window).to_have_css("left", "10px")
+    page.set_viewport_size({"width": 700, "height": 840})
+    expect(window).to_have_css("width", "335px")
+    menu.click()
+    expect(page.get_by_test_id("window-layout-left")).to_have_attribute("aria-checked", "true")
+    page.set_viewport_size({"width": 699, "height": 840})
+    expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
+    expect(window).to_have_css("width", "679px")
+    page.set_viewport_size({"width": 1200, "height": 840})
+    expect(window).to_have_css("width", "585px")
     page.reload()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
     expect(window).to_have_class("window split front")
@@ -334,6 +343,18 @@ def check_phone(browser, appearance, screenshots):
     assert window_box["y"] + window_box["height"] <= home_box["y"]
     assert home_box["y"] + home_box["height"] <= 810
     capture("window")
+
+    page.set_viewport_size({"width": 834, "height": 1194})
+    stage_box = page.get_by_test_id("desktop-stage").bounding_box()
+    for app in ("agents", "calculator", "containers"):
+        page.get_by_test_id("home-bar").tap()
+        page.get_by_test_id(f"home-{app}").tap()
+        opened = page.get_by_test_id(f"window-{app}")
+        expect(opened.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
+        bounds = opened.bounding_box()
+        assert stage_box["x"] <= bounds["x"] <= stage_box["x"] + stage_box["width"] - bounds["width"], (app, bounds)
+        assert stage_box["y"] <= bounds["y"] <= stage_box["y"] + stage_box["height"] - bounds["height"], (app, bounds)
+
     page.close()
 
 
