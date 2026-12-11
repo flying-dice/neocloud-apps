@@ -54,6 +54,14 @@ async function auditSources(directory) {
       return sourceExtensions.has(extname(path)) && !generatedPublicAsset;
     });
   const sourceFiles = await Promise.all(ownedFiles.map(async path => [path, await read(path)]));
+  for (const [path, source] of sourceFiles) {
+    const entry = relative(directory, path).replaceAll('\\', '/');
+    if (['scripts/uikit-entry.js', 'src/uikit.js'].includes(entry)
+        && source.includes('DOMParser') && source.includes('UIImage.registerSymbols(')) {
+      findings.push(`${relative(root, path)} parses bundled SVG symbols. Use UIImage.registerBundledSvgSymbols instead.`);
+    }
+  }
+
   const imported = [...selectors.keys()].filter(style => sourceFiles.some(([, source]) => source.includes(`uikit-lit/styles/${style}`)));
   const sharedSelectors = new Set(imported.flatMap(style => selectors.get(style)));
 

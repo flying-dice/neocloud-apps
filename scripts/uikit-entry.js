@@ -33,11 +33,9 @@ const icons = {
   'xmark.circle.fill': 'x-circle',
 };
 
-UIImage.registerSymbols(Object.fromEntries(Object.entries(icons).map(([name, file]) => {
-  const source = glyphs['../node_modules/@phosphor-icons/core/assets/regular/' + file + '.svg'];
-  const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
-  return [name, { viewBox: svg.getAttribute('viewBox'), svg: '<g fill="currentColor">' + svg.innerHTML + '</g>' }];
-})));
+UIImage.registerBundledSvgSymbols(Object.fromEntries(
+  Object.entries(icons).map(([name, file]) => [name, glyphs['../node_modules/@phosphor-icons/core/assets/regular/' + file + '.svg']]),
+));
 
 export function appSymbol(name) {
   return Object.hasOwn(icons, name) ? name : 'app';
