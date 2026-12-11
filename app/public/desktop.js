@@ -2,7 +2,8 @@ import { appSymbol } from "./uikit.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const compact = () => matchMedia("(max-width: 699px)").matches;
+const compactViewport = matchMedia("(width < 700px)");
+const compact = () => compactViewport.matches;
 const STORE = "neocloud:desktop";
 
 // ---- the registry: who is on the Home Screen -------------------------------------------------------------------
@@ -307,7 +308,7 @@ function menu(id, target) {
   const currentMode = isCompact ? "fullscreen" : w.mode;
   const layouts = LAYOUTS.filter((layout) => !isCompact || layout.mode === "fullscreen").map((layout) =>
     `<button type="button" role="menuitemradio" class="layout" aria-checked="${currentMode === layout.mode}"
-       data-action="${layout.mode}" aria-label="${layout.label}" title="${layout.label}"><svg viewBox="0 0 24 24" aria-hidden="true">${layout.svg}</svg></button>`).join("");
+       data-action="${layout.mode}" data-testid="window-layout-${layout.mode}" aria-label="${layout.label}" title="${layout.label}"><svg viewBox="0 0 24 24" aria-hidden="true">${layout.svg}</svg></button>`).join("");
   const action = (name, label, icon, extra = "") =>
     `<button type="button" role="menuitem" class="action ${extra}" data-action="${name}"><span>${label}</span>${symbol(icon, 17)}</button>`;
   const popover = document.createElement("ui-popover");
@@ -434,7 +435,7 @@ $(".home-bar").addEventListener("click", (e) => {
   (tile ?? searchField).focus();
 });
 window.addEventListener("resize", () => { for (const w of windows.values()) place(w); });
-matchMedia("(max-width: 699px)").addEventListener("change", () => { for (const w of windows.values()) place(w); });
+compactViewport.addEventListener("change", () => $("ui-popover[presented]")?.dismiss());
 // and if anything scrolls the desktop anyway (focus moving into an iframe), put it back
 for (const el of [document.documentElement, document.body, $("#app"), stage]) {
   el.addEventListener("scroll", () => { el.scrollTop = 0; el.scrollLeft = 0; });

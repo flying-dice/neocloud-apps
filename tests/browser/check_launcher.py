@@ -19,6 +19,10 @@ REGISTRY = [
 ]
 
 
+def search_input(page):
+    return page.get_by_test_id("home-search").locator('[part="input"]')
+
+
 def check_mount(browser, mount, entry):
     requested = set()
 
@@ -67,7 +71,8 @@ def assert_mount(page, origin, mount, entry, requested):
     opened_url = f"{origin}{entry}?source=bookmark#home"
     page.goto(opened_url)
     expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
-    expect(page.get_by_role("textbox", name="Search apps")).to_be_visible()
+    expect(search_input(page)).to_be_visible()
+    expect(search_input(page)).to_have_accessible_name("Search apps")
     expect(page.locator(".status-bar")).to_have_count(0)
     expect(page).to_have_url(opened_url)
 
@@ -117,7 +122,7 @@ def run(browser):
     page.goto(URL)
     notes = page.get_by_test_id("home-notes")
     tasks = page.get_by_test_id("home-tasks")
-    search = page.get_by_role("textbox", name="Search apps")
+    search = search_input(page)
     expect(notes.locator("ui-image-view svg")).to_have_count(1)
     expect(notes.locator("ui-image-view svg")).to_have_css("color", "rgb(255, 255, 255)")
     expect(tasks.locator('[image="app"] svg')).to_have_count(1)
@@ -137,8 +142,22 @@ def run(browser):
     expect(page.locator("ui-popover")).to_have_attribute("presented", "")
     page.keyboard.press("Escape")
     expect(menu).to_be_focused()
+    expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
 
+    page.set_viewport_size({"width": 700, "height": 840})
     menu.click()
+    expect(page.get_by_test_id("window-layout-left")).to_be_visible()
+    page.set_viewport_size({"width": 699, "height": 840})
+    expect(menu).to_be_focused()
+    expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
+    menu.press("Enter")
+    expect(page.get_by_test_id("window-layout-fullscreen")).to_have_attribute("aria-checked", "true")
+    expect(page.get_by_test_id("window-layout-left")).to_be_hidden()
+    page.set_viewport_size({"width": 1200, "height": 840})
+    expect(menu).to_be_focused()
+    expect(page.get_by_test_id("window-layout-fullscreen")).to_have_count(0)
+
+    menu.press("Enter")
     page.get_by_role("menuitemradio", name="Split View Left").click()
     expect(window).to_have_css("left", "10px")
     page.reload()
@@ -228,7 +247,7 @@ def check_phone(browser, appearance, screenshots):
     expect(grid_items).to_have_count(15)
     expect(page.locator(".status-bar")).to_have_count(0)
     assert grid_items.first.bounding_box()["y"] >= 47
-    search = page.get_by_role("textbox", name="Search apps")
+    search = search_input(page)
     field = page.get_by_test_id("home-search")
     clear = page.get_by_test_id("search-clear")
 

@@ -22949,7 +22949,7 @@ var Bi = {
 	continue: "next"
 }, Hi = class extends Mi {
 	constructor() {
-		super(...arguments), this.text = "", this.placeholder = null, this.font = "body", this.textColor = null, this.textAlignment = "natural", this.borderStyle = "none", this.clearButtonMode = "never", this.leftViewMode = "never", this.rightViewMode = "never", this.isSecureTextEntry = !1, this.keyboardType = "default", this.returnKeyType = "default", this.autocapitalizationType = "sentences", this.autocorrectionType = "default", this.spellCheckingType = "default", this.clearsOnBeginEditing = !1, this.delegate = null, this.isEditing = !1, this.onBeforeInput = (e) => {
+		super(...arguments), this.text = "", this.placeholder = null, this.maxLength = null, this.font = "body", this.textColor = null, this.textAlignment = "natural", this.borderStyle = "none", this.clearButtonMode = "never", this.leftViewMode = "never", this.rightViewMode = "never", this.isSecureTextEntry = !1, this.keyboardType = "default", this.returnKeyType = "default", this.autocapitalizationType = "sentences", this.autocorrectionType = "default", this.spellCheckingType = "default", this.clearsOnBeginEditing = !1, this.delegate = null, this.isEditing = !1, this.onBeforeInput = (e) => {
 			let t = this.delegate?.shouldChangeCharactersIn;
 			if (!t) return;
 			let n = Wi(e.target, e);
@@ -22977,6 +22977,10 @@ var Bi = {
 			...Mi.properties,
 			text: {},
 			placeholder: {},
+			maxLength: {
+				type: Number,
+				attribute: "maxlength"
+			},
 			font: {},
 			textColor: { attribute: "text-color" },
 			textAlignment: { attribute: "text-alignment" },
@@ -23084,6 +23088,7 @@ var Bi = {
 		return `${zi(this.font)};color:${R(this.textColor, "var(--ui-color-label)")};text-align:${Ai(this.textAlignment)}`;
 	}
 	#e;
+	get inputRole() {}
 	render() {
 		let e = {
 			none: "off",
@@ -23093,6 +23098,7 @@ var Bi = {
 		}[this.autocapitalizationType];
 		return O`${this.renderBorder()}${this.renderLeading()}
       <input part="input" .value=${this.text} placeholder=${this.placeholder ?? ""} type=${this.isSecureTextEntry ? "password" : "text"}
+        role=${this.inputRole ?? A} maxlength=${this.maxLength ?? A}
         inputmode=${Bi[this.keyboardType]} enterkeyhint=${Vi[this.returnKeyType] ?? "enter"} autocapitalize=${e}
         autocorrect=${this.autocorrectionType === "no" ? "off" : "on"} ?disabled=${!this.effectivelyEnabled} style=${this.inputStyle()}
         @beforeinput=${this.onBeforeInput}
@@ -23179,18 +23185,32 @@ function Wi(e, t) {
 	}
 }
 Gr("ui-text-field", Hi), Gr("ui-search-text-field", class extends Hi {
+	static {
+		this.properties = {
+			...Hi.properties,
+			appearance: { reflect: !0 }
+		};
+	}
 	constructor() {
-		super(), this.placeholder = "Search", this.clearButtonMode = "whileEditing", this.returnKeyType = "search", this.keyboardType = "webSearch";
+		super(), this.appearance = "bordered", this.placeholder = "Search", this.clearButtonMode = "whileEditing", this.returnKeyType = "search", this.keyboardType = "webSearch";
 	}
 	static {
 		this.styles = [Hi.styles, C`
     :host { height: var(--ui-m-search-field-height); padding-inline: var(--ui-m-search-field-icon-leading) 8px; }
+    :host(:is([appearance=grouped], [appearance=capsule])) input { font-family: inherit !important; font-size: 17px !important; }
+    :host(:is([appearance=grouped], [appearance=capsule])) .clear {
+      box-sizing: border-box; width: 44px; min-height: 44px; justify-content: center; padding: 0;
+    }
     .glass { display: flex; align-items: center; margin-inline-end: var(--ui-m-search-field-icon-text-spacing); }
     /* probe: UISearchBarTextFieldLabel color = placeholderText */
   `];
 	}
+	get inputRole() {
+		return "searchbox";
+	}
 	renderBorder() {
-		return O`<ui-shape part="background" .radius=${6} fill="var(--ui-color-system-background)" stroke=${this.isEditing ? "var(--ui-tint)" : "color-mix(in srgb, var(--ui-color-label) 22%, transparent)"} stroke-width=${this.isEditing ? 2 : 1}></ui-shape>`;
+		let e = this.appearance === "bordered";
+		return O`<ui-shape part="background" .radius=${e ? 6 : this.appearance === "capsule" ? 999 : 10} fill=${e ? "var(--ui-color-system-background)" : "var(--ui-search-field-fill, light-dark(#e6e6eb, #2c2c2e))"} stroke=${this.isEditing ? "var(--ui-tint)" : e ? "color-mix(in srgb, var(--ui-color-label) 22%, transparent)" : "transparent"} stroke-width=${this.isEditing ? 2 : 1}></ui-shape>`;
 	}
 	renderLeading() {
 		return O`<span class="glass"><ui-image-view image="magnifyingglass" point-size="17" symbol-weight="regular" tint-color="secondaryLabel"></ui-image-view></span>`;

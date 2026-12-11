@@ -125,7 +125,7 @@ ui-popover { z-index: 5600; }
 
 /* compact: one app at a time, full screen, and a home bar to go back */
 /* compact: one app at a time, laid out exactly like a full-screen window on a wide screen (see place) */
-@media (max-width: 699px) {
+@media (width < 700px) {
   .window:not(.front) { display: none; }
   .window .resize { display: none; }
 }
