@@ -1,0 +1,131 @@
+name: Native workspace proof
+
+on:
+  workflow_call:
+    inputs:
+      prototype:
+        description: Path to the caller's standalone Swift prototype in requirements/prototype
+        required: true
+        type: string
+      artifact-prefix:
+        description: Lowercase slug for the evidence artifact
+        required: true
+        type: string
+      first-case:
+        description: Lowercase slug for the first capture state
+        required: true
+        type: string
+      first-keys:
+        description: Prototype key script for the first state
+        required: true
+        type: string
+      second-case:
+        description: Lowercase slug for the second capture state
+        required: true
+        type: string
+      second-keys:
+        description: Prototype key script for the second state
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Render the caller's Swift prototype
+        id: capture
+        shell: bash
+        env:
+          PROTOTYPE: ${{ inputs.prototype }}
+          ARTIFACT_PREFIX: ${{ inputs.artifact-prefix }}
+          FIRST_CASE: ${{ inputs.first-case }}
+          FIRST_KEYS: ${{ inputs.first-keys }}
+          SECOND_CASE: ${{ inputs.second-case }}
+          SECOND_KEYS: ${{ inputs.second-keys }}
+        run: |
+          set -euo pipefail
+
+          slug='^[a-z0-9]+(-[a-z0-9]+)*$'
+          prototype_path='^requirements/prototype/[A-Za-z][A-Za-z0-9_-]*\.swift$'
+          if [[ ! "$ARTIFACT_PREFIX" =~ $slug || ! "$FIRST_CASE" =~ $slug || ! "$SECOND_CASE" =~ $slug ]]; then
+            printf '%s\n' 'Artifact prefix and case names must be lowercase slugs.' >&2
+            exit 1
+          fi
+          if [[ "$FIRST_CASE" == "$SECOND_CASE" ]]; then
+            printf '%s\n' 'The two capture cases must have different names.' >&2
+            exit 1
+          fi
+          for keys in "$FIRST_KEYS" "$SECOND_KEYS"; do
+            if [[ -z "$keys" || "$keys" =~ [[:cntrl:]] ]]; then
+              printf '%s\n' 'Each key script must be a nonempty line of text.' >&2
+              exit 1
+            fi
+          done
+          if [[ ! "$PROTOTYPE" =~ $prototype_path || ! -f "$PROTOTYPE" || -L "$PROTOTYPE" ||
+                -L requirements || -L requirements/prototype ]] || ! git ls-files --error-unmatch -- "$PROTOTYPE" >/dev/null; then
+            printf '%s\n' 'The prototype must be a tracked Swift file in requirements/prototype.' >&2
+            exit 1
+          fi
+          revision=$(git rev-parse HEAD)
+          if [[ "$RUNNER_ARCH" != ARM64 || "$revision" != "$GITHUB_SHA" ]]; then
+            printf '%s\n' 'The capture requires an Apple Silicon runner at the caller revision.' >&2
+            exit 1
+          fi
+
+          width=900
+          height=616
+          scale=2
+          viewport="${width}x${height}"
+          pixels="$((width * scale))x$((height * scale))"
+          renderer="$RUNNER_TEMP/native-workspace-prototype"
+          evidence="$RUNNER_TEMP/native-workspace-evidence"
+          provenance="$evidence/provenance.txt"
+          mkdir -p "$evidence"
+          xcrun swiftc -parse-as-library -swift-version 5 -O "$PROTOTYPE" -o "$renderer"
+          {
+            printf 'Run: %s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'Checkout: %s\nWorkflow: %s\nRunner: %s %s\n' "$revision" "$GITHUB_WORKFLOW_REF" "$RUNNER_OS" "$RUNNER_ARCH"
+            printf 'Prototype: %s\nViewport: %s points at scale %s\nExpected PNG size: %s pixels\n' "$PROTOTYPE" "$viewport" "$scale" "$pixels"
+            shasum -a 256 "$PROTOTYPE"
+            sw_vers
+            xcodebuild -version
+            xcrun swiftc --version
+          } > "$provenance"
+
+          capture() {
+            local appearance=$1 case_name=$2 keys=$3 image rendered
+            image="$evidence/$appearance-$case_name.png"
+            "$renderer" --render "$image" --size "$viewport" --appearance "$appearance" --keys "$keys"
+            rendered=$(sips -g format -g pixelWidth -g pixelHeight "$image" |
+              awk '/format:/ { format = $2 } /pixelWidth:/ { width = $2 } /pixelHeight:/ { height = $2 } END { print format " " width "x" height }')
+            if [[ "$rendered" != "png $pixels" ]]; then
+              printf '%s: expected png %s, got %s\n' "${image##*/}" "$pixels" "$rendered" >&2
+              exit 1
+            fi
+            printf '\n%s: %s, --appearance %s --keys %s\n' "${image##*/}" "$rendered" "$appearance" "$keys" >> "$provenance"
+            (cd "$evidence" && shasum -a 256 "${image##*/}") >> "$provenance"
+          }
+
+          for appearance in light dark; do
+            capture "$appearance" "$FIRST_CASE" "$FIRST_KEYS"
+            capture "$appearance" "$SECOND_CASE" "$SECOND_KEYS"
+          done
+          {
+            printf 'artifact-name=%s-native-%s-%sx-attempt-%s\n' "$ARTIFACT_PREFIX" "$viewport" "$scale" "$GITHUB_RUN_ATTEMPT"
+            printf 'artifact-path=%s\n' "$evidence"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ steps.capture.outputs.artifact-name }}
+          path: ${{ steps.capture.outputs.artifact-path }}
+          if-no-files-found: error
+          retention-days: 7
