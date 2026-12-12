@@ -357,17 +357,30 @@ def check_phone(browser, appearance, screenshots):
     assert frame_box["y"] >= 47 and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
     assert home_box["y"] >= viewport["height"] - 34 and home_box["y"] + home_box["height"] <= viewport["height"], home_box
     # The status bar (theme colour) and the window around the app take the colour at the top of the app.
-    theme = page.locator(f'meta[name="theme-color"][media*="{appearance}"]')
+    theme = page.locator('meta[name="theme-color"]')
     # a transparent app keeps the window's own white, or black in the dark appearance
     expect(theme).to_have_attribute("content", "rgb(0, 0, 0)" if appearance == "dark" else "rgb(255, 255, 255)")
     window.frame_locator("iframe").locator("body").evaluate("(body) => { body.style.background = 'rgb(242, 242, 247)'; }")
     page.get_by_test_id("home-bar").click()
-    # the Home Screen puts back the status bar colour the launcher starts with, the apps' grouped surface
-    expect(theme).to_have_attribute("content", "#1c1c1e" if appearance == "dark" else "#f0f0f5")
+    # the Home Screen's status bar is the wallpaper's, and so is the page behind it
+    expect(theme).to_have_attribute("content", "rgb(42, 31, 92)")
+    expect(page.locator("html")).not_to_have_class("app-front")
     page.get_by_test_id("home-notes").click()
     expect(theme).to_have_attribute("content", "rgb(242, 242, 247)")
     expect(window.locator(".grabber")).to_have_css("background-color", "rgb(242, 242, 247)")
     expect(window).to_have_css("background-color", "rgb(242, 242, 247)")
+    # the page behind the app, which iOS also paints the status bar from, is the app's colour too
+    expect(page.locator("body")).to_have_css("background-color", "rgb(242, 242, 247)")
+    expect(page.locator("html")).to_have_css("background-color", "rgb(242, 242, 247)")
+    # reopened with the app in front, the launcher starts the status bar in its colour before the first paint
+    page.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+        window.initialStatus = [document.querySelector('meta[name=theme-color]').content,
+                                getComputedStyle(document.body).backgroundColor]; });""")
+    page.reload()
+    assert page.evaluate("window.initialStatus") == ["rgb(242, 242, 247)", "rgb(242, 242, 247)"], page.evaluate("window.initialStatus")
+    window = page.get_by_test_id("window-notes")
+    expect(window).to_be_visible()
+    window.frame_locator("iframe").locator("body").evaluate("(body) => { body.style.background = 'rgb(242, 242, 247)'; }")
     # Navigating in the app (a white reading pane after a grey list) brings the frame and status bar along.
     window.frame_locator("iframe").locator("body").evaluate("(body) => { body.style.background = 'rgb(255, 255, 255)'; }")
     window.frame_locator("iframe").locator("h1").click()

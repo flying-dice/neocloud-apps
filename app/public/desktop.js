@@ -269,7 +269,16 @@ function focus(id) {
 // On a phone the front app fills the screen, so the window's bar and background take the colour at the top of the app
 // (a grouped sidebar's grey, a white reading pane). iOS paints an installed web app's status bar in its theme colour and
 // may keep the one it started with, so that starts as the apps' grouped surface and follows the app where iOS allows.
-const themeColors = [...document.querySelectorAll('meta[name="theme-color"]')].map((meta) => [meta, meta.content]);
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const WALLPAPER = "rgb(42, 31, 92)";
+const appearance = () => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+// iOS re-samples the status bar when the theme colour changes; a one-frame neighbour of the colour makes sure it does
+const neighbour = (color) => color.replace(/(\d+)\)$/, (_, b) => `${Number(b) > 0 ? Number(b) - 1 : 1})`);
+function setStatusColor(color) {
+  if (themeColor.content === color) return;
+  themeColor.content = neighbour(color);
+  requestAnimationFrame(() => { themeColor.content = color; });
+}
 const opaque = (color) => color && color !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(color);
 function appSurface(w) {
   try {
@@ -299,8 +308,14 @@ function syncSurface() {
   const color = top ? appSurface(top) : "";
   if (top && color) top.el.style.setProperty("--app-surface", color);
   else top?.el.style.removeProperty("--app-surface");
+  // a phone's status bar takes the front app's top colour, the page's background with it; the Home Screen the wallpaper
   const bar = top && compact() ? getComputedStyle(top.el.querySelector(".grabber")).backgroundColor : "";
-  for (const [meta, initial] of themeColors) meta.content = bar || initial;
+  const root = document.documentElement;
+  root.classList.toggle("app-front", Boolean(bar));
+  if (bar) root.style.setProperty("--status-surface", bar);
+  else root.style.removeProperty("--status-surface");
+  setStatusColor(bar || WALLPAPER);
+  try { localStorage.setItem(`neocloud:status-color:${appearance()}`, bar); } catch { /* no storage */ }
 }
 // the app's top colour changes as it navigates (a list's grey, a note's white)
 function watchApp(iframe) {

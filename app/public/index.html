@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <!-- An installed iPhone web app keeps the status bar colour it starts with, so it starts in the apps' grouped surface. -->
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f0f5">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1c1e">
+  <!-- iOS colours an installed web app's status bar from this and the page's background: the wallpaper on the Home Screen,
+       the open app's own colour on a phone (desktop.js). -->
+  <meta name="theme-color" content="#2a1f5c">
   <title>Apps</title>
   <base href="./">
   <template id="desktop-style"><link rel="stylesheet" href="./desktop.css"></template>
@@ -15,6 +15,16 @@
     if (/^\/apps\/[^/]+$/.test(location.pathname)) {
       document.querySelector("base").href = location.pathname + "/";
     }
+    // Reopened with an app in front on a phone: start the status bar in that app's colour, before the first paint.
+    try {
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const color = localStorage.getItem("neocloud:status-color:" + (dark ? "dark" : "light"));
+      if (color && matchMedia("(width < 700px)").matches) {
+        document.querySelector('meta[name="theme-color"]').content = color;
+        document.documentElement.classList.add("app-front");
+        document.documentElement.style.setProperty("--status-surface", color);
+      }
+    } catch { /* no storage */ }
     // Keep the stylesheet inert until its URL can resolve against the mount.
     document.head.append(document.querySelector("#desktop-style").content);
   </script>

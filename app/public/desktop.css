@@ -11,6 +11,8 @@
 }
 html, body { height: 100%; margin: 0; overflow: clip; }
 body { background: var(--wallpaper); background-attachment: fixed; }
+/* With an app in front on a phone the page's own background is the app's colour, which iOS paints the status bar in. */
+:root.app-front, :root.app-front body { background: var(--status-surface); }
 /* clip, not hidden: a window reaching past the edge must never scroll the desktop to show its iframe */
 #app { position: fixed; inset: 0; overflow: clip; }
 #app { background: var(--wallpaper); }
