@@ -237,8 +237,9 @@ function place(w) {
   el.classList.toggle("minimized", w.minimized);
   el.classList.toggle("fullscreen", w.mode === "fullscreen");
   el.classList.toggle("split", w.mode !== "float" && w.mode !== "fullscreen");
-  // on a compact screen every window is full screen, the same box as on a wide one
-  let box = snapBox(compact() ? "fullscreen" : w.mode, W, H);
+  // On a phone the front app fills the whole screen, edge to edge like an iPhone app: its bar reaches up under the
+  // status bar and the app runs down to the bottom edge, under the home indicator (the stage is the whole viewport).
+  let box = compact() ? { x: 0, y: 0, w: W, h: H } : snapBox(w.mode, W, H);
   if (!box) {
     w.w = Math.min(Math.max(320, w.w), W);
     w.h = Math.min(Math.max(240, w.h), H);

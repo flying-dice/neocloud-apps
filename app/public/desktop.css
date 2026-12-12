@@ -128,6 +128,18 @@ ui-popover { z-index: 5600; }
 @media (width < 700px) {
   .window:not(.front) { display: none; }
   .window .resize { display: none; }
+  /* edge to edge: no frame, wallpaper or band around the app; the window's bar takes the status bar's height above it */
+  .stage { inset: 0; }
+  .window { border-radius: 0; box-shadow: none; }
+  .window .grabber { padding-top: var(--safe-top); }
+  /* the home indicator: a thin bar inside the bottom safe area, over the app, dark on a light app and light on a dark one */
+  .home-bar { inset: auto 0 max(8px, calc(var(--safe-bottom) - 13px)); height: 5px; width: 134px; border-radius: 3px;
+    background: rgb(0 0 0 / 0.8); }
+  .home-bar::before { inset: -16px -20px -8px; }
+  .home-bar:focus-visible { outline-color: currentColor; }
+}
+@media (width < 700px) and (prefers-color-scheme: dark) {
+  .home-bar { background: rgb(255 255 255 / 0.85); }
 }
 @media (prefers-color-scheme: dark) {
   .grabber, .window { background: #000; color: #fff; }

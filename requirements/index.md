@@ -25,7 +25,7 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 - Each open app has one iframe. Its window can float, resize, go full screen or use either half of the desktop. Dragging to an edge or corner previews a full, half or quarter layout before snapping. Dragging a snapped window away makes it float.
 - The Fleet UIKit popover shows the layout choices, Reload and Close. Keyboard users can navigate, select and dismiss the choices.
 - Returning Home keeps windows loaded. Choosing an already open app brings the windows back with that app in front. Layout, stacking and Home Screen state are restored across reloads.
-- At compact widths, only the front app is visible and it fills the available window area. Split choices and resize controls are unavailable.
+- At compact widths, only the front app is visible and it fills the whole screen edge to edge: its bar reaches up under the status bar, the app runs to the bottom edge, and a thin home indicator sits over its foot inside the bottom safe area. Split choices and resize controls are unavailable.
 - Home and app windows respect the device safe area at all widths. The launcher leaves status indicators to the device and reserves no space for its own clock, version or top search button.
 
 ### Search layout

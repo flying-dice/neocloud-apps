@@ -166,7 +166,7 @@ def run(browser):
     expect(page.get_by_test_id("window-layout-left")).to_have_attribute("aria-checked", "true")
     page.set_viewport_size({"width": 699, "height": 840})
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
-    expect(window).to_have_css("width", "679px")
+    expect(window).to_have_css("width", "699px")   # edge to edge below 700
     page.set_viewport_size({"width": 1200, "height": 840})
     expect(window).to_have_css("width", "585px")
     page.reload()
@@ -338,10 +338,14 @@ def check_phone(browser, appearance, screenshots):
     expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
     window_box = window.bounding_box()
     home_box = page.get_by_test_id("home-bar").bounding_box()
-    assert 47 <= window_box["y"] < 75, window_box
-    assert window_box["x"] >= 14 and window_box["x"] + window_box["width"] <= 376
-    assert window_box["y"] + window_box["height"] <= home_box["y"]
-    assert home_box["y"] + home_box["height"] <= 810
+    # Edge to edge: the window fills the screen, its bar reaching under the 47 pt status bar, and the app running to the
+    # bottom edge with the home indicator over its foot, inside the 34 pt bottom safe area.
+    viewport = page.viewport_size
+    assert window_box["x"] == 0 and window_box["y"] == 0, window_box
+    assert window_box["width"] == viewport["width"] and window_box["height"] == viewport["height"], window_box
+    frame_box = window.locator("iframe").bounding_box()
+    assert frame_box["y"] >= 47 and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
+    assert home_box["y"] >= viewport["height"] - 34 and home_box["y"] + home_box["height"] <= viewport["height"], home_box
     capture("window")
 
     page.set_viewport_size({"width": 834, "height": 1194})
