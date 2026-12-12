@@ -22,7 +22,7 @@ The card governs what is visible. A story or decision governs what the app can d
 - **A story's rule beats the card's sample content.** Tags stay in name order (Skills story 012, Notebooks story 006) and Containers says "This Node" rather than "This Mac". Each app records a design note naming the story.
 - **Pane widths scale with the window.** Per-card width hooks are proportional to the 1032 card (`calc(100vw * <card px> / 1032)`), with no cap below 1600.
 - **Terminal keeps light chrome in the light appearance** (Terminal decision 004). The card's navy chrome applies to the dark appearance.
-- **Accessible colour exceptions stay.** Where a card colour fails WCAG contrast, the app uses the nearest colour that passes and records it: the Agents done check, the DNS status dot, and the DNS teal accent wherever it draws text.
+- **Colours follow the Swift design.** Apps use the approved cards' and prototypes' colours exactly. Contrast measurement is not a review criterion.
 
 ## Every app is a Svelte app on the shared UI Kit
 
