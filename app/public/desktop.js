@@ -188,7 +188,7 @@ function create(w) {
   el.addEventListener("pointerdown", () => focus(w.id), true);
   $(".window-menu", el).addEventListener("click", (e) => { e.stopPropagation(); menu(w.id, e.currentTarget); });
   $(".grabber", el).addEventListener("dblclick", (e) => { if (!e.target.closest(".window-menu")) setMode(w.id, w.mode === "fullscreen" ? "float" : "fullscreen"); });
-  $("iframe", el).addEventListener("load", syncSurface);
+  $("iframe", el).addEventListener("load", (e) => watchApp(e.currentTarget));
   drag($(".grabber", el), w, "move");
   drag($(".resize", el), w, "resize");
   place(w);
@@ -266,18 +266,30 @@ function focus(id) {
 }
 
 // ---- the status bar and a phone window's frame take the front app's own surface ---------------------------------------
-// iOS paints a home-screen web app's status bar in its theme colour. On a phone the front app fills the screen, so the
-// status bar, the window's bar and its background all take the app's surface; the Home Screen keeps the wallpaper's.
-const themeColor = document.querySelector('meta[name="theme-color"]');
-const WALLPAPER = "#2a1f5c";
+// On a phone the front app fills the screen, so the window's bar and background take the colour at the top of the app
+// (a grouped sidebar's grey, a white reading pane). iOS paints an installed web app's status bar in its theme colour and
+// may keep the one it started with, so that starts as the apps' grouped surface and follows the app where iOS allows.
+const themeColors = [...document.querySelectorAll('meta[name="theme-color"]')].map((meta) => [meta, meta.content]);
 const opaque = (color) => color && color !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(color);
 function appSurface(w) {
   try {
-    const doc = w.el.querySelector("iframe").contentDocument;
-    for (const el of [doc?.querySelector("ui-window"), doc?.body, doc?.documentElement]) {
-      const color = el && getComputedStyle(el).backgroundColor;
+    const iframe = w.el.querySelector("iframe");
+    const doc = iframe.contentDocument;
+    if (!doc?.documentElement) return "";
+    iframe.getBoundingClientRect();   // lay out a window just brought back, so its app has a size to look into
+    // the first opaque surface under the app's top edge, through shadow roots
+    let el = doc.elementFromPoint(doc.documentElement.clientWidth / 2, 1);
+    while (el) {
+      const color = getComputedStyle(el).backgroundColor;
+      if (opaque(color)) return color;
+      el = el.parentElement ?? el.getRootNode()?.host;
+    }
+    // nothing under the edge (a body's margin): the page's own canvas, which the body's background paints
+    for (const page of [doc.body, doc.documentElement]) {
+      const color = page && getComputedStyle(page).backgroundColor;
       if (opaque(color)) return color;
     }
+    return "";
   } catch { /* another origin: keep the window's own colours */ }
   return "";
 }
@@ -287,7 +299,19 @@ function syncSurface() {
   const color = top ? appSurface(top) : "";
   if (top && color) top.el.style.setProperty("--app-surface", color);
   else top?.el.style.removeProperty("--app-surface");
-  themeColor.content = top && compact() ? getComputedStyle(top.el.querySelector(".grabber")).backgroundColor : WALLPAPER;
+  const bar = top && compact() ? getComputedStyle(top.el.querySelector(".grabber")).backgroundColor : "";
+  for (const [meta, initial] of themeColors) meta.content = bar || initial;
+}
+// the app's top colour changes as it navigates (a list's grey, a note's white)
+function watchApp(iframe) {
+  try {
+    const later = () => setTimeout(syncSurface, 350);
+    iframe.contentDocument.addEventListener("click", later, true);
+    iframe.contentDocument.addEventListener("keyup", later, true);
+    iframe.contentWindow.addEventListener("popstate", later);
+    iframe.contentWindow.addEventListener("hashchange", later);
+  } catch { /* another origin */ }
+  syncSurface();
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(syncSurface, 50));
 
