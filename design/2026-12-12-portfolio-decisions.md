@@ -16,6 +16,14 @@ Pane widths are a per-card value. Each app measures its card's dividers at 1032 
 
 The card governs what is visible. A story or decision governs what the app can do. When a story needs a function that the card shows no control for, the app reaches the function through a control the card already draws, usually its More menu or the item's own detail. It does not add a button, a bar item or a row action that the card lacks. A visual treatment that only a test or a design note asks for, such as striking through a finished task, follows the card. Where a story's wording itself requires a visible difference, the app records a design note for the product owner.
 
+## Product owner rulings, 13 December 2026
+
+- **Controls a story needs that the card does not draw** stay visible: search on the Skills and Pages iPad lists, Terminal's More button, Edit and More on the Skills phone reader, and the Notebooks list's More menu at 834. Each app records a design note naming the story. This narrows "A function the card does not draw" for these cases.
+- **A story's rule beats the card's sample content.** Tags stay in name order (Skills story 012, Notebooks story 006) and Containers says "This Node" rather than "This Mac". Each app records a design note naming the story.
+- **Pane widths scale with the window.** Per-card width hooks are proportional to the 1032 card (`calc(100vw * <card px> / 1032)`), with no cap below 1600.
+- **Terminal keeps light chrome in the light appearance** (Terminal decision 004). The card's navy chrome applies to the dark appearance.
+- **Accessible colour exceptions stay.** Where a card colour fails WCAG contrast, the app uses the nearest colour that passes and records it: the Agents done check, the DNS status dot, and the DNS teal accent wherever it draws text.
+
 ## Every app is a Svelte app on the shared UI Kit
 
 Each app is a small Svelte and Vite app that consumes the shared Fleet UI Kit (`uikit-lit`) at a single pinned revision.
