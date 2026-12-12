@@ -235,9 +235,13 @@ def check_phone(browser, appearance, screenshots):
         Object.defineProperty(window, 'visualViewport', {value: viewport});
     """)
 
+    held = []   # the first registry request waits, to check what the Home Screen shows before it answers
+
     def serve(route):
         relative = urlsplit(route.request.url).path.removeprefix("/apps/apps/")
-        if relative == "api/apps":
+        if relative == "api/apps" and not held:
+            held.append(route)
+        elif relative == "api/apps":
             route.fulfill(json=registry)
         elif relative == "/apps/notes/":
             route.fulfill(content_type="text/html", body="<h1>Notes</h1>")
@@ -250,6 +254,12 @@ def check_phone(browser, appearance, screenshots):
 
     page.route("**/*", serve)
     page.goto(URL)
+    # Before the registry answers, no search field sits alone on the wallpaper; it appears with the icons.
+    expect(page.locator(".search-entry")).to_be_hidden()
+    page.wait_for_timeout(300)
+    expect(page.locator(".search-entry")).to_be_hidden()
+    held[0].fulfill(json=registry)
+    expect(page.locator(".search-entry")).to_be_visible()
     page.add_style_tag(content=":root { --safe-top: 47px; --safe-bottom: 34px; --safe-left: 14px; --safe-right: 14px; }")
     page.evaluate("visualViewport.height = innerHeight")
     grid_items = page.locator("[data-app]")

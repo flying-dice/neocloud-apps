@@ -491,6 +491,10 @@ function notice(text) {
 
 (async () => {
   await loadApps();
+  // Show the search with the icons, once the Kit draws it: before the registry answers it would sit alone mid-screen,
+  // and before the Kit defines it, as an empty pill (a slow Kit still shows it after 3 s).
+  await Promise.race([customElements.whenDefined("ui-search-text-field"), new Promise((resolve) => setTimeout(resolve, 3000))]);
+  homeScreen.classList.add("ready");
   // put back the windows of the last visit, for apps that are still registered
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || "[]");
