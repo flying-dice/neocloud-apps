@@ -1,6 +1,6 @@
 # Approved NeoCloud migration designs
 
-The product owner approved all fifteen iPhone and iPad design pairs on 3 December 2026. The approved pictures below define the visual baseline for the migration. Each app’s own requirements and acceptance criteria govern its behaviour.
+The product owner approved all fifteen iPhone and iPad design pairs on 3 December 2026. The approved pictures below define the visual baseline for the migration. Each app’s own requirements and acceptance criteria govern its behaviour. The [12 December portfolio decisions](../2026-12-12-portfolio-decisions.md) extend this baseline to desktop and set the styling rules for every app.
 
 ## Todos
 
