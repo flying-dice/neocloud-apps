@@ -12,6 +12,7 @@ permissions:
 env:
   APP: apps
 
+# Every command lives in scripts/ci.py; run the same checks locally with npm run ci.
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -22,26 +23,14 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - name: Reproduce the packaged Fleet UI
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run build
-          git diff --exit-code -- app/public/uikit.js app/public/uikit-notices.txt
-          node --check app/public/desktop.js
-      - name: Test the launcher’s Home Screen assets
-        run: python3 scripts/test_home_screen.py
-      - name: Build the source and sealed archives
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: .python-version
+      - name: Reproduce, test and package the launcher
         env:
-          TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0-ci' }}
-        run: |
-          neoc="$RUNNER_TEMP/neoc"
-          curl --retry 3 -fsSL https://github.com/flying-dice/neoc/releases/download/v0.4.0-alpha.2/neoc-x86_64-unknown-linux-gnu -o "$neoc"
-          printf '%s  %s\n' '6b0840c21e73bf29e868f3c9cf2e9a1f5de8a90fc727f3e46badb45c22534dd4' "$neoc" | sha256sum --check --strict
-          chmod +x "$neoc"
-          output="$RUNNER_TEMP/apps-release"
-          python3 scripts/package_release.py "$APP" "$TAG" "$output"
-          python3 scripts/package_release.py "$APP" "$TAG" "$output" --neoc "$neoc"
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci.py --job verify --out "$RUNNER_TEMP/apps-release"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: apps-release
@@ -58,17 +47,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Install Playwright and the browser
-        env:
-          ENGINE: ${{ matrix.engine }}
-        run: |
-          python3 -m venv .browser-venv
-          .browser-venv/bin/pip install -r tests/browser/requirements.txt
-          .browser-venv/bin/python -m playwright install --with-deps "$ENGINE"
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: .python-version
       - name: Exercise the launcher
         env:
           ENGINE: ${{ matrix.engine }}
-        run: .browser-venv/bin/python tests/browser/check_launcher.py --browser "$ENGINE"
+        run: python3 scripts/ci.py --job browser --browser "$ENGINE" --with-deps
 
   publish:
     if: github.ref_type == 'tag'

@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "npm run build:ui",
-    "build:ui": "tsc --project node_modules/uikit-lit/tsconfig.json && node scripts/build-uikit.mjs"
+    "build:ui": "tsc --project node_modules/uikit-lit/tsconfig.json && node scripts/build-uikit.mjs",
+    "ci": "python3 scripts/ci.py"
   },
   "devDependencies": {
     "@phosphor-icons/core": "2.1.1",
