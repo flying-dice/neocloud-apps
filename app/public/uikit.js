@@ -22765,7 +22765,10 @@ var Li = class extends Z {
 		window.addEventListener("click", n, { capture: !0 }), setTimeout(() => window.removeEventListener("click", n, { capture: !0 }), 400);
 	}
 	updated(e) {
-		super.updated(e), (e.has("isEnabled") || e.has("disabled")) && (this.effectivelyEnabled ? this.removeAttribute("aria-disabled") : this.setAttribute("aria-disabled", "true"), (!this.hasAttribute("tabindex") || e.has("disabled") || e.has("isEnabled")) && (this.tabIndex = this.effectivelyEnabled ? 0 : -1));
+		super.updated(e), (e.has("isEnabled") || e.has("disabled")) && (this.effectivelyEnabled ? this.removeAttribute("aria-disabled") : this.setAttribute("aria-disabled", "true"), this.hostIsTabStop ? (!this.hasAttribute("tabindex") || e.has("disabled") || e.has("isEnabled")) && (this.tabIndex = this.effectivelyEnabled ? 0 : -1) : this.removeAttribute("tabindex"));
+	}
+	get hostIsTabStop() {
+		return !0;
 	}
 }, Ri = class e {
 	constructor(e, t, n, r, i, a, o, s, c) {
@@ -22984,7 +22987,11 @@ var Gi = {
 	continue: "next"
 }, qi = class extends Li {
 	constructor() {
-		super(...arguments), this.text = "", this.placeholder = null, this.maxLength = null, this.font = "body", this.textColor = null, this.textAlignment = "natural", this.borderStyle = "none", this.clearButtonMode = "never", this.leftViewMode = "never", this.rightViewMode = "never", this.isSecureTextEntry = !1, this.keyboardType = "default", this.returnKeyType = "default", this.autocapitalizationType = "sentences", this.autocorrectionType = "default", this.spellCheckingType = "default", this.clearsOnBeginEditing = !1, this.delegate = null, this.isEditing = !1, this.onBeforeInput = (e) => {
+		super(...arguments), this.text = "", this.placeholder = null, this.maxLength = null, this.font = "body", this.textColor = null, this.textAlignment = "natural", this.borderStyle = "none", this.clearButtonMode = "never", this.leftViewMode = "never", this.rightViewMode = "never", this.isSecureTextEntry = !1, this.keyboardType = "default", this.returnKeyType = "default", this.autocapitalizationType = "sentences", this.autocorrectionType = "default", this.spellCheckingType = "default", this.clearsOnBeginEditing = !1, this.delegate = null, this.isEditing = !1, this.#e = (e) => {
+			if (e.composedPath()[0] !== this || !this.effectivelyEnabled) return;
+			let t = this.inputElement;
+			t && this.shadowRoot?.activeElement !== t && (e.preventDefault(), t.focus());
+		}, this.onBeforeInput = (e) => {
 			let t = this.delegate?.shouldChangeCharactersIn;
 			if (!t) return;
 			let n = Yi(e.target, e);
@@ -23005,7 +23012,7 @@ var Gi = {
 			n.textContent = o(e.value);
 			let c = n.getBoundingClientRect().width, l = e.clientWidth, u = a.textAlign, d = c >= l ? -e.scrollLeft : u === "center" ? (l - c) / 2 : u === "right" || u === "end" ? l - c : 0, f = Math.round(parseFloat(a.fontSize) * 1.294) || n.offsetHeight;
 			t.style.height = `${f}px`, t.style.transform = `translate(${e.offsetLeft + d + s}px, ${e.offsetTop + (e.offsetHeight - f) / 2}px)`, t.classList.remove("on"), t.offsetWidth, t.classList.add("on");
-		}, this.#e = !1;
+		}, this.#t = !1;
 	}
 	static {
 		this.properties = {
@@ -23049,6 +23056,10 @@ var Gi = {
 	static {
 		this.styles = [Li.baseStyles, C`
     :host { display: flex; align-items: center; position: relative; min-width: 0; cursor: text; }
+    /* A touch area past the drawn field (--ui-text-field-touch-height tall, centred; none by default): an app layer can
+       draw a one-line field at its text's height (a value row's field) and still make it a 44 pt target. A press there
+       starts editing, as a tap anywhere in a UITextField does. */
+    :host::before { content: ''; position: absolute; inset-inline: 0; inset-block: min(0px, calc((100% - var(--ui-text-field-touch-height, 0px)) / 2)); }
     :host([border-style=roundedRect]) { height: var(--ui-m-text-field-rounded-rect-height); padding: 0 var(--ui-m-text-field-rounded-rect-inset-h); }
     :host([border-style=line]), :host([border-style=bezel]) { height: 30px; padding: 0 7px; }
     input { all: unset; flex: 1; min-width: 0; height: 100%; caret-color: transparent; -webkit-user-select: text; user-select: text; }
@@ -23063,10 +23074,19 @@ var Gi = {
     .clear { all: unset; display: flex; align-items: center; padding-inline-start: 6px; cursor: default; }
     .side { display: flex; align-items: center; }
     ::slotted(*) { flex: none; }
+    /* The text, the clear button and the side views stay over the touch area, so a press on them reaches them. */
+    input, .clear, .side { position: relative; }
   `];
 	}
 	get inputElement() {
 		return this.renderRoot.querySelector("input");
+	}
+	#e;
+	connectedCallback() {
+		super.connectedCallback(), this.addEventListener("pointerdown", this.#e);
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this.removeEventListener("pointerdown", this.#e);
 	}
 	becomeFirstResponder() {
 		return this.inputElement?.focus(), !0;
@@ -23122,7 +23142,7 @@ var Gi = {
 	inputStyle() {
 		return `${Wi(this.font)};color:${L(this.textColor, "var(--ui-color-label)")};text-align:${Fi(this.textAlignment)}`;
 	}
-	#e;
+	#t;
 	get inputRole() {}
 	render() {
 		let e = {
@@ -23140,10 +23160,10 @@ var Gi = {
         @input=${this.onInput}
         @keyup=${this.placeCaret} @pointerup=${this.placeCaret} @select=${this.placeCaret} @scroll=${this.placeCaret}
         @pointerdown=${() => {
-			this.#e = !this.isEditing;
+			this.#t = !this.isEditing;
 		}}
         @click=${(e) => {
-			this.#e && Ji(e.currentTarget), this.#e = !1, this.placeCaret();
+			this.#t && Ji(e.currentTarget), this.#t = !1, this.placeCaret();
 		}}
         spellcheck=${this.spellCheckingType === "no" ? "false" : "true"} aria-label=${this.accessibilityLabel ?? A}
         @focus=${() => {
