@@ -346,6 +346,17 @@ def check_phone(browser, appearance, screenshots):
     frame_box = window.locator("iframe").bounding_box()
     assert frame_box["y"] >= 47 and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
     assert home_box["y"] >= viewport["height"] - 34 and home_box["y"] + home_box["height"] <= viewport["height"], home_box
+    # The status bar (theme colour) and the window around the app take the app's own surface; the Home Screen the wallpaper.
+    theme = page.locator('meta[name="theme-color"]')
+    # a transparent app keeps the window's own white, or black in the dark appearance
+    expect(theme).to_have_attribute("content", "rgb(0, 0, 0)" if appearance == "dark" else "rgb(255, 255, 255)")
+    window.frame_locator("iframe").locator("body").evaluate("(body) => { body.style.background = 'rgb(242, 242, 247)'; }")
+    page.get_by_test_id("home-bar").click()
+    expect(theme).to_have_attribute("content", "#2a1f5c")
+    page.get_by_test_id("home-notes").click()
+    expect(theme).to_have_attribute("content", "rgb(242, 242, 247)")
+    expect(window.locator(".grabber")).to_have_css("background-color", "rgb(242, 242, 247)")
+    expect(window).to_have_css("background-color", "rgb(242, 242, 247)")
     capture("window")
 
     page.set_viewport_size({"width": 834, "height": 1194})

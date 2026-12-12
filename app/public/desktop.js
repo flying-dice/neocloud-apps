@@ -188,6 +188,7 @@ function create(w) {
   el.addEventListener("pointerdown", () => focus(w.id), true);
   $(".window-menu", el).addEventListener("click", (e) => { e.stopPropagation(); menu(w.id, e.currentTarget); });
   $(".grabber", el).addEventListener("dblclick", (e) => { if (!e.target.closest(".window-menu")) setMode(w.id, w.mode === "fullscreen" ? "float" : "fullscreen"); });
+  $("iframe", el).addEventListener("load", syncSurface);
   drag($(".grabber", el), w, "move");
   drag($(".resize", el), w, "resize");
   place(w);
@@ -263,6 +264,32 @@ function focus(id) {
   place(w);
   sync();
 }
+
+// ---- the status bar and a phone window's frame take the front app's own surface ---------------------------------------
+// iOS paints a home-screen web app's status bar in its theme colour. On a phone the front app fills the screen, so the
+// status bar, the window's bar and its background all take the app's surface; the Home Screen keeps the wallpaper's.
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const WALLPAPER = "#2a1f5c";
+const opaque = (color) => color && color !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(color);
+function appSurface(w) {
+  try {
+    const doc = w.el.querySelector("iframe").contentDocument;
+    for (const el of [doc?.querySelector("ui-window"), doc?.body, doc?.documentElement]) {
+      const color = el && getComputedStyle(el).backgroundColor;
+      if (opaque(color)) return color;
+    }
+  } catch { /* another origin: keep the window's own colours */ }
+  return "";
+}
+function syncSurface() {
+  const top = front();
+  for (const w of windows.values()) if (w !== top) w.el.style.removeProperty("--app-surface");
+  const color = top ? appSurface(top) : "";
+  if (top && color) top.el.style.setProperty("--app-surface", color);
+  else top?.el.style.removeProperty("--app-surface");
+  themeColor.content = top && compact() ? getComputedStyle(top.el.querySelector(".grabber")).backgroundColor : WALLPAPER;
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(syncSurface, 50));
 
 function front() {
   const visible = [...windows.values()].filter((w) => !w.minimized);
@@ -431,6 +458,7 @@ function sync() {
   home.inert = Boolean(top);
   home.classList.toggle("hidden", Boolean(top));
   $(".home-bar").classList.toggle("hidden", !top);
+  syncSurface();
   save();
 }
 $(".home-bar").addEventListener("click", (e) => {
@@ -444,6 +472,7 @@ window.addEventListener("resize", placeWindows);
 compactViewport.addEventListener("change", () => {
   // WebKit can dispatch resize before the media query reflects the new layout.
   placeWindows();
+  syncSurface();
   $("ui-popover[presented]")?.dismiss();
 });
 // and if anything scrolls the desktop anyway (focus moving into an iframe), put it back

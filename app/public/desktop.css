@@ -132,6 +132,8 @@ ui-popover { z-index: 5600; }
   .stage { inset: 0; }
   .window { border-radius: 0; box-shadow: none; }
   .window .grabber { padding-top: var(--safe-top); }
+  /* the window's bar and background in the app's own surface (desktop.js), so nothing around the app shows another colour */
+  .stage .window, .stage .window .grabber, .stage .window iframe { background: var(--app-surface, #fff); }
   /* the home indicator: a thin bar inside the bottom safe area, over the app, dark on a light app and light on a dark one */
   .home-bar { inset: auto 0 max(8px, calc(var(--safe-bottom) - 13px)); height: 5px; width: 134px; border-radius: 3px;
     background: rgb(0 0 0 / 0.8); }
@@ -140,6 +142,7 @@ ui-popover { z-index: 5600; }
 }
 @media (width < 700px) and (prefers-color-scheme: dark) {
   .home-bar { background: rgb(255 255 255 / 0.85); }
+  .stage .window, .stage .window .grabber, .stage .window iframe { background: var(--app-surface, #000); }
 }
 @media (prefers-color-scheme: dark) {
   .grabber, .window { background: #000; color: #fff; }
