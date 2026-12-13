@@ -20,7 +20,7 @@ body { background: var(--wallpaper); background-attachment: fixed; }
 ui-image-view[rendering-mode="alwaysOriginal"] { color: inherit; }
 
 /* the Home Screen */
-.home { position: absolute; inset: max(var(--safe-top), var(--visual-top, 0px)) 0 max(var(--safe-bottom), var(--visual-bottom, 0px));
+.home { position: absolute; inset: calc(var(--safe-top) + var(--visual-top, 0px)) 0 var(--visual-bottom, var(--safe-bottom));
   display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 20px;
   padding: 24px max(24px, var(--safe-right)) 24px max(24px, var(--safe-left));
   box-sizing: border-box; transition: opacity 0.2s, transform 0.2s; }
@@ -126,25 +126,47 @@ ui-popover { z-index: 5600; }
 .notice { position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 18px); transform: translateX(-50%); padding: 8px 14px; border-radius: 12px;
   background: rgb(0 0 0 / 0.55); color: #fff; font: 13px Geist, system-ui, sans-serif; z-index: 6000; }
 
-/* compact: one app at a time, full screen, and a home bar to go back */
+/* Installed iOS uses white status glyphs. Fade into light surfaces without a hard edge. */
+@media (display-mode: standalone) {
+  /* With a translucent status bar, iOS can make the fixed viewport one status bar shorter than the screen. */
+  html, body, #app { min-height: 100lvh; }
+  #app { position: absolute; }
+  :root.app-front[data-light-surface] .grabber::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: var(--safe-top);
+    background: linear-gradient(rgb(0 0 0 / 0.55), transparent); pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home, .window.animating, .home .app-icon { transition: none; }
+}
 /* compact: one app at a time, laid out exactly like a full-screen window on a wide screen (see place) */
 @media (width < 700px) {
+  /* Only results scroll. Filtering and keyboard changes leave Search at the visible safe edge. */
+  .home { justify-content: flex-start; padding-block: 24px 12px; }
+  .home-results { flex: 1 1 0; height: auto; }
+  .home-results > .home-grid:not(:empty) { margin-block-start: 0; gap: 18px clamp(6px, 50vw - 168px, 22px); }
+  .home-app { width: min(96px, calc((100% - 12px) / 3)); }
+  .home-app .label { max-width: 100%; }
+  .home-empty:not(:empty) { margin-block: auto; }
+  .app-icon { transition: transform 120ms ease-out, filter 120ms ease-out; }
+
   .window:not(.front) { display: none; }
   .window .resize { display: none; }
   /* edge to edge: no frame, wallpaper or band around the app; the window's bar takes the status bar's height above it */
   .stage { inset: 0; }
   .window { border-radius: 0; box-shadow: none; }
-  .window .grabber { padding-top: var(--safe-top); }
+  .window .grabber { padding-top: var(--safe-top); height: 44px; }
+  .window-menu { display: grid; place-items: center; padding: 0; width: 56px; height: 44px;
+    color: var(--app-ink, CanvasText); touch-action: manipulation; }
+  .window-menu ui-image-view { padding: 2px 10px; border-radius: 12px; background: rgb(128 128 128 / 0.16); }
+  .window-menu:active { opacity: 0.65; }
+  .stage .window.front { box-shadow: none; }
+
   /* the window's bar and background in the app's own surface (desktop.js), so nothing around the app shows another colour */
   .stage .window, .stage .window .grabber, .stage .window iframe { background: var(--app-surface, #fff); }
-  /* the home indicator: a thin bar inside the bottom safe area, over the app, dark on a light app and light on a dark one */
-  .home-bar { inset: auto 0 max(8px, calc(var(--safe-bottom) - 13px)); height: 5px; width: 134px; border-radius: 3px;
-    background: rgb(0 0 0 / 0.8); }
-  .home-bar::before { inset: -16px -20px -8px; }
-  .home-bar:focus-visible { outline-color: currentColor; }
+  .home-bar { display: none; }
 }
 @media (width < 700px) and (prefers-color-scheme: dark) {
-  .home-bar { background: rgb(255 255 255 / 0.85); }
   .stage .window, .stage .window .grabber, .stage .window iframe { background: var(--app-surface, #000); }
 }
 @media (prefers-color-scheme: dark) {

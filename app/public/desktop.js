@@ -58,8 +58,9 @@ $(".home-grid").addEventListener("keydown", (e) => {
   const buttons = [...document.querySelectorAll(".home-app")];
   const at = buttons.indexOf(document.activeElement);
   if (at < 0) return;
-  const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: Math.max(1, Math.floor($(".home-grid").clientWidth / 118)),
-    ArrowUp: -Math.max(1, Math.floor($(".home-grid").clientWidth / 118)) }[e.key];
+  const nextRow = buttons.findIndex((button) => button.offsetTop !== buttons[0].offsetTop);
+  const columns = nextRow < 0 ? buttons.length : nextRow;
+  const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[e.key];
   if (!step) return;
   e.preventDefault();
   const next = buttons[Math.min(buttons.length - 1, Math.max(0, at + step))];
@@ -84,16 +85,23 @@ function filterHome(text) {
   renderHome();
 }
 
-// On phones the keyboard can shrink the visual viewport while leaving the layout viewport in place.
+// iOS may pan the whole document as well as shrinking the visible area when the keyboard opens.
+const standalone = matchMedia("(display-mode: standalone)");
 function positionSearch() {
-  const adjusting = searchEntry.matches(":focus-within") && visualViewport?.scale === 1;
-  const top = adjusting ? visualViewport.offsetTop : 0;
-  const bottom = adjusting ? Math.max(0, document.documentElement.clientHeight - visualViewport.height - top) : 0;
+  const height = $("#app").clientHeight;
+  if (!searchEntry.matches(":focus-within") || visualViewport?.scale !== 1 || visualViewport.height >= height - 1) {
+    homeScreen.style.removeProperty("--visual-top");
+    homeScreen.style.removeProperty("--visual-bottom");
+    return;
+  }
+  const top = standalone.matches ? visualViewport.pageTop : visualViewport.offsetTop;
+  const bottom = Math.max(0, height - visualViewport.height - top);
   homeScreen.style.setProperty("--visual-top", `${top}px`);
   homeScreen.style.setProperty("--visual-bottom", `${bottom}px`);
 }
 visualViewport?.addEventListener("resize", positionSearch);
 visualViewport?.addEventListener("scroll", positionSearch);
+window.addEventListener("scroll", positionSearch);
 searchEntry.addEventListener("focusin", positionSearch);
 searchEntry.addEventListener("focusout", () => queueMicrotask(positionSearch));
 searchField.addEventListener("click", () => searchField.becomeFirstResponder());
@@ -239,7 +247,7 @@ function place(w) {
   el.classList.toggle("fullscreen", w.mode === "fullscreen");
   el.classList.toggle("split", w.mode !== "float" && w.mode !== "fullscreen");
   // On a phone the front app fills the whole screen, edge to edge like an iPhone app: its bar reaches up under the
-  // status bar and the app runs down to the bottom edge, under the home indicator (the stage is the whole viewport).
+  // status bar and the app runs down to the bottom edge, with no launcher controls over it.
   let box = compact() ? { x: 0, y: 0, w: W, h: H } : snapBox(w.mode, W, H);
   if (!box) {
     w.w = Math.min(Math.max(320, w.w), W);
@@ -312,6 +320,12 @@ function syncSurface() {
   const bar = top && compact() ? getComputedStyle(top.el.querySelector(".grabber")).backgroundColor : "";
   const root = document.documentElement;
   root.classList.toggle("app-front", Boolean(bar));
+  // App appearance can differ from the OS (for example Calculator in light mode).
+  const [r, g, b] = bar.match(/[0-9.]+/g)?.map(Number) ?? [];
+  const light = 0.299 * r + 0.587 * g + 0.114 * b >= 150;
+  root.toggleAttribute("data-light-surface", light);
+  if (bar) root.style.setProperty("--app-ink", light ? "#111" : "#fff");
+  else root.style.removeProperty("--app-ink");
   if (bar) root.style.setProperty("--status-surface", bar);
   else root.style.removeProperty("--status-surface");
   setStatusColor(bar || WALLPAPER);
@@ -378,7 +392,7 @@ function menu(id, target) {
   const app = appOf(id);
   const isCompact = compact();
   const currentMode = isCompact ? "fullscreen" : w.mode;
-  const layouts = LAYOUTS.filter((layout) => !isCompact || layout.mode === "fullscreen").map((layout) =>
+  const layouts = isCompact ? "" : LAYOUTS.map((layout) =>
     `<button type="button" role="menuitemradio" class="layout" aria-checked="${currentMode === layout.mode}"
        data-action="${layout.mode}" data-testid="window-layout-${layout.mode}" aria-label="${layout.label}" title="${layout.label}"><svg viewBox="0 0 24 24" aria-hidden="true">${layout.svg}</svg></button>`).join("");
   const action = (name, label, icon, extra = "") =>
@@ -386,18 +400,19 @@ function menu(id, target) {
   const popover = document.createElement("ui-popover");
   popover.source = target;
   popover.preferredContentWidth = Math.min(250, document.documentElement.clientWidth - 32);
-  popover.preferredContentHeight = 144;
+  popover.preferredContentHeight = isCompact ? 132 : 144;
   if (target.getBoundingClientRect().bottom + popover.preferredContentHeight + 20 > window.innerHeight) {
     popover.permittedArrowDirections = "down";
   }
   popover.innerHTML = `<div class="desk-menu" role="menu" aria-label="${esc(app ? app.title : id)} multitasking">
-    <div class="layouts" role="group" aria-label="Layout">${layouts}</div>
+    ${isCompact ? action("home", "Home Screen", "square_grid_2x2") :
+      `<div class="layouts" role="group" aria-label="Layout">${layouts}</div>`}
     ${action("reload", "Reload", "arrow_clockwise")}${action("close", "Close", "xmark", "destructive")}
   </div>`;
   const items = [...popover.querySelectorAll("[data-action]")];
   popover.addEventListener("didDismiss", () => {
     target.setAttribute("aria-expanded", "false");
-    if (target.isConnected) target.focus({ preventScroll: true });
+    if (target.isConnected && !w.minimized) target.focus({ preventScroll: true });
     const content = $(".desk-menu", popover);
     content.inert = true;
     content.setAttribute("aria-hidden", "true");
@@ -421,7 +436,8 @@ function menu(id, target) {
     if (!button) return;
     popover.dismiss();
     const choice = button.dataset.action;
-    if (choice === "close") close(id);
+    if (choice === "home") returnHome(true);
+    else if (choice === "close") close(id);
     else if (choice === "reload") { const frame = $("iframe", w.el); frame.src = frame.src; }
     else if (choice !== currentMode) setMode(id, choice);
   });
@@ -500,13 +516,14 @@ function sync() {
   syncSurface();
   save();
 }
-$(".home-bar").addEventListener("click", (e) => {
+function returnHome(focusTile) {
   const appId = front()?.id;
   goHome();
-  if (e.detail !== 0) return;
+  if (!focusTile) return;
   const tile = $(`.home-app[data-app="${CSS.escape(appId ?? "")}"]`);
   (tile ?? searchField).focus();
-});
+}
+$(".home-bar").addEventListener("click", (e) => returnHome(e.detail === 0));
 window.addEventListener("resize", placeWindows);
 compactViewport.addEventListener("change", () => {
   // WebKit can dispatch resize before the media query reflects the new layout.

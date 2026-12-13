@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <!-- iOS colours an installed web app's status bar from this and the page's background: the wallpaper on the Home Screen,
-       the open app's own colour on a phone (desktop.js). -->
+  <!-- Let the installed launcher paint behind the system indicators. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#2a1f5c">
   <title>Apps</title>
   <base href="./">

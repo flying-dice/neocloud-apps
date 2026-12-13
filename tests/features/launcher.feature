@@ -29,7 +29,7 @@ Feature: UIKit Apps desktop
 
   Scenario: See the search field beneath the original Home grid
     Given I open Home in either appearance
-    Then Search is a single editable rounded field directly below the icons
+    Then Search is a single editable rounded field below the icons
     And the field is opaque with a neutral border and a magnifier
 
   Scenario: Use the device safe areas
@@ -38,7 +38,19 @@ Feature: UIKit Apps desktop
     When the phone keyboard appears in search
     Then I can type above the keyboard and scroll the results above the controls
     When I open an app
-    Then its window and the Home control are inside the safe area
+    Then its surface fills the viewport with controls inside the safe area
+
+  Scenario: Use the installed phone launcher
+    Given I launch Apps from the phone Home Screen
+    Then the wallpaper extends behind the status indicators
+    And the wallpaper fills the screen to its bottom edge
+    And the app rows start at the top with 18 points between rows
+    And Search sits 12 points above the bottom safe area
+    When I open a dark app in light appearance
+    Then the window menu uses light ink
+    And no launcher Home bar covers the app
+    When I choose Home Screen in the window menu
+    Then the launcher returns without unloading the app
 
   Scenario: Set a window layout and restore it
     Given the launcher is at desktop width with an app open

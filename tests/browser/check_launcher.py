@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from mimetypes import guess_type
 from pathlib import Path
+import sys
 from threading import Thread
 from urllib.parse import urlsplit
 
@@ -151,7 +152,8 @@ def run(browser):
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
     menu.press("Enter")
-    expect(page.get_by_test_id("window-layout-fullscreen")).to_have_attribute("aria-checked", "true")
+    expect(page.get_by_role("menuitem", name="Home Screen")).to_be_visible()
+    expect(page.get_by_test_id("window-layout-fullscreen")).to_have_count(0)
     expect(page.get_by_test_id("window-layout-left")).to_be_hidden()
     page.set_viewport_size({"width": 1200, "height": 840})
     expect(menu).to_be_focused()
@@ -192,14 +194,22 @@ def run(browser):
     tasks.click()
     task_window = page.get_by_test_id("window-tasks")
     expect(task_window.frame_locator("iframe").get_by_role("heading", name="tasks")).to_be_visible()
-    home.click()
+    expect(home).to_be_hidden()
+    task_window.locator(".window-menu").click()
+    page.get_by_role("menuitem", name="Home Screen").click()
     notes.click()
     expect(window).to_be_visible()
     expect(task_window).to_be_hidden()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
     assert requests["notes"] == before, "Returning Home should keep the iframe loaded"
     menu.click()
-    expect(page.get_by_role("menuitemradio", name="Full Screen")).to_have_attribute("aria-checked", "true")
+    expect(page.get_by_role("menuitemradio")).to_have_count(0)
+    page.get_by_role("menuitem", name="Home Screen").click()
+    expect(notes).to_be_focused()
+    notes.click()
+    expect(window).to_be_visible()
+    assert requests["notes"] == before
+    menu.click()
     expect(page.get_by_role("menuitemradio", name="Split View Left")).to_have_count(0)
     with page.expect_event("framenavigated", predicate=lambda frame: frame.url.endswith("/apps/notes/")):
         page.get_by_role("menuitem", name="Reload").click()
@@ -281,10 +291,15 @@ def check_phone(browser, appearance, screenshots):
         return result
 
     field_box = box(field)
-    assert field_box["y"] + field_box["height"] <= 810
+    expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).to_have_attribute("content", "black-translucent")
+    assert abs(field_box["y"] + field_box["height"] - (844 - 34 - 12)) <= 1
+    assert abs(grid_items.first.bounding_box()["y"] - (47 + 24)) <= 1
     assert abs(field_box["x"] + field_box["width"] / 2 - 195) <= 1
     last = grid_items.last.bounding_box()
-    assert 12 <= field_box["y"] - (last["y"] + last["height"]) <= 24
+    assert field_box["y"] - (last["y"] + last["height"]) >= 12
+    rows = [grid_items.nth(i).bounding_box() for i in range(0, 15, 3)]
+    for previous, current in zip(rows, rows[1:]):
+        assert abs(current["y"] - previous["y"] - previous["height"] - 18) <= 1
     expect(search).to_have_count(1)
     expect(clear).to_be_hidden()
     expect(field).to_have_css("border-radius", "22px")
@@ -297,6 +312,12 @@ def check_phone(browser, appearance, screenshots):
     assert styles[0].startswith("rgb(") and styles[1:] == ["none", "solid", "none"], styles
     expect(field.locator('ui-image-view[image="magnifyingglass"]')).to_be_visible()
     capture("home")
+    page.set_viewport_size({"width": 375, "height": 812})
+    assert grid_items.nth(2).bounding_box()["y"] == grid_items.first.bounding_box()["y"]
+    grid_items.first.focus()
+    page.keyboard.press("ArrowDown")
+    expect(grid_items.nth(3)).to_be_focused()
+    page.set_viewport_size({"width": 390, "height": 844})
     field.tap(position={"x": 20, "y": 22})
     expect(search).to_be_focused()
     expect(search).to_have_attribute("placeholder", "Search apps")
@@ -304,6 +325,7 @@ def check_phone(browser, appearance, screenshots):
     search.fill("NOTES")
     expect(grid_items).to_have_count(1)
     expect(page.get_by_test_id("home-notes")).to_be_visible()
+    assert abs(grid_items.first.bounding_box()["y"] - rows[0]["y"]) <= 1
     capture("match")
     search.fill("no matching app")
     expect(page.get_by_role("status")).to_contain_text("No apps match")
@@ -311,7 +333,8 @@ def check_phone(browser, appearance, screenshots):
     assert all(abs(filtered_box[edge] - field_box[edge]) <= 1 for edge in field_box)
     capture("empty")
     box(clear)
-    search.press("Tab")
+    # macOS WebKit uses Option-Tab to include buttons in keyboard navigation.
+    search.press("Alt+Tab" if sys.platform == "darwin" and browser.browser_type.name == "webkit" else "Tab")
     expect(clear).to_be_focused()
     clear.press("Enter")
     expect(grid_items).to_have_count(15)
@@ -321,9 +344,14 @@ def check_phone(browser, appearance, screenshots):
     clear.tap()
     expect(search).to_have_value("")
     expect(search).to_be_focused()
-    page.evaluate("visualViewport.height = 490; visualViewport.dispatchEvent(new Event('resize'))")
+    # An input toolbar can pan the viewport up by its entire height. Both safe edges must follow it.
+    page.evaluate("visualViewport.height = 776; visualViewport.offsetTop = 68; visualViewport.dispatchEvent(new Event('scroll'))")
+    assert abs(grid_items.first.bounding_box()["y"] - (68 + 47 + 24)) <= 1
+    toolbar_box = box(field)
+    assert abs(toolbar_box["y"] + toolbar_box["height"] - (844 - 12)) <= 1, toolbar_box
+    page.evaluate("visualViewport.offsetTop = 0; visualViewport.height = 490; visualViewport.dispatchEvent(new Event('resize'))")
     reduced_field_box = box(field)
-    assert reduced_field_box["y"] + reduced_field_box["height"] <= 490, reduced_field_box
+    assert abs(reduced_field_box["y"] + reduced_field_box["height"] - 478) <= 1, reduced_field_box
     scroller = page.get_by_test_id("home-results")
     scroller.evaluate("(element) => element.scrollTop = element.scrollHeight")
     assert scroller.evaluate("(element) => element.scrollTop") > 0
@@ -347,21 +375,20 @@ def check_phone(browser, appearance, screenshots):
     window = page.get_by_test_id("window-notes")
     expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
     window_box = window.bounding_box()
-    home_box = page.get_by_test_id("home-bar").bounding_box()
-    # Edge to edge: the window fills the screen, its bar reaching under the 47 pt status bar, and the app running to the
-    # bottom edge with the home indicator over its foot, inside the 34 pt bottom safe area.
+    expect(page.get_by_test_id("home-bar")).to_be_hidden()
     viewport = page.viewport_size
     assert window_box["x"] == 0 and window_box["y"] == 0, window_box
     assert window_box["width"] == viewport["width"] and window_box["height"] == viewport["height"], window_box
     frame_box = window.locator("iframe").bounding_box()
     assert frame_box["y"] >= 47 and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
-    assert home_box["y"] >= viewport["height"] - 34 and home_box["y"] + home_box["height"] <= viewport["height"], home_box
+    assert page.evaluate("document.elementFromPoint(innerWidth / 2, innerHeight - 20).tagName") == "IFRAME"
     # The status bar (theme colour) and the window around the app take the colour at the top of the app.
     theme = page.locator('meta[name="theme-color"]')
     # a transparent app keeps the window's own white, or black in the dark appearance
     expect(theme).to_have_attribute("content", "rgb(0, 0, 0)" if appearance == "dark" else "rgb(255, 255, 255)")
     window.frame_locator("iframe").locator("body").evaluate("(body) => { body.style.background = 'rgb(242, 242, 247)'; }")
-    page.get_by_test_id("home-bar").click()
+    window.locator(".window-menu").tap()
+    page.get_by_role("menuitem", name="Home Screen").tap()
     # the Home Screen's status bar is the wallpaper's, and so is the page behind it
     expect(theme).to_have_attribute("content", "rgb(42, 31, 92)")
     expect(page.locator("html")).not_to_have_class("app-front")
@@ -387,6 +414,12 @@ def check_phone(browser, appearance, screenshots):
     expect(theme).to_have_attribute("content", "rgb(255, 255, 255)")
     expect(window.locator(".grabber")).to_have_css("background-color", "rgb(255, 255, 255)")
     capture("window")
+    menu = window.locator(".window-menu")
+    box(menu)
+    expect(menu).to_have_css("color", "rgb(17, 17, 17)")
+    window.frame_locator("iframe").locator("body").evaluate("(body) => body.style.background = '#192430'")
+    window.frame_locator("iframe").locator("h1").click()
+    expect(menu).to_have_css("color", "rgb(255, 255, 255)")
 
     page.set_viewport_size({"width": 834, "height": 1194})
     stage_box = page.get_by_test_id("desktop-stage").bounding_box()
