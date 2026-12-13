@@ -53,10 +53,9 @@ The launcher is a Svelte 5 and Vite 8 app on the Fleet UI Kit (`uikit-lit`), pin
 holding the NeoCloud app checkouts, compares every app (and the template, once it has a UI) with it.
 
 Run `npm ci --ignore-scripts` and `npm run build` from the repository root. The build compiles the kit from its source,
-then writes the page, one module, one stylesheet (the kit's fonts inlined) and `notices.txt` to `app/public/`, beside the
-Home Screen artwork and manifest from `public/`. `app/public/` is not committed, and packaging refuses any file in it that
-the build did not write. The kit bundle that the launcher used before the Svelte port is in `retired/`. It is not built,
-shipped or served ([retired/README.md](retired/README.md)). `npm run dev` serves the launcher locally;
+then writes the page, one module, one stylesheet (the kit's fonts inlined) and `notices.txt` to `build/public/`. The
+build copies only the Home Screen artwork and manifest from `app/public/` beside them. `build/` is ignored by Git, and
+`npm run dev` serves the launcher locally;
 set `APPS_API_ORIGIN` to a NeoCloud host to use its registry.
 
 - `src/App.svelte` lays out the desktop: the Home Screen, the stage of windows, the Home bar and the window menus.
@@ -64,6 +63,18 @@ set `APPS_API_ORIGIN` to a NeoCloud host to use its registry.
   `src/WindowMenu.svelte` the ••• menu in the Kit's popover.
 - `src/desktop.svelte.js` holds the windows' state and persistence, `src/registry.svelte.js` the registry,
   `src/layout.js` the window geometry and `src/surface.js` the phone status bar colour.
+
+### The retired kit bundle
+
+`app/public/uikit.js` and `uikit-notices.txt` are the generated kit bundle and its licence notices from before the Svelte
+port. The launcher no longer uses them. They stay at their Git paths because deleting the 3 MB bundle makes a diff that
+Barricade cannot review. Nothing builds, ships or serves them:
+
+- Packaging ships `build/public/` as the app's `public/`, never `app/public/`. `scripts/package_release.py` stops on any
+  file the build did not write.
+- `scripts/test_home_screen.py` checks that no packaged file matches the retired files by name or content, and that the
+  build copies only the artwork. It also checks that the build leaves `app/public/` exactly as committed.
+- `vite.config.js` denies the retired files to the dev server, and `tests/unit/dev-server.test.js` checks this.
 
 ## Releasing
 

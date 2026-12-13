@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
-PUBLIC = Path(__file__).resolve().parents[2] / "app" / "public"   # the Vite build (npm run build)
+PUBLIC = Path(__file__).resolve().parents[2] / "build" / "public"   # the Vite build (npm run build)
 URL = "https://desktop.example.test/apps/apps/"
 # The modelled phone: its viewport (upright), safe-area insets and the Home Screen spacing the layout promises.
 PHONE_WIDTH, PHONE_HEIGHT = 390, 844

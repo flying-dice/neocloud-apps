@@ -12,10 +12,12 @@ import unittest
 from urllib.parse import urljoin
 
 
-PUBLIC = Path(__file__).resolve().parents[1] / "app" / "public"
-RETIRED = PUBLIC.parents[1] / "retired" / "uikit"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from package_release import check_built_public  # noqa: E402
+from package_release import BUILD as PUBLIC, ICONS, ROOT, check_built_public  # noqa: E402
+# app/public/ keeps the artwork and the retired kit bundle at their Git paths. Only the artwork ships, through the build.
+SOURCE = ROOT / "app" / "public"
+ARTWORK = ("manifest.json", *ICONS)
+RETIRED = ("uikit.js", "uikit-notices.txt")
 BASE = "https://example.test/apps/apps/"
 
 
@@ -62,11 +64,10 @@ class HomeScreen(unittest.TestCase):
 
 
     def test_catalog_archive_keeps_the_local_ui_and_uses_tagged_icons(self):
-        root = PUBLIC.parents[1]
         commit = "1" * 40
         with TemporaryDirectory() as output:
             subprocess.run([
-                sys.executable, str(root / "scripts" / "package_release.py"), "apps",
+                sys.executable, str(ROOT / "scripts" / "package_release.py"), "apps",
                 "v0.0.0-test", output, "--source-commit", commit,
             ], check=True, capture_output=True)
             with tarfile.open(Path(output) / "apps-0.0.0-test.tar.gz", "r:gz") as archive:
@@ -88,16 +89,14 @@ class HomeScreen(unittest.TestCase):
                 self.assertEqual({icon["src"] for icon in manifest["icons"]},
                                  {raw + "apps-192.png", raw + "apps-512.png"})
                 self.assertTrue(all(not member.name.endswith(".png") for member in archive.getmembers()))
-                # Only the Vite build ships. The retired kit bundle (retired/README.md) is in no member, by name or bytes.
+                # Only the Vite build ships. The retired kit bundle is in no member, by name or bytes.
                 files = {member.name: archive.extractfile(member).read() for member in archive.getmembers() if member.isfile()}
                 self.assertEqual({name for name in files if name.startswith("public/")},
                                  {"public/" + name for name in ("index.html", "notices.txt", "manifest.json", stylesheet, module)})
-                retired = {path.name: path.read_bytes() for path in RETIRED.iterdir()}
-                self.assertEqual(sorted(retired), ["uikit-notices.txt", "uikit.js"])
+                retired = {name: (SOURCE / name).read_bytes() for name in RETIRED}
                 for name, data in files.items():
                     self.assertNotIn(Path(name).name, retired, name)
                     self.assertNotIn(data, retired.values(), name)
-                    self.assertFalse(name.startswith("retired/"), name)
 
     def test_packaging_ships_only_the_build(self):
         check_built_public(PUBLIC)
@@ -105,9 +104,20 @@ class HomeScreen(unittest.TestCase):
             with self.subTest(stray=stray), TemporaryDirectory() as scratch:
                 public = Path(scratch) / "public"
                 shutil.copytree(PUBLIC, public)
-                (public / stray).write_bytes((RETIRED / "uikit.js").read_bytes())
+                (public / stray).write_bytes((SOURCE / "uikit.js").read_bytes())
                 with self.assertRaisesRegex(ValueError, "did not write|expected one built"):
                     check_built_public(public)
+
+    def test_build_copies_only_the_artwork_and_leaves_the_checkout_clean(self):
+        git = lambda *args: subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout  # noqa: E731
+        self.assertEqual(sorted(git("ls-files", "app/public").split()),
+                         sorted(f"app/public/{name}" for name in (*ARTWORK, *RETIRED)))
+        self.assertEqual(git("status", "--porcelain", "--untracked-files=all", "--", "app/public", "build"), "")
+        git("check-ignore", "--quiet", PUBLIC.relative_to(ROOT).as_posix() + "/index.html")
+        for name in ARTWORK:
+            self.assertEqual((PUBLIC / name).read_bytes(), (SOURCE / name).read_bytes(), name)
+        for name in RETIRED:
+            self.assertFalse((PUBLIC / name).exists(), name)
 
 
 if __name__ == "__main__":

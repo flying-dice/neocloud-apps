@@ -4,13 +4,31 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const ASSETS = '<!-- launcher assets: the build keeps them inert until their URLs can resolve against the mount (vite.config.js) -->';
+// The Home Screen artwork and web app manifest stay at their Git paths in app/public/, which also keeps the retired kit
+// bundle (README: Building the UI). Only these files are copied into the build or served beside the page.
+const ARTWORK = ['manifest.json', 'icons/apps-180.png', 'icons/apps-192.png', 'icons/apps-512.png'];
+const artwork = name => readFile(new URL('./app/public/' + name, import.meta.url));
 
 export default defineConfig({
   base: './',
-  // The Home Screen artwork and web app manifest, served beside the page.
-  publicDir: 'public',
+  // Nothing is copied wholesale into the build: app/public/ holds the retired bundle.
+  publicDir: false,
   plugins: [
     svelte(),
+    {
+      name: 'launcher-artwork',
+      configureServer(server) {
+        server.middlewares.use(async (request, response, next) => {
+          const name = request.url.split('?')[0].slice(1);
+          if (!ARTWORK.includes(name)) return next();
+          response.setHeader('Content-Type', name.endsWith('.png') ? 'image/png' : 'application/manifest+json');
+          response.end(await artwork(name));
+        });
+      },
+      async generateBundle() {
+        for (const fileName of ARTWORK) this.emitFile({ type: 'asset', fileName, source: await artwork(fileName) });
+      },
+    },
     {
       name: 'launcher-release',
       apply: 'build',
@@ -55,7 +73,8 @@ export default defineConfig({
     },
   ],
   build: {
-    outDir: 'app/public',
+    // A clean staging directory, ignored by Git. Packaging ships it as the app's public/ (scripts/package_release.py).
+    outDir: 'build/public',
     emptyOutDir: true,
     target: 'es2022',
     // Keep light-dark() native so each element resolves Kit tokens in its own color-scheme.
@@ -65,8 +84,8 @@ export default defineConfig({
     rolldownOptions: { output: { codeSplitting: false } },
   },
   server: {
-    // Vite 8.4.0's defaults (a set deny list replaces them), plus retired/, which is never served (retired/README.md).
-    fs: { deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/retired/**'] },
+    // Vite 8.4.0's defaults (a set deny list replaces them), plus the retired kit bundle, which is never served.
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/app/public/uikit*'] },
     ...(process.env.APPS_API_ORIGIN && {
       proxy: { '/api': { target: process.env.APPS_API_ORIGIN, changeOrigin: true, rewrite: path => '/apps/apps' + path } },
     }),
