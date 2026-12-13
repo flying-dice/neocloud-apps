@@ -1,6 +1,5 @@
 include:
-  - component: $CI_SERVER_FQDN/flying-dice/barricade/barricade@2.1.0
-  - component: $CI_SERVER_FQDN/flying-dice/neocloud-common-ci/dev-deploy@889efe99269ddf2b1a4ffeb8a62b8b9d61b644a7  # shared previews, Spotlight and 0.x releases
+  - component: $CI_SERVER_FQDN/flying-dice/neocloud-common-ci/dev-deploy@01ae7433b14b0552cd27f0355d84646215039baf  # shared previews, Spotlight and 0.x releases
     inputs:
       app: apps
 
