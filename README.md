@@ -54,7 +54,9 @@ holding the NeoCloud app checkouts, compares every app (and the template, once i
 
 Run `npm ci --ignore-scripts` and `npm run build` from the repository root. The build compiles the kit from its source,
 then writes the page, one module, one stylesheet (the kit's fonts inlined) and `notices.txt` to `app/public/`, beside the
-Home Screen artwork and manifest from `public/`. `app/public/` is not committed. `npm run dev` serves the launcher locally;
+Home Screen artwork and manifest from `public/`. `app/public/` is not committed, and packaging refuses any file in it that
+the build did not write. The kit bundle that the launcher used before the Svelte port is in `retired/`. It is not built,
+shipped or served ([retired/README.md](retired/README.md)). `npm run dev` serves the launcher locally;
 set `APPS_API_ORIGIN` to a NeoCloud host to use its registry.
 
 - `src/App.svelte` lays out the desktop: the Home Screen, the stage of windows, the Home bar and the window menus.

@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
@@ -12,6 +13,9 @@ from urllib.parse import urljoin
 
 
 PUBLIC = Path(__file__).resolve().parents[1] / "app" / "public"
+RETIRED = PUBLIC.parents[1] / "retired" / "uikit"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from package_release import check_built_public  # noqa: E402
 BASE = "https://example.test/apps/apps/"
 
 
@@ -84,6 +88,26 @@ class HomeScreen(unittest.TestCase):
                 self.assertEqual({icon["src"] for icon in manifest["icons"]},
                                  {raw + "apps-192.png", raw + "apps-512.png"})
                 self.assertTrue(all(not member.name.endswith(".png") for member in archive.getmembers()))
+                # Only the Vite build ships. The retired kit bundle (retired/README.md) is in no member, by name or bytes.
+                files = {member.name: archive.extractfile(member).read() for member in archive.getmembers() if member.isfile()}
+                self.assertEqual({name for name in files if name.startswith("public/")},
+                                 {"public/" + name for name in ("index.html", "notices.txt", "manifest.json", stylesheet, module)})
+                retired = {path.name: path.read_bytes() for path in RETIRED.iterdir()}
+                self.assertEqual(sorted(retired), ["uikit-notices.txt", "uikit.js"])
+                for name, data in files.items():
+                    self.assertNotIn(Path(name).name, retired, name)
+                    self.assertNotIn(data, retired.values(), name)
+                    self.assertFalse(name.startswith("retired/"), name)
+
+    def test_packaging_ships_only_the_build(self):
+        check_built_public(PUBLIC)
+        for stray in ("uikit.js", "assets/uikit.js"):
+            with self.subTest(stray=stray), TemporaryDirectory() as scratch:
+                public = Path(scratch) / "public"
+                shutil.copytree(PUBLIC, public)
+                (public / stray).write_bytes((RETIRED / "uikit.js").read_bytes())
+                with self.assertRaisesRegex(ValueError, "did not write|expected one built"):
+                    check_built_public(public)
 
 
 if __name__ == "__main__":

@@ -39,17 +39,10 @@ def main():
         parser.error("the app is missing public/index.html")
 
     if args.app == "apps":
-        # The Vite build (npm run build): the page, its one module and stylesheet, and the licence notices.
-        required = ["notices.txt", "manifest.json", *ICONS]
-        for kind in ("js", "css"):
-            built = sorted(path.name for path in (source / "public" / "assets").glob("*." + kind))
-            if len(built) != 1:
-                parser.error(f"expected one built public/assets/*.{kind}; run npm ci --ignore-scripts and npm run build")
-            required.append("assets/" + built[0])
-        for name in required:
-            asset = source / "public" / name
-            if not asset.is_file() or not asset.stat().st_size:
-                parser.error(f"the app is missing public/{name}; run npm ci --ignore-scripts and npm run build")
+        try:
+            check_built_public(source / "public")
+        except ValueError as error:
+            parser.error(f"{error}; run npm ci --ignore-scripts and npm run build")
 
     version = args.tag[1:]
     manifest["version"] = version
@@ -68,6 +61,24 @@ def main():
                 for child in sorted(app.iterdir()):
                     release.add(child, arcname=child.name)
     print(archive)
+
+
+def check_built_public(public):
+    """Ship exactly the Vite build: the page, its one module and stylesheet, the licence notices and the Home Screen
+    artwork and manifest. Anything else, such as a stale file from an earlier build, stops packaging."""
+    required = {"index.html", "notices.txt", "manifest.json", *ICONS}
+    for kind in ("js", "css"):
+        built = sorted(path.name for path in (public / "assets").glob("*." + kind))
+        if len(built) != 1:
+            raise ValueError(f"expected one built public/assets/*.{kind}")
+        required.add("assets/" + built[0])
+    for name in sorted(required):
+        asset = public / name
+        if not asset.is_file() or not asset.stat().st_size:
+            raise ValueError(f"the app is missing public/{name}")
+    present = {path.relative_to(public).as_posix() for path in public.rglob("*") if not path.is_dir()}
+    if unexpected := sorted(present - required):
+        raise ValueError(f"public/ holds files the build did not write: {unexpected}")
 
 
 def package_sealed(app, name, version, entry, output, neoc):

@@ -65,6 +65,8 @@ export default defineConfig({
     rolldownOptions: { output: { codeSplitting: false } },
   },
   server: {
+    // Vite 8.4.0's defaults (a set deny list replaces them), plus retired/, which is never served (retired/README.md).
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/retired/**'] },
     ...(process.env.APPS_API_ORIGIN && {
       proxy: { '/api': { target: process.env.APPS_API_ORIGIN, changeOrigin: true, rewrite: path => '/apps/apps' + path } },
     }),
