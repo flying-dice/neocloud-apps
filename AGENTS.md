@@ -28,6 +28,6 @@ On the MR, select **View exposed artifact** and then **Spotlight demo**. The rec
 When a merge reaches `main`, the shared component runs two jobs in order.
 
 1. `wait-for-release` uses semantic-release to select an unstable `v0.x.x` version. Features and breaking changes advance the minor version. Other changes advance the patch. GitLab creates the tag and mirrors it to GitHub. The job waits for GitHub Actions to publish the archive.
-2. `update-vos` asks VOS Ansible to deploy this app in the default namespace immediately. The [same release checks](#before-you-push-run-ci-locally) apply as for the hourly vos-dev updater. The release tag must point to the current `main` commit, with successful push CI for `release.yml`. Svelte apps also require built release assets.
+2. `update-vos` asks VOS Ansible to deploy this app in the default namespace immediately. The [same release checks](#before-you-push-run-ci-locally) apply as for the hourly vos-dev updater.
 
 A manually pushed version tag on GitLab runs the same wait and update with the supplied tag. Setting `DEV_REF` only updates the shared preview.
