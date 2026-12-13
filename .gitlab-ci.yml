@@ -1,9 +1,11 @@
 include:
   - component: $CI_SERVER_FQDN/flying-dice/barricade/barricade@2.1.0
+  - component: $CI_SERVER_FQDN/flying-dice/neocloud-common-ci/dev-deploy@126f6708862bdc2e46b9c23307c16bd208556596  # vos-dev validation and Spotlight launcher recordings
+    inputs:
+      app: apps
 
-smoke:
-  image: node:24-bookworm-slim
+workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-  script:
-    - node --version
+    - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/'
