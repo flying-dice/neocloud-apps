@@ -172,7 +172,10 @@ def run(browser):
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-fullscreen")).to_have_count(0)
 
+    # A new window floats: it is saved as one and its menu checks Window.
+    assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].mode') == "float"
     menu.press("Enter")
+    expect(page.get_by_test_id("window-layout-float")).to_have_attribute("aria-checked", "true")
     page.get_by_role("menuitemradio", name="Split View Left").click()
     expect(window).to_have_css("left", "10px")
     page.set_viewport_size({"width": 700, "height": 840})
@@ -203,7 +206,7 @@ def run(browser):
     expect(tasks).to_be_visible()
 
     before = requests["notes"]
-    page.set_viewport_size({"width": 390, "height": 844})
+    page.set_viewport_size({"width": PHONE_WIDTH, "height": PHONE_HEIGHT})
     tasks.click()
     task_window = page.get_by_test_id("window-tasks")
     expect(task_window.frame_locator("iframe").get_by_role("heading", name="tasks")).to_be_visible()

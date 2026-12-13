@@ -35,10 +35,10 @@ test('new windows cascade from the centre', () => {
 });
 
 test('a phone draws every window edge to edge', () => {
-  const window = { mode: 'left', x: 40, y: 40, w: 400, h: 300 };
-  assert.deepEqual(frameOf(window, 844, 390, true), { x: 0, y: 0, w: 844, h: 390 });
-  assert.deepEqual(frameOf(window, W, H, false), snapBox('left', W, H));
-  assert.deepEqual(frameOf({ ...window, mode: 'float' }, W, H, false), { x: 40, y: 40, w: 400, h: 300 });
+  const win = { mode: 'left', x: 40, y: 40, w: 400, h: 300 };
+  assert.deepEqual(frameOf(win, 844, 390, true), { x: 0, y: 0, w: 844, h: 390 });
+  assert.deepEqual(frameOf(win, W, H, false), snapBox('left', W, H));
+  assert.deepEqual(frameOf({ ...win, mode: 'float' }, W, H, false), { x: 40, y: 40, w: 400, h: 300 });
 });
 
 test('only halves and quarters are splits', () => {

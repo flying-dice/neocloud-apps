@@ -65,7 +65,7 @@ export function cascade(count, W, H) {
 }
 
 /** Where a window is drawn: edge to edge on a phone, its snapped box, or its clamped floating frame. */
-export function frameOf(window, W, H, compact) {
-  if (compact) return { x: 0, y: 0, w: W, h: H };
-  return snapBox(window.mode, W, H) ?? clampFloat(window, W, H);
+export function frameOf(win, W, H, isPhone) {
+  if (isPhone) return { x: 0, y: 0, w: W, h: H };
+  return snapBox(win.mode, W, H) ?? clampFloat(win, W, H);
 }

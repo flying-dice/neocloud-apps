@@ -2,7 +2,8 @@
 //
 // On a phone the front app fills the screen, so the window's bar and background take the colour at the top of the app
 // (a grouped sidebar's grey, a white reading pane). iOS paints an installed web app's status bar in its theme colour and
-// may keep the one it started with, so that starts as the apps' grouped surface and follows the app where iOS allows.
+// may keep the one it started with, so it starts as the wallpaper (or the colour from the last visit) and follows the
+// front app where iOS allows.
 
 const WALLPAPER = 'rgb(42, 31, 92)';
 const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;

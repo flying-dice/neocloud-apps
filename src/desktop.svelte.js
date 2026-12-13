@@ -59,7 +59,12 @@ export function restore() {
   else sync();
 }
 
-const fresh = (w) => ({ mode: 'float', minimized: false, ...Object.fromEntries(PERSISTED.map((key) => [key, w[key]])), surface: '', animating: false });
+// A new or restored window: the saved keys it has, over the defaults for the ones it lacks.
+const fresh = (w) => ({
+  mode: 'float', minimized: false,
+  ...Object.fromEntries(PERSISTED.filter((key) => w[key] !== undefined).map((key) => [key, w[key]])),
+  surface: '', animating: false,
+});
 
 /** After the windows change: remember them, and let the front app colour the status bar once it is drawn. */
 async function sync() {

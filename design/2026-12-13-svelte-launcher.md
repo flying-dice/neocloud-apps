@@ -24,3 +24,11 @@ The launcher keeps its own CSS for these parts. The Kit has no recipe for them.
 ## Phones on their side
 
 The !6 review found that a phone in landscape (874 × 402) got desktop windows and the Home bar, because the layout only checked for widths under 700 pixels. A phone is now also a touch screen shorter than 500 pixels. Tablets in either orientation and desktops keep windows.
+
+## The retired kit bundle
+
+The port leaves the generated kit bundle `app/public/uikit.js` (3,141,443 bytes) and `uikit-notices.txt` unused at their
+Git paths, with the Home Screen PNGs and manifest. Barricade reviews each file's diff with `git diff --no-renames`.
+Deleting or moving the bundle gives one patch too large to review, and moving the PNGs gives binary patches. Packaging
+ships only the clean Vite build in `build/public/` (README: The retired kit bundle). Removing the files needs its own
+agreed review path.

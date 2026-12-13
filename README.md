@@ -63,12 +63,14 @@ set `APPS_API_ORIGIN` to a NeoCloud host to use its registry.
   `src/WindowMenu.svelte` the ••• menu in the Kit's popover.
 - `src/desktop.svelte.js` holds the windows' state and persistence, `src/registry.svelte.js` the registry,
   `src/layout.js` the window geometry and `src/surface.js` the phone status bar colour.
+- `src/viewport.svelte.js` holds the `PHONE` media query. The first-paint script in `index.html` and the component
+  stylesheets repeat it.
 
 ### The retired kit bundle
 
 `app/public/uikit.js` and `uikit-notices.txt` are the generated kit bundle and its licence notices from before the Svelte
-port. The launcher no longer uses them. They stay at their Git paths because deleting the 3 MB bundle makes a diff that
-Barricade cannot review. Nothing builds, ships or serves them:
+port. The launcher no longer uses them, and they stay at their Git paths for now
+([design note](design/2026-12-13-svelte-launcher.md#the-retired-kit-bundle)). Nothing builds, ships or serves them:
 
 - Packaging ships `build/public/` as the app's `public/`, never `app/public/`. `scripts/package_release.py` stops on any
   file the build did not write.
