@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from mimetypes import guess_type
 from pathlib import Path
+import re
 import sys
 from threading import Thread
 from urllib.parse import urlsplit
@@ -12,9 +13,9 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
-PUBLIC = Path(__file__).resolve().parents[2] / "app" / "public"
+PUBLIC = Path(__file__).resolve().parents[2] / "app" / "public"   # the Vite build (npm run build)
 URL = "https://desktop.example.test/apps/apps/"
-# The modelled phone: its viewport, safe-area insets and the Home Screen spacing the layout promises.
+# The modelled phone: its viewport (upright), safe-area insets and the Home Screen spacing the layout promises.
 PHONE_WIDTH, PHONE_HEIGHT = 390, 844
 SAFE_TOP, SAFE_BOTTOM, SAFE_SIDE = 47, 34, 14
 HOME_PADDING, SEARCH_GAP, ROW_GAP, PHONE_COLUMNS = 24, 12, 18, 3
@@ -22,6 +23,11 @@ REGISTRY = [
     {"key": "notes", "value": {"title": "Notes", "description": "Write ideas", "url": "/apps/notes/", "icon": "square_pencil", "color": "#f7b500"}},
     {"key": "tasks", "value": {"title": "Tasks", "description": "Finish work", "url": "/apps/tasks/", "icon": "unknown"}},
 ]
+
+
+def has_classes(*names):
+    """Match an element carrying these classes, whatever else it carries (Svelte adds its scoping class)."""
+    return re.compile("".join(rf"(?=.*(?:^|\s){re.escape(name)}(?:\s|$))" for name in names))
 
 
 def search_input(page):
@@ -81,7 +87,9 @@ def assert_mount(page, origin, mount, entry, requested):
     expect(page.locator(".status-bar")).to_have_count(0)
     expect(page).to_have_url(opened_url)
 
-    required = {f"{mount}/{path}" for path in ("desktop.css", "desktop.js", "uikit.js", "api/apps")}
+    built = [path.relative_to(PUBLIC).as_posix() for path in sorted((PUBLIC / "assets").glob("index-*.*"))]
+    assert {Path(path).suffix for path in built} == {".css", ".js"}, built
+    required = {f"{mount}/{path}" for path in (*built, "api/apps")}
     assert required <= requested, requested
     for rel, asset in (("manifest", "manifest.json"), ("apple-touch-icon", "icons/apps-180.png"),
                        ("icon", "icons/apps-192.png")):
@@ -130,7 +138,8 @@ def run(browser):
     search = search_input(page)
     expect(notes.locator("ui-image-view svg")).to_have_count(1)
     expect(notes.locator("ui-image-view svg")).to_have_css("color", "rgb(255, 255, 255)")
-    expect(tasks.locator('[image="app"] svg')).to_have_count(1)
+    expect(tasks.locator("ui-image-view svg")).to_have_count(1)
+    assert tasks.locator("ui-image-view").evaluate("(icon) => icon.image") == "app", "unknown icons use the app glyph"
     page.keyboard.press("Control+k")
     expect(search).to_be_focused()
     search.fill("ideas")
@@ -177,13 +186,13 @@ def run(browser):
     expect(window).to_have_css("width", "585px")
     page.reload()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
-    expect(window).to_have_class("window split front")
+    expect(window).to_have_class(has_classes("window", "split", "front"))
 
     grabber = window.locator(".grabber").bounding_box()
     page.mouse.move(grabber["x"] + 80, grabber["y"] + grabber["height"] / 2)
     page.mouse.down()
     page.mouse.move(5, 40, steps=6)
-    expect(page.get_by_test_id("snap-preview")).to_have_class("snap-preview shown")
+    expect(page.get_by_test_id("snap-preview")).to_have_class(has_classes("snap-preview", "shown"))
     page.mouse.up()
     assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].mode') == "top-left"
 
@@ -278,7 +287,7 @@ def check_phone(browser, appearance, screenshots):
                                f"--safe-left: {SAFE_SIDE}px; --safe-right: {SAFE_SIDE}px; }}")
     page.evaluate("visualViewport.height = innerHeight")
     grid_items = page.locator("[data-app]")
-    expect(grid_items).to_have_count(15)
+    expect(grid_items).to_have_count(len(registry))
     expect(page.locator(".status-bar")).to_have_count(0)
     assert grid_items.first.bounding_box()["y"] >= SAFE_TOP
     search = search_input(page)
@@ -302,7 +311,7 @@ def check_phone(browser, appearance, screenshots):
     assert abs(field_box["x"] + field_box["width"] / 2 - PHONE_WIDTH / 2) <= 1
     last = grid_items.last.bounding_box()
     assert field_box["y"] - (last["y"] + last["height"]) >= SEARCH_GAP
-    rows = [grid_items.nth(i).bounding_box() for i in range(0, 15, PHONE_COLUMNS)]
+    rows = [grid_items.nth(i).bounding_box() for i in range(0, len(registry), PHONE_COLUMNS)]
     for previous, current in zip(rows, rows[1:]):
         assert abs(current["y"] - previous["y"] - previous["height"] - ROW_GAP) <= 1, "rows are one gap apart"
     expect(search).to_have_count(1)
@@ -342,7 +351,7 @@ def check_phone(browser, appearance, screenshots):
     search.press("Alt+Tab" if sys.platform == "darwin" and browser.browser_type.name == "webkit" else "Tab")
     expect(clear).to_be_focused()
     clear.press("Enter")
-    expect(grid_items).to_have_count(15)
+    expect(grid_items).to_have_count(len(registry))
     expect(search).to_be_focused()
     expect(search).to_have_value("")
     search.fill("Notes")
@@ -376,7 +385,7 @@ def check_phone(browser, appearance, screenshots):
     result.focus()
     result.press("Escape")
     expect(search).to_be_focused()
-    expect(grid_items).to_have_count(15)
+    expect(grid_items).to_have_count(len(registry))
     expect(search).to_have_value("")
 
     expect(page.get_by_test_id("desktop-stage")).to_have_css("overflow", "clip")
@@ -389,7 +398,7 @@ def check_phone(browser, appearance, screenshots):
     assert window_box["x"] == 0 and window_box["y"] == 0, window_box
     assert window_box["width"] == viewport["width"] and window_box["height"] == viewport["height"], window_box
     frame_box = window.locator("iframe").bounding_box()
-    assert frame_box["y"] >= 47 and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
+    assert frame_box["y"] >= SAFE_TOP and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
     assert page.evaluate("document.elementFromPoint(innerWidth / 2, innerHeight - 20).tagName") == "IFRAME"
     # The status bar (theme colour) and the window around the app take the colour at the top of the app.
     theme = page.locator('meta[name="theme-color"]')
@@ -449,6 +458,78 @@ def check_phone(browser, appearance, screenshots):
     page.close()
 
 
+def check_orientation(browser):
+    """A phone on its side keeps the phone layout, an open app survives turning it, and tablets and desktops keep windows."""
+    loads = {"notes": 0}
+
+    def serve(route):
+        path = urlsplit(route.request.url).path
+        if path == "/apps/apps/api/apps":
+            route.fulfill(json=REGISTRY)
+        elif path == "/apps/notes/":
+            loads["notes"] += 1
+            route.fulfill(content_type="text/html", body="<h1>Notes</h1>")
+        elif path == "/apps/tasks/":
+            route.fulfill(content_type="text/html", body="<h1>Tasks</h1>")
+        else:
+            file = PUBLIC / (path.removeprefix("/apps/apps/") or "index.html")
+            if file.is_file():
+                route.fulfill(path=file, content_type=guess_type(file)[0] or "application/octet-stream")
+            else:
+                route.fulfill(status=404)
+
+    def assert_phone_window(page, window, size):
+        width, height = size
+        box = window.bounding_box()
+        assert (box["x"], box["y"], box["width"], box["height"]) == (0, 0, width, height), (size, box)
+        expect(page.get_by_test_id("home-bar")).to_be_hidden()
+        expect(window.locator(".resize")).to_be_hidden()
+        # nothing of the launcher's covers the app's bottom edge
+        assert page.evaluate("document.elementFromPoint(innerWidth / 2, innerHeight - 4).tagName") == "IFRAME", size
+
+    landscape, portrait = (PHONE_HEIGHT, PHONE_WIDTH), (PHONE_WIDTH, PHONE_HEIGHT)
+    page = browser.new_page(viewport=dict(zip(("width", "height"), landscape)), is_mobile=True, has_touch=True)
+    page.route("**/*", serve)
+    page.goto(URL)
+    notes = page.get_by_test_id("home-notes")
+    notes.tap()
+    window = page.get_by_test_id("window-notes")
+    expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
+    assert_phone_window(page, window, landscape)
+    # Home is in the window menu, without layouts, and returns without unloading the app
+    window.locator(".window-menu").tap()
+    expect(page.get_by_role("menuitemradio")).to_have_count(0)
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    expect(search_input(page)).to_be_visible()
+    notes.tap()
+    assert_phone_window(page, window, landscape)
+    # turning the phone with the app open keeps it edge to edge and loaded, both ways
+    for size in (portrait, landscape, portrait):
+        page.set_viewport_size(dict(zip(("width", "height"), size)))
+        expect(window).to_have_css("width", f"{size[0]}px")
+        expect(window).to_have_css("height", f"{size[1]}px")
+        assert_phone_window(page, window, size)
+    assert loads["notes"] == 1, "turning the phone must keep the app loaded"
+    page.close()
+
+    # Touch tablets, upright and on their side, and a desktop keep floating windows with a resize corner and the Home bar.
+    for width, height, touch in ((834, 1210, True), (1210, 834, True), (1032, 1376, True), (1376, 1032, True),
+                                 (1280, 900, False)):
+        page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=touch, has_touch=touch)
+        page.route("**/*", serve)
+        page.goto(URL)
+        page.get_by_test_id("home-notes").click()
+        window = page.get_by_test_id("window-notes")
+        expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
+        expect(page.get_by_test_id("home-bar")).to_be_visible()
+        expect(window.locator(".resize")).to_be_visible()
+        box = window.bounding_box()
+        assert box["width"] < width and box["height"] < height, ((width, height), box)
+        window.locator(".window-menu").click()
+        expect(page.get_by_role("menuitemradio")).to_have_count(4)
+        page.close()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
@@ -461,6 +542,7 @@ if __name__ == "__main__":
                 check_mount(browser, mount, entry)
         check_mount(browser, "", "/")
         run(browser)
+        check_orientation(browser)
         for appearance in ("light", "dark"):
             check_phone(browser, appearance, args.screenshots)
         print(f"Apps launcher passed in {args.browser}")

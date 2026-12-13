@@ -1,0 +1,20 @@
+/* The desktop's page: the wallpaper, edge to edge under the device's safe areas. The Kit's fleet-base comes first. */
+:root {
+  --wallpaper: radial-gradient(120% 90% at 15% 10%, #6d5dfc 0%, transparent 55%),
+               radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),
+               radial-gradient(120% 100% at 60% 100%, #ffb057 0%, transparent 60%), #2a1f5c;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+html, body { overflow: clip; }
+body { background: var(--wallpaper); background-attachment: fixed; }
+/* With an app in front on a phone the page's own background is the app's colour, which iOS paints the status bar in. */
+:root.app-front, :root.app-front body { background: var(--status-surface); }
+ui-image-view[rendering-mode="alwaysOriginal"] { color: inherit; }
+
+/* Installed, the wallpaper extends under the status bar and down to the physical bottom edge. */
+@media (display-mode: standalone) {
+  html, body { min-height: 100lvh; }
+}

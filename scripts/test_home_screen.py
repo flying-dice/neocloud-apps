@@ -66,14 +66,18 @@ class HomeScreen(unittest.TestCase):
                 "v0.0.0-test", output, "--source-commit", commit,
             ], check=True, capture_output=True)
             with tarfile.open(Path(output) / "apps-0.0.0-test.tar.gz", "r:gz") as archive:
-                local_assets = ("desktop.css", "desktop.js", "uikit.js", "uikit-notices.txt")
-                for name in local_assets:
+                built = {path.suffix: path.relative_to(PUBLIC).as_posix() for path in (PUBLIC / "assets").iterdir()}
+                self.assertEqual(sorted(built), [".css", ".js"], built)
+                stylesheet, module = built[".css"], built[".js"]
+                for name in (stylesheet, module, "notices.txt"):
                     self.assertEqual(archive.extractfile(f"public/{name}").read(), (PUBLIC / name).read_bytes())
                 page = archive.extractfile("public/index.html").read().decode("utf-8")
                 release = json.loads(archive.extractfile("neocloud.json").read())
                 self.assertEqual(release["version"], "0.0.0-test")
-                self.assertIn('import "./desktop.js";', page)
-                self.assertIn('href="./desktop.css"', page)
+                # The bundle resolves against the mount: the module imported inline, the stylesheet held in a template.
+                self.assertIn(f'<script type="module">import "./{module}";</script>', page)
+                self.assertIn(f'<template id="launcher-style"><link rel="stylesheet" crossorigin href="./{stylesheet}">', page)
+                self.assertNotIn(' src="./assets/', page)
                 manifest = json.loads(archive.extractfile("public/manifest.json").read())
                 raw = f"https://raw.githubusercontent.com/flying-dice/neocloud-apps/{commit}/app/public/icons/"
                 self.assertIn(raw + "apps-180.png", page)

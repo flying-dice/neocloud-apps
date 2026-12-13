@@ -1,9 +1,11 @@
+import 'uikit-lit/styles/fleet-base';
+import 'uikit-lit/components/atoms/image-view';
+import 'uikit-lit/components/atoms/search-text-field';
+import 'uikit-lit/components/organisms/popover';
 import '../node_modules/uikit-lit/dist/foundation/system-fonts.js';
-import '../node_modules/uikit-lit/dist/components/atoms/image-view.js';
-import '../node_modules/uikit-lit/dist/components/atoms/search-text-field.js';
-import '../node_modules/uikit-lit/dist/components/organisms/popover.js';
 import { UIImage } from '../node_modules/uikit-lit/dist/foundation/image.js';
 
+// The registry's icon names (the fleet's existing launcher symbols) drawn with the Phosphor glyphs the kit maps SF Symbols to.
 const glyphs = import.meta.glob('../node_modules/@phosphor-icons/core/assets/regular/{arrow-clockwise,book,chart-bar,check-circle,clock,code,cube,dots-three,gear,globe,grid-four,lock,magnifying-glass,note-pencil,pencil,plus-minus,seal-check,shield-check,speedometer,square,terminal-window,x,x-circle}.svg', {
   eager: true, query: '?raw', import: 'default',
 });
@@ -37,6 +39,7 @@ UIImage.registerBundledSvgSymbols(Object.fromEntries(
   Object.entries(icons).map(([name, file]) => [name, glyphs['../node_modules/@phosphor-icons/core/assets/regular/' + file + '.svg']]),
 ));
 
+/** A registry icon name the launcher draws, or the generic app glyph. */
 export function appSymbol(name) {
   return Object.hasOwn(icons, name) ? name : 'app';
 }

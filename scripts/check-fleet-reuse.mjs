@@ -46,14 +46,24 @@ function stylesheetBlocks(path, source) {
   }));
 }
 
+// Svelte scopes a component's rules; :global(...) reaches the shared class itself. Both restyle it.
+const unscoped = selector => selector.replace(/:global\(([^()]*)\)/g, '$1').trim();
+
+/** A repository with a browser UI: a build script, or the Fleet UI Kit among its packages. */
+function hasUi(manifest) {
+  return Boolean(manifest.scripts?.build || manifest.dependencies?.['uikit-lit'] || manifest.devDependencies?.['uikit-lit']);
+}
+
 async function auditSources(directory) {
-  const ownedFiles = (await Promise.all(['app/public', 'src', 'scripts'].map(path => files(join(directory, path)))))
-    .flat().filter(path => {
+  // A Svelte app's sources (src/), its Vite entry page, and the built or hand-written public assets of older apps.
+  const ownedFiles = [join(directory, 'index.html'), ...(await Promise.all(['app/public', 'src', 'scripts'].map(path => files(join(directory, path))))).flat()]
+    .filter(path => {
       const localPath = relative(directory, path).replaceAll('\\', '/');
       const generatedPublicAsset = /^app\/public\/(?:uikit\.(?:css|js)|assets\/index-[\w-]+\.(?:css|js))$/.test(localPath);
       return sourceExtensions.has(extname(path)) && !generatedPublicAsset;
     });
-  const sourceFiles = await Promise.all(ownedFiles.map(async path => [path, await read(path)]));
+  const sourceFiles = (await Promise.all(ownedFiles.map(async path => [path, await read(path)])))
+    .filter(([, source]) => source !== undefined);
   for (const [path, source] of sourceFiles) {
     const entry = relative(directory, path).replaceAll('\\', '/');
     if (['scripts/uikit-entry.js', 'src/uikit.js'].includes(entry)
@@ -76,7 +86,7 @@ async function auditSources(directory) {
   for (const [path, source] of sourceFiles) {
     for (const { css, offset } of stylesheetBlocks(path, source)) {
       postcss.parse(css, { from: path }).walkRules(rule => {
-        const matched = rule.selectors.find(selector => sharedSelectors.has(selector));
+        const matched = rule.selectors.map(unscoped).find(selector => sharedSelectors.has(selector));
         if (matched && rule.nodes.some(node => node.type === 'decl' && !node.prop.startsWith('--'))) {
           findings.push(`${relative(root, path)}:${rule.source.start.line + offset} redefines ${matched}. Use shared styles, component properties or a product modifier.`);
         }
@@ -95,10 +105,12 @@ if (!exactPin.test(canonical) || !/^sha512-[A-Za-z0-9+/]+={0,2}$/.test(integrity
 
 let consumers = 0;
 for (const entry of await readdir(root, { withFileTypes: true })) {
-  if (!entry.isDirectory() || !entry.name.startsWith('neocloud-') || entry.name === 'neocloud-app-template') continue;
-  consumers++;
+  if (!entry.isDirectory() || !entry.name.startsWith('neocloud-')) continue;
   const directory = join(root, entry.name);
   const manifest = JSON.parse(await read(join(directory, 'package.json')) ?? '{}');
+  // The template joins the fleet's checks once it has a UI of its own.
+  if (entry.name === 'neocloud-app-template' && !hasUi(manifest)) continue;
+  consumers++;
   const lock = JSON.parse(await read(join(directory, 'package-lock.json')) ?? '{}');
   if (manifest.devDependencies?.['uikit-lit'] !== canonical || lock.packages?.['']?.devDependencies?.['uikit-lit'] !== canonical
       || lock.packages?.[lockKey]?.resolved !== canonical || lock.packages?.[lockKey]?.integrity !== integrity) {

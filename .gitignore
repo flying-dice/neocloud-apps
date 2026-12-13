@@ -1,4 +1,5 @@
 node_modules/
+/app/public/
 __pycache__/
 .qa-deps/
 .browser-venv/

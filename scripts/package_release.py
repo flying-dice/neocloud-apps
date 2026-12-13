@@ -39,7 +39,14 @@ def main():
         parser.error("the app is missing public/index.html")
 
     if args.app == "apps":
-        for name in ("desktop.css", "desktop.js", "uikit.js", "uikit-notices.txt"):
+        # The Vite build (npm run build): the page, its one module and stylesheet, and the licence notices.
+        required = ["notices.txt", "manifest.json", *ICONS]
+        for kind in ("js", "css"):
+            built = sorted(path.name for path in (source / "public" / "assets").glob("*." + kind))
+            if len(built) != 1:
+                parser.error(f"expected one built public/assets/*.{kind}; run npm ci --ignore-scripts and npm run build")
+            required.append("assets/" + built[0])
+        for name in required:
             asset = source / "public" / name
             if not asset.is_file() or not asset.stat().st_size:
                 parser.error(f"the app is missing public/{name}; run npm ci --ignore-scripts and npm run build")

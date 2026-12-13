@@ -52,6 +52,17 @@ Feature: UIKit Apps desktop
     When I choose Home Screen in the window menu
     Then the launcher returns without unloading the app
 
+  Scenario: Turn a phone with an app open
+    Given the launcher is on a touch phone on its side
+    When I open an app
+    Then it fills the screen edge to edge with no resize corner
+    And no launcher Home bar covers its bottom edge
+    And its window menu offers Home Screen instead of layouts
+    When I turn the phone upright and back
+    Then the app stays loaded and edge to edge
+    When I open an app on a touch tablet, upright or on its side, or on a desktop
+    Then it opens in a floating window with a resize corner, the Home bar and layout choices
+
   Scenario: Set a window layout and restore it
     Given the launcher is at desktop width with an app open
     When I select a split layout from the UIKit window popover

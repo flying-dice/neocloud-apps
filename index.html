@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <!-- Installed on iOS, the launcher paints behind a translucent status bar. In the browser, the toolbar still takes
+       theme-color and the page background: the wallpaper on the Home Screen, the open app's own colour on a phone
+       (the first-paint script below and src/surface.js). -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2a1f5c">
+  <title>Apps</title>
+  <base href="./">
+  <script>
+    // NeoCloud serves this page at the mount root with or without a trailing slash.
+    if (/^\/apps\/[^/]+$/.test(location.pathname)) {
+      document.querySelector("base").href = location.pathname + "/";
+    }
+    // Reopened with an app in front on a phone: start the status bar in that app's colour, before the first paint.
+    // The phone query is src/viewport.svelte.js's PHONE.
+    try {
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const color = localStorage.getItem("neocloud:status-color:" + (dark ? "dark" : "light"));
+      if (color && matchMedia("(width < 700px), (height < 500px) and (pointer: coarse)").matches) {
+        document.querySelector('meta[name="theme-color"]').content = color;
+        document.documentElement.classList.add("app-front");
+        document.documentElement.style.setProperty("--status-surface", color);
+      }
+    } catch { /* no storage */ }
+  </script>
+  <!-- launcher assets: the build keeps them inert until their URLs can resolve against the mount (vite.config.js) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apps-180.png" vite-ignore>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/apps-192.png" vite-ignore>
+  <link rel="manifest" href="./manifest.json" vite-ignore>
+</head>
+<body>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

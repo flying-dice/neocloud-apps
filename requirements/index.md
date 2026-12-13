@@ -25,7 +25,7 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 - Each open app has one iframe. Its window can float, resize, go full screen or use either half of the desktop. Dragging to an edge or corner previews a full, half or quarter layout before snapping. Dragging a snapped window away makes it float.
 - The Fleet UIKit popover shows the layout choices, Reload and Close. Keyboard users can navigate, select and dismiss the choices.
 - Returning Home keeps windows loaded. Choosing an already open app brings the windows back with that app in front. Layout, stacking and Home Screen state are restored across reloads.
-- At compact widths, only the front app is visible and it fills the whole screen edge to edge: its bar reaches up under the status bar, and the app runs to the bottom edge without a launcher Home bar. Split choices and resize controls are unavailable.
+- On a phone, upright or on its side, only the front app is visible and it fills the whole screen edge to edge: its bar reaches up under the status bar, and the app runs to the bottom edge without a launcher Home bar. Split choices and resize controls are unavailable. A phone is narrower than 700 CSS pixels, or a touch screen shorter than 500 CSS pixels. Turning a phone with an app open keeps the app loaded and edge to edge. Tablets, upright or on their side, and desktops keep floating windows.
 - Home and app windows respect the device safe area at all widths. The launcher leaves status indicators to the device and reserves no space for its own clock, version or top search button.
 
 ### Installed phone layout
@@ -39,10 +39,10 @@ Keep the existing wallpaper, icons and window styling. Under the app grid, use a
 
 ## Build and install
 
-- Use the pinned Fleet UIKit source to reproduce the launcher bundle. Package the bundle with the launcher so its controls work without a CDN.
+- Build the launcher with Svelte 5 and Vite 8 on the Fleet UI Kit, compiled from the source of the one commit the manifest and lockfile pin. The launcher's pin is the fleet's reference. Package the bundle with the launcher so its controls work without a CDN.
 - Release the launcher as a sealed Linux x64 package with its original Home Screen PNGs and relative HTML and manifest links. Checks must compare the packaged public assets to the app source.
 - Also publish the text-only source archive for existing catalog installs. The source archive keeps its commit-pinned Home Screen icon URLs where the catalog can only import text.
 
 ## Verification
 
-The browser acceptance checks passed in Chromium and WebKit at desktop and phone widths, including both forms of the app and revision mount and the root of a dedicated app host. The phone checks use a 15-app fixture with modeled safe area insets and keyboard viewport changes. The Home Screen asset and catalog archive checks passed.
+The browser acceptance checks passed in Chromium and WebKit at desktop and phone widths, including both forms of the app and revision mount and the root of a dedicated app host. The phone checks use a 15-app fixture with modeled safe area insets and keyboard viewport changes. The orientation checks turn a phone with an open app between portrait and landscape and keep touch tablets and a desktop windowed. The Home Screen asset, catalog archive and window geometry checks passed.

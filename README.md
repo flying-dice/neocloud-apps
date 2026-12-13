@@ -1,7 +1,7 @@
 # Apps, the NeoCloud desktop
 
-A Fleet UIKit desktop: every app that registers itself, on a Home Screen, opened in windows (each an iframe of the app).
-Kept simple: a window floats, goes full screen, or takes half the screen.
+A Svelte desktop on the shared Fleet UI Kit: every app that registers itself, on a Home Screen, opened in windows (each an
+iframe of the app). Kept simple: a window floats, goes full screen, or takes half the screen.
 
 In Safari, open the launcher and choose **Share → Add to Home Screen** to save Apps with its grid icon. VOS serves the icon from the launcher itself. The text-only alpha.2 catalog archive loads the same artwork from the matching GitHub commit.
 
@@ -15,7 +15,8 @@ In Safari, open the launcher and choose **Share → Add to Home Screen** to save
   will go before you let go; drag it away again and it floats where it was.
 - **Home bar:** goes back to the Home Screen. The windows stay loaded; an open app's icon brings them all back, that
   one in front. The layout is kept in the browser across reloads.
-- **Compact screens:** one app at a time, full screen.
+- **Phones:** one app at a time, edge to edge, upright or on their side (narrower than 700 px, or a touch screen shorter
+  than 500 px). There is no Home bar: the ••• menu offers Home Screen, Reload and Close. Tablets and desktops keep windows.
 
 ## Desktop registration
 
@@ -47,7 +48,20 @@ The text-only catalog asset uses commit-pinned artwork URLs. [Deploying a sealed
 
 ## Building the UI
 
-Run `npm ci --ignore-scripts` and `npm run build` from the repository root. This rebuilds the checked-in `app/public/uikit.js` and its license notices from the pinned Fleet UIKit revision. The launcher serves the bundle and its fonts from its own app path.
+The launcher is a Svelte 5 and Vite 8 app on the Fleet UI Kit (`uikit-lit`), pinned to one commit in `package.json` and
+`package-lock.json`. The launcher's pin is the fleet's reference: `scripts/check-fleet-reuse.mjs`, run from a directory
+holding the NeoCloud app checkouts, compares every app (and the template, once it has a UI) with it.
+
+Run `npm ci --ignore-scripts` and `npm run build` from the repository root. The build compiles the kit from its source,
+then writes the page, one module, one stylesheet (the kit's fonts inlined) and `notices.txt` to `app/public/`, beside the
+Home Screen artwork and manifest from `public/`. `app/public/` is not committed. `npm run dev` serves the launcher locally;
+set `APPS_API_ORIGIN` to a NeoCloud host to use its registry.
+
+- `src/App.svelte` lays out the desktop: the Home Screen, the stage of windows, the Home bar and the window menus.
+- `src/HomeScreen.svelte` draws the icons and Search; `src/AppWindow.svelte` a window, its drag, resize and snapping;
+  `src/WindowMenu.svelte` the ••• menu in the Kit's popover.
+- `src/desktop.svelte.js` holds the windows' state and persistence, `src/registry.svelte.js` the registry,
+  `src/layout.js` the window geometry and `src/surface.js` the phone status bar colour.
 
 ## Releasing
 
