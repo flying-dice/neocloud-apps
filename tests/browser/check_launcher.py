@@ -14,6 +14,10 @@ from playwright.sync_api import expect, sync_playwright
 
 PUBLIC = Path(__file__).resolve().parents[2] / "app" / "public"
 URL = "https://desktop.example.test/apps/apps/"
+# The modelled phone: its viewport, safe-area insets and the Home Screen spacing the layout promises.
+PHONE_WIDTH, PHONE_HEIGHT = 390, 844
+SAFE_TOP, SAFE_BOTTOM, SAFE_SIDE = 47, 34, 14
+HOME_PADDING, SEARCH_GAP, ROW_GAP, PHONE_COLUMNS = 24, 12, 18, 3
 REGISTRY = [
     {"key": "notes", "value": {"title": "Notes", "description": "Write ideas", "url": "/apps/notes/", "icon": "square_pencil", "color": "#f7b500"}},
     {"key": "tasks", "value": {"title": "Tasks", "description": "Finish work", "url": "/apps/tasks/", "icon": "unknown"}},
@@ -237,7 +241,7 @@ def check_phone(browser, appearance, screenshots):
         {"key": title.lower(), "value": {"title": title, "icon": icon, "color": color, "url": "/apps/notes/"}}
         for title, icon, color in extra_apps
     ]
-    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
+    page = browser.new_page(viewport={"width": PHONE_WIDTH, "height": PHONE_HEIGHT}, is_mobile=True, has_touch=True,
                             color_scheme=appearance)
     # Model a keyboard resizing the visual viewport while leaving the layout viewport unchanged.
     page.add_init_script("""
@@ -270,12 +274,13 @@ def check_phone(browser, appearance, screenshots):
     expect(page.locator(".search-entry")).to_be_hidden()
     held[0].fulfill(json=registry)
     expect(page.locator(".search-entry")).to_be_visible()
-    page.add_style_tag(content=":root { --safe-top: 47px; --safe-bottom: 34px; --safe-left: 14px; --safe-right: 14px; }")
+    page.add_style_tag(content=f":root {{ --safe-top: {SAFE_TOP}px; --safe-bottom: {SAFE_BOTTOM}px; "
+                               f"--safe-left: {SAFE_SIDE}px; --safe-right: {SAFE_SIDE}px; }}")
     page.evaluate("visualViewport.height = innerHeight")
     grid_items = page.locator("[data-app]")
     expect(grid_items).to_have_count(15)
     expect(page.locator(".status-bar")).to_have_count(0)
-    assert grid_items.first.bounding_box()["y"] >= 47
+    assert grid_items.first.bounding_box()["y"] >= SAFE_TOP
     search = search_input(page)
     field = page.get_by_test_id("home-search")
     clear = page.get_by_test_id("search-clear")
@@ -292,14 +297,14 @@ def check_phone(browser, appearance, screenshots):
 
     field_box = box(field)
     expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).to_have_attribute("content", "black-translucent")
-    assert abs(field_box["y"] + field_box["height"] - (844 - 34 - 12)) <= 1
-    assert abs(grid_items.first.bounding_box()["y"] - (47 + 24)) <= 1
-    assert abs(field_box["x"] + field_box["width"] / 2 - 195) <= 1
+    assert abs(field_box["y"] + field_box["height"] - (PHONE_HEIGHT - SAFE_BOTTOM - SEARCH_GAP)) <= 1, "Search sits above the bottom safe area"
+    assert abs(grid_items.first.bounding_box()["y"] - (SAFE_TOP + HOME_PADDING)) <= 1, "rows start at the top"
+    assert abs(field_box["x"] + field_box["width"] / 2 - PHONE_WIDTH / 2) <= 1
     last = grid_items.last.bounding_box()
-    assert field_box["y"] - (last["y"] + last["height"]) >= 12
-    rows = [grid_items.nth(i).bounding_box() for i in range(0, 15, 3)]
+    assert field_box["y"] - (last["y"] + last["height"]) >= SEARCH_GAP
+    rows = [grid_items.nth(i).bounding_box() for i in range(0, 15, PHONE_COLUMNS)]
     for previous, current in zip(rows, rows[1:]):
-        assert abs(current["y"] - previous["y"] - previous["height"] - 18) <= 1
+        assert abs(current["y"] - previous["y"] - previous["height"] - ROW_GAP) <= 1, "rows are one gap apart"
     expect(search).to_have_count(1)
     expect(clear).to_be_hidden()
     expect(field).to_have_css("border-radius", "22px")
@@ -317,7 +322,7 @@ def check_phone(browser, appearance, screenshots):
     grid_items.first.focus()
     page.keyboard.press("ArrowDown")
     expect(grid_items.nth(3)).to_be_focused()
-    page.set_viewport_size({"width": 390, "height": 844})
+    page.set_viewport_size({"width": PHONE_WIDTH, "height": PHONE_HEIGHT})
     field.tap(position={"x": 20, "y": 22})
     expect(search).to_be_focused()
     expect(search).to_have_attribute("placeholder", "Search apps")
@@ -345,13 +350,17 @@ def check_phone(browser, appearance, screenshots):
     expect(search).to_have_value("")
     expect(search).to_be_focused()
     # An input toolbar can pan the viewport up by its entire height. Both safe edges must follow it.
-    page.evaluate("visualViewport.height = 776; visualViewport.offsetTop = 68; visualViewport.dispatchEvent(new Event('scroll'))")
-    assert abs(grid_items.first.bounding_box()["y"] - (68 + 47 + 24)) <= 1
+    toolbar = 68
+    page.evaluate(f"visualViewport.height = {PHONE_HEIGHT - toolbar}; visualViewport.offsetTop = {toolbar}; "
+                  "visualViewport.dispatchEvent(new Event('scroll'))")
+    assert abs(grid_items.first.bounding_box()["y"] - (toolbar + SAFE_TOP + HOME_PADDING)) <= 1, "rows follow the pan"
     toolbar_box = box(field)
-    assert abs(toolbar_box["y"] + toolbar_box["height"] - (844 - 12)) <= 1, toolbar_box
-    page.evaluate("visualViewport.offsetTop = 0; visualViewport.height = 490; visualViewport.dispatchEvent(new Event('resize'))")
+    assert abs(toolbar_box["y"] + toolbar_box["height"] - (PHONE_HEIGHT - SEARCH_GAP)) <= 1, toolbar_box
+    keyboard_top = 490
+    page.evaluate(f"visualViewport.offsetTop = 0; visualViewport.height = {keyboard_top}; "
+                  "visualViewport.dispatchEvent(new Event('resize'))")
     reduced_field_box = box(field)
-    assert abs(reduced_field_box["y"] + reduced_field_box["height"] - 478) <= 1, reduced_field_box
+    assert abs(reduced_field_box["y"] + reduced_field_box["height"] - (keyboard_top - SEARCH_GAP)) <= 1, reduced_field_box
     scroller = page.get_by_test_id("home-results")
     scroller.evaluate("(element) => element.scrollTop = element.scrollHeight")
     assert scroller.evaluate("(element) => element.scrollTop") > 0
@@ -420,6 +429,11 @@ def check_phone(browser, appearance, screenshots):
     window.frame_locator("iframe").locator("body").evaluate("(body) => body.style.background = '#192430'")
     window.frame_locator("iframe").locator("h1").click()
     expect(menu).to_have_css("color", "rgb(255, 255, 255)")
+    # A light surface in a wide-gamut colour space still gets dark ink.
+    window.frame_locator("iframe").locator("body").evaluate("(body) => body.style.background = 'oklch(0.97 0.01 250)'")
+    window.frame_locator("iframe").locator("h1").click()
+    expect(page.locator("html")).to_have_attribute("data-light-surface", "")
+    expect(menu).to_have_css("color", "rgb(17, 17, 17)")
 
     page.set_viewport_size({"width": 834, "height": 1194})
     stage_box = page.get_by_test_id("desktop-stage").bounding_box()

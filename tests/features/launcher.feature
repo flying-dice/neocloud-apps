@@ -44,8 +44,8 @@ Feature: UIKit Apps desktop
     Given I launch Apps from the phone Home Screen
     Then the wallpaper extends behind the status indicators
     And the wallpaper fills the screen to its bottom edge
-    And the app rows start at the top with 18 points between rows
-    And Search sits 12 points above the bottom safe area
+    And the app rows start at the top with 18 CSS pixels between rows
+    And Search sits 12 CSS pixels above the bottom safe area
     When I open a dark app in light appearance
     Then the window menu uses light ink
     And no launcher Home bar covers the app

@@ -288,6 +288,16 @@ function setStatusColor(color) {
   requestAnimationFrame(() => { themeColor.content = color; });
 }
 const opaque = (color) => color && color !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(color);
+// A computed colour may be rgb(), color(srgb …), oklch() or lab(). Painting one pixel resolves any of them to sRGB.
+const colorProbe = Object.assign(document.createElement("canvas"), { width: 1, height: 1 })
+  .getContext("2d", { willReadFrequently: true });
+function isLight(color) {
+  colorProbe.clearRect(0, 0, 1, 1);
+  colorProbe.fillStyle = color;
+  colorProbe.fillRect(0, 0, 1, 1);
+  const [r, g, b] = colorProbe.getImageData(0, 0, 1, 1).data;
+  return 0.299 * r + 0.587 * g + 0.114 * b >= 150;
+}
 function appSurface(w) {
   try {
     const iframe = w.el.querySelector("iframe");
@@ -321,8 +331,7 @@ function syncSurface() {
   const root = document.documentElement;
   root.classList.toggle("app-front", Boolean(bar));
   // App appearance can differ from the OS (for example Calculator in light mode).
-  const [r, g, b] = bar.match(/[0-9.]+/g)?.map(Number) ?? [];
-  const light = 0.299 * r + 0.587 * g + 0.114 * b >= 150;
+  const light = Boolean(bar) && isLight(bar);
   root.toggleAttribute("data-light-surface", light);
   if (bar) root.style.setProperty("--app-ink", light ? "#111" : "#fff");
   else root.style.removeProperty("--app-ink");
