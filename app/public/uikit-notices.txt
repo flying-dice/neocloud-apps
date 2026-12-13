@@ -1,5 +1,5 @@
 Fleet uikit-lit (MIT)
-Source: https://codeload.github.com/flying-dice/uikit-lit/tar.gz/43049ab0191162d464c7e91bc260c06c3be8f3d1
+Source: https://codeload.github.com/flying-dice/uikit-lit/tar.gz/1cac68bc75fbbc004b600c4e25f1f1a63da099de
 
 # Third-party notices
 
