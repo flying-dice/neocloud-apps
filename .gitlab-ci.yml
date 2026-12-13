@@ -1,5 +1,5 @@
 include:
-  - component: $CI_SERVER_FQDN/flying-dice/neocloud-common-ci/dev-deploy@01ae7433b14b0552cd27f0355d84646215039baf  # shared previews, Spotlight and 0.x releases
+  - component: $CI_SERVER_FQDN/flying-dice/neocloud-common-ci/dev-deploy@276fe978c35e945f5537abfed3e7b7ccc73ce005  # shared previews, Spotlight and 0.x releases
     inputs:
       app: apps
 
