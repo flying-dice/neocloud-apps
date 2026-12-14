@@ -27,7 +27,7 @@
   }
   /* where a dragged window will snap, shown before it is let go */
   .snap-preview {
-    position: absolute; border-radius: 14px; pointer-events: none;
+    position: absolute; border-radius: var(--window-radius); pointer-events: none;
     background: rgb(255 255 255 / 0.22); border: 1px solid rgb(255 255 255 / 0.5); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transform: scale(0.97);
     transition: opacity 0.15s ease, transform 0.15s ease, left 0.15s ease, top 0.15s ease, width 0.15s ease, height 0.15s ease;

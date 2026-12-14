@@ -115,12 +115,14 @@ async function auditMigrated(directory, name, stack) {
 
   let plugin = false;
   let iosApp = false;
+  // Only the app's own code installs the plugin: scripts/ (this checker's messages included) only names it.
+  const appCode = path => path === join(directory, 'index.html') || !relative(join(directory, 'src'), path).startsWith('..');
   for (const [path, source] of sources) {
     if (/from\s+['"]uikit-lit|import\s+['"]uikit-lit/.test(source)) findings.push(`${at(path)} imports the Fleet UI Kit. Use Framework7 Svelte components.`);
     if (['.svelte', '.html'].includes(extname(path)) && /<ui-[a-z]/.test(source)) {
       findings.push(`${at(path)} uses a Fleet UI Kit element. Use the Framework7 Svelte component.`);
     }
-    if (/Framework7\.use\(\s*Framework7Svelte\s*\)/.test(source)) plugin = true;
+    if (appCode(path) && /Framework7\.use\(\s*Framework7Svelte\s*\)/.test(source)) plugin = true;
     if (extname(path) === '.svelte' && /<(?:App|F7App)\b[^>]*\btheme=["']ios["']/.test(source)) iosApp = true;
     for (const { css, offset } of stylesheetBlocks(path, source)) {
       for (const { line, selector } of restyledComponents(css, path)) {

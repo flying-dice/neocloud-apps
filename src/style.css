@@ -7,6 +7,8 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
+  /* a window's corners, which the snap preview shares */
+  --window-radius: 14px;
 }
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

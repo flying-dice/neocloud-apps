@@ -16,6 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 from launcher_fixture import (HOME_PADDING, PHONE_COLUMNS, PHONE_HEIGHT, PHONE_WIDTH, PUBLIC, REGISTRY, ROW_GAP,
                               SAFE_BOTTOM, SAFE_SIDE, SAFE_TOP, SEARCH_GAP, URL, Fixture, glyph, has_classes,
                               search_input)
+from home_screen_checks import check_tab_stop_after_refresh
 from window_menu_checks import check_rapid_menus, dismiss_and_reopen
 
 
@@ -471,6 +472,7 @@ if __name__ == "__main__":
         check_mount(browser, "", "/")
         run(browser)
         check_rapid_menus(browser)
+        check_tab_stop_after_refresh(browser)
         check_orientation(browser)
         for appearance in ("light", "dark"):
             check_phone(browser, appearance, args.screenshots)

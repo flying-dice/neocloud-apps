@@ -119,7 +119,6 @@
 
 <style>
   .window {
-    --window-radius: 14px;
     position: absolute; pointer-events: auto; display: flex; flex-direction: column; border-radius: var(--window-radius);
     overflow: hidden; background: #fff; box-shadow: 0 18px 50px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.25);
     transition: box-shadow 0.15s;

@@ -30,7 +30,8 @@ class Fixture:
         self.loads = Counter()
         self.errors = []
         self.external = []
-        self.held = [] if hold_registry else None
+        self.hold_next = hold_registry
+        self.held_route = None
         page.route("**/*", self.serve)
         page.on("pageerror", lambda error: self.errors.append(str(error)))
 
@@ -41,8 +42,9 @@ class Fixture:
             self.external.append(route.request.url)
             route.abort()
         elif url.path == "/apps/apps/api/apps":
-            if self.held == []:
-                self.held.append(route)
+            if self.hold_next:
+                self.hold_next = False
+                self.held_route = route
             else:
                 route.fulfill(json=self.registry)
         elif app and app[1] != "apps":
@@ -59,8 +61,7 @@ class Fixture:
 
     def release_registry(self):
         """Answer the held registry request. Later requests, after a reload, are answered at once."""
-        held, self.held = self.held, None
-        held[0].fulfill(json=self.registry)
+        self.held_route.fulfill(json=self.registry)
 
 
 def has_classes(*names):

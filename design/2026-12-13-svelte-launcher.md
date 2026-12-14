@@ -1,15 +1,15 @@
 # The launcher on Svelte and Framework7, 13 and 14 December 2026
 
-The product owner first chose option A in #1: the desktop moved to Svelte 5 and Vite 8 on the Fleet UI Kit. On
-14 December the owner chose a new stack for the portfolio, Framework7 Svelte with its iOS theme, and retitled #1. That
+The product owner first chose option A in [neocloud-apps#1](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/issues/1): the desktop moved to Svelte 5 and Vite 8 on the Fleet UI Kit. On
+14 December the owner chose a new stack for the portfolio, Framework7 Svelte with its iOS theme, and retitled the issue. That
 choice supersedes the Fleet UI Kit requirement in older decisions
 ([portfolio decisions](2026-12-12-portfolio-decisions.md#every-app-is-a-svelte-app-on-framework7)). The Svelte port
 stays: the registry, icons, wallpaper, app paths, standalone installation, Home Screen, Search, window state, menus and
-!6's phone fixes. Only the UI layer changes.
+[!6](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/merge_requests/6)'s phone fixes. Only the UI layer changes.
 
 ## Baseline
 
-The [approved packet](2026-12-03-migration-review/README.md) covers the fifteen product apps and has no launcher card. The launcher's baseline is its own look before the migration, including the iPhone changes from !6: the wallpaper, the lit app icons, the search field under the grid, the window bar and its ••• menu, and the phone layout.
+The [approved packet](2026-12-03-migration-review/README.md) covers the fifteen product apps and has no launcher card. The launcher's baseline is its own look before the migration, including the iPhone changes from [!6](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/merge_requests/6): the wallpaper, the lit app icons, the search field under the grid, the window bar and its ••• menu, and the phone layout.
 
 ## The stack
 
@@ -59,7 +59,7 @@ In a menu, the arrow keys move between the choices, Enter or Space chooses, and 
 
 ## Phones on their side
 
-The !6 review found that a phone in landscape (874 × 402) got desktop windows and the Home bar, because the layout only checked for widths under 700 pixels. A phone is now also a touch screen shorter than 500 pixels. Tablets in either orientation and desktops keep windows.
+The [!6](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/merge_requests/6) review found that a phone in landscape (874 × 402) got desktop windows and the Home bar, because the layout only checked for widths under 700 pixels. A phone is now also a touch screen shorter than 500 pixels. Tablets in either orientation and desktops keep windows.
 
 ## The retired kit bundle
 

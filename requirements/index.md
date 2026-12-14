@@ -30,8 +30,8 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 
 ### Installed phone layout
 
-- Extend the wallpaper under the system status area and down to the physical bottom edge, even when the standalone layout viewport excludes the status bar. Keep Search 12 CSS pixels above the bottom safe area or keyboard and group the app rows at the top with an 18-pixel gap. Only results scroll.
-- Keep a visible window menu on light and dark apps. On phones, Home Screen in that menu preserves the open app and replaces the redundant Full Screen choice.
+- The wallpaper extends under the system status area and down to the physical bottom edge, even when the standalone layout viewport excludes the status bar. Search sits 12 CSS pixels above the bottom safe area or keyboard, and the app rows are grouped at the top with an 18-pixel gap. Only results scroll.
+- The window menu stays visible on light and dark apps. On phones, the menu offers Home Screen in place of the redundant Full Screen choice, and Home Screen keeps the open app loaded.
 
 ### Search layout
 

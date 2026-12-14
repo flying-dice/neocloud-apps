@@ -13,9 +13,9 @@ from urllib.parse import urljoin
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from package_release import BUILD as PUBLIC, ICONS, ROOT, check_built_public  # noqa: E402
+from package_release import BUILD as BUILT_PUBLIC, ICONS, ROOT, check_built_public  # noqa: E402
 # app/public/ keeps the artwork and the retired kit bundle at their Git paths. Only the artwork ships, through the build.
-SOURCE = ROOT / "app" / "public"
+SOURCE_PUBLIC = ROOT / "app" / "public"
 ARTWORK = ("manifest.json", *ICONS)
 RETIRED = ("uikit.js", "uikit-notices.txt")
 BASE = "https://example.test/apps/apps/"
@@ -35,7 +35,7 @@ class Links(HTMLParser):
 class HomeScreen(unittest.TestCase):
     def asset(self, url):
         self.assertTrue(url.startswith(BASE), url)
-        return (PUBLIC / url.removeprefix(BASE)).read_bytes()
+        return (BUILT_PUBLIC / url.removeprefix(BASE)).read_bytes()
 
     def assert_png(self, url, size):
         data = self.asset(url)
@@ -46,7 +46,7 @@ class HomeScreen(unittest.TestCase):
 
     def test_launcher_icons(self):
         links = Links()
-        links.feed((PUBLIC / "index.html").read_text(encoding="utf-8"))
+        links.feed((BUILT_PUBLIC / "index.html").read_text(encoding="utf-8"))
         touch = links.links["apple-touch-icon"]
         self.assertEqual(touch["sizes"], "180x180")
         self.assert_png(urljoin(BASE, touch["href"]), 180)
@@ -71,11 +71,11 @@ class HomeScreen(unittest.TestCase):
                 "v0.0.0-test", output, "--source-commit", commit,
             ], check=True, capture_output=True)
             with tarfile.open(Path(output) / "apps-0.0.0-test.tar.gz", "r:gz") as archive:
-                built = {path.suffix: path.relative_to(PUBLIC).as_posix() for path in (PUBLIC / "assets").iterdir()}
+                built = {path.suffix: path.relative_to(BUILT_PUBLIC).as_posix() for path in (BUILT_PUBLIC / "assets").iterdir()}
                 self.assertEqual(sorted(built), [".css", ".js"], built)
                 stylesheet, module = built[".css"], built[".js"]
                 for name in (stylesheet, module, "notices.txt"):
-                    self.assertEqual(archive.extractfile(f"public/{name}").read(), (PUBLIC / name).read_bytes())
+                    self.assertEqual(archive.extractfile(f"public/{name}").read(), (BUILT_PUBLIC / name).read_bytes())
                 page = archive.extractfile("public/index.html").read().decode("utf-8")
                 release = json.loads(archive.extractfile("neocloud.json").read())
                 self.assertEqual(release["version"], "0.0.0-test")
@@ -93,18 +93,18 @@ class HomeScreen(unittest.TestCase):
                 files = {member.name: archive.extractfile(member).read() for member in archive.getmembers() if member.isfile()}
                 self.assertEqual({name for name in files if name.startswith("public/")},
                                  {"public/" + name for name in ("index.html", "notices.txt", "manifest.json", stylesheet, module)})
-                retired = {name: (SOURCE / name).read_bytes() for name in RETIRED}
+                retired = {name: (SOURCE_PUBLIC / name).read_bytes() for name in RETIRED}
                 for name, data in files.items():
                     self.assertNotIn(Path(name).name, retired, name)
                     self.assertNotIn(data, retired.values(), name)
 
     def test_packaging_ships_only_the_build(self):
-        check_built_public(PUBLIC)
+        check_built_public(BUILT_PUBLIC)
         for stray in ("uikit.js", "assets/uikit.js"):
             with self.subTest(stray=stray), TemporaryDirectory() as scratch:
                 public = Path(scratch) / "public"
-                shutil.copytree(PUBLIC, public)
-                (public / stray).write_bytes((SOURCE / "uikit.js").read_bytes())
+                shutil.copytree(BUILT_PUBLIC, public)
+                (public / stray).write_bytes((SOURCE_PUBLIC / "uikit.js").read_bytes())
                 with self.assertRaisesRegex(ValueError, "did not write|expected one built"):
                     check_built_public(public)
 
@@ -113,11 +113,11 @@ class HomeScreen(unittest.TestCase):
         self.assertEqual(sorted(git("ls-files", "app/public").split()),
                          sorted(f"app/public/{name}" for name in (*ARTWORK, *RETIRED)))
         self.assertEqual(git("status", "--porcelain", "--untracked-files=all", "--", "app/public", "build"), "")
-        git("check-ignore", "--quiet", PUBLIC.relative_to(ROOT).as_posix() + "/index.html")
+        git("check-ignore", "--quiet", BUILT_PUBLIC.relative_to(ROOT).as_posix() + "/index.html")
         for name in ARTWORK:
-            self.assertEqual((PUBLIC / name).read_bytes(), (SOURCE / name).read_bytes(), name)
+            self.assertEqual((BUILT_PUBLIC / name).read_bytes(), (SOURCE_PUBLIC / name).read_bytes(), name)
         for name in RETIRED:
-            self.assertFalse((PUBLIC / name).exists(), name)
+            self.assertFalse((BUILT_PUBLIC / name).exists(), name)
 
 
 if __name__ == "__main__":

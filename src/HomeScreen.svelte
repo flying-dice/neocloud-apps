@@ -20,8 +20,10 @@
   let resultsHeight = $state(null);
   /** The visible area while the phone keyboard is open: { top, bottom } in layout pixels. */
   let visual = $state(null);
-  /** The one icon in the Tab order; the arrow keys move it. */
+  /** The icon the arrow keys last moved to. */
   let roving = $state(0);
+  /** The one icon in the Tab order: the roving one, or the last when a registry refresh leaves fewer icons. */
+  const tabStop = $derived(Math.min(roving, Math.max(0, shown.length - 1)));
 
   function edit(text) {
     const next = queryOf(text);
@@ -113,7 +115,7 @@
     <!-- The arrow keys rove between the icons. -->
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div class="home-grid" role="list" aria-label="Apps" data-testid="home" onkeydown={arrow}>{#each shown as app, i (app.id)}<div class="tile" role="listitem"><button type="button" class="home-app" data-app={app.id} data-testid="home-{app.id}"
-        tabindex={i === roving ? 0 : -1} title={app.description} onclick={(event) => launch(app.id, event.detail === 0)}
+        tabindex={i === tabStop ? 0 : -1} title={app.description} onclick={(event) => launch(app.id, event.detail === 0)}
         ><span class="app-icon" style:--icon={app.color}><Icon class="f7-icons" data-glyph={appGlyph(app.icon)} size={32}
           aria-hidden="true" /></span><span class="label">{app.title}</span></button></div>{/each}</div>
   </div>

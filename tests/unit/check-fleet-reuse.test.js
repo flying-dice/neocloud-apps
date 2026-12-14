@@ -60,6 +60,8 @@ test('a migrated app off the stack, with Kit leftovers, restyles or copies, fail
       'package.json': { dependencies: { framework7: '^9.4.0', 'uikit-lit': 'x' } },
       'src/App.svelte': '<App theme="md"><ui-popover></ui-popover></App>\n<style>\n  :global(.searchbar) { color: red; }\n</style>\n',
       'src/main.js': "import 'uikit-lit/foundation';\n",
+      // Naming the plugin call outside the app's code, as this checker's own messages do, does not install it.
+      'scripts/notes.mjs': "console.log('Install it with Framework7.use(Framework7Svelte).');\n",
       'src/framework7.css': '',
       'patches/framework7+9.4.0.patch': '',
     });
