@@ -1,8 +1,9 @@
 import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 
-const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const ASSETS = '<!-- launcher assets: the build keeps them inert until their URLs can resolve against the mount (vite.config.js) -->';
 // The Home Screen artwork and web app manifest stay at their Git paths in app/public/, which also keeps the retired kit
 // bundle (README: Building the UI). Only these files are copied into the build or served beside the page.
@@ -54,24 +55,26 @@ export default defineConfig({
       },
       async generateBundle(_, bundle) {
         // The notices name every package whose code the bundle carries, with its licence text. Framework7's CSS and the
-        // Framework7 Icons font are always in it.
-        const packages = new Set(['framework7', 'framework7-icons']);
+        // Framework7 Icons font are always in it. A module belongs to the package directory after its last node_modules/,
+        // so a nested copy (dom7's own ssr-window) is a package of its own, with its own version and licence.
+        const packages = new Set(['framework7', 'framework7-icons']
+          .map(name => fileURLToPath(new URL('./node_modules/' + name, import.meta.url))));
         for (const chunk of Object.values(bundle)) {
           if (chunk.type !== 'chunk') continue;
           for (const [id, module] of Object.entries(chunk.modules)) {
-            const name = module.renderedLength > 0 && id.match(/node_modules\/((?:@[^/]+\/)?[^/]+)\//)?.[1];
-            if (name) packages.add(name);
+            const directory = module.renderedLength > 0 && id.match(/^(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//)?.[1];
+            if (directory) packages.add(directory);
           }
         }
-        const texts = await Promise.all([...packages].sort().map(async name => {
-          const root = './node_modules/' + name + '/';
-          const { version, license } = JSON.parse(await read(root + 'package.json'));
-          const file = (await readdir(new URL(root, import.meta.url))).find(entry => /^(licen[cs]e|copying)(\.(md|txt))?$/i.test(entry));
-          if (!file) throw new Error(`No licence file in ${name}`);
-          return `${name} ${version} (${license})\n\n${await read(root + file)}`;
-        }));
+        const notices = new Map(await Promise.all([...packages].map(async directory => {
+          const { name, version, license } = JSON.parse(await readFile(join(directory, 'package.json'), 'utf8'));
+          const file = (await readdir(directory)).find(entry => /^(licen[cs]e|copying)(\.(md|txt))?$/i.test(entry));
+          if (!file) throw new Error(`No licence file in ${directory}`);
+          const heading = `${name} ${version} (${license})`;
+          return [heading, `${heading}\n\n${await readFile(join(directory, file), 'utf8')}`];
+        })));
         this.emitFile({ type: 'asset', fileName: 'notices.txt',
-          source: texts.map(text => text.trim().replace(/[ \t]+$/gm, '')).join('\n\n') + '\n' });
+          source: [...notices.keys()].sort().map(heading => notices.get(heading).trim().replace(/[ \t]+$/gm, '')).join('\n\n') + '\n' });
       },
     },
   ],

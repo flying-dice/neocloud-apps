@@ -21,7 +21,8 @@ The [approved packet](2026-12-03-migration-review/README.md) covers the fifteen 
   bundled. Lists, Segmented, Buttons and Icons need no module.
 - Everything is bundled locally. The Framework7 Icons font ships as its woff2 alone, inlined into the stylesheet,
   because NeoCloud's source storage keeps UTF-8 files. The build's `notices.txt` lists every package the bundle carries,
-  with its licence.
+  with its licence. Each copy counts by its own package directory, so dom7's nested ssr-window 4.0.2 is listed beside
+  the root ssr-window 5.0.1.
 - **Same origin and CSP.** The page sets no CSP and NeoCloud sends none. The bundle has no `eval` and loads nothing
   remotely. Framework7 inserts one `<style>` element for its theme colours. App iframes keep their same-origin paths,
   `referrerpolicy` and permissions, and the test IDs that the dev preview's recorder uses to open other apps.
