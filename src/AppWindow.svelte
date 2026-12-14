@@ -20,14 +20,22 @@
   let element;
   let menuButton;
   let iframe;
+  // A phone may restore a stack of many windows. Loading their editors
+  // behind the front app can summon the keyboard and steal its focus.
+  // Load each one on its first appearance and keep it alive thereafter.
+  let started = $state(false);
+  $effect(() => {
+    if (isFront || !phone.current) started = true;
+  });
+
   let appRoot = $state.raw(null);
 
   // Only a same-origin document with the starter's frame contract reserves a window button.
   function loaded(event) {
-    const frame = event.currentTarget;
-    const root = frame.contentDocument?.documentElement;
+    const child = event.currentTarget;
+    const root = child.contentDocument?.documentElement;
     appRoot = root && getComputedStyle(root).getPropertyValue('--nc-frame-version').trim() === '1' ? root : null;
-    watchApp(frame);
+    watchApp(child);
   }
 
   $effect(() => {
@@ -36,23 +44,33 @@
 
   // WebKit doesn't shrink a child visualViewport for the keyboard. Size the front iframe
   // to the visible part of its window, leaving the stored frame and pinch zoom alone.
-  let covered = $state(0);
+  let keyboardInset = $state(0);
+  let pan = $state(0);
   $effect(() => {
     const viewport = window.visualViewport;
     if (!appRoot || !isFront || !viewport) {
-      covered = 0;
+      keyboardInset = pan = 0;
       return;
     }
-    const bottom = frame.y + frame.h;
+    const { y, h } = frame;
+    const standalone = matchMedia('(display-mode: standalone)');
     const update = () => {
-      const stageTop = element.parentElement.getBoundingClientRect().top;
-      const overlap = stageTop + bottom - viewport.offsetTop - viewport.height;
-      covered = viewport.scale === 1 && viewport.height < innerHeight - 1 ? Math.max(0, overlap) : 0;
+      // An installed iPhone can pan the top of a focused iframe under the
+      // status bar. Keep the toolbar in view as well as the text insertion point.
+      // The standalone stage is absolute, the browser stage fixed. In the
+      // former WebKit includes the same scroll in both offsetTop and scrollY.
+      const top = element.parentElement.offsetTop + y;
+      const visibleTop = standalone.matches ? viewport.pageTop : viewport.offsetTop;
+      const keyboard = viewport.scale === 1 && viewport.height < document.getElementById('app').clientHeight - 1;
+      pan = keyboard ? Math.max(0, visibleTop - top) : 0;
+      keyboardInset = keyboard ? Math.max(0, top + h - visibleTop - viewport.height) : 0;
     };
     update();
+    window.addEventListener('scroll', update);
     viewport.addEventListener('resize', update);
     viewport.addEventListener('scroll', update);
     return () => {
+      window.removeEventListener('scroll', update);
       viewport.removeEventListener('resize', update);
       viewport.removeEventListener('scroll', update);
     };
@@ -139,7 +157,7 @@
 <article class="window" class:front={isFront} class:minimized={win.minimized} class:fullscreen={win.mode === 'fullscreen'}
   class:split={isSplit(win.mode)} class:animating={win.animating} class:dragging data-testid="window-{win.id}"
   aria-label={title} bind:this={element} onpointerdowncapture={() => focus(win.id)}
-  style:left="{frame.x}px" style:top="{frame.y}px" style:width="{frame.w}px" style:height="{frame.h}px"
+  style:left="{frame.x}px" style:top="{frame.y + pan}px" style:width="{frame.w}px" style:height="{Math.max(0, frame.h - pan)}px"
   style:z-index={win.z} style:--app-surface={win.surface || null}>
   <!-- The bar moves the window by pointer; keyboard users choose a layout from its ••• menu. -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -150,8 +168,8 @@
       <Icon f7={appRoot && phone.current ? "rectangle_on_rectangle" : "ellipsis"} size={20} aria-hidden="true" />
     </button>
   </header>
-  <iframe src={url} {title} allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"
-    bind:this={iframe} onload={loaded} style:margin-bottom="{covered}px"></iframe>
+  <iframe src={started ? url : undefined} {title} inert={win.minimized || (phone.current && !isFront)} allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"
+    bind:this={iframe} onload={loaded} style:margin-bottom="{keyboardInset}px"></iframe>
   <div class="resize" aria-hidden="true" onpointerdown={drag('resize')}></div>
 </article>
 
@@ -215,9 +233,16 @@
     }
     .window-menu :global(.icon) { box-sizing: content-box; padding: 2px 10px; border-radius: 12px; background: rgb(128 128 128 / 0.16); }
     .grabber.integrated { position: relative; z-index: 1; height: var(--safe-top); padding: 0; }
+    /* The child may report zero horizontal insets even in landscape. Keep
+       both sets of actions inside the very same safe rectangle. */
+    .integrated + iframe {
+      width: calc(100% - var(--safe-left) - var(--safe-right));
+      margin-inline: var(--safe-left) var(--safe-right);
+    }
     .integrated .window-menu {
       position: absolute; top: 100%; right: calc(16px + var(--safe-right)); width: 44px; border-radius: 50%;
-      background: var(--f7-glass-bg-color); box-shadow: var(--f7-glass-shadow); backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--app-surface, #fff) 84%, transparent);
+      box-shadow: var(--f7-glass-shadow); backdrop-filter: blur(16px);
     }
     .integrated .window-menu :global(.icon) { padding: 0; background: transparent; }
     .window-menu:active { opacity: 0.65; }

@@ -22,6 +22,7 @@ REGISTRY = [
 class Fixture:
     """Serve the built launcher at URL, the registry, and each fixture app as a page with its name as the heading.
 
+    Only Notes opts into the shared iOS toolbar. Tasks keeps its separate bar.
     Counts each app's loads, records page errors, and aborts and records any request that leaves the fixture origin.
     With hold_registry, the first registry request waits until release_registry()."""
 
@@ -49,7 +50,8 @@ class Fixture:
                 route.fulfill(json=self.registry)
         elif app and app[1] != "apps":
             self.loads[app[1]] += 1
-            route.fulfill(content_type="text/html", body=("<style>html { --nc-frame-version: 1 }</style>" if app[1] == "notes" else "") + f"<h1>{app[1]}</h1>")
+            theme = "<style>html { --nc-frame-version: 1 }</style>" if app[1] == "notes" else ""
+            route.fulfill(content_type="text/html", body=f"{theme}<h1>{app[1]}</h1>")
         elif url.path.startswith("/apps/apps/"):
             file = PUBLIC / (url.path.removeprefix("/apps/apps/") or "index.html")
             if file.is_file():

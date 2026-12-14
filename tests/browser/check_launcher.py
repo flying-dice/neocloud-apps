@@ -428,6 +428,11 @@ def check_orientation(browser):
     window = page.get_by_test_id("window-notes")
     expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
     assert_phone_window(page, window, landscape)
+    page.add_style_tag(content=":root { --safe-left: 62px; --safe-right: 62px; }")
+    expect(window.frame_locator("iframe").locator("html")).to_have_attribute("data-nc-frame", "phone")
+    child = window.locator("iframe").bounding_box()
+    assert child["x"] == 62 and child["width"] == landscape[0] - 124, child
+    assert window.locator(".window-menu").bounding_box()["x"] == landscape[0] - 62 - 16 - 44
     # Home is in the window menu, without layouts, and returns without unloading the app
     window.locator(".window-menu").tap()
     expect(page.get_by_role("menuitemradio")).to_have_count(0)
@@ -442,6 +447,20 @@ def check_orientation(browser):
         expect(window).to_have_css("height", f"{size[1]}px")
         assert_phone_window(page, window, size)
     assert fixture.loads["notes"] == 1, "turning the phone must keep the app loaded"
+    window.locator(".window-menu").tap()
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    page.get_by_test_id("home-tasks").tap()
+    tasks = page.get_by_test_id("window-tasks")
+    expect(tasks.frame_locator("iframe").get_by_role("heading")).to_be_visible()
+    assert tasks.locator("iframe").bounding_box()["y"] == 44  # separate bar for an older app
+    page.reload()
+    expect(tasks.frame_locator("iframe").get_by_role("heading")).to_be_visible()
+    assert fixture.loads["notes"] == 1, "a background app must not take focus on restore"
+    tasks.locator(".window-menu").tap()
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    notes.tap()
+    expect(window.frame_locator("iframe").get_by_role("heading")).to_be_visible()
+    assert fixture.loads["notes"] == 2
     page.close()
 
     # Touch tablets, upright and on their side, and a desktop keep floating windows with a resize corner and the Home bar.
@@ -457,6 +476,18 @@ def check_orientation(browser):
         expect(window.locator(".resize")).to_be_visible()
         box = window.bounding_box()
         assert box["width"] < width and box["height"] < height, ((width, height), box)
+        if width == 1376:
+            # A deliberate offstage position survives reload, then fits after rotation.
+            page.evaluate("""() => {
+                const key = 'neocloud:desktop';
+                const saved = JSON.parse(localStorage[key]);
+                saved[0].x = -100;
+                localStorage[key] = JSON.stringify(saved);
+            }""")
+            page.reload()
+            expect(window).to_have_css("left", "-100px")
+            page.set_viewport_size({"width": 1032, "height": 1376})
+            expect(window).to_have_css("left", "0px")
         window.locator(".window-menu").click()
         expect(page.get_by_role("menuitemradio")).to_have_count(4)
         page.close()

@@ -9,9 +9,13 @@
 
   const snap = $derived(desktop.snap.box);
 
+  let previousStage;
   $effect(() => {
     const { w, h } = desktop.stage;
     if (!w || !h || phone.current || !desktop.restored) return;
+    const previous = previousStage;
+    previousStage = { w, h };
+    if (!previous || (previous.w === w && previous.h === h)) return;
     untrack(() => {
       for (const win of desktop.windows) {
         if (win.mode === 'float') Object.assign(win, fitFloat(win, w, h));
