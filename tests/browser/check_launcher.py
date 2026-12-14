@@ -165,6 +165,15 @@ def run(browser):
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
 
+    # Dismiss and reopen immediately. A late opening callback must never run on a destroyed popover.
+    for _ in range(3):
+        menu.press("Enter")
+        expect(page.get_by_role("menu")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(menu).to_be_focused()
+        expect(page.locator(".window-popover")).to_have_count(0)
+    assert not errors, errors
+
     page.set_viewport_size({"width": 700, "height": 840})
     menu.click()
     expect(page.get_by_test_id("window-layout-left")).to_be_visible()

@@ -100,7 +100,9 @@
 </script>
 
 <!-- The arrow keys move between the choices, Enter or Space chooses and Escape closes; the menu inside carries the role. -->
-<Popover bind:this={popover} class="window-popover {menu.dismissed ? 'leaving' : ''}" targetEl={target}
+<!-- A menu can be dismissed or replaced while it opens. Finish both steps synchronously so a late transition
+     callback cannot access the destroyed popover after forgetMenu has removed it. -->
+<Popover animate={false} bind:this={popover} class="window-popover {menu.dismissed ? 'leaving' : ''}" targetEl={target}
   onkeydown={keydown} onPopoverOpen={opening} onPopoverClose={closing} onPopoverClosed={() => forgetMenu(menu.key)}>
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus -->
   <div class="desk-menu" role="menu" aria-label="{title} multitasking" bind:this={content} inert={menu.dismissed}
