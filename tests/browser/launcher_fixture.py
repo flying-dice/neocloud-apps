@@ -49,7 +49,7 @@ class Fixture:
                 route.fulfill(json=self.registry)
         elif app and app[1] != "apps":
             self.loads[app[1]] += 1
-            route.fulfill(content_type="text/html", body=f"<h1>{app[1]}</h1>")
+            route.fulfill(content_type="text/html", body=("<style>html { --nc-frame-version: 1 }</style>" if app[1] == "notes" else "") + f"<h1>{app[1]}</h1>")
         elif url.path.startswith("/apps/apps/"):
             file = PUBLIC / (url.path.removeprefix("/apps/apps/") or "index.html")
             if file.is_file():

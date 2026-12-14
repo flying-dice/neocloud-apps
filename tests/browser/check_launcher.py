@@ -344,8 +344,11 @@ def check_phone(browser, appearance, screenshots):
     viewport = page.viewport_size
     assert window_box["x"] == 0 and window_box["y"] == 0, window_box
     assert window_box["width"] == viewport["width"] and window_box["height"] == viewport["height"], window_box
+    expect(window.frame_locator("iframe").locator("html")).to_have_attribute("data-nc-frame", "phone")
+    menu_box = window.locator(".window-menu").bounding_box()
+    assert menu_box["y"] == SAFE_TOP and menu_box["height"] == menu_box["width"] == 44, menu_box
     frame_box = window.locator("iframe").bounding_box()
-    assert frame_box["y"] >= SAFE_TOP and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
+    assert frame_box["y"] == SAFE_TOP and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
     assert page.evaluate("document.elementFromPoint(innerWidth / 2, innerHeight - 20).tagName") == "IFRAME"
     # The status bar (theme colour) and the window around the app take the colour at the top of the app.
     theme = page.locator('meta[name="theme-color"]')

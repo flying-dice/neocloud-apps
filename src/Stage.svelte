@@ -1,10 +1,24 @@
 <script>
-  import { desktop } from './desktop.svelte.js';
+  import { untrack } from 'svelte';
+  import { phone } from './viewport.svelte.js';
+  import { fitFloat } from './layout.js';
+  import { desktop, save } from './desktop.svelte.js';
   import AppWindow from './AppWindow.svelte';
 
   import { pinScroll } from './pin.js';
 
   const snap = $derived(desktop.snap.box);
+
+  $effect(() => {
+    const { w, h } = desktop.stage;
+    if (!w || !h || phone.current || !desktop.restored) return;
+    untrack(() => {
+      for (const win of desktop.windows) {
+        if (win.mode === 'float') Object.assign(win, fitFloat(win, w, h));
+      }
+      save();
+    });
+  });
 </script>
 
 <!-- The windows, in the order they opened (their iframes never move); `z` stacks them. -->

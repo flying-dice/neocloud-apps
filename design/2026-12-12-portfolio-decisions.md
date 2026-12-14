@@ -55,3 +55,9 @@ The launcher opens every app in an iframe at its same-origin path, so apps on ei
 ## Provider-limited states are built against fixtures
 
 Some approved states depend on platform capability that does not exist yet ([NEOC-614](https://flying-dice.atlassian.net/browse/NEOC-614) to [NEOC-618](https://flying-dice.atlassian.net/browse/NEOC-618)). Each app builds those states in its UI and proves their layout against the approved design with a fixture provider. Without the capability, the app keeps its explicit unavailable state. The live wiring stays tracked in those tickets.
+
+## Installed iOS framing
+
+The starter owns the shared Framework7 iOS metrics in `src/ios.css`. Import this file after Framework7 and before product styles. Run `node neocloud-app-template/scripts/sync-ios.mjs` from sibling checkouts to check parity. Use `--write` to propagate an intentional change. Each app bundles the result and can start independently.
+
+Apps reads the same-origin document’s `--nc-frame-version: 1` opt-in on load. It sets `data-nc-frame` to `phone` or `window` and updates it in place on rotation. The launcher owns the top inset and the 44-point window button. On phones the app reserves the trailing slot with an 8-point gap. Floating windows live inside the desktop safe area. Unversioned apps keep a separate bar. Use the Framework7 Navbar title, titleLarge, left and right slots so generated apps need no registration with the layout code.

@@ -69,3 +69,11 @@ export function frameOf(win, W, H, isPhone) {
   if (isPhone) return { x: 0, y: 0, w: W, h: H };
   return snapBox(win.mode, W, H) ?? clampFloat(win, W, H);
 }
+
+/** Refit on a stage change only. A deliberate drag can still leave part of a window offstage. */
+export function fitFloat(win, W, H) {
+  const box = clampFloat(win, W, H);
+  box.x = Math.max(0, Math.min(box.x, W - box.w));
+  box.y = Math.min(box.y, H - box.h);
+  return box;
+}

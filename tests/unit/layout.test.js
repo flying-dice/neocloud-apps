@@ -1,7 +1,7 @@
 // The desktop's window geometry (src/layout.js), checked without a browser.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cascade, clampFloat, frameOf, isSplit, snapBox, zoneAt } from '../../src/layout.js';
+import { cascade, clampFloat, fitFloat, frameOf, isSplit, snapBox, zoneAt } from '../../src/layout.js';
 
 const W = 1200, H = 800;
 
@@ -44,4 +44,10 @@ test('a phone draws every window edge to edge', () => {
 test('only halves and quarters are splits', () => {
   assert.ok(isSplit('top-left') && isSplit('right'));
   assert.ok(!isSplit('float') && !isSplit('fullscreen'));
+});
+
+test('fit after tablet rotation keeps the whole window and its resize handle reachable', () => {
+  const win = { x: 198, y: 650, w: 900, h: 640 };
+  assert.deepEqual(fitFloat(win, 1032, 1210), { x: 132, y: 570, w: 900, h: 640 });
+  assert.deepEqual(fitFloat(win, 834, 600), { x: 0, y: 0, w: 834, h: 600 });
 });

@@ -20,6 +20,44 @@
   let element;
   let menuButton;
   let iframe;
+  let appRoot = $state.raw(null);
+
+  // Only a same-origin document with the starter's frame contract reserves a window button.
+  function loaded(event) {
+    const frame = event.currentTarget;
+    const root = frame.contentDocument?.documentElement;
+    appRoot = root && getComputedStyle(root).getPropertyValue('--nc-frame-version').trim() === '1' ? root : null;
+    watchApp(frame);
+  }
+
+  $effect(() => {
+    if (appRoot) appRoot.dataset.ncFrame = phone.current ? 'phone' : 'window';
+  });
+
+  // WebKit doesn't shrink a child visualViewport for the keyboard. Size the front iframe
+  // to the visible part of its window, leaving the stored frame and pinch zoom alone.
+  let covered = $state(0);
+  $effect(() => {
+    const viewport = window.visualViewport;
+    if (!appRoot || !isFront || !viewport) {
+      covered = 0;
+      return;
+    }
+    const bottom = frame.y + frame.h;
+    const update = () => {
+      const stageTop = element.parentElement.getBoundingClientRect().top;
+      const overlap = stageTop + bottom - viewport.offsetTop - viewport.height;
+      covered = viewport.scale === 1 && viewport.height < innerHeight - 1 ? Math.max(0, overlap) : 0;
+    };
+    update();
+    viewport.addEventListener('resize', update);
+    viewport.addEventListener('scroll', update);
+    return () => {
+      viewport.removeEventListener('resize', update);
+      viewport.removeEventListener('scroll', update);
+    };
+  });
+
   let dragging = $state(false);
 
   $effect(() => {
@@ -105,15 +143,15 @@
   style:z-index={win.z} style:--app-surface={win.surface || null}>
   <!-- The bar moves the window by pointer; keyboard users choose a layout from its ••• menu. -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <header class="grabber" ondblclick={toggleFullScreen} onpointerdown={drag('move')}>
+  <header class="grabber" class:integrated={!!appRoot} ondblclick={toggleFullScreen} onpointerdown={drag('move')}>
     <button type="button" class="window-menu" aria-label="{title}: window menu" aria-haspopup="menu" tabindex="0"
       aria-expanded={menuOpen ? 'true' : 'false'} bind:this={menuButton}
       onclick={(event) => { event.stopPropagation(); openMenu(win.id, event.currentTarget); }}>
-      <Icon f7="ellipsis" size={20} aria-hidden="true" />
+      <Icon f7={appRoot && phone.current ? "rectangle_on_rectangle" : "ellipsis"} size={20} aria-hidden="true" />
     </button>
   </header>
   <iframe src={url} {title} allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"
-    bind:this={iframe} onload={(event) => watchApp(event.currentTarget)}></iframe>
+    bind:this={iframe} onload={loaded} style:margin-bottom="{covered}px"></iframe>
   <div class="resize" aria-hidden="true" onpointerdown={drag('resize')}></div>
 </article>
 
@@ -138,7 +176,7 @@
   .window-menu:hover, .window-menu:focus-visible { background: rgb(128 128 128 / 0.16); }
   .window-menu:focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 0; }
   .window-menu :global(.icon) { display: block; }
-  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }
   .window.dragging iframe, :global(.stage.busy) iframe { pointer-events: none; }
   /* the iPadOS corner grip: a short, bold arc that follows the window's corner, 4 px inside it */
   .resize { position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; cursor: nwse-resize; touch-action: none; z-index: 2; }
@@ -170,12 +208,18 @@
     .window:not(.front) { display: none; }
     .window, .window.front { border-radius: 0; box-shadow: none; }
     .resize { display: none; }
-    .grabber { padding-top: var(--safe-top); height: calc(44px + var(--safe-top)); }
+    .grabber { box-sizing: border-box; padding-top: var(--safe-top); height: calc(44px + var(--safe-top)); }
     .window-menu {
       display: grid; place-items: center; padding: 0; width: 56px; height: 44px;
       color: var(--app-ink, var(--f7-text-color)); touch-action: manipulation;
     }
     .window-menu :global(.icon) { box-sizing: content-box; padding: 2px 10px; border-radius: 12px; background: rgb(128 128 128 / 0.16); }
+    .grabber.integrated { position: relative; z-index: 1; height: var(--safe-top); padding: 0; }
+    .integrated .window-menu {
+      position: absolute; top: 100%; right: calc(16px + var(--safe-right)); width: 44px; border-radius: 50%;
+      background: var(--f7-glass-bg-color); box-shadow: var(--f7-glass-shadow); backdrop-filter: blur(16px);
+    }
+    .integrated .window-menu :global(.icon) { padding: 0; background: transparent; }
     .window-menu:active { opacity: 0.65; }
     .window, .grabber, iframe { background: var(--app-surface, #fff); }
   }

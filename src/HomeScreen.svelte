@@ -38,6 +38,12 @@
     if (results) results.scrollTop = 0;
   });
 
+  // Keep the keyboard and the result in place through mouse-down. On iOS the
+  // synthesized click otherwise lands on a grid that has already moved.
+  function keepSearch(event) {
+    if (document.activeElement === search.field) event.preventDefault();
+  }
+
   function launch(id, fromKeyboard) {
     leaveSearch();
     open(id, { focusMenu: fromKeyboard });
@@ -115,7 +121,7 @@
     <!-- The arrow keys rove between the icons. -->
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div class="home-grid" role="list" aria-label="Apps" data-testid="home" onkeydown={arrow}>{#each shown as app, i (app.id)}<div class="tile" role="listitem"><button type="button" class="home-app" data-app={app.id} data-testid="home-{app.id}"
-        tabindex={i === tabStop ? 0 : -1} title={app.description} onclick={(event) => launch(app.id, event.detail === 0)}
+        tabindex={i === tabStop ? 0 : -1} title={app.description} onmousedown={keepSearch} onclick={(event) => launch(app.id, event.detail === 0)}
         ><span class="app-icon" style:--icon={app.color}><Icon class="f7-icons" data-glyph={appGlyph(app.icon)} size={32}
           aria-hidden="true" /></span><span class="label">{app.title}</span></button></div>{/each}</div>
   </div>

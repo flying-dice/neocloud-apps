@@ -46,3 +46,8 @@ Keep the existing wallpaper, icons and window styling. Under the app grid, use a
 ## Verification
 
 The browser acceptance checks passed in Chromium and WebKit at desktop and phone widths, including both forms of the app and revision mount and the root of a dedicated app host. The phone checks use a 15-app fixture with modeled safe area insets and keyboard viewport changes. The orientation checks turn a phone with an open app between portrait and landscape and keep touch tablets and a desktop windowed. The Home Screen asset, catalog archive and window geometry checks passed.
+
+## Shared iOS app frame
+
+- Count each device inset once. On phones a participating app and the window menu share the first toolbar, including when launched from the Home Screen. Keep the app loaded on rotation. Older and external apps retain a separate menu.
+- A result tap while Search owns the keyboard opens that result. The active app sees the space above the software keyboard. After a tablet rotates, floating windows fit the new stage.
