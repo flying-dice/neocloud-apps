@@ -476,9 +476,8 @@ def check_phone(browser, appearance, screenshots):
     page.close()
 
 
-def check_orientation(browser):
-    """A phone on its side keeps the phone layout, an open app survives turning it, and tablets and desktops keep windows."""
-    loads = {"notes": 0}
+def serve_fixture(page, loads):
+    """Serve the built launcher, the fixture registry and its Notes and Tasks apps, counting the Notes loads."""
 
     def serve(route):
         path = urlsplit(route.request.url).path
@@ -496,6 +495,40 @@ def check_orientation(browser):
             else:
                 route.fulfill(status=404)
 
+    page.route("**/*", serve)
+
+
+def check_rapid_menus(browser):
+    """Choosing from window menus in quick succession, with Close and reopening, raises no page error (!7 note 20000)."""
+    page = browser.new_page(viewport={"width": 1200, "height": 840})
+    serve_fixture(page, {"notes": 0})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(URL)
+    window = page.get_by_test_id("window-notes")
+    menu = window.locator(".window-menu")
+    # From the ••• button: choose the first layout or the next, close and reopen with Escape and Enter, Reload, or Close,
+    # each pressed straight after the last, with a pause between keys of 0 to 105 ms that changes each round.
+    choices = (["Enter"], ["ArrowRight", "Enter"], ["Escape"], ["Escape", "Enter", "Escape"], ["ArrowUp", "ArrowUp", "Enter"],
+               ["ArrowUp", "Enter"])
+    for pause in range(0, 12 * 15, 15):
+        for keys in choices:
+            if not window.count():
+                page.get_by_test_id("home-notes").click()
+                expect(window).to_be_visible()
+            menu.focus()
+            for key in ["Enter", *keys]:
+                page.keyboard.press(key)
+                page.wait_for_timeout(pause % 120)
+    expect(page.locator(".window-popover")).to_have_count(0)
+    assert not errors, errors
+    page.close()
+
+
+def check_orientation(browser):
+    """A phone on its side keeps the phone layout, an open app survives turning it, and tablets and desktops keep windows."""
+    loads = {"notes": 0}
+
     def assert_phone_window(page, window, size):
         width, height = size
         box = window.bounding_box()
@@ -507,7 +540,7 @@ def check_orientation(browser):
 
     landscape, portrait = (PHONE_HEIGHT, PHONE_WIDTH), (PHONE_WIDTH, PHONE_HEIGHT)
     page = browser.new_page(viewport=dict(zip(("width", "height"), landscape)), is_mobile=True, has_touch=True)
-    page.route("**/*", serve)
+    serve_fixture(page, loads)
     page.goto(URL)
     notes = page.get_by_test_id("home-notes")
     notes.tap()
@@ -534,7 +567,7 @@ def check_orientation(browser):
     for width, height, touch in ((834, 1210, True), (1210, 834, True), (1032, 1376, True), (1376, 1032, True),
                                  (1280, 900, False)):
         page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=touch, has_touch=touch)
-        page.route("**/*", serve)
+        serve_fixture(page, loads)
         page.goto(URL)
         page.get_by_test_id("home-notes").click()
         window = page.get_by_test_id("window-notes")
@@ -560,6 +593,7 @@ if __name__ == "__main__":
                 check_mount(browser, mount, entry)
         check_mount(browser, "", "/")
         run(browser)
+        check_rapid_menus(browser)
         check_orientation(browser)
         for appearance in ("light", "dark"):
             check_phone(browser, appearance, args.screenshots)
