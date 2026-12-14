@@ -13,30 +13,10 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
-PUBLIC = Path(__file__).resolve().parents[2] / "build" / "public"   # the Vite build (npm run build)
-URL = "https://desktop.example.test/apps/apps/"
-# The modelled phone: its viewport (upright), safe-area insets and the Home Screen spacing the layout promises.
-PHONE_WIDTH, PHONE_HEIGHT = 390, 844
-SAFE_TOP, SAFE_BOTTOM, SAFE_SIDE = 47, 34, 14
-HOME_PADDING, SEARCH_GAP, ROW_GAP, PHONE_COLUMNS = 24, 12, 18, 3
-REGISTRY = [
-    {"key": "notes", "value": {"title": "Notes", "description": "Write ideas", "url": "/apps/notes/", "icon": "square_pencil", "color": "#f7b500"}},
-    {"key": "tasks", "value": {"title": "Tasks", "description": "Finish work", "url": "/apps/tasks/", "icon": "unknown"}},
-]
-
-
-def has_classes(*names):
-    """Match an element carrying these classes, whatever else it carries (Svelte adds its scoping class)."""
-    return re.compile("".join(rf"(?=.*(?:^|\s){re.escape(name)}(?:\s|$))" for name in names))
-
-
-def search_input(page):
-    return page.get_by_test_id("home-search").locator("input")
-
-
-def glyph(tile):
-    """The Framework7 Icons glyph an app tile draws."""
-    return tile.locator(".app-icon .f7-icons")
+from launcher_fixture import (HOME_PADDING, PHONE_COLUMNS, PHONE_HEIGHT, PHONE_WIDTH, PUBLIC, REGISTRY, ROW_GAP,
+                              SAFE_BOTTOM, SAFE_SIDE, SAFE_TOP, SEARCH_GAP, URL, Fixture, glyph, has_classes,
+                              search_input)
+from window_menu_checks import check_rapid_menus, dismiss_and_reopen
 
 
 def check_mount(browser, mount, entry):
@@ -107,36 +87,8 @@ def assert_mount(page, origin, mount, entry, requested):
 
 
 def run(browser):
-    requests = {"notes": 0, "tasks": 0}
-    errors = []
-    external = []
     page = browser.new_page(viewport={"width": 1200, "height": 840})
-
-    def serve(route):
-        url = urlsplit(route.request.url)
-        if url.netloc != "desktop.example.test" or url.scheme != "https":
-            external.append(route.request.url)
-            route.abort()
-            return
-        if url.path == "/apps/apps/api/apps":
-            route.fulfill(json=REGISTRY)
-            return
-        for name in requests:
-            if url.path == f"/apps/{name}/":
-                requests[name] += 1
-                route.fulfill(content_type="text/html", body=f"<h1>{name}</h1>")
-                return
-        if not url.path.startswith("/apps/apps/"):
-            route.fulfill(status=404)
-            return
-        path = PUBLIC / (url.path.removeprefix("/apps/apps/") or "index.html")
-        if path.is_file():
-            route.fulfill(path=path, content_type=guess_type(path)[0] or "application/octet-stream")
-        else:
-            route.fulfill(status=404)
-
-    page.route("**/*", serve)
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    fixture = Fixture(page)
     page.goto(URL)
     notes = page.get_by_test_id("home-notes")
     tasks = page.get_by_test_id("home-tasks")
@@ -165,14 +117,7 @@ def run(browser):
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
 
-    # Dismiss and reopen immediately. A late opening callback must never run on a destroyed popover.
-    for _ in range(3):
-        menu.press("Enter")
-        expect(page.get_by_role("menu")).to_be_visible()
-        page.keyboard.press("Escape")
-        expect(menu).to_be_focused()
-        expect(page.locator(".window-popover")).to_have_count(0)
-    assert not errors, errors
+    dismiss_and_reopen(page, menu, fixture.errors)
 
     page.set_viewport_size({"width": 700, "height": 840})
     menu.click()
@@ -221,7 +166,7 @@ def run(browser):
     expect(search).to_have_value("")
     expect(tasks).to_be_visible()
 
-    before = requests["notes"]
+    before = fixture.loads["notes"]
     page.set_viewport_size({"width": PHONE_WIDTH, "height": PHONE_HEIGHT})
     tasks.click()
     task_window = page.get_by_test_id("window-tasks")
@@ -233,26 +178,26 @@ def run(browser):
     expect(window).to_be_visible()
     expect(task_window).to_be_hidden()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
-    assert requests["notes"] == before, "Returning Home should keep the iframe loaded"
+    assert fixture.loads["notes"] == before, "Returning Home should keep the iframe loaded"
     menu.click()
     expect(page.get_by_role("menuitemradio")).to_have_count(0)
     page.get_by_role("menuitem", name="Home Screen").click()
     expect(notes).to_be_focused()
     notes.click()
     expect(window).to_be_visible()
-    assert requests["notes"] == before
+    assert fixture.loads["notes"] == before
     menu.click()
     expect(page.get_by_role("menuitemradio", name="Split View Left")).to_have_count(0)
     with page.expect_event("framenavigated", predicate=lambda frame: frame.url.endswith("/apps/notes/")):
         page.get_by_role("menuitem", name="Reload").click()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
-    assert requests["notes"] == before + 1, "Reload should navigate the iframe"
+    assert fixture.loads["notes"] == before + 1, "Reload should navigate the iframe"
     menu.click()
     page.get_by_role("menuitem", name="Close").click()
     expect(window).to_have_count(0)
     expect(task_window).to_be_visible()
-    assert not errors, errors
-    assert not external, external
+    assert not fixture.errors, fixture.errors
+    assert not fixture.external, fixture.external
 
 
 def check_phone(browser, appearance, screenshots):
@@ -277,30 +222,13 @@ def check_phone(browser, appearance, screenshots):
         Object.defineProperty(window, 'visualViewport', {value: viewport});
     """)
 
-    held = []   # the first registry request waits, to check what the Home Screen shows before it answers
-
-    def serve(route):
-        relative = urlsplit(route.request.url).path.removeprefix("/apps/apps/")
-        if relative == "api/apps" and not held:
-            held.append(route)
-        elif relative == "api/apps":
-            route.fulfill(json=registry)
-        elif relative == "/apps/notes/":
-            route.fulfill(content_type="text/html", body="<h1>Notes</h1>")
-        else:
-            path = PUBLIC / (relative or "index.html")
-            if path.is_file():
-                route.fulfill(path=path, content_type=guess_type(path)[0] or "application/octet-stream")
-            else:
-                route.fulfill(status=404)
-
-    page.route("**/*", serve)
+    fixture = Fixture(page, registry, hold_registry=True)   # what the Home Screen shows before the registry answers
     page.goto(URL)
     # Before the registry answers, no search field sits alone on the wallpaper; it appears with the icons.
     expect(page.locator(".search-entry")).to_be_hidden()
     page.wait_for_timeout(300)
     expect(page.locator(".search-entry")).to_be_hidden()
-    held[0].fulfill(json=registry)
+    fixture.release_registry()
     expect(page.locator(".search-entry")).to_be_visible()
     page.add_style_tag(content=f":root {{ --safe-top: {SAFE_TOP}px; --safe-bottom: {SAFE_BOTTOM}px; "
                                f"--safe-left: {SAFE_SIDE}px; --safe-right: {SAFE_SIDE}px; }}")
@@ -476,59 +404,8 @@ def check_phone(browser, appearance, screenshots):
     page.close()
 
 
-def serve_fixture(page, loads):
-    """Serve the built launcher, the fixture registry and its Notes and Tasks apps, counting the Notes loads."""
-
-    def serve(route):
-        path = urlsplit(route.request.url).path
-        if path == "/apps/apps/api/apps":
-            route.fulfill(json=REGISTRY)
-        elif path == "/apps/notes/":
-            loads["notes"] += 1
-            route.fulfill(content_type="text/html", body="<h1>Notes</h1>")
-        elif path == "/apps/tasks/":
-            route.fulfill(content_type="text/html", body="<h1>Tasks</h1>")
-        else:
-            file = PUBLIC / (path.removeprefix("/apps/apps/") or "index.html")
-            if file.is_file():
-                route.fulfill(path=file, content_type=guess_type(file)[0] or "application/octet-stream")
-            else:
-                route.fulfill(status=404)
-
-    page.route("**/*", serve)
-
-
-def check_rapid_menus(browser):
-    """Choosing from window menus in quick succession, with Close and reopening, raises no page error (!7 note 20000)."""
-    page = browser.new_page(viewport={"width": 1200, "height": 840})
-    serve_fixture(page, {"notes": 0})
-    errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(URL)
-    window = page.get_by_test_id("window-notes")
-    menu = window.locator(".window-menu")
-    # From the ••• button: choose the first layout or the next, close and reopen with Escape and Enter, Reload, or Close,
-    # each pressed straight after the last, with a pause between keys of 0 to 105 ms that changes each round.
-    choices = (["Enter"], ["ArrowRight", "Enter"], ["Escape"], ["Escape", "Enter", "Escape"], ["ArrowUp", "ArrowUp", "Enter"],
-               ["ArrowUp", "Enter"])
-    for pause in range(0, 12 * 15, 15):
-        for keys in choices:
-            if not window.count():
-                page.get_by_test_id("home-notes").click()
-                expect(window).to_be_visible()
-            menu.focus()
-            for key in ["Enter", *keys]:
-                page.keyboard.press(key)
-                page.wait_for_timeout(pause % 120)
-    expect(page.locator(".window-popover")).to_have_count(0)
-    assert not errors, errors
-    page.close()
-
-
 def check_orientation(browser):
     """A phone on its side keeps the phone layout, an open app survives turning it, and tablets and desktops keep windows."""
-    loads = {"notes": 0}
-
     def assert_phone_window(page, window, size):
         width, height = size
         box = window.bounding_box()
@@ -540,7 +417,7 @@ def check_orientation(browser):
 
     landscape, portrait = (PHONE_HEIGHT, PHONE_WIDTH), (PHONE_WIDTH, PHONE_HEIGHT)
     page = browser.new_page(viewport=dict(zip(("width", "height"), landscape)), is_mobile=True, has_touch=True)
-    serve_fixture(page, loads)
+    fixture = Fixture(page)
     page.goto(URL)
     notes = page.get_by_test_id("home-notes")
     notes.tap()
@@ -560,14 +437,14 @@ def check_orientation(browser):
         expect(window).to_have_css("width", f"{size[0]}px")
         expect(window).to_have_css("height", f"{size[1]}px")
         assert_phone_window(page, window, size)
-    assert loads["notes"] == 1, "turning the phone must keep the app loaded"
+    assert fixture.loads["notes"] == 1, "turning the phone must keep the app loaded"
     page.close()
 
     # Touch tablets, upright and on their side, and a desktop keep floating windows with a resize corner and the Home bar.
     for width, height, touch in ((834, 1210, True), (1210, 834, True), (1032, 1376, True), (1376, 1032, True),
                                  (1280, 900, False)):
         page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=touch, has_touch=touch)
-        serve_fixture(page, loads)
+        Fixture(page)
         page.goto(URL)
         page.get_by_test_id("home-notes").click()
         window = page.get_by_test_id("window-notes")
