@@ -17,13 +17,13 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 - Enter opens the first match. The inline Clear button appears when there is text. Clear and Escape reset the filter and give focus to the field. Opening an app resets the search.
 - Opening an app from the keyboard moves focus to its window menu button. Returning Home from the keyboard focuses the front app's tile, or Search if its tile is absent.
 - The Search field and inline Clear control have visible keyboard focus and touch targets at least 44 CSS pixels in both dimensions.
-- The Home Screen uses the Fleet UIKit search field, system typography and symbols. Existing registry icon names still show matching glyphs. Unknown names use the generic app glyph.
-- App colors and the launcher wallpaper carry through to the UIKit desktop. Controls are legible in light and dark appearance, at desktop and phone widths.
+- The Home Screen uses the Framework7 Searchbar, the iOS theme's typography and Framework7 Icons. Existing registry icon names still show matching glyphs. Unknown names use the generic app glyph.
+- App colors and the launcher wallpaper carry through to the Framework7 desktop. Controls are legible in light and dark appearance, at desktop and phone widths.
 
 ## Manage app windows
 
 - Each open app has one iframe. Its window can float, resize, go full screen or use either half of the desktop. Dragging to an edge or corner previews a full, half or quarter layout before snapping. Dragging a snapped window away makes it float.
-- The Fleet UIKit popover shows the layout choices, Reload and Close. Keyboard users can navigate, select and dismiss the choices.
+- A Framework7 popover shows the layout choices as a segmented row, then Reload and Close. Keyboard users can navigate, select and dismiss the choices.
 - Returning Home keeps windows loaded. Choosing an already open app brings the windows back with that app in front. Layout, stacking and Home Screen state are restored across reloads.
 - On a phone, upright or on its side, only the front app is visible and it fills the whole screen edge to edge: its bar reaches up under the status bar, and the app runs to the bottom edge without a launcher Home bar. Split choices and resize controls are unavailable. A phone is narrower than 700 CSS pixels, or a touch screen shorter than 500 CSS pixels. Turning a phone with an app open keeps the app loaded and edge to edge. Tablets, upright or on their side, and desktops keep floating windows.
 - Home and app windows respect the device safe area at all widths. The launcher leaves status indicators to the device and reserves no space for its own clock, version or top search button.
@@ -35,11 +35,11 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 
 ### Search layout
 
-Keep the existing wallpaper, icons and window styling. Under the app grid, use an opaque UIKit search field with a magnifier, 22-pixel rounded ends and a neutral border in both appearances.
+Keep the existing wallpaper, icons and window styling. Under the app grid, use an opaque Framework7 Searchbar with a magnifier, 22-pixel rounded ends and a neutral border in both appearances.
 
 ## Build and install
 
-- Build the launcher with Svelte 5 and Vite 8 on the Fleet UI Kit, compiled from the source of the one commit the manifest and lockfile pin. The launcher's pin is the fleet's reference. Package the bundle with the launcher so its controls work without a CDN.
+- Build the launcher with Svelte 5 and Vite 8 on Framework7 Svelte with the iOS theme, at the exact versions the manifest and lockfile pin. The launcher's pins are the fleet's reference. Package Framework7, its stylesheets and icon font with the launcher so its controls work without a CDN, with their licence notices.
 - Release the launcher as a sealed Linux x64 package with its original Home Screen PNGs and relative HTML and manifest links. Checks must compare the packaged public assets to the app source.
 - Also publish the text-only source archive for existing catalog installs. The source archive keeps its commit-pinned Home Screen icon URLs where the catalog can only import text.
 

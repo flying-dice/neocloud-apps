@@ -2,9 +2,12 @@
   import { matching, registry } from './registry.svelte.js';
   import { clearSearch, focusSearch, leaveSearch, queryOf, search } from './home.svelte.js';
   import { front, open } from './desktop.svelte.js';
-  import { appSymbol } from './uikit.js';
+  import { appGlyph } from './icons.js';
+  import Icon from 'framework7-svelte/components/icon.svelte';
+  import Button from 'framework7-svelte/components/button.svelte';
+  import Searchbar from 'framework7-svelte/components/searchbar.svelte';
 
-  /** Show Search with the icons, once the registry has answered and the Kit draws the field. */
+  /** Show Search with the icons, once the registry has answered and Framework7 is ready. */
   let { ready = false } = $props();
 
   const query = $derived(queryOf(search.text));
@@ -38,7 +41,12 @@
     open(id, { focusMenu: fromKeyboard });
   }
 
-  // Consume Enter before UIKit handles it so it cannot activate the newly focused window button.
+  $effect(() => {
+    search.field = entry.querySelector('input[type="search"]');
+    return () => { search.field = null; };
+  });
+
+  // Consume Enter as it reaches the field, so it cannot also activate the newly focused window button.
   function enter(event) {
     if (event.key !== 'Enter') return;
     event.stopPropagation();
@@ -106,21 +114,25 @@
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div class="home-grid" role="list" aria-label="Apps" data-testid="home" onkeydown={arrow}>{#each shown as app, i (app.id)}<div class="tile" role="listitem"><button type="button" class="home-app" data-app={app.id} data-testid="home-{app.id}"
         tabindex={i === roving ? 0 : -1} title={app.description} onclick={(event) => launch(app.id, event.detail === 0)}
-        ><span class="app-icon" style:--icon={app.color}><ui-image-view image={appSymbol(app.icon)} point-size="32"
-          rendering-mode="alwaysOriginal" aria-hidden="true"></ui-image-view></span><span class="label">{app.title}</span></button></div>{/each}</div>
+        ><span class="app-icon" style:--icon={app.color}><Icon class="f7-icons" data-glyph={appGlyph(app.icon)} size={32}
+          aria-hidden="true" /></span><span class="label">{app.title}</span></button></div>{/each}</div>
   </div>
   <div class="search-entry" role="search" aria-label="Apps" bind:this={entry} onfocusin={position}
     onfocusout={() => queueMicrotask(position)}>
-    <!-- A tap anywhere on the pill, its padding included, starts editing; the keyboard reaches its input directly. -->
-    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <ui-search-text-field bind:this={search.field} class="home-search" data-testid="home-search" placeholder="Search apps"
-      accessibility-label="Search apps" clear-button-mode="never" autocorrection-type="no" spell-checking-type="no"
-      text={search.text} oneditingChanged={(event) => edit(event.detail.text)} onkeydowncapture={enter}
-      onclick={focusSearch}></ui-search-text-field>
-    <button type="button" class="search-clear" data-testid="search-clear" aria-label="Clear search" hidden={!search.text}
-      onclick={() => { clearSearch(); focusSearch(); }}>
-      <ui-image-view image="xmark.circle.fill" point-size="18" rendering-mode="alwaysOriginal" aria-hidden="true"></ui-image-view>
-    </button>
+    <!-- Framework7's inline Searchbar; the launcher filters the grid itself. Its own Clear is a pointer-only span, so a
+         Framework7 Button takes its place, in the Tab order with a 44-pixel target. -->
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div class="search-field" oninput={(event) => edit(event.target.value)} onkeydowncapture={enter}>
+      <Searchbar inline customSearch backdrop={false} disableButton={false} clearButton={false} class="home-search"
+        data-testid="home-search" placeholder="Search apps" autocomplete="off" autocorrect="off" autocapitalize="off"
+        spellcheck="false" value={search.text} />
+    </div>
+    {#if search.text}
+      <Button type="button" class="search-clear" data-testid="search-clear" aria-label="Clear search" tabindex="0"
+        onclick={() => { clearSearch(); focusSearch(); }}>
+        <Icon f7="xmark_circle_fill" size={18} aria-hidden="true" />
+      </Button>
+    {/if}
   </div>
 </main>
 
@@ -147,41 +159,57 @@
   }
   .home-app:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .label {
-    color: #fff; font: var(--fleet-font-caption); font-weight: 500; text-align: center; text-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
-    max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #fff; font-size: 12px; line-height: 16px; font-weight: 500; text-align: center;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .app-icon {
     width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
     color: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
     background: linear-gradient(160deg, color-mix(in srgb, var(--icon) 75%, #fff), var(--icon));
   }
+  /* The glyph's ligature is drawn, not written: a tile's text stays its title, which the dev preview's recorder and
+     other checks read. */
+  .app-icon :global(.f7-icons)::before { content: attr(data-glyph); }
   .home-app:active .app-icon { transform: scale(0.94); filter: brightness(0.9); }
   .home-empty {
-    color: #fff; text-align: center; max-width: 420px; font: var(--fleet-font-subheadline);
+    margin: 0; color: #fff; text-align: center; max-width: 420px; font-size: 15px; line-height: 20px;
     text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); overflow-wrap: anywhere;
   }
-  .home-empty code { background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; font: var(--fleet-font-mono-small); }
+  .home-empty code {
+    background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; font: 13px/18px ui-monospace, SFMono-Regular, monospace;
+  }
 
-  /* Search: the Kit's field, opaque on the wallpaper with a neutral border and 22-pixel rounded ends. */
+  /* Search: Framework7's inline Searchbar, opaque on the wallpaper with a neutral border and 22-pixel rounded ends,
+     set through its theme variables. The opaque field drops the glass edge. */
   .home:not(.ready) .search-entry { visibility: hidden; }
   .search-entry {
     position: relative; flex: none; width: min(320px, 80vw, 100%);
     --search-surface: #f5f5f7; --search-border: #82828a; --search-ink: #252529; --search-muted: #57575f;
   }
-  .home-search {
-    height: 44px; padding-inline: 14px 44px; border: 1px solid var(--search-border); border-radius: 22px;
-    background: var(--search-surface);
-    --ui-color-placeholder-text: var(--search-muted); --ui-color-secondary-label: var(--search-muted);
-    --ui-color-label: var(--search-ink);
+  /* Framework7 layers the Searchbar's parts; they stay in one stacking context, under Clear. */
+  .search-field { position: relative; z-index: 0; }
+  .search-entry :global(.home-search) {
+    --f7-searchbar-input-bg-color: var(--search-surface);
+    --f7-searchbar-input-border-width: 1px;
+    --f7-searchbar-input-border-color: var(--search-border);
+    --f7-searchbar-inline-input-height: 44px;
+    --f7-searchbar-inline-input-border-radius: 22px;
+    --f7-searchbar-inline-input-font-size: 16px;
+    --f7-searchbar-input-extra-padding-right: 32px;
+    --f7-searchbar-input-text-color: var(--search-ink);
+    --f7-searchbar-placeholder-color: var(--search-muted);
+    --f7-searchbar-search-icon-color: var(--search-muted);
+    --f7-glass-shadow: none;
   }
-  .home-search::part(background) { display: none; }
-  .home-search::part(input) { font-size: 16px !important; }
-  .home-search:focus-within { border-color: var(--search-muted); outline: 1px solid var(--search-muted); }
-  .search-clear {
-    position: absolute; inset: 0 0 0 auto; width: 44px; display: grid; place-items: center; padding: 0; border: 0;
-    border-radius: 22px; background: none; color: var(--search-muted);
+  .search-entry :global(.home-search.searchbar-focused) {
+    --f7-searchbar-input-border-color: var(--search-muted);
   }
-  .search-clear:focus-visible { outline: 2px solid var(--search-muted); outline-offset: -5px; }
+  .search-entry :global(.home-search input:focus-visible) { outline: 1px solid var(--search-muted); }
+  .search-entry :global(.search-clear) {
+    position: absolute; inset: 0 0 0 auto; width: 44px; height: 44px; min-width: 0; padding: 0; border-radius: 22px;
+    color: var(--search-muted); background: none; z-index: 1;
+  }
+  .search-entry :global(.search-clear:focus-visible) { outline: 2px solid var(--search-muted); outline-offset: -5px; }
   @media (prefers-color-scheme: dark) {
     .search-entry { --search-surface: #29292e; --search-border: #84848c; --search-ink: #f7f7f9; --search-muted: #c4c4cc; }
   }

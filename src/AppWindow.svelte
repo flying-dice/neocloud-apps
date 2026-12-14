@@ -4,6 +4,7 @@
   import { desktop, focus, front, openMenu, save, setMode, settle, views, watchApp } from './desktop.svelte.js';
   import { frameOf, isSplit, snapBox, zoneAt } from './layout.js';
   import { phone } from './viewport.svelte.js';
+  import Icon from 'framework7-svelte/components/icon.svelte';
 
   /** One open app: a bar to move it by with its ••• menu, the app's iframe, and a corner to resize it from. */
   let { win } = $props();
@@ -105,10 +106,10 @@
   <!-- The bar moves the window by pointer; keyboard users choose a layout from its ••• menu. -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <header class="grabber" ondblclick={toggleFullScreen} onpointerdown={drag('move')}>
-    <button type="button" class="window-menu" aria-label="{title}: window menu" aria-haspopup="menu"
+    <button type="button" class="window-menu" aria-label="{title}: window menu" aria-haspopup="menu" tabindex="0"
       aria-expanded={menuOpen ? 'true' : 'false'} bind:this={menuButton}
       onclick={(event) => { event.stopPropagation(); openMenu(win.id, event.currentTarget); }}>
-      <ui-image-view image="ellipsis" point-size="20" rendering-mode="alwaysOriginal" aria-hidden="true"></ui-image-view>
+      <Icon f7="ellipsis" size={20} aria-hidden="true" />
     </button>
   </header>
   <iframe src={url} {title} allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"
@@ -130,14 +131,14 @@
   .grabber {
     flex: none; height: 24px; display: flex; align-items: center; justify-content: center; padding: 0 10px;
     cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; background: #fff;
-    color: var(--fleet-label);
+    color: var(--f7-text-color);
   }
   .window-menu {
     all: unset; cursor: pointer; padding: 2px 8px; border-radius: 9px; line-height: 1; color: currentColor;
   }
-  .window-menu:hover, .window-menu:focus-visible { background: var(--fleet-fill); }
-  .window-menu:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 0; }
-  .window-menu ui-image-view { display: block; }
+  .window-menu:hover, .window-menu:focus-visible { background: rgb(128 128 128 / 0.16); }
+  .window-menu:focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 0; }
+  .window-menu :global(.icon) { display: block; }
   iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   .window.dragging iframe, :global(.stage.busy) iframe { pointer-events: none; }
   /* the iPadOS corner grip: a short, bold arc that follows the window's corner, 4 px inside it */
@@ -173,9 +174,9 @@
     .grabber { padding-top: var(--safe-top); height: calc(44px + var(--safe-top)); }
     .window-menu {
       display: grid; place-items: center; padding: 0; width: 56px; height: 44px;
-      color: var(--app-ink, var(--fleet-label)); touch-action: manipulation;
+      color: var(--app-ink, var(--f7-text-color)); touch-action: manipulation;
     }
-    .window-menu ui-image-view { padding: 2px 10px; border-radius: 12px; background: rgb(128 128 128 / 0.16); }
+    .window-menu :global(.icon) { box-sizing: content-box; padding: 2px 10px; border-radius: 12px; background: rgb(128 128 128 / 0.16); }
     .window-menu:active { opacity: 0.65; }
     .window, .grabber, iframe { background: var(--app-surface, #fff); }
   }

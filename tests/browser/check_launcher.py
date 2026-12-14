@@ -31,7 +31,12 @@ def has_classes(*names):
 
 
 def search_input(page):
-    return page.get_by_test_id("home-search").locator('[part="input"]')
+    return page.get_by_test_id("home-search").locator("input")
+
+
+def glyph(tile):
+    """The Framework7 Icons glyph an app tile draws."""
+    return tile.locator(".app-icon .f7-icons")
 
 
 def check_mount(browser, mount, entry):
@@ -81,7 +86,7 @@ def check_mount(browser, mount, entry):
 def assert_mount(page, origin, mount, entry, requested):
     opened_url = f"{origin}{entry}?source=bookmark#home"
     page.goto(opened_url)
-    expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
+    expect(glyph(page.get_by_test_id("home-notes"))).to_have_attribute("data-glyph", "square_pencil")
     expect(search_input(page)).to_be_visible()
     expect(search_input(page)).to_have_accessible_name("Search apps")
     expect(page.locator(".status-bar")).to_have_count(0)
@@ -136,10 +141,12 @@ def run(browser):
     notes = page.get_by_test_id("home-notes")
     tasks = page.get_by_test_id("home-tasks")
     search = search_input(page)
-    expect(notes.locator("ui-image-view svg")).to_have_count(1)
-    expect(notes.locator("ui-image-view svg")).to_have_css("color", "rgb(255, 255, 255)")
-    expect(tasks.locator("ui-image-view svg")).to_have_count(1)
-    assert tasks.locator("ui-image-view").evaluate("(icon) => icon.image") == "app", "unknown icons use the app glyph"
+    expect(glyph(notes)).to_have_attribute("data-glyph", "square_pencil")
+    expect(notes).to_have_text("Notes")  # the glyph is drawn, so the tile's text is its title
+    expect(glyph(notes)).to_have_css("color", "rgb(255, 255, 255)")
+    expect(glyph(notes)).to_have_css("font-family", re.compile(r'^"?Framework7 Icons"?$'))  # WebKit leaves it unquoted
+    expect(glyph(tasks)).to_have_attribute("data-glyph", "app")  # an unknown icon name draws the generic app glyph
+    assert page.evaluate("document.fonts.check('32px \"Framework7 Icons\"', 'app')"), "the icon font is loaded"
     page.keyboard.press("Control+k")
     expect(search).to_be_focused()
     search.fill("ideas")
@@ -153,7 +160,7 @@ def run(browser):
     expect(menu).to_be_focused()
     expect(menu).to_have_attribute("aria-expanded", "false")
     menu.click()
-    expect(page.locator("ui-popover")).to_have_attribute("presented", "")
+    expect(page.locator(".window-popover.modal-in")).to_be_visible()
     page.keyboard.press("Escape")
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
@@ -294,7 +301,7 @@ def check_phone(browser, appearance, screenshots):
     expect(page.locator(".status-bar")).to_have_count(0)
     assert grid_items.first.bounding_box()["y"] >= SAFE_TOP
     search = search_input(page)
-    field = page.get_by_test_id("home-search")
+    field = search
     clear = page.get_by_test_id("search-clear")
 
     def capture(state):
@@ -323,11 +330,10 @@ def check_phone(browser, appearance, screenshots):
     expect(field).to_have_css("box-shadow", "none")
     styles = field.evaluate("""(field) => {
         const style = getComputedStyle(field);
-        return [style.backgroundColor, style.backgroundImage, style.borderTopStyle,
-            style.getPropertyValue("backdrop-filter") || style.getPropertyValue("-webkit-backdrop-filter") || "none"];
+        return [style.backgroundColor, style.backgroundImage, style.borderTopStyle];
     }""")
-    assert styles[0].startswith("rgb(") and styles[1:] == ["none", "solid", "none"], styles
-    expect(field.locator('ui-image-view[image="magnifyingglass"]')).to_be_visible()
+    assert styles[0].startswith("rgb(") and styles[1:] == ["none", "solid"], styles
+    expect(page.get_by_test_id("home-search").locator(".searchbar-icon")).to_be_visible()
     capture("home")
     page.set_viewport_size({"width": 375, "height": 812})
     assert grid_items.nth(2).bounding_box()["y"] == grid_items.first.bounding_box()["y"]

@@ -1,6 +1,6 @@
 # Working in Apps, the NeoCloud desktop
 
-Apps is the Fleet UIKit desktop: a Home Screen of the registered apps, each opened in a window. Start a product change in the [requirements vault](requirements/index.md); the [README](README.md) explains the layout.
+Apps is the NeoCloud desktop, on Framework7 Svelte: a Home Screen of the registered apps, each opened in a window. Start a product change in the [requirements vault](requirements/index.md); the [README](README.md) explains the layout.
 
 ## Before you push: run CI locally
 

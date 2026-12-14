@@ -1,4 +1,4 @@
-Feature: UIKit Apps desktop
+Feature: Framework7 Apps desktop
   Scenario: Open the launcher at its mount root
     Given NeoCloud serves the launcher HTML at both forms of a path mount and at the root of an app host
     When I visit the app or revision mount with or without a trailing slash, or visit the app host
@@ -10,7 +10,7 @@ Feature: UIKit Apps desktop
   Scenario: Find and open a registered app
     Given the app registry has entries with titles, descriptions and legacy icons
     When I tap the field below the app grid or press Cmd/Ctrl+K
-    Then the UIKit search field receives focus
+    Then the Framework7 Searchbar receives focus
     When I type a title or description fragment
     Then the grid shows matching apps only
     And pressing Enter opens the first match in a window
@@ -23,7 +23,7 @@ Feature: UIKit Apps desktop
     When I type a query with no matches
     Then the launcher shows an empty result and the field stays in place
     When I activate Clear
-    Then all apps return and the UIKit search field stays focused
+    Then all apps return and the Searchbar stays focused
     When I press Escape with a query
     Then the full grid returns and the field is focused
 
@@ -65,7 +65,7 @@ Feature: UIKit Apps desktop
 
   Scenario: Set a window layout and restore it
     Given the launcher is at desktop width with an app open
-    When I select a split layout from the UIKit window popover
+    When I select a split layout from the window's Framework7 popover
     Then the window takes the chosen half
     And the layout persists after reload
     When I drag the window to a corner
@@ -81,5 +81,5 @@ Feature: UIKit Apps desktop
 
   Scenario: Install without external UI dependencies
     Given an Apps release archive
-    Then the archive contains the launcher and its self-contained Fleet UIKit bundle
+    Then the archive contains the launcher with Framework7 bundled
     And the manifest and Home Screen artwork use the documented catalog-compatible paths

@@ -8,10 +8,15 @@ type Locator = {
   hover(): Promise<void>
   isVisible(): Promise<boolean>
   locator(selector: string): Locator
+  frameLocator?(selector: string): Frame
   getByRole(role: string, options: { name: string, exact?: boolean }): Locator
   fill(text: string): Promise<void>
   press(key: string): Promise<void>
   inputValue(): Promise<string>
+}
+
+type Frame = {
+  getByRole(role: string, options: { name: string, exact?: boolean }): Locator
 }
 
 type DemoContext = {
@@ -30,7 +35,7 @@ type DemoContext = {
 const APP = "calculator"
 
 export default async function demo({ app, capture }: DemoContext) {
-  const search = app.getByTestId("home-search").locator('[part="input"]')
+  const search = app.getByTestId("home-search").locator("input")
   const icons = app.locator("[data-app]")
   await icons.first().waitFor()
   const total = await icons.count()
@@ -49,8 +54,11 @@ export default async function demo({ app, capture }: DemoContext) {
 
   const window = app.getByTestId(`window-${APP}`)
   await window.waitFor()
-  // Use Playwright frame selectors until flying-dice/spotlight#2 lands.
-  const calculator = window.locator('iframe >> internal:control=enter-frame >> css=body')
+  // Spotlight 0.4 locates inside an app's iframe with frameLocator. The dev preview still records with Spotlight 0.2,
+  // which has none: there, and only there, enter the frame with Playwright's frame selector.
+  const calculator: Frame = window.frameLocator
+    ? window.frameLocator(`iframe[title="${title}"]`)
+    : window.locator("iframe >> internal:control=enter-frame >> css=body")
   const result = calculator.getByRole("status", { name: "Result" })
   async function expectResult(expected: string) {
     await result.filter({ hasText: expected }).waitFor({ timeout: 10000 })

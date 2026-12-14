@@ -52,23 +52,26 @@ export default defineConfig({
 </body>`);
         },
       },
-      async generateBundle() {
-        const kit = './node_modules/uikit-lit/';
-        const manifest = JSON.parse(await read('./package.json'));
-        const fonts = (await readdir(new URL(kit + 'src/assets/fonts/', import.meta.url)))
-          .filter(name => name.startsWith('OFL-')).sort();
-        const files = [
-          kit + 'THIRD_PARTY_NOTICES.md',
-          ...fonts.map(name => kit + 'src/assets/fonts/' + name),
-          ...['lit', 'lit-html', 'lit-element', '@lit/reactive-element', '@lit/context'].map(name => './node_modules/' + name + '/LICENSE'),
-          './node_modules/kiwi.js/COPYING.txt',
-          './node_modules/svelte/LICENSE.md',
-        ];
-        const texts = await Promise.all(files.map(async file => file.split('/').slice(2).join('/') + '\n\n' + await read(file)));
+      async generateBundle(_, bundle) {
+        // The notices name every package whose code the bundle carries, with its licence text. Framework7's CSS and the
+        // Framework7 Icons font are always in it.
+        const packages = new Set(['framework7', 'framework7-icons']);
+        for (const chunk of Object.values(bundle)) {
+          if (chunk.type !== 'chunk') continue;
+          for (const [id, module] of Object.entries(chunk.modules)) {
+            const name = module.renderedLength > 0 && id.match(/node_modules\/((?:@[^/]+\/)?[^/]+)\//)?.[1];
+            if (name) packages.add(name);
+          }
+        }
+        const texts = await Promise.all([...packages].sort().map(async name => {
+          const root = './node_modules/' + name + '/';
+          const { version, license } = JSON.parse(await read(root + 'package.json'));
+          const file = (await readdir(new URL(root, import.meta.url))).find(entry => /^(licen[cs]e|copying)(\.(md|txt))?$/i.test(entry));
+          if (!file) throw new Error(`No licence file in ${name}`);
+          return `${name} ${version} (${license})\n\n${await read(root + file)}`;
+        }));
         this.emitFile({ type: 'asset', fileName: 'notices.txt',
-          source: ['Fleet uikit-lit (MIT)\nSource: ' + manifest.devDependencies['uikit-lit'], ...texts,
-            'The Apps launcher uses glyphs from @phosphor-icons/core 2.1.1 under the Phosphor Icons license above.']
-            .map(text => text.trim().replace(/[ \t]+$/gm, '')).join('\n\n') + '\n' });
+          source: texts.map(text => text.trim().replace(/[ \t]+$/gm, '')).join('\n\n') + '\n' });
       },
     },
   ],
@@ -77,9 +80,8 @@ export default defineConfig({
     outDir: 'build/public',
     emptyOutDir: true,
     target: 'es2022',
-    // Keep light-dark() native so each element resolves Kit tokens in its own color-scheme.
     cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'],
-    // NeoCloud's app source storage preserves UTF-8 assets. Inline the Kit's binary font files into the build.
+    // NeoCloud's app source storage preserves UTF-8 assets. Inline the Framework7 Icons font into the build.
     assetsInlineLimit: file => file.endsWith('.woff2'),
     rolldownOptions: { output: { codeSplitting: false } },
   },

@@ -2,6 +2,7 @@
   "app": "apps",
   "checks": [
     ["node", "--test", "tests/unit/*.test.js"],
+    ["node", "scripts/check-fleet-reuse.mjs", "--self"],
     ["python", "scripts/test_home_screen.py"]
   ],
   "package": ["python", "scripts/package_release.py", "apps", "{tag}", "{out}"],

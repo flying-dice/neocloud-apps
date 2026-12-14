@@ -1,5 +1,7 @@
 <script>
   import { onMount, untrack } from 'svelte';
+  import F7App from 'framework7-svelte/components/app.svelte';
+  import { f7, f7ready } from 'framework7-svelte/shared/f7.js';
   import { loadApps } from './registry.svelte.js';
   import { desktop, front, restore, syncSurface } from './desktop.svelte.js';
   import { openSearch, returnHome } from './home.svelte.js';
@@ -31,9 +33,9 @@
     let timer;
     (async () => {
       await refresh();
-      // Show Search with the icons once the Kit draws it: before the registry answers it would sit alone mid-screen,
-      // and before the Kit defines it, as an empty pill (a slow Kit still shows it after 3 s).
-      await Promise.race([customElements.whenDefined('ui-search-text-field'), new Promise((resolve) => setTimeout(resolve, 3000))]);
+      // Show Search with the icons once Framework7 has set up its Searchbar: before the registry answers it would sit
+      // alone mid-screen.
+      await new Promise((resolve) => f7ready(resolve));
       ready = true;
       restore();
       // new registrations show up without a reload
@@ -52,7 +54,7 @@
     untrack(() => {
       if (!desktop.restored) return;
       syncSurface();
-      for (const popover of document.querySelectorAll('ui-popover[presented]')) popover.dismiss();
+      f7?.popover.close('.window-popover.modal-in');
     });
   });
 
@@ -66,17 +68,24 @@
 
 <svelte:document onkeydown={shortcut} />
 
-<div id="app">
-  <HomeScreen {ready} />
-  <Stage />
-  <!-- Back to the Home Screen with every window still loaded. A phone has Home in each window's menu instead. -->
-  <button type="button" class="home-bar" class:hidden={!covered} aria-label="Home Screen" data-testid="home-bar"
-    onclick={(event) => returnHome(event.detail === 0)}></button>
+<!-- Framework7's iOS theme, following the device's appearance. The window menus are its direct children, where
+     Framework7 opens its popovers. -->
+<F7App theme="ios" darkMode="auto">
+  <div id="app">
+    <HomeScreen {ready} />
+    <Stage />
+    <!-- Back to the Home Screen with every window still loaded. A phone has Home in each window's menu instead. The
+         explicit tabindex keeps it, the window menus and Clear in Safari's Tab order, which skips plain buttons. -->
+    <button type="button" class="home-bar" class:hidden={!covered} aria-label="Home Screen" data-testid="home-bar" tabindex="0"
+      onclick={(event) => returnHome(event.detail === 0)}></button>
+  </div>
+  <!-- Framework7 reuses the root's popover backdrop: the launcher's own does not dim the windows behind a menu. -->
+  <div class="popover-backdrop menu-backdrop"></div>
   {#each desktop.menus as menu (menu.key)}
     <WindowMenu {menu} />
   {/each}
-</div>
-{#if notice}<div class="notice" role="status">{notice}</div>{/if}
+  {#if notice}<div class="notice" role="status">{notice}</div>{/if}
+</F7App>
 
 <style>
   /* clip, not hidden: a window reaching past the edge must never scroll the desktop to show its iframe */
@@ -91,10 +100,11 @@
   .home-bar:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .home-bar::before { content: ""; position: absolute; inset: -11px -10px; }
   .notice {
-    position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 18px); transform: translateX(-50%);
-    padding: 8px 14px; border-radius: 12px; background: rgb(0 0 0 / 0.55); color: #fff; font: var(--fleet-font-footnote);
-    z-index: 6000;
+    position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 18px); transform: translateX(-50%);
+    padding: 8px 14px; border-radius: 12px; background: rgb(0 0 0 / 0.55); color: #fff;
+    font-size: 13px; line-height: 1.4; z-index: 6000;
   }
+  .popover-backdrop.menu-backdrop { background: transparent; }
   /* With a translucent status bar, iOS can make the fixed viewport one status bar shorter than the screen. */
   @media (display-mode: standalone) {
     #app { position: absolute; min-height: 100lvh; }
