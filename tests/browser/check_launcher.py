@@ -415,6 +415,29 @@ def check_phone(browser, appearance, screenshots):
     page.close()
 
 
+def check_installed_launch(browser, appearance):
+    """The first app may inherit the status colour set before the registry arrives."""
+    page = browser.new_page(viewport={"width": PHONE_WIDTH, "height": PHONE_HEIGHT}, is_mobile=True,
+                            has_touch=True, color_scheme=appearance)
+    page.add_init_script("""
+        const original = window.matchMedia.bind(window);
+        window.matchMedia = query => original(query === '(display-mode: standalone)' ? 'all' : query);
+    """)
+    fixture = Fixture(page, REGISTRY, hold_registry=True)
+    page.goto(URL)
+    theme = page.locator('meta[name="theme-color"]')
+    neutral = "#000000" if appearance == "dark" else "#f2f2f7"
+    expect(theme).to_have_attribute("content", neutral)
+    fixture.release_registry()
+    expect(page.get_by_test_id("home-notes")).to_be_visible()
+    page.get_by_test_id("home-notes").tap()
+    expect(theme).to_have_attribute("content", "rgb(0, 0, 0)" if appearance == "dark" else "rgb(255, 255, 255)")
+    page.locator(".window-menu").tap()
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    expect(theme).to_have_attribute("content", neutral)
+    page.close()
+
+
 def check_orientation(browser):
     """A phone on its side keeps the phone layout, an open app survives turning it, and tablets and desktops keep windows."""
     def assert_phone_window(page, window, size):
@@ -517,4 +540,5 @@ if __name__ == "__main__":
         check_orientation(browser)
         for appearance in ("light", "dark"):
             check_phone(browser, appearance, args.screenshots)
+            check_installed_launch(browser, appearance)
         print(f"Apps launcher passed in {args.browser}")

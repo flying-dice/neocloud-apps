@@ -108,7 +108,10 @@
   /* Give WebKit a solid fixed surface to extend into the status bar. */
   :global(:root.app-front) #app { background: var(--status-surface); }
   @media (display-mode: standalone) {
-    #app { min-height: var(--installed-height); }
+    #app { min-height: var(--installed-height); background: light-dark(#f2f2f7, #000); }
+    :global(:root:not(.app-front)) #app::before {
+      content: ""; position: absolute; inset: 0; background: var(--wallpaper); pointer-events: none;
+    }
   }
   @media (width < 700px), (height < 500px) and (pointer: coarse) {
     .home-bar { display: none; }

@@ -2,7 +2,7 @@
 //
 // On a phone the front app fills the screen, so the window's bar and background take the colour at the top of the app
 // (a grouped sidebar's grey, a white reading pane). iOS paints an installed web app's status bar in its theme colour and
-// may keep the one it started with, so it starts as the wallpaper (or the colour from the last visit) and follows the
+// may keep the one it started with, so it starts neutral (or in the last app’s colour) and follows the
 // front app where iOS allows.
 
 const WALLPAPER = 'rgb(42, 31, 92)';
@@ -55,8 +55,8 @@ function setThemeColor(color) {
 }
 
 /**
- * Paint the page behind the launcher and the status bar: the front app's top colour on a phone (`bar`), otherwise the
- * wallpaper. The window menu's ink follows, since an app's appearance can differ from the OS (Calculator in light mode).
+ * Paint the page behind the launcher and the status bar: the front app's top colour on a phone (`bar`), otherwise a
+ * neutral installed surface or the browser wallpaper. The window menu's ink follows, since an app's appearance can differ from the OS (Calculator in light mode).
  * index.html starts the next visit in the colour remembered here, before the first paint.
  */
 export function paintStatus(bar) {
@@ -70,6 +70,10 @@ export function paintStatus(bar) {
     root.style.removeProperty('--app-ink');
     root.style.removeProperty('--status-surface');
   }
-  setThemeColor(bar || WALLPAPER);
+  // Standalone iOS may keep the launch colour over the first app.
+  // Use the same neutral fallback as index.html through registry restore.
+  const home = matchMedia('(display-mode: standalone)').matches
+    ? (dark() ? '#000000' : '#f2f2f7') : WALLPAPER;
+  setThemeColor(bar || home);
   try { localStorage.setItem(`neocloud:status-color:${dark() ? 'dark' : 'light'}`, bar); } catch { /* no storage */ }
 }
