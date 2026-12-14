@@ -105,9 +105,10 @@
     font-size: 13px; line-height: 1.4; z-index: 6000;
   }
   .popover-backdrop.menu-backdrop { background: transparent; }
-  /* With a translucent status bar, iOS can make the fixed viewport one status bar shorter than the screen. */
+  /* Give WebKit a solid fixed surface to extend into the status bar. */
+  :global(:root.app-front) #app { background: var(--status-surface); }
   @media (display-mode: standalone) {
-    #app { position: absolute; min-height: 100lvh; }
+    #app { min-height: var(--installed-height); }
   }
   @media (width < 700px), (height < 500px) and (pointer: coarse) {
     .home-bar { display: none; }

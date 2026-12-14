@@ -63,7 +63,6 @@ export function paintStatus(bar) {
   const root = document.documentElement;
   root.classList.toggle('app-front', Boolean(bar));
   const light = Boolean(bar) && isLight(bar);
-  root.toggleAttribute('data-light-surface', light);
   if (bar) {
     root.style.setProperty('--app-ink', light ? '#111' : '#fff');
     root.style.setProperty('--status-surface', bar);

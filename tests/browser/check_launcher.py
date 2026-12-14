@@ -253,7 +253,7 @@ def check_phone(browser, appearance, screenshots):
         return result
 
     field_box = box(field)
-    expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).to_have_attribute("content", "black-translucent")
+    expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).to_have_count(0)
     assert abs(field_box["y"] + field_box["height"] - (PHONE_HEIGHT - SAFE_BOTTOM - SEARCH_GAP)) <= 1, "Search sits above the bottom safe area"
     assert abs(grid_items.first.bounding_box()["y"] - (SAFE_TOP + HOME_PADDING)) <= 1, "rows start at the top"
     assert abs(field_box["x"] + field_box["width"] / 2 - PHONE_WIDTH / 2) <= 1
@@ -391,8 +391,15 @@ def check_phone(browser, appearance, screenshots):
     # A light surface in a wide-gamut colour space still gets dark ink.
     window.frame_locator("iframe").locator("body").evaluate("(body) => body.style.background = 'oklch(0.97 0.01 250)'")
     window.frame_locator("iframe").locator("h1").click()
-    expect(page.locator("html")).to_have_attribute("data-light-surface", "")
     expect(menu).to_have_css("color", "rgb(17, 17, 17)")
+    # The fixed, opaque launcher supplies the top colour even with a wide-gamut app.
+    stage = page.locator("#app")
+    assert stage.evaluate("""el => {
+        const surface = getComputedStyle(el);
+        return surface.position === 'fixed' &&
+            surface.backgroundColor === getComputedStyle(document.body).backgroundColor;
+    }""")
+    assert window.locator(".grabber").evaluate("el => getComputedStyle(el, '::before').content === 'none'")
 
     page.set_viewport_size({"width": 834, "height": 1194})
     stage_box = page.get_by_test_id("desktop-stage").bounding_box()

@@ -85,7 +85,6 @@
   }
 
   // iOS may pan the whole document as well as shrinking the visible area when the keyboard opens.
-  const standalone = matchMedia('(display-mode: standalone)');
   function position() {
     const viewport = window.visualViewport;
     const height = document.getElementById('app').clientHeight;
@@ -93,7 +92,7 @@
       visual = null;
       return;
     }
-    const top = standalone.matches ? viewport.pageTop : viewport.offsetTop;
+    const top = viewport.offsetTop;
     visual = { top, bottom: Math.max(0, height - viewport.height - top) };
   }
 

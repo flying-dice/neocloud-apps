@@ -53,14 +53,11 @@
       return;
     }
     const { y, h } = frame;
-    const standalone = matchMedia('(display-mode: standalone)');
     const update = () => {
       // An installed iPhone can pan the top of a focused iframe under the
       // status bar. Keep the toolbar in view as well as the text insertion point.
-      // The standalone stage is absolute, the browser stage fixed. In the
-      // former WebKit includes the same scroll in both offsetTop and scrollY.
       const top = element.parentElement.offsetTop + y;
-      const visibleTop = standalone.matches ? viewport.pageTop : viewport.offsetTop;
+      const visibleTop = viewport.offsetTop;
       const keyboard = viewport.scale === 1 && viewport.height < document.getElementById('app').clientHeight - 1;
       pan = keyboard ? Math.max(0, visibleTop - top) : 0;
       keyboardInset = keyboard ? Math.max(0, top + h - visibleTop - viewport.height) : 0;
@@ -210,14 +207,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .window.animating { transition: none; }
-  }
-
-  /* Installed iOS draws white status glyphs: fade a light app's top into them without a hard edge. */
-  @media (display-mode: standalone) {
-    :global(:root.app-front[data-light-surface]) .grabber::before {
-      content: ""; position: absolute; inset: 0 0 auto; height: var(--safe-top);
-      background: linear-gradient(rgb(0 0 0 / 0.55), transparent); pointer-events: none;
-    }
   }
 
   /* A phone, upright or on its side: one app at a time, edge to edge like an iPhone app. Its bar reaches up under the

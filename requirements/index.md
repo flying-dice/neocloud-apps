@@ -51,3 +51,4 @@ The browser acceptance checks passed in Chromium and WebKit at desktop and phone
 
 - Count each device inset once. On phones a participating app and the window menu share the first toolbar, including when launched from the Home Screen. Keep the app loaded on rotation. Older and external apps retain a separate menu.
 - A result tap while Search owns the keyboard opens that result. The active app sees the space above the software keyboard. After a tablet rotates, floating windows fit the new stage.
+- Use the system status bar over an opaque surface. On installed iPhones the time and navigation controls must stay sharp against both light and dark apps. Avoid a second status-bar shade. Keep the window menu accessible when the keyboard opens.

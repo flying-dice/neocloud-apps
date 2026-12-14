@@ -30,7 +30,10 @@
 /* With an app in front on a phone the page's own background is the app's colour, which iOS paints the status bar in. */
 :root.app-front, :root.app-front body { background: var(--status-surface); }
 
-/* Installed, the wallpaper extends under the status bar and down to the physical bottom edge. */
+/* A translucent install includes the status bar in its height. A system
+   bar is outside the page. Extending that page too would let keyboard
+   focus scroll the popover layer above the fixed toolbar. */
 @media (display-mode: standalone) {
-  :root, :root body { min-height: 100lvh; }
+  :root { --installed-height: min(100lvh, calc(100% + var(--safe-top))); min-height: var(--installed-height); }
+  :root body { min-height: 100%; }
 }

@@ -4,12 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <!-- Installed on iOS, the launcher paints behind a translucent status bar. In the browser, the toolbar still takes
-       theme-color and the page background: the wallpaper on the Home Screen, the open app's own colour on a phone
-       (the first-paint script below and src/surface.js). -->
+  <!-- Let iOS extend the fixed launcher surface behind its own status bar. -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#2a1f5c">
   <title>Apps</title>
   <base href="./">
@@ -23,6 +20,10 @@
     try {
       const dark = matchMedia("(prefers-color-scheme: dark)").matches;
       const color = localStorage.getItem("neocloud:status-color:" + (dark ? "dark" : "light"));
+      // iOS can keep the launch colour for the whole session. The default matches grouped lists.
+      if (!color && matchMedia("(display-mode: standalone)").matches) {
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#000000" : "#f2f2f7";
+      }
       if (color && matchMedia("(width < 700px), (height < 500px) and (pointer: coarse)").matches) {
         document.querySelector('meta[name="theme-color"]').content = color;
         document.documentElement.classList.add("app-front");
