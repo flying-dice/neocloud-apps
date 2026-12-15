@@ -6,6 +6,7 @@ import Framework7Svelte from 'framework7-svelte/shared/plugin.js';
 import 'framework7/css';
 import 'framework7/components/popover/css';
 import 'framework7/components/searchbar/css';
+import './controls.css';
 import './style.css';
 import App from './App.svelte';
 
