@@ -31,7 +31,8 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 ### Installed phone layout
 
 - The wallpaper extends under the system status area and down to the physical bottom edge, even when the standalone layout viewport excludes the status bar. Search sits 12 CSS pixels above the bottom safe area or keyboard, and the app rows are grouped at the top with an 18-pixel gap. Only results scroll.
-- The window menu stays visible on light and dark apps. On phones, the menu offers Home Screen in place of the redundant Full Screen choice, and Home Screen keeps the open app loaded.
+- On a phone, show three dots at the top centre when an app opens, reloads or comes back to the front. Fade only the dots. Tapping on or near their position opens the menu below in one tap even after the dots disappear. Keep the dots visible while the menu is open and for keyboard focus. Respect reduced motion and light and dark appearance.
+- The menu offers Home Screen, Reload and Close. Home Screen keeps the open app loaded.
 
 ### Search layout
 
@@ -49,7 +50,7 @@ The browser acceptance checks passed in Chromium and WebKit at desktop and phone
 
 ## Shared iOS app frame
 
-- Count each device inset once. On phones a participating app and the window menu share the first toolbar, including when launched from the Home Screen. Keep the app loaded on rotation. Older and external apps retain a separate menu.
+- Count each device inset once. On phones the dots sit above the toolbar title without adding a row or reserving space on the right. App actions keep their normal positions, including when launched from the Home Screen. Keep the app loaded on rotation. Older and external apps retain a separate menu.
 - A result tap while Search owns the keyboard opens that result. The active app sees the space above the software keyboard. After a tablet rotates, floating windows fit the new stage.
 - Use the system status bar over an opaque surface. On installed iPhones the time and navigation controls must stay sharp against both light and dark apps. Avoid a second status-bar shade. Keep the window menu accessible when the keyboard opens.
 

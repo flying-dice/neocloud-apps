@@ -50,8 +50,13 @@ class Fixture:
                 route.fulfill(json=self.registry)
         elif app and app[1] != "apps":
             self.loads[app[1]] += 1
-            theme = "<style>html { --nc-frame-version: 1 }</style>" if app[1] == "notes" else ""
-            route.fulfill(content_type="text/html", body=f"{theme}<h1>{app[1]}</h1>")
+            theme = """<style>
+                html { --nc-frame-version: 1 }
+                html.ios[data-nc-frame=phone] { --nc-menu: 52px }
+                h1 { padding-top: 44px }
+                button { position: absolute; top: 0; right: calc(16px + var(--nc-menu)); width: 44px; height: 44px }
+            </style><button onclick="this.textContent='Done'">Add</button>""" if app[1] == "notes" else ""
+            route.fulfill(content_type="text/html", body=f'<html class="ios">{theme}<h1>{app[1]}</h1></html>')
         elif url.path.startswith("/apps/apps/"):
             file = PUBLIC / (url.path.removeprefix("/apps/apps/") or "index.html")
             if file.is_file():

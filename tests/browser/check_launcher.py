@@ -345,8 +345,14 @@ def check_phone(browser, appearance, screenshots):
     assert window_box["x"] == 0 and window_box["y"] == 0, window_box
     assert window_box["width"] == viewport["width"] and window_box["height"] == viewport["height"], window_box
     expect(window.frame_locator("iframe").locator("html")).to_have_attribute("data-nc-frame", "phone")
-    menu_box = window.locator(".window-menu").bounding_box()
-    assert menu_box["y"] == SAFE_TOP and menu_box["height"] == menu_box["width"] == 44, menu_box
+    menu = window.locator(".window-menu")
+    expect(menu.locator(".icon")).to_have_text("ellipsis")
+    expect(menu).to_have_css("opacity", "1")
+    menu_box = box(menu)
+    assert menu_box["y"] == SAFE_TOP, menu_box
+    assert abs(menu_box["x"] + menu_box["width"] / 2 - PHONE_WIDTH / 2) < 1
+    root = window.frame_locator("iframe").locator("html")
+    assert root.evaluate("el => getComputedStyle(el).getPropertyValue('--nc-menu').trim()") == "0px"
     frame_box = window.locator("iframe").bounding_box()
     assert frame_box["y"] == SAFE_TOP and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
     assert page.evaluate("document.elementFromPoint(innerWidth / 2, innerHeight - 20).tagName") == "IFRAME"
@@ -355,12 +361,27 @@ def check_phone(browser, appearance, screenshots):
     # a transparent app keeps the window's own white, or black in the dark appearance
     expect(theme).to_have_attribute("content", "rgb(0, 0, 0)" if appearance == "dark" else "rgb(255, 255, 255)")
     window.frame_locator("iframe").locator("body").evaluate("(body) => { body.style.background = 'rgb(242, 242, 247)'; }")
-    window.locator(".window-menu").tap()
+    # The app gets the entire trailing edge, including while the hint is visible.
+    action = window.frame_locator("iframe").get_by_role("button", name="Add")
+    assert box(action)["x"] == PHONE_WIDTH - SAFE_SIDE - 16 - 44
+    action.tap()
+    expect(window.frame_locator("iframe").get_by_role("button", name="Done")).to_be_visible()
+    # One tap near the faded dots opens the menu below them. It stays visible until dismissed.
+    expect(menu).to_have_css("opacity", "0")
+    page.touchscreen.tap(PHONE_WIDTH // 2 + 20, SAFE_TOP + 7)
+    expect(menu).to_have_attribute("aria-expanded", "true")
+    expect(menu).to_have_css("opacity", "1")
+    popover = page.get_by_role("menu")
+    expect(popover).to_be_visible()
+    expect(popover).to_have_css("width", "250px")
+    bounds = popover.bounding_box()
+    assert bounds["y"] > SAFE_TOP + 20 and abs(bounds["x"] + bounds["width"] / 2 - PHONE_WIDTH / 2) < 2, bounds
     page.get_by_role("menuitem", name="Home Screen").tap()
     # the Home Screen's status bar is the wallpaper's, and so is the page behind it
     expect(theme).to_have_attribute("content", "rgb(42, 31, 92)")
     expect(page.locator("html")).not_to_have_class("app-front")
     page.get_by_test_id("home-notes").click()
+    expect(menu).to_have_css("opacity", "1")
     expect(theme).to_have_attribute("content", "rgb(242, 242, 247)")
     expect(window.locator(".grabber")).to_have_css("background-color", "rgb(242, 242, 247)")
     expect(window).to_have_css("background-color", "rgb(242, 242, 247)")
@@ -462,7 +483,8 @@ def check_orientation(browser):
     expect(window.frame_locator("iframe").locator("html")).to_have_attribute("data-nc-frame", "phone")
     child = window.locator("iframe").bounding_box()
     assert child["x"] == 62 and child["width"] == landscape[0] - 124, child
-    assert window.locator(".window-menu").bounding_box()["x"] == landscape[0] - 62 - 16 - 44
+    dots = window.locator(".window-menu").bounding_box()
+    assert dots["y"] == 0 and dots["x"] + dots["width"] / 2 == landscape[0] / 2, dots
     # Standalone WebKit can repeat the device insets inside the already inset iframe.
     heading = window.frame_locator("iframe").get_by_role("heading", name="Notes")
     left, right, bottom = heading.evaluate("""el => {

@@ -30,8 +30,28 @@
 
   let appRoot = $state.raw(null);
 
-  // Only a same-origin document with the starter's frame contract reserves a window button.
+  // The phone menu stays tappable after the hint fades. Restart the hint when
+  // the app loads, comes back from Home, or the installed launcher resumes.
+  let hint = $state(false);
+  let timeout;
+  function reveal() {
+    clearTimeout(timeout);
+    hint = true;
+    timeout = setTimeout(() => { hint = false; }, 1800);
+  }
+  $effect(() => {
+    if (!phone.current || !isFront || menuOpen) return;
+    reveal();
+    document.addEventListener('visibilitychange', reveal);
+    return () => {
+      clearTimeout(timeout);
+      document.removeEventListener('visibilitychange', reveal);
+    };
+  });
+
+  // Only a same-origin document with the starter's frame contract shares its top bar.
   function loaded(event) {
+    if (phone.current && isFront) reveal();
     const child = event.currentTarget;
     const root = child.contentDocument?.documentElement;
     appRoot = root && getComputedStyle(root).getPropertyValue('--nc-frame-version').trim() === '1' ? root : null;
@@ -42,6 +62,8 @@
       const doc = appRoot.ownerDocument;
       const insets = doc.createElement('style');
       insets.textContent = `
+        /* Older frame-aware apps leave a window button's width on the right. */
+        :root.ios[data-nc-frame="phone"] { --nc-menu: 0px; }
         :root[data-nc-frame="phone"],
         :root[data-nc-frame="phone"] :is(.page, .navbar, .toolbar, .list) {
           --f7-safe-area-left: 0px;
@@ -174,10 +196,10 @@
   <!-- The bar moves the window by pointer; keyboard users choose a layout from its ••• menu. -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <header class="grabber" class:integrated={!!appRoot} ondblclick={toggleFullScreen} onpointerdown={drag('move')}>
-    <button type="button" class="window-menu" aria-label="{title}: window menu" aria-haspopup="menu" tabindex="0"
+    <button type="button" class="window-menu" class:hint aria-label="{title}: window menu" aria-haspopup="menu" tabindex="0"
       aria-expanded={menuOpen ? 'true' : 'false'} bind:this={menuButton}
       onclick={(event) => { event.stopPropagation(); openMenu(win.id, event.currentTarget); }}>
-      <Icon f7={appRoot && phone.current ? "rectangle_on_rectangle" : "ellipsis"} size={20} aria-hidden="true" />
+      <Icon f7="ellipsis" size={20} aria-hidden="true" />
     </button>
   </header>
   <iframe src={started ? url : undefined} {title} inert={win.minimized || (phone.current && !isFront)} allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"
@@ -235,21 +257,29 @@
       display: grid; place-items: center; padding: 0; width: 56px; height: 44px;
       color: var(--app-ink, var(--f7-text-color)); touch-action: manipulation;
     }
-    .window-menu :global(.icon) { box-sizing: content-box; padding: 2px 10px; border-radius: 12px; background: rgb(128 128 128 / 0.16); }
+    .window-menu, .window-menu:hover, .window-menu:focus-visible { background: transparent; }
+    .window-menu { opacity: 0; transition: opacity 320ms ease-out; }
+    .window-menu:is(.hint, :focus-visible, :active, [aria-expanded="true"]) {
+      opacity: 1; transition-duration: 0ms;
+    }
+    .window-menu :global(.icon) { opacity: 0.68; }
     .grabber.integrated { position: relative; z-index: 1; height: var(--safe-top); padding: 0; }
-    /* The child may report zero horizontal insets even in landscape. Keep
-       both sets of actions inside the very same safe rectangle. */
+    /* The iframe owns its entire toolbar, including the trailing edge. */
     .integrated + iframe {
       width: calc(100% - var(--safe-left) - var(--safe-right));
       margin-inline: var(--safe-left) var(--safe-right);
     }
     .integrated .window-menu {
-      position: absolute; top: 100%; right: calc(16px + var(--safe-right)); width: 44px; border-radius: 50%;
-      background: color-mix(in srgb, var(--app-surface, #fff) 84%, transparent);
-      box-shadow: var(--f7-glass-shadow); backdrop-filter: blur(16px);
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
     }
-    .integrated .window-menu :global(.icon) { padding: 0; background: transparent; }
-    .window-menu:active { opacity: 0.65; }
+    /* Keep the dots above compact titles without shrinking the 56 × 44 tap target. */
+    .integrated .window-menu :global(.icon) { transform: translateY(-16px); }
+    @media (hover: hover) {
+      .window-menu:hover { opacity: 1; transition-duration: 0ms; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .window-menu { transition: none; }
+    }
     .window, .grabber, iframe { background: var(--app-surface, #fff); }
   }
   @media (width < 700px) and (prefers-color-scheme: dark), (height < 500px) and (pointer: coarse) and (prefers-color-scheme: dark) {
