@@ -46,7 +46,7 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus -->
-<div class="desk-menu" data-testid="window-actions" role="menu" aria-label="{title} multitasking" bind:this={content} inert={dismissed}
+<div class="desk-menu" class:phone={isPhone} data-testid="window-actions" role="menu" aria-label="{title} multitasking" bind:this={content} inert={dismissed}
   onclick={click}
   aria-hidden={dismissed ? 'true' : undefined}>
   {#if !isPhone}
@@ -68,7 +68,7 @@
   <List menuList dividers class="actions">
     {#each ACTIONS as item (item.action)}
       <ListItem link title={item.label} data-menu-action={item.action} data-menu-label={item.label} class={item.destructive ? 'destructive' : ''}>
-        {#snippet after()}<Icon f7={item.glyph} size={20} aria-hidden="true" />{/snippet}
+        {#snippet media()}<Icon f7={item.glyph} size={20} aria-hidden="true" />{/snippet}
       </ListItem>
     {/each}
   </List>
@@ -89,7 +89,14 @@
     --f7-list-item-title-line-height: var(--f7-line-height);
   }
   .desk-menu :global(.actions .item-link) { cursor: pointer; }
-  .desk-menu :global(.destructive .item-title), .desk-menu :global(.destructive .item-after) { color: var(--f7-color-red); }
+  .desk-menu :global(.item-media) { color: inherit; }
+  .desk-menu.phone :global(.actions) {
+    --f7-menu-list-item-min-height: 44px;
+    --f7-list-item-min-height: 44px;
+    --f7-list-item-media-margin: 12px;
+  }
+  .desk-menu.phone :global(.actions li:not(.list-group-title)) { padding-block: 0; }
+  .desk-menu :global(.destructive .item-title), .desk-menu :global(.destructive .item-media) { color: var(--f7-color-red); }
   .desk-menu :global(.layout:focus-visible), .desk-menu :global([role="menuitem"]:focus-visible) {
     outline: 3px solid var(--f7-theme-color); outline-offset: -3px;
   }

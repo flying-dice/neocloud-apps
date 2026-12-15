@@ -29,6 +29,9 @@ test('phone actions use the shell system type and replace desktop layout choices
   const home = menu.getByTestId('window-action-home');
   await expect(home).toHaveAccessibleName('Home Screen');
   const label = home.getByText('Home Screen', { exact: true });
+  const symbol = await home.locator('.item-media').boundingBox();
+  expect(symbol.x + symbol.width).toBeLessThanOrEqual((await label.boundingBox()).x);
+  expect((await home.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await expect(label).toHaveCSS('font-size', '17px');
   await expect(label).toHaveCSS('font-family', /system-ui|-apple-system/);
   await home.click();

@@ -8,3 +8,5 @@
 Use Storybook fixtures for rendering and event checks without a live registry. The app-level browser suite checks real desktop transitions and responsive layout.
 
 Arrow keys follow the rendered columns after a resize. A new query resets the tab stop to the first match. A registry refresh that shortens the list keeps the last available item reachable. [Grid checks](../../tests/ui/grid.spec.js) cover phone and desktop geometry, keyboard launch and empty results using a local registry fixture.
+
+See the [Phase 2 layout and interaction checks](phase-2.md).
