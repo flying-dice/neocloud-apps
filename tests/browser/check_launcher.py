@@ -346,8 +346,9 @@ def check_phone(browser, appearance, screenshots):
     assert window_box["width"] == viewport["width"] and window_box["height"] == viewport["height"], window_box
     expect(window.frame_locator("iframe").locator("html")).to_have_attribute("data-nc-frame", "phone")
     menu = window.locator(".window-menu")
-    expect(menu.locator(".icon")).to_have_text("ellipsis")
-    expect(menu).to_have_css("opacity", "1")
+    dots = menu.locator(".icon")
+    expect(dots).to_have_text("ellipsis")
+    expect(dots).to_have_css("opacity", "0.68")
     menu_box = box(menu)
     assert menu_box["y"] == SAFE_TOP, menu_box
     assert abs(menu_box["x"] + menu_box["width"] / 2 - PHONE_WIDTH / 2) < 1
@@ -367,10 +368,11 @@ def check_phone(browser, appearance, screenshots):
     action.tap()
     expect(window.frame_locator("iframe").get_by_role("button", name="Done")).to_be_visible()
     # One tap near the faded dots opens the menu below them. It stays visible until dismissed.
-    expect(menu).to_have_css("opacity", "0")
+    expect(dots).to_have_css("opacity", "0")
+    expect(menu).to_have_css("opacity", "1")  # iOS ignores a transparent button
     page.touchscreen.tap(PHONE_WIDTH // 2 + 20, SAFE_TOP + 7)
     expect(menu).to_have_attribute("aria-expanded", "true")
-    expect(menu).to_have_css("opacity", "1")
+    expect(dots).to_have_css("opacity", "0.68")
     popover = page.get_by_role("menu")
     expect(popover).to_be_visible()
     expect(popover).to_have_css("width", "250px")
@@ -381,7 +383,7 @@ def check_phone(browser, appearance, screenshots):
     expect(theme).to_have_attribute("content", "rgb(42, 31, 92)")
     expect(page.locator("html")).not_to_have_class("app-front")
     page.get_by_test_id("home-notes").click()
-    expect(menu).to_have_css("opacity", "1")
+    expect(dots).to_have_css("opacity", "0.68")
     expect(theme).to_have_attribute("content", "rgb(242, 242, 247)")
     expect(window.locator(".grabber")).to_have_css("background-color", "rgb(242, 242, 247)")
     expect(window).to_have_css("background-color", "rgb(242, 242, 247)")

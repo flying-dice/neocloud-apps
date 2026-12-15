@@ -258,11 +258,13 @@
       color: var(--app-ink, var(--f7-text-color)); touch-action: manipulation;
     }
     .window-menu, .window-menu:hover, .window-menu:focus-visible { background: transparent; }
-    .window-menu { opacity: 0; transition: opacity 320ms ease-out; }
-    .window-menu:is(.hint, :focus-visible, :active, [aria-expanded="true"]) {
-      opacity: 1; transition-duration: 0ms;
+    /* Installed iOS ignores taps on a fully transparent button. Fade only its glyph. */
+    .window-menu :global(.icon) {
+      pointer-events: none; opacity: 0; transition: opacity 320ms ease-out;
     }
-    .window-menu :global(.icon) { opacity: 0.68; }
+    .window-menu:is(.hint, :focus-visible, :active, [aria-expanded="true"]) :global(.icon) {
+      opacity: 0.68; transition-duration: 0ms;
+    }
     .grabber.integrated { position: relative; z-index: 1; height: var(--safe-top); padding: 0; }
     /* The iframe owns its entire toolbar, including the trailing edge. */
     .integrated + iframe {
@@ -275,10 +277,10 @@
     /* Keep the dots above compact titles without shrinking the 56 × 44 tap target. */
     .integrated .window-menu :global(.icon) { transform: translateY(-16px); }
     @media (hover: hover) {
-      .window-menu:hover { opacity: 1; transition-duration: 0ms; }
+      .window-menu:hover :global(.icon) { opacity: 1; transition-duration: 0ms; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .window-menu { transition: none; }
+      .window-menu :global(.icon) { transition: none; }
     }
     .window, .grabber, iframe { background: var(--app-surface, #fff); }
   }
