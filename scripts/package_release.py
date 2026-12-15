@@ -13,6 +13,10 @@ from tempfile import TemporaryDirectory
 
 
 ICONS = tuple(f"icons/apps-{size}.png" for size in (180, 192, 512))
+ROOT = Path(__file__).resolve().parents[1]
+# The Vite build's clean staging directory (vite.config.js). For apps it replaces app/public/, which keeps the Home
+# Screen artwork at its Git paths beside the retired kit bundle that never ships (README: Building the UI).
+BUILD = ROOT / "build" / "public"
 
 
 def main():
@@ -29,20 +33,21 @@ def main():
     if re.fullmatch(rf"v{number}[.]{number}[.]{number}{prerelease}", args.tag) is None:
         parser.error("expected a version tag such as v1.2.3 or v1.2.3-rc.1")
 
-    source = Path(__file__).resolve().parents[1] / "app"
+    source = ROOT / "app"
+    public = BUILD if args.app == "apps" else source / "public"
     manifest = json.loads((source / "neocloud.json").read_text(encoding="utf-8"))
     entry_name = manifest.get("entry", "main.luau")
     entry = (source / entry_name).resolve()
     if not entry.is_relative_to(source) or not entry.is_file():
         parser.error("the app entry must be a file under app/")
-    if not (source / "public" / "index.html").is_file():
-        parser.error("the app is missing public/index.html")
+    if not (public / "index.html").is_file():
+        parser.error(f"the app is missing {public.relative_to(ROOT).as_posix()}/index.html")
 
     if args.app == "apps":
-        for name in ("desktop.css", "desktop.js", "uikit.js", "uikit-notices.txt"):
-            asset = source / "public" / name
-            if not asset.is_file() or not asset.stat().st_size:
-                parser.error(f"the app is missing public/{name}; run npm ci --ignore-scripts and npm run build")
+        try:
+            check_built_public(public)
+        except ValueError as error:
+            parser.error(f"{error}; run npm ci --ignore-scripts and npm run build")
 
     version = args.tag[1:]
     manifest["version"] = version
@@ -50,17 +55,36 @@ def main():
     output = args.output.resolve()
     with TemporaryDirectory() as scratch:
         app = Path(scratch) / "app"
-        shutil.copytree(source, app)
+        shutil.copytree(source, app, ignore=lambda directory, _: ["public"] if Path(directory) == source else [])
+        shutil.copytree(public, app / "public")
         (app / "neocloud.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         if args.neoc:
             archive = package_sealed(app, args.app, version, entry_name, output, args.neoc.resolve())
         else:
             archive = output / f"{args.app}-{version}.tar.gz"
-            prepare_catalog_icons(app, args.source_commit, source.parent)
+            prepare_catalog_icons(app, args.source_commit, ROOT)
             with tarfile.open(archive, "w:gz") as release:
                 for child in sorted(app.iterdir()):
                     release.add(child, arcname=child.name)
     print(archive)
+
+
+def check_built_public(public):
+    """Ship exactly the Vite build: the page, its one module and stylesheet, the licence notices and the Home Screen
+    artwork and manifest. Anything else, such as the retired kit bundle or a stale build file, stops packaging."""
+    required = {"index.html", "notices.txt", "manifest.json", *ICONS}
+    for kind in ("js", "css"):
+        built = sorted(path.name for path in (public / "assets").glob("*." + kind))
+        if len(built) != 1:
+            raise ValueError(f"expected one built public/assets/*.{kind}")
+        required.add("assets/" + built[0])
+    for name in sorted(required):
+        asset = public / name
+        if not asset.is_file() or not asset.stat().st_size:
+            raise ValueError(f"the app is missing public/{name}")
+    present = {path.relative_to(public).as_posix() for path in public.rglob("*") if not path.is_dir()}
+    if unexpected := sorted(present - required):
+        raise ValueError(f"public/ holds files the build did not write: {unexpected}")
 
 
 def package_sealed(app, name, version, entry, output, neoc):

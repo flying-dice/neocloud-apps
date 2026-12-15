@@ -5,22 +5,35 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from mimetypes import guess_type
 from pathlib import Path
+import re
+import sys
 from threading import Thread
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
 
-PUBLIC = Path(__file__).resolve().parents[2] / "app" / "public"
-URL = "https://desktop.example.test/apps/apps/"
-REGISTRY = [
-    {"key": "notes", "value": {"title": "Notes", "description": "Write ideas", "url": "/apps/notes/", "icon": "square_pencil", "color": "#f7b500"}},
-    {"key": "tasks", "value": {"title": "Tasks", "description": "Finish work", "url": "/apps/tasks/", "icon": "unknown"}},
-]
+from launcher_fixture import (HOME_PADDING, PHONE_COLUMNS, PHONE_HEIGHT, PHONE_WIDTH, PUBLIC, REGISTRY, ROW_GAP,
+                              SAFE_BOTTOM, SAFE_SIDE, SAFE_TOP, SEARCH_GAP, URL, Fixture, glyph, has_classes,
+                              search_input)
+from home_screen_checks import check_tab_stop_after_refresh
+from window_menu_checks import check_rapid_menus, dismiss_and_reopen
 
 
-def search_input(page):
-    return page.get_by_test_id("home-search").locator('[part="input"]')
+def check_shell_text(locator, size="17px", weight="400", line="22px"):
+    expect(locator).to_have_css("font-family", re.compile(r"^-apple-system, system-ui, sans-serif$"))
+    expect(locator).to_have_css("font-size", size)
+    expect(locator).to_have_css("font-weight", weight)
+    expect(locator).to_have_css("line-height", line)
+
+
+def check_menu_text(page):
+    titles = page.get_by_role("menu").locator(".item-title")
+    for title in titles.all():
+        check_shell_text(title)
+        assert title.evaluate("el => el.scrollWidth <= el.clientWidth")
+    expect(page.get_by_role("menu").locator(".f7-icons").first).to_have_css(
+        "font-family", re.compile(r'^"?Framework7 Icons"?$'))
 
 
 def check_mount(browser, mount, entry):
@@ -70,13 +83,15 @@ def check_mount(browser, mount, entry):
 def assert_mount(page, origin, mount, entry, requested):
     opened_url = f"{origin}{entry}?source=bookmark#home"
     page.goto(opened_url)
-    expect(page.get_by_test_id("home-notes").locator("ui-image-view svg")).to_have_count(1)
+    expect(glyph(page.get_by_test_id("home-notes"))).to_have_attribute("data-glyph", "square_pencil")
     expect(search_input(page)).to_be_visible()
     expect(search_input(page)).to_have_accessible_name("Search apps")
     expect(page.locator(".status-bar")).to_have_count(0)
     expect(page).to_have_url(opened_url)
 
-    required = {f"{mount}/{path}" for path in ("desktop.css", "desktop.js", "uikit.js", "api/apps")}
+    built = [path.relative_to(PUBLIC).as_posix() for path in sorted((PUBLIC / "assets").glob("index-*.*"))]
+    assert {Path(path).suffix for path in built} == {".css", ".js"}, built
+    required = {f"{mount}/{path}" for path in (*built, "api/apps")}
     assert required <= requested, requested
     for rel, asset in (("manifest", "manifest.json"), ("apple-touch-icon", "icons/apps-180.png"),
                        ("icon", "icons/apps-192.png")):
@@ -89,43 +104,20 @@ def assert_mount(page, origin, mount, entry, requested):
 
 
 def run(browser):
-    requests = {"notes": 0, "tasks": 0}
-    errors = []
-    external = []
     page = browser.new_page(viewport={"width": 1200, "height": 840})
-
-    def serve(route):
-        url = urlsplit(route.request.url)
-        if url.netloc != "desktop.example.test" or url.scheme != "https":
-            external.append(route.request.url)
-            route.abort()
-            return
-        if url.path == "/apps/apps/api/apps":
-            route.fulfill(json=REGISTRY)
-            return
-        for name in requests:
-            if url.path == f"/apps/{name}/":
-                requests[name] += 1
-                route.fulfill(content_type="text/html", body=f"<h1>{name}</h1>")
-                return
-        if not url.path.startswith("/apps/apps/"):
-            route.fulfill(status=404)
-            return
-        path = PUBLIC / (url.path.removeprefix("/apps/apps/") or "index.html")
-        if path.is_file():
-            route.fulfill(path=path, content_type=guess_type(path)[0] or "application/octet-stream")
-        else:
-            route.fulfill(status=404)
-
-    page.route("**/*", serve)
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    fixture = Fixture(page)
     page.goto(URL)
     notes = page.get_by_test_id("home-notes")
     tasks = page.get_by_test_id("home-tasks")
     search = search_input(page)
-    expect(notes.locator("ui-image-view svg")).to_have_count(1)
-    expect(notes.locator("ui-image-view svg")).to_have_css("color", "rgb(255, 255, 255)")
-    expect(tasks.locator('[image="app"] svg')).to_have_count(1)
+    check_shell_text(notes.locator(".label"), "13px", "500", "18px")
+    check_shell_text(search)
+    expect(glyph(notes)).to_have_attribute("data-glyph", "square_pencil")
+    expect(notes).to_have_text("Notes")  # the glyph is drawn, so the tile's text is its title
+    expect(glyph(notes)).to_have_css("color", "rgb(255, 255, 255)")
+    expect(glyph(notes)).to_have_css("font-family", re.compile(r'^"?Framework7 Icons"?$'))  # WebKit leaves it unquoted
+    expect(glyph(tasks)).to_have_attribute("data-glyph", "app")  # an unknown icon name draws the generic app glyph
+    assert page.evaluate("document.fonts.check('32px \"Framework7 Icons\"', 'app')"), "the icon font is loaded"
     page.keyboard.press("Control+k")
     expect(search).to_be_focused()
     search.fill("ideas")
@@ -139,10 +131,13 @@ def run(browser):
     expect(menu).to_be_focused()
     expect(menu).to_have_attribute("aria-expanded", "false")
     menu.click()
-    expect(page.locator("ui-popover")).to_have_attribute("presented", "")
+    expect(page.locator(".window-popover.modal-in")).to_be_visible()
+    check_menu_text(page)
     page.keyboard.press("Escape")
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
+
+    dismiss_and_reopen(page, menu, fixture.errors)
 
     page.set_viewport_size({"width": 700, "height": 840})
     menu.click()
@@ -151,13 +146,17 @@ def run(browser):
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
     menu.press("Enter")
-    expect(page.get_by_test_id("window-layout-fullscreen")).to_have_attribute("aria-checked", "true")
+    expect(page.get_by_role("menuitem", name="Home Screen")).to_be_visible()
+    expect(page.get_by_test_id("window-layout-fullscreen")).to_have_count(0)
     expect(page.get_by_test_id("window-layout-left")).to_be_hidden()
     page.set_viewport_size({"width": 1200, "height": 840})
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-fullscreen")).to_have_count(0)
 
+    # A new window floats: it is saved as one and its menu checks Window.
+    assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].mode') == "float"
     menu.press("Enter")
+    expect(page.get_by_test_id("window-layout-float")).to_have_attribute("aria-checked", "true")
     page.get_by_role("menuitemradio", name="Split View Left").click()
     expect(window).to_have_css("left", "10px")
     page.set_viewport_size({"width": 700, "height": 840})
@@ -171,13 +170,13 @@ def run(browser):
     expect(window).to_have_css("width", "585px")
     page.reload()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
-    expect(window).to_have_class("window split front")
+    expect(window).to_have_class(has_classes("window", "split", "front"))
 
     grabber = window.locator(".grabber").bounding_box()
     page.mouse.move(grabber["x"] + 80, grabber["y"] + grabber["height"] / 2)
     page.mouse.down()
     page.mouse.move(5, 40, steps=6)
-    expect(page.get_by_test_id("snap-preview")).to_have_class("snap-preview shown")
+    expect(page.get_by_test_id("snap-preview")).to_have_class(has_classes("snap-preview", "shown"))
     page.mouse.up()
     assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].mode') == "top-left"
 
@@ -187,30 +186,38 @@ def run(browser):
     expect(search).to_have_value("")
     expect(tasks).to_be_visible()
 
-    before = requests["notes"]
-    page.set_viewport_size({"width": 390, "height": 844})
+    before = fixture.loads["notes"]
+    page.set_viewport_size({"width": PHONE_WIDTH, "height": PHONE_HEIGHT})
     tasks.click()
     task_window = page.get_by_test_id("window-tasks")
     expect(task_window.frame_locator("iframe").get_by_role("heading", name="tasks")).to_be_visible()
-    home.click()
+    expect(home).to_be_hidden()
+    task_window.locator(".window-menu").click()
+    page.get_by_role("menuitem", name="Home Screen").click()
     notes.click()
     expect(window).to_be_visible()
     expect(task_window).to_be_hidden()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
-    assert requests["notes"] == before, "Returning Home should keep the iframe loaded"
+    assert fixture.loads["notes"] == before, "Returning Home should keep the iframe loaded"
     menu.click()
-    expect(page.get_by_role("menuitemradio", name="Full Screen")).to_have_attribute("aria-checked", "true")
+    expect(page.get_by_role("menuitemradio")).to_have_count(0)
+    page.get_by_role("menuitem", name="Home Screen").click()
+    expect(notes).to_be_focused()
+    notes.click()
+    expect(window).to_be_visible()
+    assert fixture.loads["notes"] == before
+    menu.click()
     expect(page.get_by_role("menuitemradio", name="Split View Left")).to_have_count(0)
     with page.expect_event("framenavigated", predicate=lambda frame: frame.url.endswith("/apps/notes/")):
         page.get_by_role("menuitem", name="Reload").click()
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
-    assert requests["notes"] == before + 1, "Reload should navigate the iframe"
+    assert fixture.loads["notes"] == before + 1, "Reload should navigate the iframe"
     menu.click()
     page.get_by_role("menuitem", name="Close").click()
     expect(window).to_have_count(0)
     expect(task_window).to_be_visible()
-    assert not errors, errors
-    assert not external, external
+    assert not fixture.errors, fixture.errors
+    assert not fixture.external, fixture.external
 
 
 def check_phone(browser, appearance, screenshots):
@@ -227,7 +234,7 @@ def check_phone(browser, appearance, screenshots):
         {"key": title.lower(), "value": {"title": title, "icon": icon, "color": color, "url": "/apps/notes/"}}
         for title, icon, color in extra_apps
     ]
-    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
+    page = browser.new_page(viewport={"width": PHONE_WIDTH, "height": PHONE_HEIGHT}, is_mobile=True, has_touch=True,
                             color_scheme=appearance)
     # Model a keyboard resizing the visual viewport while leaving the layout viewport unchanged.
     page.add_init_script("""
@@ -235,39 +242,23 @@ def check_phone(browser, appearance, screenshots):
         Object.defineProperty(window, 'visualViewport', {value: viewport});
     """)
 
-    held = []   # the first registry request waits, to check what the Home Screen shows before it answers
-
-    def serve(route):
-        relative = urlsplit(route.request.url).path.removeprefix("/apps/apps/")
-        if relative == "api/apps" and not held:
-            held.append(route)
-        elif relative == "api/apps":
-            route.fulfill(json=registry)
-        elif relative == "/apps/notes/":
-            route.fulfill(content_type="text/html", body="<h1>Notes</h1>")
-        else:
-            path = PUBLIC / (relative or "index.html")
-            if path.is_file():
-                route.fulfill(path=path, content_type=guess_type(path)[0] or "application/octet-stream")
-            else:
-                route.fulfill(status=404)
-
-    page.route("**/*", serve)
+    fixture = Fixture(page, registry, hold_registry=True)   # what the Home Screen shows before the registry answers
     page.goto(URL)
     # Before the registry answers, no search field sits alone on the wallpaper; it appears with the icons.
     expect(page.locator(".search-entry")).to_be_hidden()
     page.wait_for_timeout(300)
     expect(page.locator(".search-entry")).to_be_hidden()
-    held[0].fulfill(json=registry)
+    fixture.release_registry()
     expect(page.locator(".search-entry")).to_be_visible()
-    page.add_style_tag(content=":root { --safe-top: 47px; --safe-bottom: 34px; --safe-left: 14px; --safe-right: 14px; }")
+    page.add_style_tag(content=f":root {{ --safe-top: {SAFE_TOP}px; --safe-bottom: {SAFE_BOTTOM}px; "
+                               f"--safe-left: {SAFE_SIDE}px; --safe-right: {SAFE_SIDE}px; }}")
     page.evaluate("visualViewport.height = innerHeight")
     grid_items = page.locator("[data-app]")
-    expect(grid_items).to_have_count(15)
+    expect(grid_items).to_have_count(len(registry))
     expect(page.locator(".status-bar")).to_have_count(0)
-    assert grid_items.first.bounding_box()["y"] >= 47
+    assert grid_items.first.bounding_box()["y"] >= SAFE_TOP
     search = search_input(page)
-    field = page.get_by_test_id("home-search")
+    field = search
     clear = page.get_by_test_id("search-clear")
 
     def capture(state):
@@ -281,22 +272,34 @@ def check_phone(browser, appearance, screenshots):
         return result
 
     field_box = box(field)
-    assert field_box["y"] + field_box["height"] <= 810
-    assert abs(field_box["x"] + field_box["width"] / 2 - 195) <= 1
+    expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).to_have_count(0)
+    assert abs(field_box["y"] + field_box["height"] - (PHONE_HEIGHT - SAFE_BOTTOM - SEARCH_GAP)) <= 1, "Search sits above the bottom safe area"
+    assert abs(grid_items.first.bounding_box()["y"] - (SAFE_TOP + HOME_PADDING)) <= 1, "rows start at the top"
+    assert abs(field_box["x"] + field_box["width"] / 2 - PHONE_WIDTH / 2) <= 1
     last = grid_items.last.bounding_box()
-    assert 12 <= field_box["y"] - (last["y"] + last["height"]) <= 24
+    assert field_box["y"] - (last["y"] + last["height"]) >= SEARCH_GAP
+    rows = [grid_items.nth(i).bounding_box() for i in range(0, len(registry), PHONE_COLUMNS)]
+    for previous, current in zip(rows, rows[1:]):
+        assert abs(current["y"] - previous["y"] - previous["height"] - ROW_GAP) <= 1, "rows are one gap apart"
     expect(search).to_have_count(1)
     expect(clear).to_be_hidden()
+    check_shell_text(field)
+    check_shell_text(grid_items.first.locator(".label"), "13px", "500", "18px")
     expect(field).to_have_css("border-radius", "22px")
     expect(field).to_have_css("box-shadow", "none")
     styles = field.evaluate("""(field) => {
         const style = getComputedStyle(field);
-        return [style.backgroundColor, style.backgroundImage, style.borderTopStyle,
-            style.getPropertyValue("backdrop-filter") || style.getPropertyValue("-webkit-backdrop-filter") || "none"];
+        return [style.backgroundColor, style.backgroundImage, style.borderTopStyle];
     }""")
-    assert styles[0].startswith("rgb(") and styles[1:] == ["none", "solid", "none"], styles
-    expect(field.locator('ui-image-view[image="magnifyingglass"]')).to_be_visible()
+    assert styles[0].startswith("rgb(") and styles[1:] == ["none", "solid"], styles
+    expect(page.get_by_test_id("home-search").locator(".searchbar-icon")).to_be_visible()
     capture("home")
+    page.set_viewport_size({"width": 375, "height": 812})
+    assert grid_items.nth(2).bounding_box()["y"] == grid_items.first.bounding_box()["y"]
+    grid_items.first.focus()
+    page.keyboard.press("ArrowDown")
+    expect(grid_items.nth(3)).to_be_focused()
+    page.set_viewport_size({"width": PHONE_WIDTH, "height": PHONE_HEIGHT})
     field.tap(position={"x": 20, "y": 22})
     expect(search).to_be_focused()
     expect(search).to_have_attribute("placeholder", "Search apps")
@@ -304,26 +307,38 @@ def check_phone(browser, appearance, screenshots):
     search.fill("NOTES")
     expect(grid_items).to_have_count(1)
     expect(page.get_by_test_id("home-notes")).to_be_visible()
+    assert abs(grid_items.first.bounding_box()["y"] - rows[0]["y"]) <= 1
     capture("match")
     search.fill("no matching app")
     expect(page.get_by_role("status")).to_contain_text("No apps match")
+    check_shell_text(page.get_by_role("status"))
     filtered_box = box(field)
     assert all(abs(filtered_box[edge] - field_box[edge]) <= 1 for edge in field_box)
     capture("empty")
     box(clear)
-    search.press("Tab")
+    # macOS WebKit uses Option-Tab to include buttons in keyboard navigation.
+    search.press("Alt+Tab" if sys.platform == "darwin" and browser.browser_type.name == "webkit" else "Tab")
     expect(clear).to_be_focused()
     clear.press("Enter")
-    expect(grid_items).to_have_count(15)
+    expect(grid_items).to_have_count(len(registry))
     expect(search).to_be_focused()
     expect(search).to_have_value("")
     search.fill("Notes")
     clear.tap()
     expect(search).to_have_value("")
     expect(search).to_be_focused()
-    page.evaluate("visualViewport.height = 490; visualViewport.dispatchEvent(new Event('resize'))")
+    # An input toolbar can pan the viewport up by its entire height. Both safe edges must follow it.
+    toolbar = 68
+    page.evaluate(f"visualViewport.height = {PHONE_HEIGHT - toolbar}; visualViewport.offsetTop = {toolbar}; "
+                  "visualViewport.dispatchEvent(new Event('scroll'))")
+    assert abs(grid_items.first.bounding_box()["y"] - (toolbar + SAFE_TOP + HOME_PADDING)) <= 1, "rows follow the pan"
+    toolbar_box = box(field)
+    assert abs(toolbar_box["y"] + toolbar_box["height"] - (PHONE_HEIGHT - SEARCH_GAP)) <= 1, toolbar_box
+    keyboard_top = 490
+    page.evaluate(f"visualViewport.offsetTop = 0; visualViewport.height = {keyboard_top}; "
+                  "visualViewport.dispatchEvent(new Event('resize'))")
     reduced_field_box = box(field)
-    assert reduced_field_box["y"] + reduced_field_box["height"] <= 490, reduced_field_box
+    assert abs(reduced_field_box["y"] + reduced_field_box["height"] - (keyboard_top - SEARCH_GAP)) <= 1, reduced_field_box
     scroller = page.get_by_test_id("home-results")
     scroller.evaluate("(element) => element.scrollTop = element.scrollHeight")
     assert scroller.evaluate("(element) => element.scrollTop") > 0
@@ -339,7 +354,7 @@ def check_phone(browser, appearance, screenshots):
     result.focus()
     result.press("Escape")
     expect(search).to_be_focused()
-    expect(grid_items).to_have_count(15)
+    expect(grid_items).to_have_count(len(registry))
     expect(search).to_have_value("")
 
     expect(page.get_by_test_id("desktop-stage")).to_have_css("overflow", "clip")
@@ -347,25 +362,51 @@ def check_phone(browser, appearance, screenshots):
     window = page.get_by_test_id("window-notes")
     expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
     window_box = window.bounding_box()
-    home_box = page.get_by_test_id("home-bar").bounding_box()
-    # Edge to edge: the window fills the screen, its bar reaching under the 47 pt status bar, and the app running to the
-    # bottom edge with the home indicator over its foot, inside the 34 pt bottom safe area.
+    expect(page.get_by_test_id("home-bar")).to_be_hidden()
     viewport = page.viewport_size
     assert window_box["x"] == 0 and window_box["y"] == 0, window_box
     assert window_box["width"] == viewport["width"] and window_box["height"] == viewport["height"], window_box
+    expect(window.frame_locator("iframe").locator("html")).to_have_attribute("data-nc-frame", "phone")
+    menu = window.locator(".window-menu")
+    dots = menu.locator(".icon")
+    expect(dots).to_have_text("ellipsis")
+    expect(dots).to_have_css("opacity", "0.68")
+    menu_box = box(menu)
+    assert menu_box["y"] == SAFE_TOP, menu_box
+    assert abs(menu_box["x"] + menu_box["width"] / 2 - PHONE_WIDTH / 2) < 1
+    root = window.frame_locator("iframe").locator("html")
+    assert root.evaluate("el => getComputedStyle(el).getPropertyValue('--nc-menu').trim()") == "0px"
     frame_box = window.locator("iframe").bounding_box()
-    assert frame_box["y"] >= 47 and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
-    assert home_box["y"] >= viewport["height"] - 34 and home_box["y"] + home_box["height"] <= viewport["height"], home_box
+    assert frame_box["y"] == SAFE_TOP and frame_box["y"] + frame_box["height"] == viewport["height"], frame_box
+    assert page.evaluate("document.elementFromPoint(innerWidth / 2, innerHeight - 20).tagName") == "IFRAME"
     # The status bar (theme colour) and the window around the app take the colour at the top of the app.
     theme = page.locator('meta[name="theme-color"]')
     # a transparent app keeps the window's own white, or black in the dark appearance
     expect(theme).to_have_attribute("content", "rgb(0, 0, 0)" if appearance == "dark" else "rgb(255, 255, 255)")
     window.frame_locator("iframe").locator("body").evaluate("(body) => { body.style.background = 'rgb(242, 242, 247)'; }")
-    page.get_by_test_id("home-bar").click()
+    # The app gets the entire trailing edge, including while the hint is visible.
+    action = window.frame_locator("iframe").get_by_role("button", name="Add")
+    assert box(action)["x"] == PHONE_WIDTH - SAFE_SIDE - 16 - 44
+    action.tap()
+    expect(window.frame_locator("iframe").get_by_role("button", name="Done")).to_be_visible()
+    # One tap near the faded dots opens the menu below them. It stays visible until dismissed.
+    expect(dots).to_have_css("opacity", "0")
+    expect(menu).to_have_css("opacity", "1")  # iOS ignores a transparent button
+    page.touchscreen.tap(PHONE_WIDTH // 2 + 20, SAFE_TOP + 7)
+    expect(menu).to_have_attribute("aria-expanded", "true")
+    expect(dots).to_have_css("opacity", "0.68")
+    popover = page.get_by_role("menu")
+    expect(popover).to_be_visible()
+    expect(popover).to_have_css("width", "250px")
+    check_menu_text(page)
+    bounds = popover.bounding_box()
+    assert bounds["y"] > SAFE_TOP + 20 and abs(bounds["x"] + bounds["width"] / 2 - PHONE_WIDTH / 2) < 2, bounds
+    page.get_by_role("menuitem", name="Home Screen").tap()
     # the Home Screen's status bar is the wallpaper's, and so is the page behind it
     expect(theme).to_have_attribute("content", "rgb(42, 31, 92)")
     expect(page.locator("html")).not_to_have_class("app-front")
     page.get_by_test_id("home-notes").click()
+    expect(dots).to_have_css("opacity", "0.68")
     expect(theme).to_have_attribute("content", "rgb(242, 242, 247)")
     expect(window.locator(".grabber")).to_have_css("background-color", "rgb(242, 242, 247)")
     expect(window).to_have_css("background-color", "rgb(242, 242, 247)")
@@ -387,6 +428,24 @@ def check_phone(browser, appearance, screenshots):
     expect(theme).to_have_attribute("content", "rgb(255, 255, 255)")
     expect(window.locator(".grabber")).to_have_css("background-color", "rgb(255, 255, 255)")
     capture("window")
+    menu = window.locator(".window-menu")
+    box(menu)
+    expect(menu).to_have_css("color", "rgb(17, 17, 17)")
+    window.frame_locator("iframe").locator("body").evaluate("(body) => body.style.background = '#192430'")
+    window.frame_locator("iframe").locator("h1").click()
+    expect(menu).to_have_css("color", "rgb(255, 255, 255)")
+    # A light surface in a wide-gamut colour space still gets dark ink.
+    window.frame_locator("iframe").locator("body").evaluate("(body) => body.style.background = 'oklch(0.97 0.01 250)'")
+    window.frame_locator("iframe").locator("h1").click()
+    expect(menu).to_have_css("color", "rgb(17, 17, 17)")
+    # The fixed, opaque launcher supplies the top colour even with a wide-gamut app.
+    stage = page.locator("#app")
+    assert stage.evaluate("""el => {
+        const surface = getComputedStyle(el);
+        return surface.position === 'fixed' &&
+            surface.backgroundColor === getComputedStyle(document.body).backgroundColor;
+    }""")
+    assert window.locator(".grabber").evaluate("el => getComputedStyle(el, '::before').content === 'none'")
 
     page.set_viewport_size({"width": 834, "height": 1194})
     stage_box = page.get_by_test_id("desktop-stage").bounding_box()
@@ -402,6 +461,148 @@ def check_phone(browser, appearance, screenshots):
     page.close()
 
 
+def check_installed_launch(browser, appearance):
+    """The first app may inherit the status colour set before the registry arrives."""
+    page = browser.new_page(viewport={"width": PHONE_WIDTH, "height": PHONE_HEIGHT}, is_mobile=True,
+                            has_touch=True, color_scheme=appearance)
+    page.add_init_script("""
+        const original = window.matchMedia.bind(window);
+        window.matchMedia = query => original(query === '(display-mode: standalone)' ? 'all' : query);
+    """)
+    fixture = Fixture(page, REGISTRY, hold_registry=True)
+    page.goto(URL)
+    theme = page.locator('meta[name="theme-color"]')
+    neutral = "#000000" if appearance == "dark" else "#f2f2f7"
+    expect(theme).to_have_attribute("content", neutral)
+    fixture.release_registry()
+    expect(page.get_by_test_id("home-notes")).to_be_visible()
+    page.get_by_test_id("home-notes").tap()
+    expect(theme).to_have_attribute("content", "rgb(0, 0, 0)" if appearance == "dark" else "rgb(255, 255, 255)")
+    page.locator(".window-menu").tap()
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    expect(theme).to_have_attribute("content", neutral)
+    page.close()
+
+
+def check_orientation(browser):
+    """A phone on its side keeps the phone layout, an open app survives turning it, and tablets and desktops keep windows."""
+    def assert_phone_window(page, window, size):
+        width, height = size
+        box = window.bounding_box()
+        assert (box["x"], box["y"], box["width"], box["height"]) == (0, 0, width, height), (size, box)
+        expect(page.get_by_test_id("home-bar")).to_be_hidden()
+        expect(window.locator(".resize")).to_be_hidden()
+        # nothing of the launcher's covers the app's bottom edge
+        assert page.evaluate("document.elementFromPoint(innerWidth / 2, innerHeight - 4).tagName") == "IFRAME", size
+
+    landscape, portrait = (PHONE_HEIGHT, PHONE_WIDTH), (PHONE_WIDTH, PHONE_HEIGHT)
+    page = browser.new_page(viewport=dict(zip(("width", "height"), landscape)), is_mobile=True, has_touch=True)
+    fixture = Fixture(page)
+    page.goto(URL)
+    notes = page.get_by_test_id("home-notes")
+    notes.tap()
+    window = page.get_by_test_id("window-notes")
+    expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
+    assert_phone_window(page, window, landscape)
+    page.add_style_tag(content=":root { --safe-left: 62px; --safe-right: 62px; }")
+    expect(window.frame_locator("iframe").locator("html")).to_have_attribute("data-nc-frame", "phone")
+    child = window.locator("iframe").bounding_box()
+    assert child["x"] == 62 and child["width"] == landscape[0] - 124, child
+    dots = window.locator(".window-menu").bounding_box()
+    assert dots["y"] == 0 and dots["x"] + dots["width"] / 2 == landscape[0] / 2, dots
+    glyph = window.locator(".window-menu .icon").bounding_box()
+    dot_y = glyph["y"] + glyph["height"] / 2
+    assert 34 <= dot_y <= dots["height"] - 8, glyph
+    # Standalone WebKit can repeat the device insets inside the already inset iframe.
+    heading = window.frame_locator("iframe").get_by_role("heading", name="Notes")
+    left, right, bottom = heading.evaluate("""el => {
+        el.classList.add('navbar');
+        const rule = el.ownerDocument.createElement('style');
+        rule.textContent = '.navbar { --f7-safe-area-left: 62px; --f7-safe-area-right: 62px; --f7-safe-area-bottom: 21px }';
+        el.ownerDocument.head.append(rule);
+        return ['left', 'right', 'bottom'].map(side =>
+          getComputedStyle(el).getPropertyValue('--f7-safe-area-' + side).trim());
+    }""")
+    assert (left, right, bottom) == ('0px', '0px', '21px')
+    # Home is in the window menu, without layouts, and returns without unloading the app
+    page.touchscreen.tap(landscape[0] // 2, dot_y)
+    expect(page.get_by_role("menuitemradio")).to_have_count(0)
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    expect(search_input(page)).to_be_visible()
+    notes.tap()
+    assert_phone_window(page, window, landscape)
+    # turning the phone with the app open keeps it edge to edge and loaded, both ways
+    for size in (portrait, landscape, portrait):
+        page.set_viewport_size(dict(zip(("width", "height"), size)))
+        expect(window).to_have_css("width", f"{size[0]}px")
+        expect(window).to_have_css("height", f"{size[1]}px")
+        assert_phone_window(page, window, size)
+    # The installed PWA can retain a short visual viewport when a breakpoint
+    # moves focus out of Search. The app must then fill the phone again.
+    heading.evaluate("""el => {
+        el.tabIndex = -1;
+        const input = el.ownerDocument.createElement('input');
+        input.type = 'search';
+        el.after(input);
+        input.focus();
+    }""")
+    page.evaluate("""() => {
+        Object.defineProperty(visualViewport, 'height', {configurable: true, value: 335});
+        visualViewport.dispatchEvent(new Event('resize'));
+    }""")
+    child = window.locator("iframe")
+    expect(child).to_have_css("margin-bottom", f"{portrait[1] - 335}px")
+    heading.focus()
+    expect(child).to_have_css("margin-bottom", "0px")
+    assert_phone_window(page, window, portrait)
+    page.evaluate("delete visualViewport.height")
+    assert fixture.loads["notes"] == 1, "turning the phone must keep the app loaded"
+    window.locator(".window-menu").tap()
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    page.get_by_test_id("home-tasks").tap()
+    tasks = page.get_by_test_id("window-tasks")
+    expect(tasks.frame_locator("iframe").get_by_role("heading")).to_be_visible()
+    assert tasks.locator("iframe").bounding_box()["y"] == 44  # separate bar for an older app
+    page.reload()
+    expect(tasks.frame_locator("iframe").get_by_role("heading")).to_be_visible()
+    assert fixture.loads["notes"] == 1, "a background app must not take focus on restore"
+    tasks.locator(".window-menu").tap()
+    page.get_by_role("menuitem", name="Home Screen").tap()
+    notes.tap()
+    expect(window.frame_locator("iframe").get_by_role("heading")).to_be_visible()
+    assert fixture.loads["notes"] == 2
+    page.close()
+
+    # Touch tablets, upright and on their side, and a desktop keep floating windows with a resize corner and the Home bar.
+    for width, height, touch in ((834, 1210, True), (1210, 834, True), (1032, 1376, True), (1376, 1032, True),
+                                 (1280, 900, False)):
+        page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=touch, has_touch=touch)
+        Fixture(page)
+        page.goto(URL)
+        page.get_by_test_id("home-notes").click()
+        window = page.get_by_test_id("window-notes")
+        expect(window.frame_locator("iframe").get_by_role("heading", name="Notes")).to_be_visible()
+        expect(page.get_by_test_id("home-bar")).to_be_visible()
+        expect(window.locator(".resize")).to_be_visible()
+        box = window.bounding_box()
+        assert box["width"] < width and box["height"] < height, ((width, height), box)
+        if width == 1376:
+            # A deliberate offstage position survives reload, then fits after rotation.
+            page.evaluate("""() => {
+                const key = 'neocloud:desktop';
+                const saved = JSON.parse(localStorage[key]);
+                saved[0].x = -100;
+                localStorage[key] = JSON.stringify(saved);
+            }""")
+            page.reload()
+            expect(window).to_have_css("left", "-100px")
+            page.set_viewport_size({"width": 1032, "height": 1376})
+            expect(window).to_have_css("left", "0px")
+        window.locator(".window-menu").click()
+        expect(page.get_by_role("menuitemradio")).to_have_count(4)
+        page.close()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
@@ -414,6 +615,10 @@ if __name__ == "__main__":
                 check_mount(browser, mount, entry)
         check_mount(browser, "", "/")
         run(browser)
+        check_rapid_menus(browser)
+        check_tab_stop_after_refresh(browser)
+        check_orientation(browser)
         for appearance in ("light", "dark"):
             check_phone(browser, appearance, args.screenshots)
+            check_installed_launch(browser, appearance)
         print(f"Apps launcher passed in {args.browser}")

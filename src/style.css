@@ -1,0 +1,48 @@
+/* The desktop's page: the wallpaper, edge to edge under the device's safe areas. Framework7's CSS comes first. */
+/* Framework7 mounts the window menu beside #app. Both surfaces use the
+   platform system font, including search inputs, without bundling a face. */
+:root.ios {
+  --f7-font-family: -apple-system, system-ui, sans-serif;
+  --f7-font-size: 17px;
+  --f7-line-height: 22px;
+  --nc-footnote: 13px;
+  --nc-footnote-line: 18px;
+}
+:root {
+  --wallpaper: radial-gradient(120% 90% at 15% 10%, #6d5dfc 0%, transparent 55%),
+               radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),
+               radial-gradient(120% 100% at 60% 100%, #ffb057 0%, transparent 60%), #2a1f5c;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* a window's corners, which the snap preview shares */
+  --window-radius: 14px;
+}
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+:root, :root body { overflow: clip; }
+/* Framework7 paints the body white, or black in dark appearance: the launcher's page is the wallpaper. */
+:root body { background: var(--wallpaper); background-attachment: fixed; }
+/* With an app in front on a phone the page's own background is the app's colour, which iOS paints the status bar in. */
+:root.app-front, :root.app-front body { background: var(--status-surface); }
+
+/* A translucent install includes the status bar in its height. A system
+   bar is outside the page. Extending that page too would let keyboard
+   focus scroll the popover layer above the fixed toolbar. */
+@media (display-mode: standalone) {
+  :root { --installed-height: min(100lvh, calc(100% + var(--safe-top))); min-height: var(--installed-height); }
+  :root body { min-height: 100%; }
+}

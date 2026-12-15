@@ -1,0 +1,12 @@
+:root.ios {
+  --f7-ios-primary: #0066cc;
+  --f7-ios-primary-rgb: 0, 102, 204;
+  --f7-ios-primary-shade: #0052a3;
+  --f7-ios-primary-tint: #007af5;
+}
+:root.ios.dark {
+  --f7-ios-primary: #409cff;
+  --f7-ios-primary-rgb: 64, 156, 255;
+  --f7-ios-primary-shade: #1786ff;
+  --f7-ios-primary-tint: #69b2ff;
+}

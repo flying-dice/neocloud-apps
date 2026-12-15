@@ -1,8 +1,9 @@
 {
   "app": "apps",
   "checks": [
-    ["git", "diff", "--exit-code", "--", "app/public/uikit.js", "app/public/uikit-notices.txt"],
-    ["node", "--check", "app/public/desktop.js"],
+    ["npm", "run", "ci:ui"],
+    ["node", "--test", "tests/unit/*.test.js"],
+    ["node", "scripts/check-fleet-reuse.mjs", "--self"],
     ["python", "scripts/test_home_screen.py"]
   ],
   "package": ["python", "scripts/package_release.py", "apps", "{tag}", "{out}"],
@@ -17,7 +18,6 @@
   "browser": {
     "check": ["python", "tests/browser/check_launcher.py", "--browser", "{browser}"],
     "browsers": ["chromium", "webkit"],
-    "assets": "build",
-    "build": false
+    "assets": "build"
   }
 }
