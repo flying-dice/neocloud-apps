@@ -2,7 +2,7 @@
   import { matching, registry } from './registry.svelte.js';
   import { clearSearch, focusSearch, leaveSearch, queryOf, search } from './home.svelte.js';
   import { front, open } from './desktop.svelte.js';
-  import AppTile from './components/molecules/AppTile.svelte';
+  import AppGrid from './components/organisms/AppGrid.svelte';
   import Icon from 'framework7-svelte/components/icon.svelte';
   import Button from 'framework7-svelte/components/button.svelte';
   import Searchbar from 'framework7-svelte/components/searchbar.svelte';
@@ -20,11 +20,6 @@
   let resultsHeight = $state(null);
   /** The visible area while the phone keyboard is open: { top, bottom } in layout pixels. */
   let visual = $state(null);
-  /** The icon the arrow keys last moved to. */
-  let roving = $state(0);
-  /** The one icon in the Tab order: the roving one, or the last when a registry refresh leaves fewer icons. */
-  const tabStop = $derived(Math.min(roving, Math.max(0, shown.length - 1)));
-
   function edit(text) {
     const next = queryOf(text);
     if (next && !query) resultsHeight = results.scrollHeight;
@@ -33,7 +28,6 @@
 
   $effect(() => {
     query;
-    roving = 0;
     if (!query) resultsHeight = null;
     if (results) results.scrollTop = 0;
   });
@@ -70,20 +64,6 @@
     focusSearch();
   }
 
-  // The arrow keys move between icons, as many to a row as the layout shows.
-  function arrow(event) {
-    const buttons = [...event.currentTarget.querySelectorAll('.home-app')];
-    const at = buttons.indexOf(document.activeElement);
-    if (at < 0) return;
-    const nextRow = buttons.findIndex((button) => button.offsetTop !== buttons[0].offsetTop);
-    const columns = nextRow < 0 ? buttons.length : nextRow;
-    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    roving = Math.min(buttons.length - 1, Math.max(0, at + step));
-    buttons[roving].focus();
-  }
-
   // iOS may pan the whole document as well as shrinking the visible area when the keyboard opens.
   function position() {
     const viewport = window.visualViewport;
@@ -117,13 +97,7 @@
     style:--results-height={query && resultsHeight !== null ? `${resultsHeight}px` : null}>
     <p class="home-empty" role="status">{#if registry.loaded && !registry.apps.length}No apps yet. An app appears here when it binds this desktop's
       <code>registry</code> namespace and writes its entry. See the Apps README.{:else if registry.loaded && !shown.length}No apps match “{search.text.trim()}”.{/if}</p>
-    <!-- The arrow keys rove between the icons. -->
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <div class="home-grid" role="list" aria-label="Apps" data-testid="home" onkeydown={arrow}>
-      {#each shown as app, i (app.id)}
-        <div class="tile" role="listitem"><AppTile {app} tabStop={i === tabStop} {keepSearch} {launch} /></div>
-      {/each}
-    </div>
+    <AppGrid {shown} {query} {keepSearch} {launch} />
   </div>
   <div class="search-entry" role="search" aria-label="Apps" bind:this={entry} onfocusin={position}
     onfocusout={() => queueMicrotask(position)}>
@@ -156,9 +130,7 @@
     width: min(732px, calc(100% + 12px)); height: var(--results-height, auto); min-height: 0; padding: 6px; margin: -6px;
     overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center;
   }
-  .home-grid { display: flex; flex-wrap: wrap; gap: 26px 22px; justify-content: center; flex: none; width: 100%; }
-  .home-results > :not(:empty) { margin-block-start: auto; }
-  .tile { display: contents; }
+  .home-empty:not(:empty) { margin-block-start: auto; }
 
   .home-empty {
     margin: 0; color: #fff; text-align: center; max-width: 420px;
@@ -212,7 +184,6 @@
   @media (width < 700px), (height < 500px) and (pointer: coarse) {
     .home { justify-content: flex-start; padding-block: 24px 12px; }
     .home-results { flex: 1 1 0; height: auto; }
-    .home-results > .home-grid:not(:empty) { margin-block-start: 0; gap: 18px clamp(6px, 50vw - 168px, 22px); }
     .home-empty:not(:empty) { margin-block: auto; }
   }
 </style>

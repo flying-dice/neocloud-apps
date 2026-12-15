@@ -16,7 +16,7 @@ Run `npm run ci` before every push. The GitHub workflows call the same `scripts/
 
 GitLab CI builds previews in the shared `dev` namespace and records MR previews with Spotlight. Both preview jobs replace the same deployment and share its data. A feature branch push alone does not start a pipeline.
 
-The [pinned shared component](https://gitlab.beluga-sirius.ts.net/flying-dice/neocloud-common-ci/-/blob/3ba7bf9747576aab5939f883d6b6649f8c686201/templates/dev-deploy.yml) in `.gitlab-ci.yml` provides the preview jobs below and both [release jobs](#release-updates). It includes [Barricade 2.2.0](https://gitlab.beluga-sirius.ts.net/flying-dice/neocloud-common-ci/-/blob/3ba7bf9747576aab5939f883d6b6649f8c686201/templates/bun-review.yml) for MR review.
+The [pinned shared component](https://gitlab.beluga-sirius.ts.net/flying-dice/neocloud-common-ci/-/blob/4d99f758f22939eaedc427f5edbcc8e097fce6a0/templates/dev-deploy.yml) in `.gitlab-ci.yml` provides the preview jobs below and both [release jobs](#release-updates). It includes [Barricade 2.3.0](https://gitlab.beluga-sirius.ts.net/flying-dice/neocloud-common-ci/-/blob/4d99f758f22939eaedc427f5edbcc8e097fce6a0/templates/bun-review.yml) for MR review.
 
 - **Automatic preview.** On each same-project merge request (MR), `deploy-dev` builds the current source head and deploys it to `dev~apps` on vos-dev.
 - **Manual preview.** Open `deploy-dev-manual` in the MR pipeline or use **Build > Pipelines > Run pipeline** on a branch whose `.gitlab-ci.yml` includes the component. Set the job variable `DEV_REF` to a branch, tag or full commit SHA, then run the job. A blank value builds the pipeline head. The selected ref must build and be compatible with the NeoCloud version on vos-dev. This job skips recording.

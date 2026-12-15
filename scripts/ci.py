@@ -211,6 +211,9 @@ class Run:
 
     def step_checks(self):
         for command in CONFIG["checks"]:
+            if self.args.with_deps and command == ["npm", "run", "ci:ui"]:
+                # Verify builds Storybook before the separate browser job runs on its own host.
+                run(["npx", "playwright", "install-deps", "chromium", "webkit"])
             run(self.expand(command))
 
     def step_tests(self):

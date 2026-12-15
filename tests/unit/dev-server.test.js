@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createServer, normalizePath } from 'vite';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -29,7 +29,7 @@ test('the dev server serves the artwork and refuses the retired kit bundle', asy
       assert.match(await response.text(), /^<!DOCTYPE html>/, path);
     }
     for (const path of ['/app/public/uikit.js', '/app/public/uikit.js?raw', '/app/public/uikit-notices.txt',
-      '/@fs' + root + 'app/public/uikit.js']) {
+      '/@fs/' + normalizePath(root + 'app/public/uikit.js').replace(/^\//, '')]) {
       assert.equal((await get(path)).status, 403, path);
     }
   } finally {

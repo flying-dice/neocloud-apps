@@ -30,7 +30,7 @@ jobs:
       - name: Reproduce, test and package the launcher
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/ci.py --job verify --out "$RUNNER_TEMP/apps-release"
+        run: python3 scripts/ci.py --job verify --with-deps --out "$RUNNER_TEMP/apps-release"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: apps-release
