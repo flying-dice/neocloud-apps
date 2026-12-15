@@ -5,7 +5,12 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite --host 127.0.0.1",
-    "ci": "python3 scripts/ci.py"
+    "ci": "python3 scripts/ci.py",
+    "storybook": "storybook dev -p 6006 --host 127.0.0.1 --no-open",
+    "build-storybook": "storybook build -o build/storybook --quiet",
+    "test:ui": "npm run build-storybook && playwright test",
+    "test:ui:built": "playwright test",
+    "ci:ui": "playwright install --only-shell chromium webkit && npm run test:ui"
   },
   "dependencies": {
     "framework7": "9.4.0",
@@ -14,8 +19,11 @@
     "svelte": "5.59.2"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@storybook/svelte-vite": "10.6.3",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "postcss": "8.5.34",
+    "storybook": "10.6.3",
     "vite": "8.4.0"
   }
 }

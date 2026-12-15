@@ -4,3 +4,7 @@ __pycache__/
 .qa-deps/
 .browser-venv/
 debug.log
+/build/storybook/
+/test-results/
+/playwright-report/
+/storybook-static/

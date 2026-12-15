@@ -2,7 +2,7 @@
   import { matching, registry } from './registry.svelte.js';
   import { clearSearch, focusSearch, leaveSearch, queryOf, search } from './home.svelte.js';
   import { front, open } from './desktop.svelte.js';
-  import { appGlyph } from './icons.js';
+  import AppTile from './components/molecules/AppTile.svelte';
   import Icon from 'framework7-svelte/components/icon.svelte';
   import Button from 'framework7-svelte/components/button.svelte';
   import Searchbar from 'framework7-svelte/components/searchbar.svelte';
@@ -119,10 +119,11 @@
       <code>registry</code> namespace and writes its entry. See the Apps README.{:else if registry.loaded && !shown.length}No apps match “{search.text.trim()}”.{/if}</p>
     <!-- The arrow keys rove between the icons. -->
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <div class="home-grid" role="list" aria-label="Apps" data-testid="home" onkeydown={arrow}>{#each shown as app, i (app.id)}<div class="tile" role="listitem"><button type="button" class="home-app" data-app={app.id} data-testid="home-{app.id}"
-        tabindex={i === tabStop ? 0 : -1} title={app.description} onmousedown={keepSearch} onclick={(event) => launch(app.id, event.detail === 0)}
-        ><span class="app-icon" style:--icon={app.color}><Icon class="f7-icons" data-glyph={appGlyph(app.icon)} size={32}
-          aria-hidden="true" /></span><span class="label">{app.title}</span></button></div>{/each}</div>
+    <div class="home-grid" role="list" aria-label="Apps" data-testid="home" onkeydown={arrow}>
+      {#each shown as app, i (app.id)}
+        <div class="tile" role="listitem"><AppTile {app} tabStop={i === tabStop} {keepSearch} {launch} /></div>
+      {/each}
+    </div>
   </div>
   <div class="search-entry" role="search" aria-label="Apps" bind:this={entry} onfocusin={position}
     onfocusout={() => queueMicrotask(position)}>
@@ -159,25 +160,6 @@
   .home-results > :not(:empty) { margin-block-start: auto; }
   .tile { display: contents; }
 
-  /* The launcher's own icons: the app's colour as a lit tile, its symbol in white, the title on the wallpaper. */
-  .home-app {
-    all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 96px;
-    border-radius: 16px; outline-offset: 4px;
-  }
-  .home-app:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-  .label {
-    color: #fff; font-size: var(--nc-footnote); line-height: var(--nc-footnote-line); font-weight: 500; text-align: center;
-    text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .app-icon {
-    width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
-    color: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--icon) 75%, #fff), var(--icon));
-  }
-  /* The glyph's ligature is drawn, not written: a tile's text stays its title, which the dev preview's recorder and
-     other checks read. */
-  .app-icon :global(.f7-icons)::before { content: attr(data-glyph); }
-  .home-app:active .app-icon { transform: scale(0.94); filter: brightness(0.9); }
   .home-empty {
     margin: 0; color: #fff; text-align: center; max-width: 420px;
     text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); overflow-wrap: anywhere;
@@ -231,9 +213,6 @@
     .home { justify-content: flex-start; padding-block: 24px 12px; }
     .home-results { flex: 1 1 0; height: auto; }
     .home-results > .home-grid:not(:empty) { margin-block-start: 0; gap: 18px clamp(6px, 50vw - 168px, 22px); }
-    .home-app { width: min(96px, calc((100% - 12px) / 3)); }
-    .label { max-width: 100%; }
     .home-empty:not(:empty) { margin-block: auto; }
-    .app-icon { transition: transform 120ms ease-out, filter 120ms ease-out; }
   }
 </style>

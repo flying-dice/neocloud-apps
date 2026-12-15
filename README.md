@@ -95,3 +95,12 @@ sealed archive. The release publishes the same files verified by CI. A tag such 
 git tag v1.2.0
 git push origin v1.2.0
 ```
+
+## Component development
+
+Use Node 22 and run `npm ci` in this repository. Run `npm run storybook` to browse the local catalog on port 6006. Stories render the production Svelte components in an isolated Framework7 iOS frame with local fixtures. Keep credentials, network requests and service startup out of stories.
+
+- Put single-purpose primitives in `src/components/atoms` and reusable compositions in `src/components/molecules`. Compose these into feature sections. Keep layout in templates and routing, service calls and state ownership in pages.
+- Add deterministic examples in `stories` and interaction checks in `tests/ui`. Use stable semantic `data-testid` values on production controls. Scope repeated controls to a record, then assert accessible names, states and behavior. Avoid CSS selectors and position-dependent identifiers.
+- Run `npm run ci:ui` to install Chromium and WebKit and test the static catalog at desktop and phone sizes. On fresh Linux hosts first run `npx playwright install-deps chromium webkit`. Use `npm run test:ui` for subsequent builds or `npm run test:ui:built -- --project=webkit` to debug an existing build. Set `STORY_PORT` to change the preview port.
+- Run `npm run ci` for the complete repository checks, including the existing app-level tests. Storybook output stays under `build/storybook` outside the release assets.

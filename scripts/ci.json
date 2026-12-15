@@ -1,6 +1,7 @@
 {
   "app": "apps",
   "checks": [
+    ["npm", "run", "ci:ui"],
     ["node", "--test", "tests/unit/*.test.js"],
     ["node", "scripts/check-fleet-reuse.mjs", "--self"],
     ["python", "scripts/test_home_screen.py"]

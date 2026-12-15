@@ -60,3 +60,7 @@ The browser acceptance checks passed in Chromium and WebKit at desktop and phone
 
 - In a participating iPhone app, the frame owns the left and right safe areas even when WebKit repeats them inside a pane. The app keeps the bottom inset for its own controls.
 - Use the same light and dark blue control tints as the product apps. Keep Home Screen artwork, wallpaper and semantic colours independent.
+
+## Component development
+
+Exercise the production Home Screen tiles and menu in isolation and preserve the full keyboard, search and window acceptance tests. The [component model](designs/component-model.md) describes their boundaries.
