@@ -274,8 +274,13 @@
     .integrated .window-menu {
       position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
     }
-    /* Keep the dots above compact titles without shrinking the 56 × 44 tap target. */
+    /* The dots clear the title. In landscape iOS takes taps at the very top of
+       the display, so use the space just below the title in the same toolbar. */
     .integrated .window-menu :global(.icon) { transform: translateY(-16px); }
+    @media (orientation: landscape) {
+      .integrated .window-menu { height: 52px; }
+      .integrated .window-menu :global(.icon) { transform: translateY(12px); }
+    }
     @media (hover: hover) {
       .window-menu:hover :global(.icon) { opacity: 1; transition-duration: 0ms; }
     }

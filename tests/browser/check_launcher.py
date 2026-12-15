@@ -487,6 +487,9 @@ def check_orientation(browser):
     assert child["x"] == 62 and child["width"] == landscape[0] - 124, child
     dots = window.locator(".window-menu").bounding_box()
     assert dots["y"] == 0 and dots["x"] + dots["width"] / 2 == landscape[0] / 2, dots
+    glyph = window.locator(".window-menu .icon").bounding_box()
+    dot_y = glyph["y"] + glyph["height"] / 2
+    assert 34 <= dot_y <= dots["height"] - 8, glyph
     # Standalone WebKit can repeat the device insets inside the already inset iframe.
     heading = window.frame_locator("iframe").get_by_role("heading", name="Notes")
     left, right, bottom = heading.evaluate("""el => {
@@ -499,7 +502,7 @@ def check_orientation(browser):
     }""")
     assert (left, right, bottom) == ('0px', '0px', '21px')
     # Home is in the window menu, without layouts, and returns without unloading the app
-    window.locator(".window-menu").tap()
+    page.touchscreen.tap(landscape[0] // 2, dot_y)
     expect(page.get_by_role("menuitemradio")).to_have_count(0)
     page.get_by_role("menuitem", name="Home Screen").tap()
     expect(search_input(page)).to_be_visible()
