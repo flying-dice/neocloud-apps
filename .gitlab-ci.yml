@@ -1,5 +1,5 @@
 include:
-  - component: $CI_SERVER_FQDN/flying-dice/neocloud-common-ci/dev-deploy@3ba7bf9747576aab5939f883d6b6649f8c686201  # 2026-12-13, includes Barricade 2.2.0, Bun previews and 0.x releases
+  - component: $CI_SERVER_FQDN/flying-dice/neocloud-common-ci/dev-deploy@4d99f758f22939eaedc427f5edbcc8e097fce6a0
     inputs:
       app: apps
 
