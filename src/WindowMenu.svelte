@@ -148,7 +148,13 @@
   .desk-menu :global(.layout svg) { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
   .pane { fill: currentColor; stroke: none; }
   .pane.dim { opacity: 0.35; }
-  .desk-menu :global(.actions) { margin: 0; }
+  .desk-menu :global(.actions) {
+    margin: 0;
+    --f7-menu-list-font-size: var(--f7-font-size);
+    --f7-menu-list-item-title-font-size: var(--f7-font-size);
+    --f7-menu-list-item-title-font-weight: 400;
+    --f7-list-item-title-line-height: var(--f7-line-height);
+  }
   .desk-menu :global(.actions .item-link) { cursor: pointer; }
   .desk-menu :global(.destructive .item-title), .desk-menu :global(.destructive .item-after) { color: var(--f7-color-red); }
   .desk-menu :global(.layout:focus-visible), .desk-menu :global([role="menuitem"]:focus-visible) {

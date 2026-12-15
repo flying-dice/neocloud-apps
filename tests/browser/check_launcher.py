@@ -20,6 +20,22 @@ from home_screen_checks import check_tab_stop_after_refresh
 from window_menu_checks import check_rapid_menus, dismiss_and_reopen
 
 
+def check_shell_text(locator, size="17px", weight="400", line="22px"):
+    expect(locator).to_have_css("font-family", re.compile(r"^-apple-system, system-ui, sans-serif$"))
+    expect(locator).to_have_css("font-size", size)
+    expect(locator).to_have_css("font-weight", weight)
+    expect(locator).to_have_css("line-height", line)
+
+
+def check_menu_text(page):
+    titles = page.get_by_role("menu").locator(".item-title")
+    for title in titles.all():
+        check_shell_text(title)
+        assert title.evaluate("el => el.scrollWidth <= el.clientWidth")
+    expect(page.get_by_role("menu").locator(".f7-icons").first).to_have_css(
+        "font-family", re.compile(r'^"?Framework7 Icons"?$'))
+
+
 def check_mount(browser, mount, entry):
     requested = set()
 
@@ -94,6 +110,8 @@ def run(browser):
     notes = page.get_by_test_id("home-notes")
     tasks = page.get_by_test_id("home-tasks")
     search = search_input(page)
+    check_shell_text(notes.locator(".label"), "13px", "500", "18px")
+    check_shell_text(search)
     expect(glyph(notes)).to_have_attribute("data-glyph", "square_pencil")
     expect(notes).to_have_text("Notes")  # the glyph is drawn, so the tile's text is its title
     expect(glyph(notes)).to_have_css("color", "rgb(255, 255, 255)")
@@ -114,6 +132,7 @@ def run(browser):
     expect(menu).to_have_attribute("aria-expanded", "false")
     menu.click()
     expect(page.locator(".window-popover.modal-in")).to_be_visible()
+    check_menu_text(page)
     page.keyboard.press("Escape")
     expect(menu).to_be_focused()
     expect(page.get_by_test_id("window-layout-left")).to_have_count(0)
@@ -264,6 +283,8 @@ def check_phone(browser, appearance, screenshots):
         assert abs(current["y"] - previous["y"] - previous["height"] - ROW_GAP) <= 1, "rows are one gap apart"
     expect(search).to_have_count(1)
     expect(clear).to_be_hidden()
+    check_shell_text(field)
+    check_shell_text(grid_items.first.locator(".label"), "13px", "500", "18px")
     expect(field).to_have_css("border-radius", "22px")
     expect(field).to_have_css("box-shadow", "none")
     styles = field.evaluate("""(field) => {
@@ -290,6 +311,7 @@ def check_phone(browser, appearance, screenshots):
     capture("match")
     search.fill("no matching app")
     expect(page.get_by_role("status")).to_contain_text("No apps match")
+    check_shell_text(page.get_by_role("status"))
     filtered_box = box(field)
     assert all(abs(filtered_box[edge] - field_box[edge]) <= 1 for edge in field_box)
     capture("empty")
@@ -376,6 +398,7 @@ def check_phone(browser, appearance, screenshots):
     popover = page.get_by_role("menu")
     expect(popover).to_be_visible()
     expect(popover).to_have_css("width", "250px")
+    check_menu_text(page)
     bounds = popover.bounding_box()
     assert bounds["y"] > SAFE_TOP + 20 and abs(bounds["x"] + bounds["width"] / 2 - PHONE_WIDTH / 2) < 2, bounds
     page.get_by_role("menuitem", name="Home Screen").tap()

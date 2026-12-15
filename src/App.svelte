@@ -102,7 +102,7 @@
   .notice {
     position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 18px); transform: translateX(-50%);
     padding: 8px 14px; border-radius: 12px; background: rgb(0 0 0 / 0.55); color: #fff;
-    font-size: 13px; line-height: 1.4; z-index: 6000;
+    font-size: var(--nc-footnote); line-height: var(--nc-footnote-line); z-index: 6000;
   }
   .popover-backdrop.menu-backdrop { background: transparent; }
   /* Give WebKit a solid fixed surface to extend into the status bar. */

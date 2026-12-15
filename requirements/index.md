@@ -20,6 +20,10 @@ When someone adds the launcher from Safari, the Home Screen sheet and saved web 
 - The Home Screen uses the Framework7 Searchbar, the iOS theme's typography and Framework7 Icons. Existing registry icon names still show matching glyphs. Unknown names use the generic app glyph.
 - App colors and the launcher wallpaper carry through to the Framework7 desktop. Controls are legible in light and dark appearance, at desktop and phone widths.
 
+## Shell typography
+
+Use the platform system typeface throughout the launcher, including popovers mounted outside the desktop. Match the iOS 27 prototype at the default text size. Use regular 17 px text with a 22 px line for window commands, search and empty results, and medium 13 px text with an 18 px line for app names. Secondary notices use the same 13 px footnote size at regular weight. Keep Framework7 Icons on symbols and monospace on code. Do not change the typography inside the app frames.
+
 ## Manage app windows
 
 - Each open app has one iframe. Its window can float, resize, go full screen or use either half of the desktop. Dragging to an edge or corner previews a full, half or quarter layout before snapping. Dragging a snapped window away makes it float.

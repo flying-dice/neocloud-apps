@@ -1,4 +1,13 @@
 /* The desktop's page: the wallpaper, edge to edge under the device's safe areas. Framework7's CSS comes first. */
+/* Framework7 mounts the window menu beside #app. Both surfaces use the
+   platform system font, including search inputs, without bundling a face. */
+:root.ios {
+  --f7-font-family: -apple-system, system-ui, sans-serif;
+  --f7-font-size: 17px;
+  --f7-line-height: 22px;
+  --nc-footnote: 13px;
+  --nc-footnote-line: 18px;
+}
 :root {
   --wallpaper: radial-gradient(120% 90% at 15% 10%, #6d5dfc 0%, transparent 55%),
                radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),

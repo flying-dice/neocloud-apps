@@ -166,7 +166,7 @@
   }
   .home-app:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .label {
-    color: #fff; font-size: 12px; line-height: 16px; font-weight: 500; text-align: center;
+    color: #fff; font-size: var(--nc-footnote); line-height: var(--nc-footnote-line); font-weight: 500; text-align: center;
     text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .app-icon {
@@ -179,7 +179,7 @@
   .app-icon :global(.f7-icons)::before { content: attr(data-glyph); }
   .home-app:active .app-icon { transform: scale(0.94); filter: brightness(0.9); }
   .home-empty {
-    margin: 0; color: #fff; text-align: center; max-width: 420px; font-size: 15px; line-height: 20px;
+    margin: 0; color: #fff; text-align: center; max-width: 420px;
     text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); overflow-wrap: anywhere;
   }
   .home-empty code {
@@ -201,7 +201,7 @@
     --f7-searchbar-input-border-color: var(--search-border);
     --f7-searchbar-inline-input-height: 44px;
     --f7-searchbar-inline-input-border-radius: 22px;
-    --f7-searchbar-inline-input-font-size: 16px;
+    --f7-searchbar-inline-input-font-size: var(--f7-font-size);
     --f7-searchbar-input-extra-padding-right: 32px;
     --f7-searchbar-input-text-color: var(--search-ink);
     --f7-searchbar-placeholder-color: var(--search-muted);
@@ -211,6 +211,7 @@
   .search-entry :global(.home-search.searchbar-focused) {
     --f7-searchbar-input-border-color: var(--search-muted);
   }
+  .search-entry :global(.home-search input) { font-family: var(--f7-font-family); line-height: var(--f7-line-height); }
   .search-entry :global(.home-search input:focus-visible) { outline: 1px solid var(--search-muted); }
   .search-entry :global(.search-clear) {
     position: absolute; inset: 0 0 0 auto; width: 44px; height: 44px; min-width: 0; padding: 0; border-radius: 22px;
