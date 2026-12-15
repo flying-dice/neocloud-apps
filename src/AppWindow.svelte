@@ -35,6 +35,21 @@
     const child = event.currentTarget;
     const root = child.contentDocument?.documentElement;
     appRoot = root && getComputedStyle(root).getPropertyValue('--nc-frame-version').trim() === '1' ? root : null;
+    if (appRoot) {
+      // The iframe already sits inside the phone's horizontal safe area. In
+      // standalone WebKit the embedded document can still report both insets.
+      // Framework7 panels and split panes can reset them below the root.
+      const doc = appRoot.ownerDocument;
+      const insets = doc.createElement('style');
+      insets.textContent = `
+        :root[data-nc-frame="phone"],
+        :root[data-nc-frame="phone"] :is(.page, .navbar, .toolbar, .list) {
+          --f7-safe-area-left: 0px;
+          --f7-safe-area-right: 0px;
+        }
+      `;
+      doc.head.append(insets);
+    }
     watchApp(child);
   }
 

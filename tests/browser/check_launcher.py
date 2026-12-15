@@ -463,6 +463,17 @@ def check_orientation(browser):
     child = window.locator("iframe").bounding_box()
     assert child["x"] == 62 and child["width"] == landscape[0] - 124, child
     assert window.locator(".window-menu").bounding_box()["x"] == landscape[0] - 62 - 16 - 44
+    # Standalone WebKit can repeat the device insets inside the already inset iframe.
+    heading = window.frame_locator("iframe").get_by_role("heading", name="Notes")
+    left, right, bottom = heading.evaluate("""el => {
+        el.classList.add('navbar');
+        const rule = el.ownerDocument.createElement('style');
+        rule.textContent = '.navbar { --f7-safe-area-left: 62px; --f7-safe-area-right: 62px; --f7-safe-area-bottom: 21px }';
+        el.ownerDocument.head.append(rule);
+        return ['left', 'right', 'bottom'].map(side =>
+          getComputedStyle(el).getPropertyValue('--f7-safe-area-' + side).trim());
+    }""")
+    assert (left, right, bottom) == ('0px', '0px', '21px')
     # Home is in the window menu, without layouts, and returns without unloading the app
     window.locator(".window-menu").tap()
     expect(page.get_by_role("menuitemradio")).to_have_count(0)
