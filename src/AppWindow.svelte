@@ -90,20 +90,37 @@
       return;
     }
     const { y, h } = frame;
+    const doc = appRoot.ownerDocument;
     const update = () => {
       // An installed iPhone can pan the top of a focused iframe under the
       // status bar. Keep the toolbar in view as well as the text insertion point.
       const top = element.parentElement.offsetTop + y;
       const visibleTop = viewport.offsetTop;
-      const keyboard = viewport.scale === 1 && viewport.height < document.getElementById('app').clientHeight - 1;
+      // After a turn WebKit can report the old keyboard height even after a
+      // search field unmounts. A heading receiving focus needs the full frame.
+      const active = doc.activeElement;
+      const editing = active?.isContentEditable || active?.matches('input, textarea, select, iframe');
+      const keyboard = editing && viewport.scale === 1 &&
+        viewport.height < document.getElementById('app').clientHeight - 1;
       pan = keyboard ? Math.max(0, visibleTop - top) : 0;
       keyboardInset = keyboard ? Math.max(0, top + h - visibleTop - viewport.height) : 0;
     };
     update();
+    // Recheck after focus settles, including moves between two inputs.
+    let pending;
+    const onFocus = () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(update);
+    };
+    doc.addEventListener('focusin', onFocus);
+    doc.addEventListener('focusout', onFocus);
     window.addEventListener('scroll', update);
     viewport.addEventListener('resize', update);
     viewport.addEventListener('scroll', update);
     return () => {
+      cancelAnimationFrame(pending);
+      doc.removeEventListener('focusin', onFocus);
+      doc.removeEventListener('focusout', onFocus);
       window.removeEventListener('scroll', update);
       viewport.removeEventListener('resize', update);
       viewport.removeEventListener('scroll', update);

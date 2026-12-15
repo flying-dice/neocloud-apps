@@ -51,7 +51,7 @@ The browser acceptance checks passed in Chromium and WebKit at desktop and phone
 ## Shared iOS app frame
 
 - Count each device inset once. The dots sit above the toolbar title in portrait and just below it in landscape, clear of the system gesture area. They take no extra row or space on the right. App actions keep their normal positions, including when launched from the Home Screen. Keep the app loaded on rotation. Older and external apps retain a separate menu.
-- A result tap while Search owns the keyboard opens that result. The active app sees the space above the software keyboard. After a tablet rotates, floating windows fit the new stage.
+- A result tap while Search owns the keyboard opens that result. The active app sees the space above the software keyboard. Restore its full height when rotation moves focus from search to a heading, even if the viewport still reports the keyboard. After a tablet rotates, floating windows fit the new stage.
 - Use the system status bar over an opaque surface. On installed iPhones the time and navigation controls must stay sharp against both light and dark apps. Avoid a second status-bar shade. Keep the window menu accessible when the keyboard opens.
 
 - In a participating iPhone app, the frame owns the left and right safe areas even when WebKit repeats them inside a pane. The app keeps the bottom inset for its own controls.

@@ -514,6 +514,25 @@ def check_orientation(browser):
         expect(window).to_have_css("width", f"{size[0]}px")
         expect(window).to_have_css("height", f"{size[1]}px")
         assert_phone_window(page, window, size)
+    # The installed PWA can retain a short visual viewport when a breakpoint
+    # moves focus out of Search. The app must then fill the phone again.
+    heading.evaluate("""el => {
+        el.tabIndex = -1;
+        const input = el.ownerDocument.createElement('input');
+        input.type = 'search';
+        el.after(input);
+        input.focus();
+    }""")
+    page.evaluate("""() => {
+        Object.defineProperty(visualViewport, 'height', {configurable: true, value: 335});
+        visualViewport.dispatchEvent(new Event('resize'));
+    }""")
+    child = window.locator("iframe")
+    expect(child).to_have_css("margin-bottom", f"{portrait[1] - 335}px")
+    heading.focus()
+    expect(child).to_have_css("margin-bottom", "0px")
+    assert_phone_window(page, window, portrait)
+    page.evaluate("delete visualViewport.height")
     assert fixture.loads["notes"] == 1, "turning the phone must keep the app loaded"
     window.locator(".window-menu").tap()
     page.get_by_role("menuitem", name="Home Screen").tap()
