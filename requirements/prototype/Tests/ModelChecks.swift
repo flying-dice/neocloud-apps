@@ -148,6 +148,34 @@ final class ModelChecks: XCTestCase {
         XCTAssertEqual(Calc.press("4", on: "Error"), "4")
     }
 
+    /// A negative result can be calculated on, in either minus sign, and stays overflow-safe.
+    func testCalculatorNegatives() {
+        XCTAssertEqual(Calc.evaluate("3−5"), "−2")
+        XCTAssertEqual(Calc.evaluate("−2+1"), "−1")
+        XCTAssertEqual(Calc.evaluate(String(-2) + "+1"), "−1")
+        XCTAssertEqual(Calc.evaluate("−9223372036854775807−1"), "−9223372036854775808")
+        XCTAssertEqual(Calc.evaluate("−9223372036854775807−2"), "Error")
+        XCTAssertEqual(Calc.evaluate("−9223372036854775808"), "Error")   // magnitude does not fit while parsing
+        var d = "0"
+        for k in ["3", "−", "5", "=", "+", "1", "="] { d = Calc.press(k, on: d) }
+        XCTAssertEqual(d, "−1")
+    }
+
+    /// = straight after an operator keeps the entry instead of applying it to 0.
+    func testEqualsAfterOperatorKeepsEntry() {
+        XCTAssertEqual(Calc.press("=", on: "7×"), "7")
+        XCTAssertEqual(Calc.press("=", on: "12+"), "12")
+        XCTAssertEqual(Calc.press("=", on: "0"), "0")
+    }
+
+    func testSubmitAndOpenFirstMatchShareOneRule() {
+        let d = desktop()
+        d.query = "calc"
+        XCTAssertEqual(d.firstMatch?.id, "calculator")
+        d.query = "xxxyyy"
+        XCTAssertNil(d.firstMatch)
+    }
+
     func testReduceMotionGuards() {
         XCTAssertNil(DotsTiming.fade(reduceMotion: true))
         XCTAssertNil(DotsTiming.shell(reduceMotion: true))
@@ -176,7 +204,8 @@ final class ModelChecks: XCTestCase {
     func testLaunchOptionsParse() {
         let o = LaunchOptions(["app", "-reset", "-state", "empty", "-open", "notes", "-layout", "notes:left",
                                "-query", "zz", "-wallpaper", "light", "-search", "opaque"])
-        XCTAssertTrue(o.reset); XCTAssertEqual(o.state, "empty"); XCTAssertEqual(o.open, ["notes"])
+        XCTAssertTrue(o.reset); XCTAssertEqual(o.state, .empty); XCTAssertEqual(o.open, ["notes"])
+        XCTAssertEqual(LaunchOptions(["app"]).state, .loaded)
         XCTAssertEqual(o.layouts["notes"], .left); XCTAssertEqual(o.query, "zz")
         XCTAssertEqual(o.wallpaper, .light); XCTAssertTrue(o.opaqueSearch)
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build and launch the Apps Liquid Glass proposal in a simulator, or run its model checks.
 #   ./run.sh "iPhone 17" [launch arguments…]
-#   ./run.sh "iPad mini (A17 Pro)" -reset -open notes,tasks -layout notes:left,tasks:right
+#   ./run.sh "iPad mini (A20 Pro)" -reset -open notes,tasks -layout notes:left,tasks:right
 #   ./run.sh --checks "iPhone 17"
 # Needs Xcode 27 (iOS 27.0 or later runtime, the latest installed is used) and XcodeGen.
 # Writes only ./build and the generated AppsGlass.xcodeproj, both git-ignored.

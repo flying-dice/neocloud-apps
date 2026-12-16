@@ -11,16 +11,18 @@ import UIKit
 
 private enum MenuAction: Equatable { case home, close, reload }
 
-/// The shell's window menu, a popover anchored to its button (a popover on iPhone too), with flat rows of
-/// at least 44 pt: on tablets a layout row first (the current layout marked), then Home Screen and Reload,
-/// and Close last. Actions run after the popover has gone, so Home focus and the discard confirmation work.
-/// Close and Reload ask first when the app holds an unsaved draft. Actions name their window.
+/// The shell's window menu, a popover anchored to its button (a popover on iPhone too). Rows are at least
+/// 48 pt and layout buttons at least 44 pt: on tablets a layout row first (the current layout marked), then
+/// Home Screen and Reload, and Close last. Actions run after the popover has gone, so Home focus and the
+/// discard confirmation work. Close and Reload ask first when the app holds an unsaved draft.
+/// Actions name their window.
 struct WindowMenu<Label: View>: View {
     @Environment(Desktop.self) private var desktop
     let appID: String
     let offersLayouts: Bool
     let goHome: () -> Void
-    @ViewBuilder let label: (_ isOpen: Bool) -> Label
+    /// Receives whether the menu's popover is showing (not whether the app's window is open).
+    @ViewBuilder let label: (_ isMenuShowing: Bool) -> Label
     @State private var showing = false
     @State private var queued: MenuAction?
     @State private var pending: MenuAction?
@@ -175,12 +177,14 @@ struct PhoneStage: View {
         .animation(DotsTiming.shell(reduceMotion: reduceMotion), value: home)
     }
 
-    private func open(_ id: String, keyboard: Bool) {
-        desktop.open(id)
-        focus = keyboard ? .menu(id) : nil
-    }
-
+    private func open(_ id: String, keyboard: Bool) { openApp(id, keyboard: keyboard, desktop: desktop, focus: $focus) }
     private func goHome() { returnHome(desktop: desktop, focus: $focus) }
+}
+
+/// Opens an app from Home on either stage. From the keyboard, focus moves to its window menu.
+@MainActor private func openApp(_ id: String, keyboard: Bool, desktop: Desktop, focus: FocusState<ShellFocus?>.Binding) {
+    desktop.open(id)
+    focus.wrappedValue = keyboard ? .menu(id) : nil
 }
 
 /// Back Home: end editing in every frame, then focus the front app's tile. If its tile is not on Home
@@ -212,17 +216,17 @@ struct PhoneDots: View {
 
     var body: some View {
         let focused = focus.wrappedValue == .menu(appID)
-        WindowMenu(appID: appID, offersLayouts: false, goHome: goHome) { isOpen in
+        WindowMenu(appID: appID, offersLayouts: false, goHome: goHome) { isMenuShowing in
             HStack(spacing: 4) { ForEach(0..<3, id: \.self) { _ in Circle().frame(width: 5, height: 5) } }
                 .foregroundStyle(.primary)
                 .padding(.horizontal, 10).padding(.vertical, 4)
                 .glassEffect(.regular, in: .capsule)
-                .opacity(visible || focused || isOpen ? 1 : 0)
+                .opacity(visible || focused || isMenuShowing ? 1 : 0)
                 .frame(width: 88, height: 44, alignment: vertical == .compact ? .center : .top)
                 .contentShape(.rect)
         }
         .focused(focus, equals: .menu(appID))
-        .task(id: desktop.reveal) {
+        .task(id: desktop.revealToken) {
             visible = true
             guard !LaunchOptions.current.uitest else { return }
             try? await Task.sleep(for: DotsTiming.hold(reduceMotion: reduceMotion))
@@ -246,16 +250,6 @@ struct TabletStage: View {
             let windows = desktop.snapshot.windows
             let home = desktop.snapshot.showingHome || windows.isEmpty
             ZStack(alignment: .topLeading) {
-                if let preview {
-                    let r = Geometry.rect(for: WindowState(appID: "", layout: preview), in: stage)
-                    Color.clear
-                        .glassEffect(.regular.tint(.white.opacity(0.12)), in: .rect(cornerRadius: 18))
-                        .frame(width: r.width, height: r.height)
-                        .offset(x: r.minX, y: r.minY)
-                        .accessibilityElement()
-                        .accessibilityLabel("Snap \(preview.label)")
-                        .accessibilityIdentifier("snap.preview")
-                }
                 ForEach(Array(windows.enumerated()), id: \.element.appID) { index, w in
                     TabletWindow(window: w, stage: stage, isFront: index == windows.count - 1,
                                  focus: $focus, preview: $preview, goHome: goHome)
@@ -263,6 +257,24 @@ struct TabletStage: View {
                         .opacity(home ? 0 : 1)
                         .allowsHitTesting(!home)
                         .accessibilityHidden(home)
+                }
+                // Above every window, including the dragged one and any already in the target, and never
+                // hit-tested. The same single glass layer as before, plus a white-over-dark outline so the
+                // target reads over any window or wallpaper.
+                if let preview {
+                    let r = Geometry.rect(for: WindowState(appID: "", layout: preview), in: stage)
+                    let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    Color.clear
+                        .glassEffect(.regular.tint(.white.opacity(0.12)), in: .rect(cornerRadius: 18))
+                        .overlay { shape.strokeBorder(.black.opacity(0.55), lineWidth: 5) }
+                        .overlay { shape.strokeBorder(.white, lineWidth: 2.5) }
+                        .frame(width: r.width, height: r.height)
+                        .offset(x: r.minX, y: r.minY)
+                        .zIndex(Double(windows.count))
+                        .allowsHitTesting(false)
+                        .accessibilityElement()
+                        .accessibilityLabel("Snap \(preview.label)")
+                        .accessibilityIdentifier("snap.preview")
                 }
                 if home {
                     HomeScreen(metrics: metrics, focus: $focus, open: open)
@@ -281,11 +293,7 @@ struct TabletStage: View {
         }
     }
 
-    private func open(_ id: String, keyboard: Bool) {
-        desktop.open(id)
-        focus = keyboard ? .menu(id) : nil
-    }
-
+    private func open(_ id: String, keyboard: Bool) { openApp(id, keyboard: keyboard, desktop: desktop, focus: $focus) }
     private func goHome() { returnHome(desktop: desktop, focus: $focus) }
 }
 
@@ -301,6 +309,8 @@ struct TabletWindow: View {
     let goHome: () -> Void
     @State private var drag: CGSize = .zero
     @State private var grow: CGSize = .zero
+    /// The title bar's height; a window dragged out of a snap is placed with its bar centred under the finger.
+    static let titleBarHeight: CGFloat = 52
 
     var body: some View {
         let base = Geometry.rect(for: window, in: stage)
@@ -341,7 +351,7 @@ struct TabletWindow: View {
             if app?.frame == .versioned { AppInfoButton(appID: window.appID) } else { Color.clear.frame(width: 44, height: 44) }
         }
         .padding(.horizontal, 6)
-        .frame(height: 52)
+        .frame(height: Self.titleBarHeight)
         .background(.bar)
     }
 
@@ -359,7 +369,7 @@ struct TabletWindow: View {
                 } else {
                     // Dragging a snapped window away floats it at its remembered size, under the finger.
                     let size = Geometry.denormal(window.unit, stage).size
-                    desktop.setFloating(window.appID, rect: CGRect(x: v.location.x - size.width / 2, y: v.location.y - 26,
+                    desktop.setFloating(window.appID, rect: CGRect(x: v.location.x - size.width / 2, y: v.location.y - Self.titleBarHeight / 2,
                                                                   width: size.width, height: size.height), stage: stage)
                 }
                 drag = .zero

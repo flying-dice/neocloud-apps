@@ -42,7 +42,7 @@ Rejected alternatives:
 - **Tile titles:** keep white, adding a tight dark halo where they cross the gold and pink regions.
 - **Search ink:** primary for all symbols, 75 % for the placeholder, over a tint (white 65 % light, black 50 % dark).
 - **Home state cards:** use solid system backgrounds rather than text on the gradient.
-- **Contrast is not yet measured.** The reviewer should measure placeholder, title and dot contrast over the brightest region in each appearance before any token change.
+- **Contrast:** the [evidence](liquid-glass-evidence.md#rendered-results-and-limits) records indicative pixel measurements of the placeholder and a caption. They can't certify minimum contrast, and white captions over pink remain at risk. Decide before any token change.
 
 ## Metrics for the template owner
 
@@ -53,7 +53,8 @@ Rejected alternatives:
 | Home | 24 pt padding, 18 pt row gap, Search 12 pt above the inset or keyboard; Search is 48 pt tall and up to 420 pt wide, Clear is 44 × 44 |
 | Dots | Target 88 × 44 from the top inset down; dots at its top in portrait (title lowered 14 pt), centred in landscape |
 | Window menu | Popover 280 pt wide; rows ≥ 48 pt; layout buttons ≥ 44 pt |
-| Tablet window | 52 pt solid title bar; 44 × 44 menu button and action; 8 pt snap gap |
+| Tablet window | 52 pt solid title bar; 44 × 44 menu button and action; 8 pt between snapped neighbours, 4 pt at the stage edge (the stage itself sits 8 pt inside the safe area) |
+| Snap preview | Above every window and never hit-tested: one glass layer with a 2.5 pt white outline over a 5 pt dark outline |
 
 ## Framework7 mapping (pinned: framework7 and framework7-svelte 9.4.0, framework7-icons 5.0.5, Svelte 5.59.2, Vite 8.4.0)
 

@@ -53,7 +53,7 @@ struct HomeScreen: View {
     }
 
     private func submit() {
-        if let app = desktop.results.first { open(app.id, true) } else { focus.wrappedValue = .search }
+        if let app = desktop.firstMatch { open(app.id, true) } else { focus.wrappedValue = .search }
     }
 
     @ViewBuilder private var resultsArea: some View {

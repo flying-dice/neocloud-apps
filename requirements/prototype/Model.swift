@@ -85,7 +85,14 @@ enum Calc {
     }
 
     /// Left to right over digits and + − ×; "Error" on overflow or bad input.
-    static func evaluate(_ s: String) -> String {
+    /// A leading "−" (or "-") is the first operand's sign, so a negative result can be calculated on.
+    /// A trailing operator is ignored: "7×" evaluates to 7, not 7 × 0. Results use "−" for negatives.
+    static func evaluate(_ entry: String) -> String {
+        var s = Substring(entry)
+        if let last = s.last, "+−×".contains(last) { s = s.dropLast() }
+        var negative = false
+        if let first = s.first, first == "−" || first == "-" { negative = true; s = s.dropFirst() }
+        guard !s.isEmpty else { return "0" }
         var total = 0, current = 0, op: Character = "+"
         for c in s + "=" {
             if let d = c.wholeNumberValue {
@@ -95,6 +102,7 @@ enum Calc {
                 current = a
                 continue
             }
+            if negative { current = -current; negative = false }   // current ≥ 0, so negating cannot overflow
             let r: (Int, Bool)
             switch op {
             case "+": r = total.addingReportingOverflow(current)
@@ -105,7 +113,7 @@ enum Calc {
             if r.1 { return "Error" }
             total = r.0; op = c; current = 0
         }
-        return String(total)
+        return total < 0 ? "−" + String(total.magnitude) : String(total)
     }
 }
 
@@ -138,7 +146,8 @@ struct WindowState: Codable, Equatable, Sendable {
 
 enum Geometry {
     static let minimumSize = CGSize(width: 320, height: 260)
-    /// Space between snapped windows and the stage edge, so neighbours never touch.
+    /// Space between snapped neighbours, so they never touch. Each window is inset by gap / 2,
+    /// so the space at the stage edge is gap / 2.
     static let gap: CGFloat = 8
 
     static func rect(for w: WindowState, in s: CGRect) -> CGRect {
@@ -222,7 +231,9 @@ final class Desktop {
     var apps: [AppEntry] = []
     var query = ""
     var snapshot = Snapshot() { didSet { persist() } }
-    var reveal = 0
+    /// Change token observed by PhoneDots: bump it whenever the front app opens, reloads or comes forward,
+    /// so the dots reappear and their fade restarts.
+    var revealToken = 0
     var store: UserDefaults? = .standard
     var registryDelay: Duration = .milliseconds(700)
     /// What the next successful load returns: the real registry, with the legacy fixture or empty.
@@ -262,8 +273,11 @@ final class Desktop {
         catalog = .loaded
     }
 
+    /// What Enter in Search opens. The Home Screen's submit and openFirstMatch both use it.
+    var firstMatch: AppEntry? { results.first }
+
     @discardableResult func openFirstMatch() -> AppEntry? {
-        guard let first = results.first else { return nil }
+        guard let first = firstMatch else { return nil }
         open(first.id)
         return first
     }
@@ -283,13 +297,13 @@ final class Desktop {
         }
         s.showingHome = false
         snapshot = s
-        reveal += 1
+        revealToken += 1
     }
 
     func bringToFront(_ id: String) {
         guard let i = snapshot.windows.firstIndex(where: { $0.appID == id }), i != snapshot.windows.count - 1 else { return }
         snapshot.windows.append(snapshot.windows.remove(at: i))
-        reveal += 1
+        revealToken += 1
     }
 
     func goHome() { snapshot.showingHome = true }
@@ -308,7 +322,7 @@ final class Desktop {
         guard let i = snapshot.windows.firstIndex(where: { $0.appID == id }) else { return }
         snapshot.windows[i].loads += 1
         snapshot.frames[id] = FrameState()
-        if i == snapshot.windows.count - 1 { reveal += 1 }
+        if i == snapshot.windows.count - 1 { revealToken += 1 }
     }
 
     func setLayout(_ id: String, _ layout: Layout) {

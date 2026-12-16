@@ -39,8 +39,8 @@ App ids: agents, calculator, containers, dns, keychain, notebooks, notes, pages,
 | 3 | Write in Notes, rotate, go Home, then reopen Notes. | The draft is kept and the frame shows “Loaded once”. Home takes the keyboard down and focuses `tile.notes`. | Manage app windows |
 | 4 | On the phone, open the menu after the dots fade, in portrait and in landscape. | It opens in one tap. The dots don't overlap the title, Info or the content. | Installed phone layout |
 | 5 | Close Notes while it has a draft. | A confirmation names Notes. Cancel keeps everything. | Proposed |
-| 6 | On iPad, snap Notes and Tasks side by side, then float and resize one. | The preview appears, there's a gap between windows, each title appears once, and tapping brings a window to the front. | Manage app windows |
-| 7 | Calculate 7 × 6 in a quarter window, go Home, then come back. | 42 is still shown. Every key is reachable by scrolling. A very long entry never crashes. | Demo parity |
+| 6 | On iPad, snap Notes left, then drag Tasks to the left edge before snapping it right. Float and resize one. | The outlined preview is visibly drawn above Notes and above the dragged window. Check this in the capture: the existence of `snap.preview` alone doesn't show it. There's a gap between windows, each title appears once, and tapping brings a window to the front. | Manage app windows |
+| 7 | Calculate 7 × 6 in a quarter window, go Home, then come back. | 42 is still shown. Every key is reachable by scrolling. A very long entry never crashes. Then 3 − 5 = shows −2, + 1 = shows −1, and 7 × = keeps 7. | Demo parity |
 | 8 | Open Tasks, type “Buy pears”, then choose window menu → Home Screen. Relaunch without `-legacy`. | The keyboard goes down and `tile.tasks` can be reached. The draft is kept, and Tasks is still open after the relaunch. Its own bar and menu work, separate from the shell's menu. | Shared iOS app frame |
 | 9 | Recover from the failed and offline states. Check the empty registry. | Try Again reaches the grid. The empty registry reads differently from zero results. | Proposed |
 

@@ -13,9 +13,12 @@ import SwiftUI
 ///   -search opaque         the shipping opaque field instead of the glass proposal
 ///   -wallpaper light|dark  stress variants of the reference wallpaper
 ///   -uitest                no registry delay; the dots do not fade (animations are unchanged)
+/// The registry state a launch starts in.
+enum LaunchState: String { case loading, failed, offline, empty, loaded }
+
 struct LaunchOptions {
     var reset = false, home = false, uitest = false, legacy = false, opaqueSearch = false
-    var state: String?
+    var state = LaunchState.loaded
     var open: [String] = []
     var layouts: [String: Layout] = [:]
     var query: String?
@@ -30,7 +33,14 @@ struct LaunchOptions {
             return args[i + 1]
         }
         reset = args.contains("-reset"); home = args.contains("-home"); uitest = args.contains("-uitest")
-        state = value("-state")
+        if let raw = value("-state") {
+            // A misspelt state is a broken capture setup: stop in debug instead of loading normally.
+            if let parsed = LaunchState(rawValue: raw) {
+                state = parsed
+            } else {
+                assertionFailure("Unknown -state \(raw); expected loading, failed, offline, empty or loaded")
+            }
+        }
         open = value("-open")?.split(separator: ",").map(String.init) ?? []
         legacy = args.contains("-legacy") || open.contains("tasks")
         opaqueSearch = value("-search") == "opaque"
@@ -60,12 +70,12 @@ struct GlassApp: App {
         if options.reset { UserDefaults.standard.removeObject(forKey: Desktop.key) }
         desktop.restore()
         if options.uitest { desktop.registryDelay = .zero }
-        desktop.source = options.state == "empty" ? [] : Fixtures.registry(includingLegacy: options.legacy)
+        desktop.source = options.state == .empty ? [] : Fixtures.registry(includingLegacy: options.legacy)
         switch options.state {
-        case "loading": desktop.catalog = .loading; return
-        case "offline": desktop.catalog = .offline; return
-        case "failed": desktop.failNextLoad = true
-        default: break
+        case .loading: desktop.catalog = .loading; return
+        case .offline: desktop.catalog = .offline; return
+        case .failed: desktop.failNextLoad = true
+        case .empty, .loaded: break
         }
         await desktop.loadRegistry()
         guard desktop.catalog == .loaded else { return }
