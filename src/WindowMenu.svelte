@@ -74,11 +74,15 @@
 </Popover>
 
 <style>
-  :global(.window-popover) { --f7-popover-width: 250px; }
-  /* App content in a separate iframe can show through the iOS blur without being blurred. */
-  @media (width < 700px), (height < 500px) and (pointer: coarse) {
-    :global(.window-popover .popover-inner) { --f7-glass-bg-color: rgb(248 248 250 / 0.97); }
-    :global(.dark .window-popover .popover-inner) { --f7-glass-bg-color: rgb(38 38 41 / 0.97); }
+  :global(.window-popover) { --f7-popover-width: 280px; }
+  /* App content in a separate iframe, or the wallpaper beside a window, can show through the iOS blur without being
+     blurred: the single inner pane takes a near-opaque tint at every width, and is opaque with Reduce Transparency or
+     Increase Contrast. */
+  :global(.window-popover .popover-inner) { --f7-glass-bg-color: rgb(248 248 250 / 0.97); }
+  :global(.dark .window-popover .popover-inner) { --f7-glass-bg-color: rgb(38 38 41 / 0.97); }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    :global(.window-popover .popover-inner) { --f7-glass-bg-color: rgb(248 248 250); }
+    :global(.dark .window-popover .popover-inner) { --f7-glass-bg-color: rgb(38 38 41); }
   }
   :global(.window-popover.leaving) { pointer-events: none; }
 </style>

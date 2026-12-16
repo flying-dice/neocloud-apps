@@ -19,8 +19,8 @@ export const desktop = $state({
   stage: { w: 0, h: 0 },
   /** a window is being moved or resized: no iframe takes the pointer meanwhile */
   dragging: false,
-  /** where a dragged window will snap, drawn just under it */
-  snap: { box: null, z: 0, shown: false },
+  /** where a dragged window will snap, drawn above every window */
+  snap: { box: null, shown: false },
   /** the windows are restored and the launcher paints the status bar */
   restored: false,
   /** open window menus: { key, id, target, dismissed }; a dismissed one stays until Framework7 reports its popover closed (forgetMenu) */
@@ -40,6 +40,8 @@ export function front() {
 }
 
 export function save() {
+  // Until the registry's first answer restores them, the saved windows are the last visit's: never overwrite them.
+  if (!desktop.restored) return;
   const state = desktop.windows.map((w) => Object.fromEntries(PERSISTED.map((key) => [key, w[key]])));
   try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* no storage */ }
 }

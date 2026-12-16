@@ -11,7 +11,7 @@
 
 <style>
   .app-icon {
-    width: 64px; height: 64px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+    width: var(--tile-icon, 64px); height: var(--tile-icon, 64px); border-radius: calc(var(--tile-icon, 64px) * 0.225); display: flex; align-items: center; justify-content: center;
     color: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
     background: linear-gradient(160deg, color-mix(in srgb, var(--icon) 75%, #fff), var(--icon));
   }

@@ -34,10 +34,12 @@
   // the app loads, comes back from Home, or the installed launcher resumes.
   let hint = $state(false);
   let timeout;
+  // With Reduce Motion the dots hold longer and don't animate (the stylesheet drops the fade).
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   function reveal() {
     clearTimeout(timeout);
     hint = true;
-    timeout = setTimeout(() => { hint = false; }, 1800);
+    timeout = setTimeout(() => { hint = false; }, still.matches ? 4000 : 1800);
   }
   $effect(() => {
     if (!phone.current || !isFront || menuOpen) return;
@@ -176,8 +178,8 @@
         const r = stage.getBoundingClientRect();
         zone = zoneAt(move.clientX - r.left, move.clientY - r.top, r.width, r.height);
         const box = zone && snapBox(zone, r.width, r.height);
-        // under the window being dragged (it comes first in the stage, so the same layer draws it below), over the rest
-        if (box) desktop.snap = { box, z: win.z, shown: true };
+        // the stage draws it above every window, the one being dragged included
+        if (box) desktop.snap = { box, shown: true };
         else desktop.snap.shown = false;
       };
       const end = (up) => {
@@ -209,7 +211,7 @@
   class:split={isSplit(win.mode)} class:animating={win.animating} class:dragging data-testid="window-{win.id}"
   aria-label={title} bind:this={element} onpointerdowncapture={() => focus(win.id)}
   style:left="{frame.x}px" style:top="{frame.y + pan}px" style:width="{frame.w}px" style:height="{Math.max(0, frame.h - pan)}px"
-  style:z-index={win.z} style:--app-surface={win.surface || null}>
+  style:z-index={win.z} style:--reach="{Math.max(0, -frame.x)}px" style:--app-surface={win.surface || null}>
   <!-- The bar moves the window by pointer; keyboard users choose a layout from its ••• menu. -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <header class="grabber" class:integrated={!!appRoot} ondblclick={toggleFullScreen} onpointerdown={drag('move')}>
@@ -233,18 +235,34 @@
   .window.front { box-shadow: 0 24px 70px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.3); }
   .window.minimized { display: none; }
   .window.animating { transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease, box-shadow 0.15s; }
-  /* No title: the bar is part of the window, in the app's white with no line between them. */
+  /* One solid 52-pixel bar, part of the window in the app's white with no line between them, holding the glass menu
+     button at its leading edge. Apps own their titles, so the bar adds none; all of it is the drag handle. */
   .grabber {
-    flex: none; height: 24px; display: flex; align-items: center; justify-content: center; padding: 0 10px;
+    flex: none; box-sizing: border-box; height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 4px;
     cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; background: #fff;
     color: var(--f7-text-color);
   }
+  /* Proposal (not approved): a 44-pixel glass circle in Framework7's iOS glass material, the shell's only glass on
+     a window. Reduce Transparency and Increase Contrast keep it opaque. */
   .window-menu {
-    all: unset; cursor: pointer; padding: 2px 8px; border-radius: 9px; line-height: 1; color: currentColor;
+    all: unset; flex: none; box-sizing: border-box; cursor: pointer; display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 22px; line-height: 1; color: currentColor;
+    background: var(--f7-glass-bg-color); box-shadow: var(--f7-glass-shadow);
+    backdrop-filter: saturate(180%) blur(16px);
+    /* A window dragged partly past the stage's left edge keeps its button in view (--reach is the hidden width). */
+    margin-left: min(var(--reach, 0px), calc(100% - 52px));
   }
-  .window-menu:hover, .window-menu:focus-visible { background: rgb(128 128 128 / 0.16); }
   .window-menu:focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 0; }
   .window-menu :global(.icon) { display: block; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .window-menu {
+      background: #e5e5ea; box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.6);
+      backdrop-filter: none;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark), (prefers-contrast: more) and (prefers-color-scheme: dark) {
+    .window-menu { background: #3a3a3c; }
+  }
   iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }
   .window.dragging iframe, :global(.stage.busy) iframe { pointer-events: none; }
   /* the iPadOS corner grip: a short, bold arc that follows the window's corner, 4 px inside it */
@@ -269,12 +287,16 @@
     .window:not(.front) { display: none; }
     .window, .window.front { border-radius: 0; box-shadow: none; }
     .resize { display: none; }
-    .grabber { box-sizing: border-box; padding-top: var(--safe-top); height: calc(44px + var(--safe-top)); }
+    .grabber {
+      box-sizing: border-box; justify-content: center; gap: 0; padding: var(--safe-top) 0 0; height: calc(44px + var(--safe-top));
+    }
     .window-menu {
-      display: grid; place-items: center; padding: 0; width: 56px; height: 44px;
+      display: grid; place-items: center; padding: 0; width: 56px; height: 44px; border-radius: 0; margin-left: 0;
       color: var(--app-ink, var(--f7-text-color)); touch-action: manipulation;
     }
-    .window-menu, .window-menu:hover, .window-menu:focus-visible { background: transparent; }
+    .window-menu, .window-menu:hover, .window-menu:focus-visible {
+      background: transparent; box-shadow: none; backdrop-filter: none;
+    }
     /* Installed iOS ignores taps on a fully transparent button. Fade only its glyph. */
     .window-menu :global(.icon) {
       pointer-events: none; opacity: 0; transition: opacity 320ms ease-out;
@@ -288,14 +310,30 @@
       width: calc(100% - var(--safe-left) - var(--safe-right));
       margin-inline: var(--safe-left) var(--safe-right);
     }
+    /* The 88 × 44 target lies wholly below the top inset, over the app's bar. */
     .integrated .window-menu {
-      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 88px;
     }
-    /* The dots clear the title. In landscape iOS takes taps at the very top of
-       the display, so use the space just below the title in the same toolbar. */
-    .integrated .window-menu :global(.icon) { transform: translateY(-16px); }
+    /* Proposal (not approved): the dots sit on a 40 × 14 glass capsule at the top of the target, below the status
+       area, which fades with them. Its tint is the app's own surface, so the app's ink reads on it. */
+    .integrated .window-menu { align-items: start; }
+    /* The 20-pixel glyph is centred on the capsule, which its ::after draws behind it. */
+    .integrated .window-menu :global(.icon) { position: relative; isolation: isolate; margin-top: -3px; }
+    .integrated .window-menu :global(.icon)::after {
+      content: ""; position: absolute; inset: 3px -10px; z-index: -1; border-radius: 7px;
+      background: color-mix(in srgb, var(--app-surface, var(--f7-page-bg-color, #fff)) 72%, transparent);
+      box-shadow: inset 0 0 0 0.5px rgb(128 128 128 / 0.35); backdrop-filter: saturate(180%) blur(16px);
+    }
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      .integrated .window-menu :global(.icon)::after {
+        background: var(--app-surface, var(--f7-page-bg-color, #fff)); box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.6);
+        backdrop-filter: none;
+      }
+    }
+    /* In landscape iOS takes taps at the very top of the display: centre the dots lower in the same toolbar. */
     @media (orientation: landscape) {
-      .integrated .window-menu { height: 52px; }
+      .integrated .window-menu { height: 52px; align-items: center; }
+      .integrated .window-menu :global(.icon) { margin-top: 0; }
       .integrated .window-menu :global(.icon) { transform: translateY(12px); }
     }
     @media (hover: hover) {

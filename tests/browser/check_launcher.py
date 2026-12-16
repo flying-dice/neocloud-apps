@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 from launcher_fixture import (HOME_PADDING, PHONE_COLUMNS, PHONE_HEIGHT, PHONE_WIDTH, PUBLIC, REGISTRY, ROW_GAP,
                               SAFE_BOTTOM, SAFE_SIDE, SAFE_TOP, SEARCH_GAP, URL, Fixture, glyph, has_classes,
                               search_input)
-from home_screen_checks import check_tab_stop_after_refresh
+from home_screen_checks import check_registry_loading, check_registry_states, check_tab_stop_after_refresh
 from window_menu_checks import check_rapid_menus, dismiss_and_reopen
 
 
@@ -111,6 +111,8 @@ def run(browser):
     tasks = page.get_by_test_id("home-tasks")
     search = search_input(page)
     check_shell_text(notes.locator(".label"), "13px", "500", "18px")
+    # a tight dark halo keeps white titles legible over the bright wallpaper regions
+    expect(notes.locator(".label")).to_have_css("text-shadow", re.compile(r"rgba\(0, 0, 0, 0\.75\).*rgba\(0, 0, 0, 0\.45\)"))
     check_shell_text(search)
     expect(glyph(notes)).to_have_attribute("data-glyph", "square_pencil")
     expect(notes).to_have_text("Notes")  # the glyph is drawn, so the tile's text is its title
@@ -130,6 +132,7 @@ def run(browser):
     expect(window.frame_locator("iframe").get_by_role("heading", name="notes")).to_be_visible()
     expect(menu).to_be_focused()
     expect(menu).to_have_attribute("aria-expanded", "false")
+    check_window_bar(window, menu)
     menu.click()
     expect(page.locator(".window-popover.modal-in")).to_be_visible()
     check_menu_text(page)
@@ -176,7 +179,9 @@ def run(browser):
     page.mouse.move(grabber["x"] + 80, grabber["y"] + grabber["height"] / 2)
     page.mouse.down()
     page.mouse.move(5, 40, steps=6)
-    expect(page.get_by_test_id("snap-preview")).to_have_class(has_classes("snap-preview", "shown"))
+    preview = page.get_by_test_id("snap-preview")
+    expect(preview).to_have_class(has_classes("snap-preview", "shown"))
+    check_snap_material(page, preview)
     page.mouse.up()
     assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].mode') == "top-left"
 
@@ -220,6 +225,89 @@ def run(browser):
     assert not fixture.external, fixture.external
 
 
+def check_window_bar(window, menu):
+    """A wider window's solid 52-pixel bar holds a 44-pixel glass menu button at its leading edge and no second title."""
+    bar = window.locator(".grabber")
+    assert bar.bounding_box()["height"] == 52
+    button = menu.bounding_box()
+    assert button["width"] == 44 and button["height"] == 44, button
+    style = menu.evaluate("el => [getComputedStyle(el).backdropFilter, getComputedStyle(el).borderRadius]")
+    assert "blur(16px)" in style[0] and style[1] == "22px", style
+    assert bar.evaluate("el => getComputedStyle(el).backdropFilter") == "none"   # the bar itself is solid
+    assert bar.evaluate("el => [...el.children].every((child) => child.matches('.window-menu'))"), "the app owns its title"
+    assert abs(button["x"] - bar.bounding_box()["x"] - 4) <= 1, button
+
+
+
+def check_trigger_reach(browser):
+    """A window partly past the stage's left edge keeps its menu button in view, without moving the window."""
+    page = browser.new_page(viewport={"width": 1200, "height": 840})
+    fixture = Fixture(page)
+    page.goto(URL)
+    page.get_by_test_id("home-notes").click()
+    window = page.get_by_test_id("window-notes")
+    expect(window).to_be_visible()
+    page.evaluate("""() => {
+        const saved = JSON.parse(localStorage['neocloud:desktop']);
+        saved[0].x = -200;
+        localStorage['neocloud:desktop'] = JSON.stringify(saved);
+    }""")
+    page.reload()
+    expect(window).to_have_css("left", "-200px")
+    stage = page.get_by_test_id("desktop-stage").bounding_box()
+    menu = window.locator(".window-menu")
+    assert menu.bounding_box()["x"] >= stage["x"], menu.bounding_box()
+    menu.click()
+    expect(page.get_by_role("menu")).to_be_visible()
+    assert not fixture.errors, fixture.errors
+    page.close()
+
+
+SEARCH_GLASS = {"light": "rgba(255, 255, 255, 0.65)", "dark": "rgba(0, 0, 0, 0.5)"}
+SEARCH_OPAQUE = {"light": "rgb(245, 245, 247)", "dark": "rgb(41, 41, 46)"}
+
+
+def check_search_material(page, field, appearance):
+    """Search's glass is Framework7's input filter under a tinted fill, never a second layer on the wrapper. Increased
+    contrast restores the opaque field."""
+    material = """(field) => {
+        const style = getComputedStyle(field);
+        const layers = [];
+        for (let el = field.parentElement; el && !el.matches('.search-entry'); el = el.parentElement) {
+            layers.push(getComputedStyle(el).backdropFilter);
+        }
+        return {fill: style.backgroundColor, image: style.backgroundImage, border: style.borderTopStyle,
+                filter: style.backdropFilter, layers: [...new Set(layers)],
+                placeholder: getComputedStyle(field, '::placeholder').color, ink: style.color};
+    }"""
+    glass = field.evaluate(material)
+    assert glass["fill"] == SEARCH_GLASS[appearance] and glass["image"] == "none" and glass["border"] == "solid", glass
+    assert "blur(16px)" in glass["filter"] and glass["layers"] == ["none"], glass
+    ink = glass["ink"].removeprefix("rgb(").removesuffix(")")
+    assert glass["placeholder"] == f"rgba({ink}, 0.75)", glass   # the placeholder is primary ink at 75 %
+    page.emulate_media(contrast="more")
+    opaque = field.evaluate(material)
+    assert opaque["fill"] == SEARCH_OPAQUE[appearance] and opaque["layers"] == ["none"], opaque
+    page.emulate_media(contrast="no-preference")
+    assert field.evaluate(material)["fill"] == SEARCH_GLASS[appearance]
+
+
+def check_snap_material(page, preview):
+    """The snap preview is one glass layer with a white outline over a dark one, above every window and never hit."""
+    style = preview.evaluate("""(el) => {
+        const style = getComputedStyle(el);
+        const windows = [...document.querySelectorAll('.window')].map((w) => Number(getComputedStyle(w).zIndex));
+        const box = el.getBoundingClientRect();
+        return {z: Number(style.zIndex), top: Math.max(...windows), events: style.pointerEvents,
+                filter: style.backdropFilter, border: [style.borderTopWidth, style.borderTopColor], shadow: style.boxShadow,
+                hit: document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === el};
+    }""")
+    assert style["z"] > style["top"] and style["events"] == "none" and not style["hit"], style
+    # Chromium draws the 2.5-pixel border in whole device pixels
+    assert "blur(16px)" in style["filter"] and style["border"] in (["2.5px", "rgb(255, 255, 255)"], ["2px", "rgb(255, 255, 255)"]), style
+    assert style["shadow"] == "rgba(0, 0, 0, 0.55) 0px 0px 0px 2.5px inset", style
+
+
 def check_phone(browser, appearance, screenshots):
     extra_apps = [
         ("Agents", "shield_check", "#4f6ce9"), ("Calculator", "plus_slash_minus", "#ff9500"),
@@ -255,6 +343,11 @@ def check_phone(browser, appearance, screenshots):
     page.evaluate("visualViewport.height = innerHeight")
     grid_items = page.locator("[data-app]")
     expect(grid_items).to_have_count(len(registry))
+    # The tile button alone takes touches: its artwork and caption never become the target.
+    assert grid_items.first.evaluate("""el => [el.querySelector('.app-icon'), el.querySelector('.label')].every((part) => {
+        const box = part.getBoundingClientRect();
+        return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === el;
+    })"""), "the tile button is the hit target"
     expect(page.locator(".status-bar")).to_have_count(0)
     assert grid_items.first.bounding_box()["y"] >= SAFE_TOP
     search = search_input(page)
@@ -287,11 +380,7 @@ def check_phone(browser, appearance, screenshots):
     check_shell_text(grid_items.first.locator(".label"), "13px", "500", "18px")
     expect(field).to_have_css("border-radius", "22px")
     expect(field).to_have_css("box-shadow", "none")
-    styles = field.evaluate("""(field) => {
-        const style = getComputedStyle(field);
-        return [style.backgroundColor, style.backgroundImage, style.borderTopStyle];
-    }""")
-    assert styles[0].startswith("rgb(") and styles[1:] == ["none", "solid"], styles
+    check_search_material(page, field, appearance)
     expect(page.get_by_test_id("home-search").locator(".searchbar-icon")).to_be_visible()
     capture("home")
     page.set_viewport_size({"width": 375, "height": 812})
@@ -310,7 +399,7 @@ def check_phone(browser, appearance, screenshots):
     assert abs(grid_items.first.bounding_box()["y"] - rows[0]["y"]) <= 1
     capture("match")
     search.fill("no matching app")
-    expect(page.get_by_role("status")).to_contain_text("No apps match")
+    expect(page.get_by_role("status")).to_contain_text("No Results for “no matching app”")
     check_shell_text(page.get_by_role("status"))
     filtered_box = box(field)
     assert all(abs(filtered_box[edge] - field_box[edge]) <= 1 for edge in field_box)
@@ -372,7 +461,13 @@ def check_phone(browser, appearance, screenshots):
     expect(dots).to_have_text("ellipsis")
     expect(dots).to_have_css("opacity", "0.68")
     menu_box = box(menu)
-    assert menu_box["y"] == SAFE_TOP, menu_box
+    assert menu_box["y"] == SAFE_TOP and menu_box["width"] == 88, menu_box
+    # a 40 × 14 capsule at the top of the target, clear of the status area, with the dots centred on it
+    capsule = dots.evaluate("""el => {
+        const box = el.getBoundingClientRect(), after = getComputedStyle(el, '::after');
+        return [parseFloat(after.width), parseFloat(after.height), box.y + parseFloat(after.top), box.y + box.height / 2];
+    }""")
+    assert capsule == [40, 14, SAFE_TOP, SAFE_TOP + 7], capsule
     assert abs(menu_box["x"] + menu_box["width"] / 2 - PHONE_WIDTH / 2) < 1
     root = window.frame_locator("iframe").locator("html")
     assert root.evaluate("el => getComputedStyle(el).getPropertyValue('--nc-menu').trim()") == "0px"
@@ -397,7 +492,7 @@ def check_phone(browser, appearance, screenshots):
     expect(dots).to_have_css("opacity", "0.68")
     popover = page.get_by_role("menu")
     expect(popover).to_be_visible()
-    expect(popover).to_have_css("width", "250px")
+    expect(popover).to_have_css("width", "280px")
     check_menu_text(page)
     bounds = popover.bounding_box()
     assert bounds["y"] > SAFE_TOP + 20 and abs(bounds["x"] + bounds["width"] / 2 - PHONE_WIDTH / 2) < 2, bounds
@@ -414,7 +509,7 @@ def check_phone(browser, appearance, screenshots):
     expect(page.locator("body")).to_have_css("background-color", "rgb(242, 242, 247)")
     expect(page.locator("html")).to_have_css("background-color", "rgb(242, 242, 247)")
     # reopened with the app in front, the launcher starts the status bar in its colour before the first paint
-    page.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+    page.add_init_script("""if (window === window.top) document.addEventListener('DOMContentLoaded', () => {
         window.initialStatus = [document.querySelector('meta[name=theme-color]').content,
                                 getComputedStyle(document.body).backgroundColor]; });""")
     page.reload()
@@ -617,6 +712,9 @@ if __name__ == "__main__":
         run(browser)
         check_rapid_menus(browser)
         check_tab_stop_after_refresh(browser)
+        check_registry_loading(browser)
+        check_registry_states(browser)
+        check_trigger_reach(browser)
         check_orientation(browser)
         for appearance in ("light", "dark"):
             check_phone(browser, appearance, args.screenshots)

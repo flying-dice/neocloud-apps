@@ -2,7 +2,7 @@
   import { onMount, untrack } from 'svelte';
   import F7App from 'framework7-svelte/components/app.svelte';
   import { f7, f7ready } from 'framework7-svelte/shared/f7.js';
-  import { loadApps } from './registry.svelte.js';
+  import { loadApps, registry } from './registry.svelte.js';
   import { desktop, front, restore, syncSurface } from './desktop.svelte.js';
   import { openSearch, returnHome } from './home.svelte.js';
   import { phone } from './viewport.svelte.js';
@@ -20,8 +20,16 @@
     setTimeout(() => { if (notice === text) notice = ''; }, 4000);
   }
 
+  /** Load the registry; the first answer restores the last visit's windows. Saved windows wait, untouched, while the
+   *  registry has not answered, and a failed refresh after that leaves the Home Screen as it was. */
   async function refresh() {
-    try { await loadApps(); } catch (error) { notify(`Couldn't load the apps: ${error.message}`); }
+    try {
+      await loadApps();
+      if (!desktop.restored) restore();
+    } catch (error) {
+      if (registry.loaded) notify(`Couldn't load the apps: ${error.message}`);
+      else syncSurface();
+    }
   }
 
   onMount(() => {
@@ -32,13 +40,12 @@
     appearance.addEventListener('change', repaint);
     let timer;
     (async () => {
-      await refresh();
-      // Show Search with the icons once Framework7 has set up its Searchbar: before the registry answers it would sit
-      // alone mid-screen.
+      // Home shows its loading, failure or apps once Framework7 has set up its Searchbar. Search itself waits for the
+      // apps (HomeScreen): before the registry answers it would sit alone mid-screen.
       await new Promise((resolve) => f7ready(resolve));
       ready = true;
-      restore();
-      // new registrations show up without a reload
+      await refresh();
+      // new registrations show up without a reload, and a failed first load keeps trying
       timer = setInterval(refresh, 20000);
     })();
     return () => {
@@ -72,7 +79,7 @@
      Framework7 opens its popovers. -->
 <F7App theme="ios" darkMode="auto">
   <div id="app">
-    <HomeScreen {ready} />
+    <HomeScreen {ready} retry={refresh} />
     <Stage />
     <!-- Back to the Home Screen with every window still loaded. A phone has Home in each window's menu instead. The
          explicit tabindex keeps it, the window menus and Clear in Safari's Tab order, which skips plain buttons. -->

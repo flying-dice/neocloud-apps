@@ -77,12 +77,15 @@
 <style>
   /* Layout choices occupy one row above the window actions. */
   .desk-menu :global(.layouts) { margin: 8px; }
-  .desk-menu :global(.layout) { height: 40px; }
+  .desk-menu :global(.layout) { height: 44px; min-width: 44px; }
   .desk-menu :global(.layout svg) { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
   .pane { fill: currentColor; stroke: none; }
   .pane.dim { opacity: 0.35; }
+  /* Flat rows of at least 48 pixels, with no material of their own: the popover's surface is the menu's only one. */
   .desk-menu :global(.actions) {
     margin: 0;
+    --f7-menu-list-item-min-height: 48px;
+    --f7-list-item-min-height: 48px;
     --f7-menu-list-font-size: var(--f7-font-size);
     --f7-menu-list-item-title-font-size: var(--f7-font-size);
     --f7-menu-list-item-title-font-weight: 400;
@@ -91,8 +94,6 @@
   .desk-menu :global(.actions .item-link) { cursor: pointer; }
   .desk-menu :global(.item-media) { color: inherit; }
   .desk-menu.phone :global(.actions) {
-    --f7-menu-list-item-min-height: 44px;
-    --f7-list-item-min-height: 44px;
     --f7-list-item-media-margin: 12px;
   }
   .desk-menu.phone :global(.actions li:not(.list-group-title)) { padding-block: 0; }

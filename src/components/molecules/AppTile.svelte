@@ -14,16 +14,18 @@
 <style>
   /* The launcher's own icons: the app's colour as a lit tile, its symbol in white, the title on the wallpaper. */
   .home-app {
-    all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 96px;
-    border-radius: 16px; outline-offset: 4px;
+    /* The SwiftUI tile's own space: 4 above the icon, and below the title room for its open-app dot. The 18-pixel
+       row gap stays between tiles. */
+    all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+    gap: 7px; width: min(100%, 112px); padding: 4px 0 11px; justify-self: center; border-radius: 16px; outline-offset: 4px;
   }
   .home-app:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .label {
     color: #fff; font-size: var(--nc-footnote); line-height: var(--nc-footnote-line); font-weight: 500; text-align: center;
-    text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    /* Proposal: a tight dark halo keeps the white title legible where it crosses the gold and pink regions. */
+    text-shadow: 0 0.5px 1.5px rgb(0 0 0 / 0.75), 0 0 4px rgb(0 0 0 / 0.45); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  @media (width < 700px), (height < 500px) and (pointer: coarse) {
-    .home-app { width: min(96px, calc((100% - 12px) / 3)); }
-    .label { max-width: 100%; }
-  }
+  /* The button is the only hit target: a pressed icon's transform must not move a touch's target between touchend and
+     click, which Framework7's touch module would treat as two targets and drop the click. */
+  .home-app :global(*) { pointer-events: none; }
 </style>

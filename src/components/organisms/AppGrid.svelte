@@ -36,10 +36,18 @@
 </div>
 
 <style>
-  .home-grid { display: flex; flex-wrap: wrap; gap: 26px 22px; justify-content: center; flex: none; width: 100%; }
+  /* As the SwiftUI group: six columns 8 apart, the last row from the left, 72-pixel icons; a phone has 64. */
+  .home-grid {
+    display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 18px 8px; flex: none; width: 100%;
+    --columns: 6; --tile-icon: 72px;
+  }
   .home-grid:not(:empty) { margin-block-start: auto; }
   .tile { display: contents; }
   @media (width < 700px), (height < 500px) and (pointer: coarse) {
-    .home-grid:not(:empty) { margin-block-start: 0; gap: 18px clamp(6px, 50vw - 168px, 22px); }
+    /* Three columns below 500 pixels wide, five below 700, otherwise six, as many as the 720-pixel group holds. */
+    .home-grid { --tile-icon: 64px; }
+    .home-grid:not(:empty) { margin-block-start: 0; }
   }
+  @media (width < 700px) { .home-grid { --columns: 5; } }
+  @media (width < 500px) { .home-grid { --columns: 3; } }
 </style>
