@@ -7,6 +7,8 @@ from playwright.sync_api import expect
 
 from launcher_fixture import REGISTRY, URL, Fixture, search_input
 
+POLL, REQUEST_TIMEOUT = 20_000, 10_000   # the launcher's registry refresh and request deadline (ms)
+
 
 def check_tab_stop_after_refresh(browser):
     """The arrow keys move the grid's Tab stop. A refresh that drops that icon moves the stop to one still shown."""
@@ -29,8 +31,9 @@ def check_tab_stop_after_refresh(browser):
 
 
 def check_registry_states(browser):
-    """A failed first load says so on a solid card and keeps the saved windows. Try Again shares a request still in
-    flight with the periodic refresh, and its answer brings back the apps and the windows."""
+    """A failed first load says so on a solid card, with all of Try Again in view, and keeps the saved windows. A stalled
+    request gives up after its timeout. Try Again shares a request still in flight with the periodic refresh, and its
+    answer brings back the apps and the windows."""
     page = browser.new_page(viewport={"width": 1200, "height": 840})
     page.clock.install()
     fixture = Fixture(page)
@@ -41,8 +44,9 @@ def check_registry_states(browser):
     card = page.get_by_test_id("home-state")
     expect(card).to_be_hidden()
 
-    held = []
-    page.route("**/apps/apps/api/apps", lambda route: route.fulfill(status=503) if not held else held.append(route))
+    held = []   # registry requests left unanswered once holding starts
+    hold = False
+    page.route("**/apps/apps/api/apps", lambda route: held.append(route) if hold else route.fulfill(status=503))
     page.reload()
     expect(card).to_have_attribute("data-state", "failed")
     expect(card).to_contain_text("Couldn’t Load Apps")
@@ -50,19 +54,33 @@ def check_registry_states(browser):
     expect(page.locator(".search-entry")).to_be_visible()   # shown, but there is nothing to search yet
     expect(search_input(page)).to_be_disabled()
     expect(window).to_have_count(0)
-    page.keyboard.press("Control+k")   # going Home before the windows are restored must not forget them
+    # Ctrl+K runs openSearch(), whose goHome() saves the desktop: before the windows are restored it must not forget them
+    page.keyboard.press("Control+k")
     assert page.evaluate('JSON.parse(localStorage.getItem("neocloud:desktop"))[0].id') == "notes", "saved windows wait"
     surface = card.evaluate("el => getComputedStyle(el).backgroundColor")
     assert surface.startswith("rgb("), surface   # a solid card, not text on the wallpaper
 
-    held.append(None)   # from now on, hold the registry's answers
     retry = page.get_by_test_id("home-retry")
+    # the whole card, Try Again included, is in view without scrolling
+    assert card.evaluate("""el => {
+        const area = el.parentElement.getBoundingClientRect(), button = el.querySelector('.home-retry').getBoundingClientRect();
+        return el.scrollHeight <= el.clientHeight && button.top >= area.top && button.bottom <= area.bottom;
+    }"""), "Try Again is fully visible"
+    expect(retry).to_be_in_viewport(ratio=1)
+
+    hold = True
     retry.click()
     expect(card).to_have_attribute("data-state", "failed")   # a later attempt keeps the failure until it answers
     expect(retry).to_have_class(re.compile(r"\bdisabled\b"))
-    page.clock.run_for(20_000)   # the periodic refresh joins the request in flight
-    assert len(held) == 2, f"one registry request in flight, not {len(held) - 1}"
-    held[1].fulfill(json=fixture.registry)
+    page.clock.run_for(REQUEST_TIMEOUT)   # a registry that never answers releases Try Again
+    expect(retry).not_to_have_class(re.compile(r"\bdisabled\b"))
+    held[0].abort("aborted")   # release the timed-out request's intercepted route
+    expect(card).to_have_attribute("data-state", "failed")
+    page.clock.run_for(POLL - REQUEST_TIMEOUT - 1_000)   # just before the next poll
+    retry.click()
+    page.clock.run_for(2_000)   # the poll falls due while Try Again is in flight, and joins it
+    assert len(held) == 2, f"the poll shares the request in flight: {len(held)} requests"
+    held[-1].fulfill(json=fixture.registry)
     expect(card).to_be_hidden()
     expect(search_input(page)).to_be_enabled()
     expect(window).to_be_visible()   # the restored window, front as before

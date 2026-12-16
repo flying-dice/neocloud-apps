@@ -3,11 +3,17 @@
 const FALLBACK_COLOR = '#8e8e93';
 
 /**
- * `status` is the Home Screen's registry state: loading until the first answer, then loaded, or failed when the first
- * load could not be read (offline when the browser reports no network). A later refresh that fails keeps the apps it
- * already has and stays loaded.
+ * `status` is loading until the first answer, then loaded. A first load that fails is failed, or offline when the
+ * browser reports no network, until a later load answers. A refresh that fails once loaded keeps the apps and stays
+ * loaded.
  */
-export const registry = $state({ apps: [], loaded: false, status: 'loading', offline: false });
+export const registry = $state({ apps: [], status: 'loading' });
+
+/** The registry has answered at least once. */
+export const isLoaded = () => registry.status === 'loaded';
+
+/** A registry request gives up after this long, so a stalled answer never holds later refreshes or Try Again. */
+export const REQUEST_TIMEOUT = 10_000;
 
 /** One registry entry as the Home Screen draws it, or nothing for an entry without a URL. */
 function toApp({ key, value }) {
@@ -34,22 +40,21 @@ export function loadApps() {
   return pending;
 }
 
+/** One registry request, body included, bounded by REQUEST_TIMEOUT. A failed first load keeps its status meanwhile. */
 async function request() {
-  // A retry after a failed first load keeps the failure on screen (Try Again disabled) until it answers.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error('the registry did not answer in time')), REQUEST_TIMEOUT);
   try {
-    const response = await fetch('api/apps');
+    const response = await fetch('api/apps', { signal: controller.signal });
     if (!response.ok) throw new Error(`the registry answered ${response.status}`);
     const entries = await response.json();
     registry.apps = entries.map(toApp).filter(Boolean).sort((a, b) => a.title.localeCompare(b.title));
-    registry.loaded = true;
     registry.status = 'loaded';
-    registry.offline = false;
   } catch (error) {
-    if (!registry.loaded) {
-      registry.status = 'failed';
-      registry.offline = navigator.onLine === false;
-    }
-    throw error;
+    if (!isLoaded()) registry.status = navigator.onLine === false ? 'offline' : 'failed';
+    throw controller.signal.aborted ? controller.signal.reason : error;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

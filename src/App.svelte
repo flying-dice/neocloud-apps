@@ -2,7 +2,7 @@
   import { onMount, untrack } from 'svelte';
   import F7App from 'framework7-svelte/components/app.svelte';
   import { f7, f7ready } from 'framework7-svelte/shared/f7.js';
-  import { loadApps, registry } from './registry.svelte.js';
+  import { isLoaded, loadApps } from './registry.svelte.js';
   import { desktop, front, restore, syncSurface } from './desktop.svelte.js';
   import { openSearch, returnHome } from './home.svelte.js';
   import { phone } from './viewport.svelte.js';
@@ -27,7 +27,7 @@
       await loadApps();
       if (!desktop.restored) restore();
     } catch (error) {
-      if (registry.loaded) notify(`Couldn't load the apps: ${error.message}`);
+      if (isLoaded()) notify(`Couldn't load the apps: ${error.message}`);
       else syncSurface();
     }
   }
@@ -40,8 +40,8 @@
     appearance.addEventListener('change', repaint);
     let timer;
     (async () => {
-      // Home shows its loading, failure or apps once Framework7 has set up its Searchbar. Search itself waits for the
-      // apps (HomeScreen): before the registry answers it would sit alone mid-screen.
+      // Home shows its loading, failure or apps once Framework7 has set up its Searchbar. Search waits for the
+      // registry's first answer (HomeScreen), apps or failure, so it never sits alone mid-screen while loading.
       await new Promise((resolve) => f7ready(resolve));
       ready = true;
       await refresh();

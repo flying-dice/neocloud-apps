@@ -35,11 +35,11 @@
   let hint = $state(false);
   let timeout;
   // With Reduce Motion the dots hold longer and don't animate (the stylesheet drops the fade).
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function reveal() {
     clearTimeout(timeout);
     hint = true;
-    timeout = setTimeout(() => { hint = false; }, still.matches ? 4000 : 1800);
+    timeout = setTimeout(() => { hint = false; }, reducedMotion.matches ? 4000 : 1800);
   }
   $effect(() => {
     if (!phone.current || !isFront || menuOpen) return;
@@ -242,8 +242,7 @@
     cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; background: #fff;
     color: var(--f7-text-color);
   }
-  /* Proposal (not approved): a 44-pixel glass circle in Framework7's iOS glass material, the shell's only glass on
-     a window. Reduce Transparency and Increase Contrast keep it opaque. */
+  /* A 44-pixel glass circle in Framework7's iOS glass material, the shell's only glass on a window. Reduce Transparency and Increase Contrast keep it opaque. */
   .window-menu {
     all: unset; flex: none; box-sizing: border-box; cursor: pointer; display: grid; place-items: center;
     width: 44px; height: 44px; border-radius: 22px; line-height: 1; color: currentColor;
@@ -310,13 +309,12 @@
       width: calc(100% - var(--safe-left) - var(--safe-right));
       margin-inline: var(--safe-left) var(--safe-right);
     }
-    /* The 88 × 44 target lies wholly below the top inset, over the app's bar. */
+    /* The 88 × 44 target lies wholly below the top inset, over the app's bar. The dots sit on a 40 × 14 glass
+       capsule at the top of the target, below the status area, which fades with them. Its tint is the app's own
+       surface, so the app's ink reads on it. */
     .integrated .window-menu {
-      position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 88px;
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 88px; align-items: start;
     }
-    /* Proposal (not approved): the dots sit on a 40 × 14 glass capsule at the top of the target, below the status
-       area, which fades with them. Its tint is the app's own surface, so the app's ink reads on it. */
-    .integrated .window-menu { align-items: start; }
     /* The 20-pixel glyph is centred on the capsule, which its ::after draws behind it. */
     .integrated .window-menu :global(.icon) { position: relative; isolation: isolate; margin-top: -3px; }
     .integrated .window-menu :global(.icon)::after {
@@ -333,8 +331,7 @@
     /* In landscape iOS takes taps at the very top of the display: centre the dots lower in the same toolbar. */
     @media (orientation: landscape) {
       .integrated .window-menu { height: 52px; align-items: center; }
-      .integrated .window-menu :global(.icon) { margin-top: 0; }
-      .integrated .window-menu :global(.icon) { transform: translateY(12px); }
+      .integrated .window-menu :global(.icon) { margin-top: 0; transform: translateY(12px); }
     }
     @media (hover: hover) {
       .window-menu:hover :global(.icon) { opacity: 1; transition-duration: 0ms; }

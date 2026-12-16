@@ -22,7 +22,7 @@
   .home-app:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .label {
     color: #fff; font-size: var(--nc-footnote); line-height: var(--nc-footnote-line); font-weight: 500; text-align: center;
-    /* Proposal: a tight dark halo keeps the white title legible where it crosses the gold and pink regions. */
+    /* A tight dark halo keeps the white title legible where it crosses the gold and pink regions. */
     text-shadow: 0 0.5px 1.5px rgb(0 0 0 / 0.75), 0 0 4px rgb(0 0 0 / 0.45); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   /* The button is the only hit target: a pressed icon's transform must not move a touch's target between touchend and

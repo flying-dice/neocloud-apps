@@ -1,5 +1,5 @@
 <script>
-  import { matching, registry } from './registry.svelte.js';
+  import { isLoaded, matching, registry } from './registry.svelte.js';
   import { clearSearch, focusSearch, leaveSearch, queryOf, search } from './home.svelte.js';
   import { front, open } from './desktop.svelte.js';
   import AppGrid from './components/organisms/AppGrid.svelte';
@@ -11,19 +11,24 @@
 
   /** `ready` once Framework7 is set up; `retry` loads the registry again after a failed first load. */
   let { ready = false, retry = () => {} } = $props();
-  /** Search appears with the icons, once the registry has answered. */
-  // Search stays hidden before the first answer. From then on it shows, disabled while there is nothing to search: a
-  // failed first load or an empty registry.
-  const searchable = $derived(ready && (registry.loaded || registry.status === 'failed'));
-  const searchEnabled = $derived(registry.loaded && registry.apps.length > 0);
+  /** Search stays hidden before the first answer. From then on it shows, disabled while there is nothing to search: a
+   *  failed first load or an empty registry. */
+  const searchShown = $derived(ready && registry.status !== 'loading');
+  const searchEnabled = $derived(isLoaded() && registry.apps.length > 0);
   $effect(() => {
     if (!search.field) return;
     search.field.disabled = !searchEnabled;
     if (!searchEnabled) search.field.blur();
   });
-  /** What Home says in place of the grid: loading, failed, an empty registry or no matches; nothing beside apps. */
-  const homeState = $derived(!ready ? null : registry.status === 'loading' ? 'loading' : registry.status === 'failed'
-    ? (registry.offline ? 'offline' : 'failed') : !registry.apps.length ? 'none' : !shown.length ? 'unmatched' : null);
+  /** What Home says in place of the grid: loading, failed, offline, an empty registry or no matches; else nothing. */
+  const homeState = $derived.by(() => {
+    if (!ready) return null;
+    if (!isLoaded()) return registry.status;
+    if (!registry.apps.length) return 'none';
+    return shown.length ? null : 'unmatched';
+  });
+  /** The grid reserves the registry's rows only while it has apps to filter; a status card sizes itself. */
+  const reserveRows = $derived(homeState === null || homeState === 'unmatched');
   let retrying = $state(false);
   async function tryAgain() {
     retrying = true;
@@ -111,9 +116,9 @@
 
 <!-- Escape clears a search from the field or a result. -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<main class="home" class:ready={searchable} class:hidden={covered} inert={covered} data-testid="home-screen" onkeydown={escape}
+<main class="home" class:search-shown={searchShown} class:hidden={covered} inert={covered} data-testid="home-screen" onkeydown={escape}
   style:--visual-top={visual ? `${visual.top}px` : null} style:--visual-bottom={visual ? `${visual.bottom}px` : null}>
-  <div class="home-results" data-testid="home-results" bind:this={results}
+  <div class="home-results" class:reserve-rows={reserveRows} data-testid="home-results" bind:this={results}
     style:--results-height={query && resultsHeight !== null ? `${resultsHeight}px` : null}
     style:--rows={Math.max(1, Math.ceil(registry.apps.length / 6))}>
     <!-- Home states sit on a solid card, never as text on the wallpaper. The live region announces each. -->
@@ -165,7 +170,7 @@
      group neither jumps as results filter nor moves Search; the rows start at its top. */
   @media not ((width < 700px) or ((height < 500px) and (pointer: coarse))) {
     .home { padding-block: 24px 12px; }
-    .home .home-results { height: max(236px, calc(var(--rows) * 132px + (var(--rows) - 1) * 18px)); }
+    .home .home-results.reserve-rows { height: max(236px, calc(var(--rows) * 132px + (var(--rows) - 1) * 18px)); }
     .home-results :global(.home-grid:not(:empty)) { margin-block-start: 0; }
   }
   .home.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
@@ -181,21 +186,19 @@
     display: flex; flex-direction: column; align-items: center; gap: 12px;
   }
   .home-results :global(.home-card.idle) { display: none; }
-  .home-empty { margin: 0; text-align: center; overflow-wrap: anywhere; }
-  .home-empty strong { display: block; font-weight: 600; }
+  .home-empty { margin: 0; text-align: center; overflow-wrap: anywhere; color: var(--f7-text-color); }
+  .home-empty strong { display: block; font-weight: 600; margin-block-end: 6px; }
   .home-results :global(.home-card .icon) { color: var(--f7-text-color); opacity: 0.6; }
-  .home-empty { color: var(--f7-text-color); }
-  .home-empty strong { margin-block-end: 6px; }
   /* Auto width; dark appearance puts black ink on the light blue fill (white would fall under 3:1). */
   .home-results :global(.home-retry) { width: auto; min-height: 44px; padding-inline: 24px; margin-top: 8px; }
   :global(.dark) .home-results :global(.home-retry) { --f7-button-fill-text-color: #000; }
   .search-entry:has(input:disabled) { opacity: 0.55; }
 
   /* Search: Framework7's inline Searchbar with a neutral border and 22-pixel rounded ends, set through its theme
-     variables. Proposal (not approved): the input keeps Framework7's own backdrop filter, and only its fill becomes a
+     variables. The input keeps Framework7's own backdrop filter, and only its fill becomes a
      tint (white 65 % light, black 50 % dark) with primary ink, the placeholder at 75 %. The wrapper adds no filter.
      Reduce Transparency and Increase Contrast keep the opaque baseline field. The glass edge stays off. */
-  .home:not(.ready) .search-entry { visibility: hidden; }
+  .home:not(.search-shown) .search-entry { visibility: hidden; }
   .search-entry {
     position: relative; flex: none; width: min(420px, 100%);
     --search-surface: rgb(255 255 255 / 0.65); --search-border: #82828a; --search-ink: #1c1c1e;

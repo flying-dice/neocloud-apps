@@ -43,8 +43,8 @@
     position: absolute; pointer-events: none; overflow: clip;
     inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
   }
-  /* Where a dragged window will snap, shown before it is let go, above every window and never hit-tested. Proposal
-     (not approved): one glass layer, a 2.5-pixel white outline over a 5-pixel dark one, so it reads over any app. */
+  /* Where a dragged window will snap, shown before it is let go, above every window and never hit-tested: one
+     glass layer, a 2.5-pixel white outline over a 5-pixel dark one, so it reads over any app. */
   .snap-preview {
     position: absolute; box-sizing: border-box; border-radius: var(--window-radius); pointer-events: none;
     background: rgb(255 255 255 / 0.12); border: 2.5px solid #fff; box-shadow: inset 0 0 0 2.5px rgb(0 0 0 / 0.55);
