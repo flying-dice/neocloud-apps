@@ -65,6 +65,8 @@ pages:
         app=$(basename "$dir")
         mkdir -p "public/$app"
         cp -R "$dir/build/storybook/." "public/$app/"
+        # The hub's manager is the only UI: an app's own manager is 6 MB of duplicate files, and Pages caps the site at 100 MB.
+        rm -rf "public/$app/sb-manager" "public/$app/sb-addons" "public/$app/index.html"
       done
   artifacts:
     paths:
