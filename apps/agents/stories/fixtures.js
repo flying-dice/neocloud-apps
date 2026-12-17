@@ -15,31 +15,53 @@ const chats = () => [
   { id: 14, agent: 1, title: 'Rename the settings module', updated: minutes(300) },
 ];
 
+// Chat 11 is the prototype's full turn, in order: the request, the agent's reasoning, its plan, three tool calls, its
+// answer, a file change and a permission request. A scenario shows a prefix of it (the prototype's `upto:<n>`).
+const items11 = [
+  { id: 1, kind: 'user', text: 'The login test fails on CI but passes locally. Can you find out why?' },
+  { id: 2, kind: 'thought', text: 'The test depends on the clock. CI runs in UTC, so a token that expires at midnight local time may already be expired.' },
+  { id: 3, kind: 'plan', title: 'Plan', steps: [
+    { text: 'Read the test and the helper it uses', state: 'done' }, { text: 'Reproduce with TZ=UTC', state: 'done' },
+    { text: 'Fix the expiry maths', state: 'active' }, { text: 'Run the suite', state: 'todo' }] },
+  { id: 4, kind: 'tool', title: 'Read tests/login.test.ts' }, { id: 5, kind: 'tool', title: 'Read src/session.ts' },
+  { id: 6, kind: 'tool', title: 'Ran TZ=UTC npm test' },
+  { id: 7, kind: 'agent', text: 'The token’s expiry is computed with local midnight. Under UTC it is already in the past, so the test fails. Fix: compute expiry from Date.now() and keep the one-hour window. I am applying that now.' },
+  { id: 8, kind: 'file', path: 'src/session.ts', added: 6, removed: 3 },
+  { id: 9, kind: 'permission', title: 'Run npm test?', detail: 'npm test', options: [
+    { id: 'once', label: 'Allow Once', kind: 'allow_once' }, { id: 'always', label: 'Always Allow', kind: 'allow_always' },
+    { id: 'no', label: 'Refuse', kind: 'reject_once' }] },
+];
 const transcripts = {
-  11: { id: 11, agent: 1, title: 'Fix the failing login test', working: false, items: [
-    { id: 1, kind: 'user', text: 'The login test fails on CI but passes locally. Can you find out why?' },
-    { id: 2, kind: 'plan', title: 'Plan', steps: [
-      { text: 'Read the test and the helper it uses', state: 'done' }, { text: 'Reproduce with TZ=UTC', state: 'done' },
-      { text: 'Fix the expiry maths', state: 'active' }, { text: 'Run the suite', state: 'todo' }] },
-    { id: 3, kind: 'tool', title: 'Read tests/login.test.ts' }, { id: 4, kind: 'tool', title: 'Read src/session.ts' },
-    { id: 5, kind: 'tool', title: 'Ran TZ=UTC npm test' },
-    { id: 6, kind: 'agent', text: 'The token’s expiry is computed with local midnight. Under UTC it is already in the past, so the test fails. Fix: compute expiry from Date.now() and keep the one-hour window. I am applying that now.' },
-    { id: 7, kind: 'permission', title: 'Run npm test?', detail: 'npm test', options: [
-      { id: 'once', label: 'Allow Once', kind: 'allow_once' }, { id: 'always', label: 'Always Allow', kind: 'allow_always' },
-      { id: 'no', label: 'Refuse', kind: 'reject_once' }] },
-  ] },
   12: { id: 12, agent: 2, title: 'Why is the nightly build red?', working: false, items: [
     { id: 1, kind: 'user', text: 'Why is the nightly build red?' },
     { id: 2, kind: 'agent', text: 'The lint step fails on one unused import in build/cache.ts.' },
   ] },
 };
+/** Chat 11 cut after `upto` items, working or not. */
+const chat11 = ({ upto = items11.length, working = false } = {}) =>
+  ({ id: 11, agent: 1, title: 'Fix the failing login test', working, items: items11.slice(0, upto) });
 
 /** What each whole-app story shows: its registry, and the chat it opens (the prototype's `--keys`). */
+const full = () => ({ agents, providers, chats: chats() });
+/** What each whole-app story shows: its registry and the one thing done once the window has loaded (FullApp.svelte), as
+ *  the prototype's `--keys` do. `chat` shows a prefix of chat 11 (`upto`), `working` its Working… state. */
 export const scenarios = {
-  chat: { open: 11, registry: () => ({ agents, providers, chats: chats() }) },          // chat:11
-  list: { open: null, registry: () => ({ agents, providers, chats: chats() }) },        // col:sidebar
-  empty: { open: null, registry: () => ({ agents: [], providers, chats: [] }) },        // empty
-  removed: { open: 12, registry: () => ({ agents: agents.filter(agent => agent.id !== 2), providers, chats: chats() }) }, // orphan
+  list: { registry: full },                                                           // col:sidebar
+  empty: { registry: () => ({ agents: [], providers, chats: [] }) },                  // empty
+  removed: { registry: () => ({ agents: agents.filter(agent => agent.id !== 2), providers, chats: chats() }), act: ['chat', 12] }, // orphan
+  conversation: { registry: full, act: ['chat', 12] },                                // chat:12
+  chat: { registry: full, act: ['chat', 11] },                                        // chat:11
+  reasoning: { registry: full, act: ['chat', 11], upto: 2 },                          // chat:11,upto:2,thoughts
+  plan: { registry: full, act: ['chat', 11], upto: 3 },                               // chat:11,upto:3
+  tools: { registry: full, act: ['chat', 11], upto: 6 },                              // chat:11,upto:6
+  answer: { registry: full, act: ['chat', 11], upto: 7 },                             // chat:11,upto:7
+  filechange: { registry: full, act: ['chat', 11], upto: 8 },                         // chat:11,upto:8
+  working: { registry: full, act: ['chat', 11], upto: 7, working: true },             // chat:11,upto:7,streaming
+  newchat: { registry: full, act: ['newchat', 1] },                                   // newchat:1
+  info: { registry: full, act: ['info', 1] },                                         // info:1
+  add: { registry: full, act: ['add'] },                                              // add
+  register: { registry: full, act: ['register'] },                                    // form:remote,fill
+  edit: { registry: full, act: ['edit', 2] },                                         // edit:2
 };
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -60,6 +82,7 @@ export function install(name) {
     const path = new URL(input instanceof Request ? input.url : input, document.baseURI).pathname.replace(/^.*\/api\//, '');
     if (path === 'agents') return reply(scenario.registry());
     const chat = path.match(/^chats\/(\d+)$/);
+    if (chat?.[1] === '11') return reply(chat11(scenario));
     if (chat && transcripts[chat[1]]) return reply(transcripts[chat[1]]);
     return reply({ error: 'This story has no data for ' + path + '.' }, 404);
   };

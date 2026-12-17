@@ -246,7 +246,7 @@ struct AgentFormView: View {
                     }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm) { m.saveForm() }.disabled(!m.canSave).keyboardShortcut("s").tint(Color(uiColor: Hue.prominent))
+                Button(role: .confirm) { m.saveForm() }.disabled(!m.canSave).keyboardShortcut("s")
                     .accessibilityIdentifier("form.save")
             }
         }
@@ -293,7 +293,7 @@ struct AgentsRoot: View {
         }
         .tint(.tint)
         .environment(\.splitCollapsed, windowClass == .compact)
-        .sheet(isPresented: sheet) { AgentSheet().environmentObject(m) }
+        .sheet(isPresented: sheet) { AgentSheet().environmentObject(m).tint(.tint) }
     }
 }
 

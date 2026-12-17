@@ -2,6 +2,14 @@
 // (designs/003-liquid-glass.md). It is the proposed successor to the macOS prototype (prototype/Agents.swift, design 001),
 // pending approval of design 003 in NEOC-580; the approved baseline still governs. It extends the original engine with permission selection and per-request arming.
 //
+// Design rules: vanilla Liquid Glass. System colours and text styles only: no custom hues and no blue. The one accent is
+// the primary label (the root `.tint`), so selection is the system's grey and a filled button is a label-coloured fill with
+// the opposite colour for its text. Toolbars, sheets, popovers, dialogs and lists are the system's own. Glass appears only
+// where the system supplies it (bars, the composer, the request tray). Content (the person's bubble, the agent's words, the
+// plan, tool calls, file changes) sits plain on the ground; the person's bubble is the system's grey fill. Green and red
+// appear only for added and removed lines. The system's secondary label and red and green are below the vault's 4.5:1 text
+// rule on white (the self-test reports them), which is the cost of using Apple's colours unchanged.
+//
 // It is an iOS app, not a macOS one: Liquid Glass is drawn by the system at run time, so ImageRenderer cannot show it,
 // and every design image is a simulator screenshot of these files running on iOS 27.
 //

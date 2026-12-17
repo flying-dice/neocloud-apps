@@ -428,7 +428,8 @@ import UIKit
             let r = ratio(fg, bg); print(String(format: "INFO %@ %@ %.2f", n, name, r)); check("NFR \(n) \(name) >= \(need)", r >= need)
         }
         let ground = UIColor.systemBackground, row = UIColor.secondarySystemGroupedBackground, sidebar = UIColor.systemGroupedBackground
-        test("white on own bubble", .white, Hue.bubble, 4.5)
+        // The person's bubble is the system's translucent secondary fill, so its label text sits on roughly the ground.
+        test("label on own bubble", UIColor.label, ground, 4.5)
         test("tint text on ground", Hue.tint, ground, 4.5)
         test("tint text on sidebar", Hue.tint, sidebar, 4.5)
         test("red error on ground", Hue.removed, ground, 4.5)

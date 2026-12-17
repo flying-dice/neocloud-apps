@@ -3,34 +3,20 @@
 import SwiftUI
 import UIKit
 
-// MARK: - Colour (the system's own, plus three kind hues that pass contrast in both appearances)
+// MARK: - Colour: the system's own. No custom hues, no custom blue; the accent is the system's primary label.
 
-func dyn(_ light: UInt32, _ dark: UInt32) -> UIColor {
-    UIColor { $0.userInterfaceStyle == .dark ? hex(dark) : hex(light) }
-}
-func hex(_ v: UInt32, _ a: CGFloat = 1) -> UIColor {
-    UIColor(red: CGFloat((v >> 16) & 255) / 255, green: CGFloat((v >> 8) & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: a)
-}
 enum Hue {
-    /// The shared NeoCloud blue for controls (index: Shared iOS controls). Text-safe on the system grounds.
-    static let tint = dyn(0x0066CC, 0x409CFF)
-    /// The person's own bubble: white text on it passes 4.5:1 in both appearances.
-    static let bubble = dyn(0x0066CC, 0x0A5BC4)
-    /// Prominent controls: glass ones (Send, Save, Edit Agent…) and the flat fills inside a glass panel (Allow Once,
-    /// Retry, Try Again). Glass renders its tint lighter than the colour given: #0066CC came out #007CD4, 4.31:1 under
-    /// white. This darker blue is chosen so the rendered glass fill passes 4.5:1 (measured, design 003); a flat fill
-    /// uses the same tint. See design 003 for the measured colours.
-    static let prominent = dyn(0x00509F, 0x0A5BC4)
-    static let container = dyn(0x5E4FD9, 0xAFA6FF)
-    static let remote = dyn(0x0066CC, 0x64B5FF)
-    static let program = dyn(0x00787A, 0x4FD1C5)
-    static let request = dyn(0xC25400, 0xFF9F0A)
-    static let added = dyn(0x1F7A33, 0x30D158)
-    static let removed = dyn(0xC4271D, 0xFF6961)
-    static func kind(_ k: Kind) -> UIColor { switch k { case .container: container; case .remote: remote; case .program: program } }
-    /// Secondary text. The system's secondaryLabel (60,60,67 at 60%) is about 3.4:1 on white, under the 4.5:1 the vault
-    /// asks of text, so light uses 78% (the earlier prototype's label2 used 75%); dark keeps the system value.
-    static let sub = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 235/255, green: 235/255, blue: 245/255, alpha: 0.6) : UIColor(red: 60/255, green: 60/255, blue: 67/255, alpha: 0.78) }
+    static let tint = UIColor.label
+    static let bubble = UIColor.secondarySystemFill
+    static let prominent = UIColor.label
+    static let container = UIColor.secondaryLabel
+    static let remote = UIColor.secondaryLabel
+    static let program = UIColor.secondaryLabel
+    static let request = UIColor.secondaryLabel
+    static let added = UIColor.systemGreen
+    static let removed = UIColor.systemRed
+    static func kind(_ k: Kind) -> UIColor { UIColor.secondaryLabel }
+    static let sub = UIColor.secondaryLabel
 }
 extension Color {
     static let tint = Color(uiColor: Hue.tint)
@@ -78,11 +64,10 @@ struct AgentTile: View {
         let r = size * 0.28
         Group {
             if let a = agent, a.picture != nil {
-                // A stand-in for a person's picture: nothing real is loaded.
-                RoundedRectangle(cornerRadius: r).fill(LinearGradient(colors: [.orange, .pink], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .overlay(Text(initials(a.name)).font(.system(size: size * 0.38, weight: .semibold)).foregroundStyle(.white))
+                RoundedRectangle(cornerRadius: r).fill(.quaternary)
+                    .overlay(Text(initials(a.name)).font(.system(size: size * 0.38, weight: .semibold)).foregroundStyle(.secondary))
             } else if let a = agent {
-                RoundedRectangle(cornerRadius: r).fill(Color.kind(a.kind).opacity(0.16))
+                RoundedRectangle(cornerRadius: r).fill(.quaternary)
                     .overlay(Image(systemName: a.kind.symbol).font(.system(size: size * 0.46, weight: .medium)).foregroundStyle(Color.kind(a.kind)))
             } else {
                 RoundedRectangle(cornerRadius: r).fill(.quaternary)
@@ -102,7 +87,6 @@ struct ScrollBox<Content: View>: View {
         ScrollView(.horizontal) { content.padding(12) }
             .scrollIndicators(.visible)
             .scrollEdgeEffectStyle(.soft, for: .horizontal)
-            .mask(HStack(spacing: 0) { Rectangle(); LinearGradient(colors: [.black, .black.opacity(0.25)], startPoint: .leading, endPoint: .trailing).frame(width: 20) })
             .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: corner))
     }
 }
@@ -227,15 +211,15 @@ struct AgentRow: View {
     }
 
     @ViewBuilder var subtitle: some View {
-        if agent.kind == .container { Text(agent.subtitle).font(.subheadline).foregroundStyle(selected ? Color.white.opacity(0.88) : Color.sub).lineLimit(1) }
-                else { EndKeptText(text: agent.subtitle, color: selected ? Color.white.opacity(0.88) : Color.sub) }
+        if agent.kind == .container { Text(agent.subtitle).font(.subheadline).foregroundStyle(Color.sub).lineLimit(1) }
+                else { EndKeptText(text: agent.subtitle, color: Color.sub) }
     }
     var infoButton: some View {
             Button { m.info = agent.id } label: {
                 Image(systemName: "info.circle").font(.title3).frame(width: 44, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
-            .foregroundStyle(selected ? Color.white : Color.tint)
+            .foregroundStyle(Color.tint)
             .accessibilityLabel("Details for \(agent.name)")
             .popover(isPresented: Binding(get: { m.info == agent.id }, set: { if !$0 { m.info = nil } })) {
                 AgentDetails(agent: agent).presentationCompactAdaptation(.popover)
@@ -249,7 +233,7 @@ struct ChatRow: View {
     var chat: Chat
     @Environment(\.splitCollapsed) var collapsed
     var selected: Bool { m.openChat == chat.id && !collapsed }
-    var sub: Color { selected ? Color.white.opacity(0.88) : Color.sub }
+    var sub: Color { Color.sub }
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             if typeSize.isAccessibilitySize {
@@ -266,7 +250,7 @@ struct ChatRow: View {
                 Text(m.agentName(chat)).font(.subheadline).foregroundStyle(sub).lineLimit(1)
                 if chat.background {
                     Label("Working in the background", systemImage: "circle.dotted.circle").labelStyle(.iconOnly)
-                        .font(.subheadline).foregroundStyle(selected ? Color.white : Color.tint).symbolEffect(.rotate, options: .repeat(.continuous))
+                        .font(.subheadline).foregroundStyle(Color.tint).symbolEffect(.rotate, options: .repeat(.continuous))
                 }
             }
         }
@@ -312,7 +296,7 @@ struct AgentDetails: View {
                 }
             }
             Button { m.info = nil; m.startEdit(agent.id) } label: { Text("Edit Agent…").frame(maxWidth: .infinity) }
-                .buttonStyle(.glassProminent).controlSize(.large).tint(Color(uiColor: Hue.prominent))
+                .buttonStyle(.glassProminent).controlSize(.large)
                 .accessibilityIdentifier("details.edit")
         }
         .accessibilityIdentifier("details")
@@ -341,7 +325,8 @@ struct Sidebar: View {
             }
         }
         .listStyle(.sidebar)
-        .tint(Color(uiColor: Hue.prominent))
+        .tint(Color(uiColor: .systemGray4))
+        
         .overlay {
             if m.agents.isEmpty && m.chats.isEmpty && !m.loadFailed && collapsed {
                 ContentUnavailableView {
@@ -374,7 +359,7 @@ struct LoadFailedBanner: View {
             Text("Your agents and chats didn’t load. Check that NeoCloud is running.").font(.subheadline).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)
             // Flat inside the banner's glass: glass is never nested.
-            Button("Retry") { m.retry() }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).tint(Color(uiColor: Hue.prominent))
+            Button { m.retry() } label: { Text("Retry").foregroundStyle(Color(uiColor: .systemBackground)) }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
         }
         .padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 8)
         .glassEffect(.regular, in: .capsule)
@@ -418,7 +403,7 @@ struct UserBubble: View {
     var body: some View {
         HStack {
             Spacer(minLength: 48)
-            Text(text).foregroundStyle(.white).padding(.horizontal, 14).padding(.vertical, 10)
+            Text(text).padding(.horizontal, 14).padding(.vertical, 10)
                 .background(Color(uiColor: Hue.bubble), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -448,7 +433,7 @@ struct PlanCard: View {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Group {
                         switch s.state {
-                        case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(Color(uiColor: Hue.added))
+                        case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.sub)
                         case .active: Image(systemName: "circle.inset.filled").foregroundStyle(Color.tint)
                         case .todo: Image(systemName: "circle").foregroundStyle(Color.sub)
                         }
@@ -461,7 +446,6 @@ struct PlanCard: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -495,7 +479,6 @@ struct FileRow: View {
         }
         .font(.footnote.weight(.medium)).monospacedDigit()
         .padding(.horizontal, 12).padding(.vertical, 9)
-        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Changed \(path), \(added) lines added, \(removed) removed")
     }
@@ -541,10 +524,6 @@ struct RequestCard: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(uiColor: Hue.request).opacity(inBar ? 0.16 : request.chosen == nil ? 0.08 : 0.05), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        // The card the bar answers is unmistakable: a heavy border, besides its "Answer below" line.
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
-            .strokeBorder(Color(uiColor: Hue.request).opacity(inBar ? 1 : request.chosen == nil ? 0.35 : 0.12), lineWidth: inBar ? 3 : 1))
         .accessibilityElement(children: .combine)
     }
 }

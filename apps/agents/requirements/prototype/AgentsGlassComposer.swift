@@ -55,12 +55,12 @@ struct ComposerBar: View {
                 if m.waiting { m.stop() } else { m.send() }
             } label: {
                 Image(systemName: m.waiting ? "stop.fill" : "arrow.up")
-                    .font(.system(size: 20, weight: .bold)).frame(width: 42, height: 42)
+                    .font(.title3.weight(.semibold)).frame(width: 42, height: 42)
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(.glassProminent)
             .buttonBorderShape(.circle)
-            .tint(Color(uiColor: Hue.prominent))
+            
             .keyboardShortcut(m.waiting ? "." : .return, modifiers: .command)
             .glassEffectID("action", in: glass)
             .accessibilityLabel(m.waiting ? "Stop" : "Send")
@@ -177,10 +177,11 @@ struct AnswerPanel: View {
                     else { Text(o.label).lineLimit(1).fixedSize() }
                 }
                 .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
+                .foregroundStyle(o.id == filled ? Color(uiColor: .systemBackground) : Color.primary)
             }
             .controlSize(.large)
             .accessibilityHint(o.persistent ? "Also applies to later requests" : "")
-            if o.id == filled { b.buttonStyle(.borderedProminent).tint(Color(uiColor: Hue.prominent)) } else { b.buttonStyle(.bordered) }
+            if o.id == filled { b.buttonStyle(.borderedProminent) } else { b.buttonStyle(.bordered) }
         }
     }
 }
@@ -233,8 +234,8 @@ struct DockerPanel: View {
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .padding(.horizontal, 14).padding(.vertical, 11)
                     .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
-                Button("Try Again") { m.dockerUp = m.dockerAddress.isEmpty ? m.dockerUp : true }
-                    .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large).tint(Color(uiColor: Hue.prominent))   // flat inside the panel's glass
+                Button { m.dockerUp = m.dockerAddress.isEmpty ? m.dockerUp : true } label: { Text("Try Again").foregroundStyle(Color(uiColor: .systemBackground)) }
+                    .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)   // flat inside the panel's glass
             }
         }
         .padding(14)

@@ -2,7 +2,7 @@ import EmptyState from '../src/EmptyState.svelte';
 import { fn } from 'storybook/test';
 
 export default {
-  title: 'Organisms/EmptyState', parameters: { prototype: { ipad: { image: 'ipad-empty.png', state: 'empty' }, iphone: { image: 'phone-empty.png', state: 'empty' } } },
+  title: 'Organisms/EmptyState', parameters: { prototype: { ipad: { image: 'ipad-empty.jpg', state: 'empty' }, iphone: { image: 'phone-empty.jpg', state: 'empty' } } },
   component: EmptyState,
   args: { 'data-testid': 'empty-state', glyph: 'tray', title: 'No Agents' },
 };
