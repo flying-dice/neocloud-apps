@@ -13,8 +13,3 @@ As a person whose keychain already holds a password, I want it listed here witho
 - Nothing in the keychain changes when an item is adopted.
 - If the keychain holds none, the sheet refuses with "The keychain has no password for this service and account. Type one to keep it.".
 - The sheet's footer says "Leave the password empty for an item the keychain already has." until an error replaces it.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)
-- Decision: [An empty password adopts an existing item](../decisions/007-an-empty-password-adopts.md)

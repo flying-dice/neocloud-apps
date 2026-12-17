@@ -14,7 +14,3 @@ As a person using VOS, I want to know why the keychain is not usable and what to
 - A call that did not get through shows a banner with Retry above whatever is on screen.
 - A refusal (duplicate, locked, gone) appears next to what it is about, never in the banner.
 - After a failure nothing the person typed is lost.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)

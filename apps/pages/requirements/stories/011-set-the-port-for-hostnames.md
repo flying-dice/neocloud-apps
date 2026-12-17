@@ -15,9 +15,3 @@ As a person using VOS, I want to choose the port that hostnames are served on, s
 - A port that is a site's own port is refused with "Port 8081 is the own port of Blog."
 - Saving rebuilds the server and addresses show the new port, or none when it is 80; Revert restores the saved value.
 - A site cannot take the shared port as its own.
-
-## Related
-
-- Design: [Pages window](../designs/002-pages-window.md)
-- Decision: [One shared port for hostnames](../decisions/003-one-shared-port-for-hostnames.md)
-- Decision: [Settings change only when saved](../decisions/010-settings-change-only-when-saved.md)

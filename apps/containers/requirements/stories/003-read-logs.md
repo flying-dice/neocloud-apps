@@ -14,8 +14,3 @@ As a person debugging a container, I want to read its recent output, so that I c
 - A stopped container still shows its last lines and says it is stopped.
 - A container that has written nothing says so.
 - A long line wraps; no line is cut off.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Read everything live; keep only recipes](../decisions/006-read-everything-live.md)

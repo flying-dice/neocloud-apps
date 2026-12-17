@@ -14,8 +14,3 @@ As the person who runs my home network, I want to be told when the server is wan
 - Retry makes the server again and starts it; on success the warning goes and the status says Answering on port N.
 - Nothing the person set up is lost or turned off by a refusal.
 - No warning shows while the server is off or while a change is in progress.
-
-## Related
-
-- Design: [DNS window](../designs/002-dns-window.md)
-- Decision: [A Docker refusal is a state, not an error](../decisions/003-a-docker-refusal-is-a-state-not-an-error.md)

@@ -14,8 +14,3 @@ As a person filling in a login elsewhere, I want to copy a password, so that I d
 - The copy is marked concealed so clipboard managers skip it.
 - Hide, leaving the item and closing the window take the copy off the clipboard if it is still there.
 - Hiding the password removes Copy Password and the confirmation.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)
-- Decision: [Reveal only on request](../decisions/004-reveal-only-on-request.md)

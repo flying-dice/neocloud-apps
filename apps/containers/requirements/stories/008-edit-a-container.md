@@ -15,8 +15,3 @@ As a person who got a setting wrong, I want to change a container’s settings, 
 - The container keeps its name and its stack, and is started again when it was running (Start After Saving).
 - If the new container cannot be made, the old one is put back as it was and Docker’s words are shown.
 - A setting the form cannot show (a container on several networks, for example) is named in the footer before saving, so it is not lost silently. This is an open question in the index.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Edit recreates the container, and says what that costs](../decisions/003-edit-recreates-and-warns.md)

@@ -15,9 +15,3 @@ As a person using this machine, I want to see the programs running on it with ho
 - A process whose CPU has not been read twice shows "No CPU yet", and sorts after processes with a reading.
 - Before the first reading the list shows "Reading the Machine"; a machine that reports no processes shows "No Processes".
 - Memory is shown in plain units (B, KB, MB, GB), at most one decimal.
-
-## Related
-
-- Design: [Processes window](../designs/001-processes-window.md)
-- Decision: [Give agents no access to processes](../decisions/001-no-agent-access-to-processes.md)
-- Decision: [Busiest first, ties by lower PID](../decisions/007-busiest-first-ties-by-lower-pid.md)

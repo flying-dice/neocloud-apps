@@ -14,9 +14,3 @@ As a person looking for a problem, I want to see only running, stopped, failed o
 - Start Automatically lists only services that report they start automatically; a service that does not report it is not listed.
 - Choosing a filter shows its list; if the open service is not in it, the detail closes. After a change on the open service it stays listed until another service, filter or search is chosen, so its row may be listed although the filter's count does not include it.
 - A filter with nothing in it says “No service is <filter> right now.”
-
-## Related
-
-- Design: [Services window](../designs/002-services-window.md)
-- Decision: [Filters, services, service: three columns that collapse to a stack](../decisions/005-filters-services-service-three-columns.md)
-- Decision: [The open service stays listed after a change](../decisions/009-the-open-service-stays-listed.md)

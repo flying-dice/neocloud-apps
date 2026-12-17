@@ -13,8 +13,3 @@ As the person who runs my home network, I want the window to follow changes made
 - A server that stops or restarts outside the app shows its new status and warning in the same time.
 - The window refreshes by itself when the app reconnects to the host.
 - A name open in the detail that was removed elsewhere closes the detail.
-
-## Related
-
-- Design: [DNS window](../designs/002-dns-window.md)
-- Design: [Agent DNS](../designs/001-agent-dns.md)

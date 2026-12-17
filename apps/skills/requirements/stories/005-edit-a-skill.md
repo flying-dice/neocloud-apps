@@ -15,9 +15,3 @@ As a person using VOS, I want to rename things and remove files I no longer need
 - SKILL.md can be edited but never renamed or deleted.
 - Agents given the skill earlier keep their copy; only later requests see the change.
 - The rename sheets' rows only hold their fields: touching a row never highlights or selects it.
-
-## Related
-
-- Design: [Skills window](../designs/002-skills-window.md)
-- Decision: [Agents keep the copy they were given](../decisions/002-agents-keep-the-copy-they-were-given.md)
-- Decision: [Only rows that act respond to a touch](../decisions/011-only-rows-that-act-respond-to-a-touch.md)

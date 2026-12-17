@@ -15,8 +15,3 @@ As a person using VOS, I want to see every site I have set up with its folder an
 - The open site stays highlighted in the list.
 - With no sites, the list explains that a folder of this machine can be added as a site, and offers Add Site.
 - The list refreshes without action when the server's state or the sites change.
-
-## Related
-
-- Design: [Pages window](../designs/002-pages-window.md)
-- Decision: [Sidebar, sites and one site: three columns that collapse to a stack](../decisions/005-sidebar-sites-and-one-site.md)

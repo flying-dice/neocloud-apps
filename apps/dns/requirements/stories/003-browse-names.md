@@ -15,8 +15,3 @@ As the person who runs my home network, I want to see every name the server answ
 - Choosing a row opens that name beside the list (or on its own screen when the window is narrow), showing what the server answers: the name and, when set, *.name, each with the address.
 - A name with other addresses lists them in the detail; choosing one opens it.
 - With no names the list explains what a name is and offers Add Name.
-
-## Related
-
-- Design: [DNS window](../designs/002-dns-window.md)
-- Decision: [Sidebar, list and detail that collapse to a stack](../decisions/006-sidebar-list-detail-that-collapses-to-a-stack.md)

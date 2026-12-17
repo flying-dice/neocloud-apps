@@ -19,8 +19,3 @@ As a person filling in the form, I want to be told exactly what is wrong, beside
 - A message names its row among the filled rows (“Port 2 of 3: …”) and appears as a footer under its group.
 - Only the field at fault is red; the other fields of the group stay normal.
 - An empty required field is not an error message; it only keeps Create unavailable.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Field errors beside the field; Docker refusals in a banner](../decisions/008-field-errors-beside-the-field.md)

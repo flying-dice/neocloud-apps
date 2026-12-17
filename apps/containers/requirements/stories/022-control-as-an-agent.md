@@ -14,8 +14,3 @@ As an agent asked to restart a service, I want to start, stop or restart a conta
 - A container or stack that does not exist fails with a sentence saying so; a refusal from Docker is passed on in Docker’s words.
 - An open window shows the change without a refresh.
 - No operation creates, edits, removes, prunes, pulls or builds anything.
-
-## Related
-
-- Design: [Agent containers](../designs/001-agent-containers.md)
-- Decision: [Agents get a safe slice: observe, read logs, start, stop and restart](../decisions/001-agents-get-a-safe-slice.md)

@@ -11,7 +11,3 @@ As an agent, I want the numeric and display forms of an arithmetic result, so th
 
 - A valid expression returns a numeric result and its formatted display value.
 - An invalid expression returns an error that explains the problem.
-
-## Related
-
-- Design: [Agent calculation](../designs/002-agent-calculation.md)

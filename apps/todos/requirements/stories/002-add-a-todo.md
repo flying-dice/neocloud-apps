@@ -16,9 +16,3 @@ As a person using VOS, I want to type a todo and add it, so that I capture it be
 - A title of 500 characters is accepted; a longer one is refused and a sentence says so.
 - After adding, the field is empty and ready for the next todo.
 - If adding fails, the text stays in the field.
-
-## Related
-
-- Design: [Todos window](../designs/002-todos-window.md)
-- Decision: [The list you are in decides where a new todo goes](../decisions/006-where-a-new-todo-goes.md)
-- Decision: [Dates are days, not times](../decisions/003-dates-are-days-not-times.md)

@@ -15,8 +15,3 @@ As a person retiring a login, I want to delete an item and its password, so that
 - While the keychain answers, the Delete Item row becomes "Deleting…" with a spinner and cannot be used again.
 - A refused delete keeps the item and shows one red sentence under the Delete Item row.
 - Cancelling deletes nothing.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)
-- Decision: [Delete removes the password itself](../decisions/008-delete-removes-the-password-itself.md)

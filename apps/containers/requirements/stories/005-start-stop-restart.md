@@ -16,9 +16,3 @@ As a person running containers, I want to start, stop or restart a container in 
 - Start on a paused container resumes it. A restarting container shows its switch on and Stop stops it.
 - On narrow widths the row has no switch (it opens the inspector); Start and Stop remain in the inspector.
 - Every control that changes state announces the new state to assistive technology.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Start and stop from the row, without asking](../decisions/009-start-and-stop-from-the-row.md)
-- Decision: [Field errors beside the field; Docker refusals in a banner](../decisions/008-field-errors-beside-the-field.md)

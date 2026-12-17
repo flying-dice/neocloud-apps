@@ -13,7 +13,3 @@ As a person moving text in and out of the terminal, I want to copy output and pa
 - Paste in the More menu types the clipboard into the shell when a shell is running, and is unavailable otherwise.
 - Pasting one line types it without asking.
 - Command-C copies and Command-V pastes while the terminal has focus.
-
-## Related
-
-- Design: [Terminal window](../designs/002-terminal-window.md)

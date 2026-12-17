@@ -64,7 +64,7 @@ export default defineConfig({
     },
   ],
   build: {
-    // Ignored by Git: packaging ships it as the app's public/ (scripts/package_release.py).
+    // Ignored by Git: packaging ships it as the app's public/.
     outDir: 'app/public',
     emptyOutDir: true,
     target: 'es2022',

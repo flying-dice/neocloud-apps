@@ -13,8 +13,3 @@ As a person whose shell exited or was ended, I want to see that it has ended and
 - The output stays on screen as it was, the cursor goes, and typing is ignored.
 - The bar has a New Session button that clears the screen and starts a fresh shell.
 - When no shell is running, Tab moves focus to the New Session button instead of going to the terminal.
-
-## Related
-
-- Design: [Terminal window](../designs/002-terminal-window.md)
-- Decision: [Say the state in a bar under the terminal](../decisions/006-say-the-state-in-a-bar.md)

@@ -22,7 +22,5 @@ As a NeoCloud operator, I want to manage my remote agent registrations from the 
 
 ## Related
 
-- [Approved OS 27 design](../designs/approved.md)
 - [Browse agents and chats](001-browse-agents-and-chats.md)
 - [Keep or discard unsaved form changes](008-keep-or-discard-form-changes.md)
-- [Agents has no agent-facing tools](../decisions/001-no-agent-facing-tools.md)

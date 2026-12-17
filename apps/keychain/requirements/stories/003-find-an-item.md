@@ -13,7 +13,3 @@ As a person with many items, I want to search, so that I can reach one without s
 - Search works within the chosen account.
 - When nothing matches, the list says so and names the text searched for.
 - Clearing the field, or typing only spaces, shows the whole list again.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)

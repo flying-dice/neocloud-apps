@@ -15,8 +15,3 @@ As a person using VOS, I want to be told when something did not work and keep wh
 - While typed text is unsaved, a refresh of the notes (for example after an agent changed one) never replaces it.
 - When the notes cannot be loaded, the window says so once, with a Try Again button, whatever the width.
 - A message is shown once and in one place: beside what it is about.
-
-## Related
-
-- Design: [Notes window](../designs/002-notes-window.md)
-- Decision: [Save as you type](../decisions/002-save-as-you-type.md)

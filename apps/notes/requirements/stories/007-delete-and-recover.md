@@ -14,9 +14,3 @@ As a person using VOS, I want a deleted note to wait for a while before it is go
 - A deleted note opens read-only, with when it was deleted and when it was last edited, and Recover and Delete buttons.
 - Recover returns the note to its folder, or to the first folder when its folder has been deleted, and confirms with "Recovered to X".
 - Deleting a note with no text removes it for good instead.
-
-## Related
-
-- Design: [Notes window](../designs/002-notes-window.md)
-- Decision: [Keep deleted notes for 30 days](../decisions/004-keep-deleted-notes-for-30-days.md)
-- Decision: [A blank note is not kept](../decisions/008-a-blank-note-is-not-kept.md)

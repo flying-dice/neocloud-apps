@@ -13,7 +13,3 @@ As a Calculator user, I want to fix a number or clear the calculation, so that I
 - Selecting `AC` resets the display to `0` and clears the expression.
 
 - Selecting Backspace removes the last digit of the current entry.
-
-## Related
-
-- Design: [Keypad calculation](../designs/001-keypad-calculation.md)

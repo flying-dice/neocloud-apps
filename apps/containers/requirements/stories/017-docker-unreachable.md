@@ -14,8 +14,3 @@ As a person whose Docker is not running, I want to be told so plainly and recove
 - An empty address means the Docker on this Mac.
 - Every action that needs Docker is refused with the same reason while it is unreachable.
 - When Docker comes back the window returns to where the person was without a manual refresh.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Unreachable Docker is a state, not an error](../decisions/002-unreachable-docker-is-a-state.md)

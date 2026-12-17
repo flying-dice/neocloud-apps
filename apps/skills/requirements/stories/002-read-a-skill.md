@@ -19,9 +19,3 @@ As a person using VOS, I want to read a skill the way an agent will receive it, 
 - Reopening the same skill and file keeps the selected reading mode, including when the choice changes during a refresh. A different skill or file opens in Preview.
 - Choosing a skill or a file never loses the place in the list it came from.
 - Only rows that act light up under a finger: a file row and Add File do; the Properties rows, the Preview and Source row and the skill's text do not.
-
-## Related
-
-- Design: [Skills window](../designs/002-skills-window.md)
-- Decision: [Separate reading from editing](../decisions/004-separate-reading-from-editing.md)
-- Decision: [Only rows that act respond to a touch](../decisions/011-only-rows-that-act-respond-to-a-touch.md)

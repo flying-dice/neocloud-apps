@@ -21,9 +21,3 @@ As a person with access to Processes, I want to inspect the readings available o
 ## Verification
 
 Verified against an installed release on a scratch NeoCloud node with the qualified Linux provider. Six browser acceptance cases passed in each of Chromium and WebKit. Independent review captured the installed interface on iPad and iPhone in light and dark.
-
-## Related
-
-- [Approved NeoCloud design and implementation scope](../designs/003-neocloud-migration.md)
-- [Hold the exact program](../decisions/004-hold-the-exact-program.md)
-- [Confirm every ending](../decisions/003-confirm-every-ending.md)

@@ -11,7 +11,3 @@ As a developer reading a noisy trace, I want to hide debug lines inside it, so t
 
 - A trace’s Logs section can be limited to a minimum severity.
 - The limit does not hide failed steps in the timeline.
-
-## Related
-
-- Design: [Telemetry window](../designs/002-telemetry-window.md)

@@ -1,6 +1,5 @@
 node_modules/
 /app/public/
-__pycache__/
 /build/storybook/
 /test-results/
 /playwright-report/

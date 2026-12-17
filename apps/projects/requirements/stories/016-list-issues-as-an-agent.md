@@ -14,8 +14,3 @@ As an agent working with the person's projects, I want to read issues, optionall
 - An unknown project fails with "There is no project called X." An unknown status fails with "A status is todo, doing or done."
 - If two projects share a name the operation says so and asks for the key, and never guesses.
 - It changes nothing.
-
-## Related
-
-- Design: [Agent projects](../designs/001-agent-projects.md)
-- Decision: [Agents raise and move issues and write pages](../decisions/003-agents-raise-and-move-issues-and-write-pages.md)

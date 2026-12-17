@@ -106,7 +106,7 @@ A prerelease tag (`v1.2.0-rc.1`) becomes a preview at `/apps/<app>@<revision>/`.
 git add -A && git -c user.name=fd-shockwave-bot -c user.email=shockwave@flying-dice.com commit -m "fix: …"
 git push origin main && git tag v1.5.4 && git push origin v1.5.4
 # then wait for it to go live
-until [ "$(curl -s http://127.0.0.1:8080/api/apps/notes/source | python3 -c 'import json,sys; print(json.load(sys.stdin)["live"])')" = v1.5.4 ]; do sleep 3; done
+until [ "$(curl -s http://127.0.0.1:8080/api/apps/notes/source | jq -r .live)" = v1.5.4 ]; do sleep 3; done
 ```
 
 Versions: a fix bumps the patch, a visible feature or restyle the minor. The GitLab host is `https://gitlab.beluga-sirius.ts.net`, group `flying-dice`; the apps live in one project, `flying-dice/nc/neocloud-apps` (older notes below may still mention a project per app, `neocloud-<app>`). Use `glab` (or its MCP tools) for projects and pipelines.

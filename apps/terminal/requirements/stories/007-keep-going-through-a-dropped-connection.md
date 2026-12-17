@@ -14,9 +14,3 @@ As a person on a flaky network, I want my session to survive a short connection 
 - Keys typed while the shell is still starting are held in the same way.
 - Output the shell produced meanwhile appears when the connection is back, for up to the last 384 KiB of it.
 - The shell is not restarted, and the screen is not cleared.
-
-## Related
-
-- Design: [Terminal window](../designs/002-terminal-window.md)
-- Design: [Terminal sessions](../designs/001-terminal-sessions.md)
-- Decision: [Hold what is typed while the connection is away](../decisions/008-hold-what-is-typed-while-away.md)

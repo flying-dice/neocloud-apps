@@ -14,8 +14,3 @@ As a person reclaiming space, I want to remove an image, or all the dangling one
 - An image used only by stopped containers needs Force.
 - Remove Dangling Images… asks first, says how many images and about how much space, and afterwards reports “Freed 410 MB”.
 - Images with a name or with a container are never pruned.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Destructive actions ask once](../decisions/004-confirm-destructive-actions-once.md)

@@ -16,8 +16,3 @@ As a person who cannot end a program, I want to be told why, so that I know whet
 - A program that has already exited but has not been cleared by the program that started it (a zombie) shows that only its parent can clear it, and its parent can be followed.
 - Processes itself shows that it cannot stop the program it runs inside.
 - Each reason is one or two plain sentences; none shows a code.
-
-## Related
-
-- Design: [Processes window](../designs/001-processes-window.md)
-- Decision: [Say why ending is unavailable instead of hiding it](../decisions/005-say-why-ending-is-unavailable.md)

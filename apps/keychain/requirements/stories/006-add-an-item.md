@@ -17,9 +17,3 @@ As a person using VOS, I want to keep a new password, so that this machine remem
 - A new item is selected and shown with its password hidden; a search or account filter that would hide it is cleared.
 - While the keychain answers, Add is replaced by a spinner and the sheet cannot be used, including Cancel; on a refusal the fields come back with their text.
 - Typing after a refusal clears the sentence.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)
-- Decision: [Never overwrite a password](../decisions/002-never-overwrite-a-password.md)
-- Decision: [No editing: delete and add again](../decisions/005-no-editing-delete-and-add-again.md)

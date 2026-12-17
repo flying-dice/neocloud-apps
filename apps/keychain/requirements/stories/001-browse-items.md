@@ -14,8 +14,3 @@ As a person using VOS, I want to see the passwords this machine keeps for me as 
 - A summary above the list reads "1 item" or "N items".
 - The list shows service and account only; no password is shown or fetched until the person asks ([Show a password](004-show-a-password.md)).
 - With no items the list is replaced by one empty state with an Add Item button; the summary is not shown.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)
-- Decision: [The list holds service and account only](../decisions/003-the-list-holds-service-and-account-only.md)

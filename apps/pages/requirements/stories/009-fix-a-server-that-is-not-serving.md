@@ -15,9 +15,3 @@ As a person using VOS, I want to be told when my sites should be served but are 
 - While the server is being rebuilt, every other change (switches, Add, Edit, Remove, Save, Connect) is unavailable.
 - When Docker is not reachable the same banner offers Try Again; changes made meanwhile are kept and applied when Docker answers.
 - No warning shows when no site is meant to be served, or while the server is being rebuilt.
-
-## Related
-
-- Design: [Pages window](../designs/002-pages-window.md)
-- Decision: [Say what is wrong, and offer one way to try again](../decisions/006-say-what-is-wrong-and-offer-try-again.md)
-- Decision: [Every change rebuilds the server; no site on means no server](../decisions/002-every-change-rebuilds-the-server.md)

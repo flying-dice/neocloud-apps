@@ -15,8 +15,3 @@ As a person using VOS, I want to jump to a note by typing part of its title, so 
 - When the typed name is a valid title and no note has it, a last row `Make “name”` creates it and opens it in Write.
 - Return opens the marked row; Escape or a tap outside closes without opening anything.
 - An empty notebook says so and still offers Make.
-
-## Related
-
-- Design: [Notebooks window](../designs/002-notebooks-window.md)
-- Decision: [Titles name notes](../decisions/009-titles-name-notes.md)

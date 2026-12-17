@@ -13,8 +13,3 @@ As a person who tapped New Session by mistake, I want to be asked before a runni
 - Cancel keeps the shell. New Session, in red, ends it and starts a fresh one.
 - When no shell is running, New Session starts at once without asking.
 - Cancel is the alert’s default answer: Return cancels, so a stray Return cannot end the shell. Command-N opens it.
-
-## Related
-
-- Design: [Terminal window](../designs/002-terminal-window.md)
-- Decision: [Ask before the risky thing](../decisions/009-ask-before-the-risky-thing.md)

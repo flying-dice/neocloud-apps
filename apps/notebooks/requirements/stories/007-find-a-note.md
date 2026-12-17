@@ -16,9 +16,3 @@ As a person using VOS, I want to search the notebook, so that I can find a note 
 - A query is cut at 200 characters; a blank query shows the list again.
 - With no match the list says `Nothing Found` and names the notebook and the text searched.
 - A long search term is kept whole: the field shows one line with the end of the term in view, and the message under an empty result wraps within the screen.
-
-## Related
-
-- Design: [Notebooks window](../designs/002-notebooks-window.md)
-- Design: [Agent notes](../designs/001-agent-notes.md) (API proposal)
-- Decision: [Long content stays inside its box](../decisions/012-long-content-stays-inside-its-box.md)

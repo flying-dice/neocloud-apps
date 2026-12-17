@@ -14,8 +14,3 @@ As a person using VOS, I want to delete a note I no longer need, so that the not
 - Afterwards the note is gone, the list is shown and its tags leave the sidebar when nobody carries them.
 - Links to it elsewhere stay as written; following one makes a new, empty note.
 - There is no undo.
-
-## Related
-
-- Design: [Notebooks window](../designs/002-notebooks-window.md)
-- Decision: [Deleting a note leaves the links to it](../decisions/008-deleting-a-note-leaves-links.md)

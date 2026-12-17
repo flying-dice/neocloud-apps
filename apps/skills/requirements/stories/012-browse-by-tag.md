@@ -16,8 +16,3 @@ As a person with many skills, I want to see the tags in use and choose one, so t
 - Choosing a tag that the open skill does not carry closes that skill, so nothing is open outside the list.
 - When the last skill carrying the chosen tag is deleted or loses it, the window returns to All Skills.
 - Tags are read from a flow list (`[a, b]`), a block list, or a comma-separated line, ignoring quotes and capital letters.
-
-## Related
-
-- Design: [Skills window](../designs/002-skills-window.md)
-- Decision: [Tags and version come from front matter](../decisions/008-tags-and-version-come-from-front-matter.md)

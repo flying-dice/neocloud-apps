@@ -20,15 +20,6 @@ As a person using NeoCloud, I want to open Pages and see its site workspace, so 
 
 ## Related
 
-These are captures of the Fleet UI Kit release, from before the [Framework7 migration](../designs/003-framework7-svelte.md). They are kept as the record of that release and do not show the Framework7 workspace.
-
-| Fleet release workspace | Light | Dark |
-| --- | --- | --- |
-| iPad | [Site list and detail](../designs/images/pages-fleet-ipad-light.png) | [Site list and detail](../designs/images/pages-fleet-ipad-dark.png) |
-| iPhone | [Site list](../designs/images/pages-fleet-iphone-light.png) | [Site list](../designs/images/pages-fleet-iphone-dark.png) |
+These are captures of the Fleet UI Kit release, from before the Framework7 migration. They are kept as the record of that release and do not show the Framework7 workspace.
 
 The captures show three synthetic folders served by the real provider on localhost. The installed app retained a draft after the provider refused a missing folder. Submitting a valid folder published the test index, and confirming removal cleared the publication.
-
-- [Approved visual baseline](../approval/index.md)
-- [Pages window](../designs/002-pages-window.md)
-- [NeoCloud hosting availability](../decisions/013-neocloud-hosting-availability.md)

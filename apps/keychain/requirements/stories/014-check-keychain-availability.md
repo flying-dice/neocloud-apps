@@ -23,6 +23,4 @@ On the Fleet UI Kit build, Chromium and WebKit exercised the sealed app’s avai
 
 ## Related
 
-- [Approved OS 27 design](../designs/approved.md)
 - [Recover from a failure](010-recover-from-a-failure.md)
-- [Three columns that collapse to a stack](../decisions/006-three-columns-that-collapse-to-a-stack.md)

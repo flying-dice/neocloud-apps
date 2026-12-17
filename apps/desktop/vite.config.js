@@ -79,7 +79,7 @@ export default defineConfig({
     },
   ],
   build: {
-    // A clean staging directory, ignored by Git. Packaging ships it as the app's public/ (scripts/package_release.py).
+    // A clean staging directory, ignored by Git. Packaging ships it as the app's public/.
     outDir: 'build/public',
     emptyOutDir: true,
     target: 'es2022',

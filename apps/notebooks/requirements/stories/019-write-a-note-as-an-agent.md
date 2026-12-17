@@ -15,9 +15,3 @@ As an agent, I want to create or update a note, so that I can record what I lear
 - A blank title, a title over 120 characters or with `[ ] | # ^`, a body over 200,000 characters, an append that would pass it, or an unknown notebook is refused with one sentence and changes nothing; a notebook is never created.
 - A window that has the note open follows the change.
 - Agents give notes no bookmark and cannot rename or delete them.
-
-## Related
-
-- Design: [Agent notes](../designs/001-agent-notes.md) (API proposal)
-- Decision: [Agents read and write notes, but do not restructure them](../decisions/005-agents-read-and-write-but-do-not-restructure.md)
-- Decision: [Titles name notes](../decisions/009-titles-name-notes.md)

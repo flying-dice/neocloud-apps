@@ -13,8 +13,3 @@ As a person using VOS, I want to switch a site on or off, so that I can stop ser
 - While the change is made the switch is replaced by a spinner, and every other switch and Add Site are unavailable.
 - Turning the last site off removes the server; the sites are kept, and the status says "Every site is off".
 - Turning a site on again starts the server.
-
-## Related
-
-- Design: [Pages window](../designs/002-pages-window.md)
-- Decision: [Every change rebuilds the server; no site on means no server](../decisions/002-every-change-rebuilds-the-server.md)

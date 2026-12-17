@@ -13,8 +13,3 @@ As an agent that needs context, I want to list a project's pages and read one, s
 - read_page takes a project and a title (ignoring case) and returns the page.
 - An unknown page fails with "There is no page called X in Website." and two pages with one title are reported, never guessed.
 - Neither changes anything.
-
-## Related
-
-- Design: [Agent projects](../designs/001-agent-projects.md)
-- Decision: [Agents raise and move issues and write pages](../decisions/003-agents-raise-and-move-issues-and-write-pages.md)

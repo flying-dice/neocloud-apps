@@ -14,9 +14,3 @@ As a person looking for one issue, I want to see a project's issues as one list,
 - With no issues it says "No Issues" and "Type one above."
 - Choosing a row opens the issue, and its back button says "Issues".
 - A long title wraps for up to two lines and then ends in an ellipsis.
-
-## Related
-
-- Design: [Projects window](../designs/002-projects-window.md)
-- Decision: [Board, Issues and Pages are views of one project](../decisions/004-board-issues-and-pages-are-views-of-one-project.md)
-- Decision: [Long content stays inside its box](../decisions/011-long-content-stays-inside-its-box.md)

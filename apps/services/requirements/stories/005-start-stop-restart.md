@@ -14,9 +14,3 @@ As a person managing the machine, I want to start, stop or restart a service, so
 - A successful change shows the new state; only that service changes.
 - A service that cannot start ends in Failed and says so in a banner.
 - Every action has a text label as well as a glyph.
-
-## Related
-
-- Design: [Services window](../designs/002-services-window.md)
-- Decision: [A refused change leaves the service as it was](../decisions/004-a-refused-change-leaves-the-service-as-it-was.md)
-- Decision: [Say state in words, not colour alone](../decisions/003-say-state-in-words.md)

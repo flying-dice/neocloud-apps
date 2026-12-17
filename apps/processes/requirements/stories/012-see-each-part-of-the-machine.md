@@ -15,7 +15,3 @@ As a person tracking down a bottleneck, I want to open each part of the summary,
 - Disks show used, free and total across all disks.
 - Network shows received and sent per second across all interfaces.
 - Machine shows architecture, uptime, process count and which ways of ending a program the system offers.
-
-## Related
-
-- Design: [Processes window](../designs/001-processes-window.md)

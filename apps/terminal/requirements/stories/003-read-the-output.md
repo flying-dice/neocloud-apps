@@ -15,8 +15,3 @@ As a person reading what a command printed, I want output that is readable in co
 - At the default Text Size, text is the system monospaced font at 13 points on 18-point lines; bold is semibold, and the cursor is a steady block with at least 3:1 contrast.
 - While the person has scrolled back, new output does not move the view and a Latest button returns to the newest line. Typing also returns to it.
 - Nothing dims or recolours the output in any state, so its contrast is the palette’s.
-
-## Related
-
-- Design: [Terminal window](../designs/002-terminal-window.md)
-- Decision: [The canvas is always dark](../decisions/004-the-canvas-is-always-dark.md)

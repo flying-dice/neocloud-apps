@@ -26,6 +26,4 @@ The Luau route check covers workspace-write rejection before SQL and the read-on
 
 ## Related
 
-- [Approved Containers design and NeoCloud scope](../designs/003-neocloud-migration.md)
-- [Sidebar, list and inspector](../decisions/005-sidebar-list-inspector-that-collapses.md)
 - [Image recipes](014-build-from-recipes.md)

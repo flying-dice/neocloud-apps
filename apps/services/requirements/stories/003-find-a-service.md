@@ -13,7 +13,3 @@ As a person with many services, I want to search by name or description, so that
 - Clearing the field, or entering only spaces, brings back the whole list.
 - With no match the list says “No matching services” and names the search text so a typo is visible.
 - Searching never changes the counts in the sidebar.
-
-## Related
-
-- Design: [Services window](../designs/002-services-window.md)

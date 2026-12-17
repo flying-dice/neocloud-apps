@@ -13,8 +13,3 @@ As a person using VOS, I want to be asked before I lose what I typed, so that Ca
 - With a difference, a choice appears: "You have unsaved changes." with Discard Changes in red; Keep Editing, an outside click or Escape keeps the form.
 - At a regular width the choice is a popover under Cancel with no Cancel button; on a narrow screen it is an action sheet with Keep Editing.
 - Putting every field back to its start counts as no difference.
-
-## Related
-
-- Design: [Pages window](../designs/002-pages-window.md)
-- Decision: [Field errors sit under the form, with the field marked](../decisions/011-field-errors-sit-under-the-form.md)

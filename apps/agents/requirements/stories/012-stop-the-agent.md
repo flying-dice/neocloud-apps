@@ -12,8 +12,3 @@ As a person using VOS, I want to stop an agent that is going the wrong way, so t
 - While the agent works, Stop (⌘.) asks the agent to stop.
 - Everything the agent said before stopping stays in the transcript, and a note "You stopped the agent." ends it.
 - The send button returns once the agent has stopped.
-
-## Related
-
-- Design: [Agents window](../designs/001-agents-window.md)
-- Design: [Agents in Liquid Glass](../designs/003-liquid-glass.md) (proposed)

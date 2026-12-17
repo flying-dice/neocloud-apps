@@ -14,9 +14,3 @@ As a person working a project, I want to move an issue to another column, so tha
 - A move shows "Moved to In Progress" with Undo. Undo returns the card.
 - Dropping on the column the card is already in changes nothing.
 - A failed move leaves the card where it was and shows the reason in the banner.
-
-## Related
-
-- Design: [Projects window](../designs/002-projects-window.md)
-- Decision: [Every move has a way that is not dragging](../decisions/007-every-move-has-a-way-that-is-not-dragging.md)
-- Decision: [Board, Issues and Pages are views of one project](../decisions/004-board-issues-and-pages-are-views-of-one-project.md)

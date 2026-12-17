@@ -13,8 +13,3 @@ As a person with a small window or a phone, I want every function to stay availa
 - Back buttons name where they go (“Filters”, “All Services”) and fall back to “Back” when the title would not fit.
 - Every action and every state in this vault is reachable at 360 by 420.
 - Rotating or resizing keeps the open service.
-
-## Related
-
-- Design: [Services window](../designs/002-services-window.md)
-- Decision: [Filters, services, service: three columns that collapse to a stack](../decisions/005-filters-services-service-three-columns.md)

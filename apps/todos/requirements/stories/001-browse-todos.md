@@ -17,9 +17,3 @@ As a person using VOS, I want to see my todos gathered by smart list and by my o
 - The window opens on Today. The open list and its card or row stay highlighted.
 - A list with no todos says "No Todos" and, where I can add, "Type one below."; Completed says "Nothing has been completed yet."
 - With no lists, the window says "Add a list to keep todos in." and offers no new-todo field.
-
-## Related
-
-- Design: [Todos window](../designs/002-todos-window.md)
-- Decision: [Smart lists are fixed and computed](../decisions/002-smart-lists-are-fixed-and-computed.md)
-- Decision: [Completed todos leave the open lists](../decisions/008-completed-todos-leave-open-lists.md)

@@ -13,8 +13,3 @@ As an owner of this machine, I want process management to remain outside the reg
 
 - Processes registers no agent tool or dedicated agent HTTP route for listing, inspecting or ending processes.
 - The app HTTP routes used by the window are available to any client that can reach them. They do not identify the caller. The provider still determines the visible and controllable processes, and endings require an explicit confirmation request.
-
-## Related
-
-- Design: [Processes window](../designs/001-processes-window.md)
-- Decision: [Give agents no access to processes](../decisions/001-no-agent-access-to-processes.md)

@@ -16,9 +16,3 @@ As a person using VOS, I want a failure or someone else's change to never cost m
 - If the first load fails, the window says so with Try Again.
 - A failed tick or rename changes nothing and says why.
 - A message belongs to the note it was about: it goes when the person opens another note, and a limit or save message goes when the text is fixed.
-
-## Related
-
-- Design: [Notebooks window](../designs/002-notebooks-window.md)
-- Decision: [Save automatically and never lose typing](../decisions/004-save-automatically.md)
-- Decision: [Agents read and write notes, but do not restructure them](../decisions/005-agents-read-and-write-but-do-not-restructure.md)

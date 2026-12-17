@@ -13,7 +13,3 @@ As a person, I want to see that the keychain is waiting for me, so that I answer
 - The control that started the call cannot be used again until it answers; while an add is in flight the whole sheet, including Cancel, is unavailable.
 - When the call answers with a refusal, the controls return with what was typed intact and the refusal is shown beside what it is about.
 - An answer that arrives after the person hid the password, left the item or closed the window changes nothing.
-
-## Related
-
-- Design: [Keychain window](../designs/002-keychain-window.md)

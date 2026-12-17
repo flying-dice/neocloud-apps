@@ -13,7 +13,3 @@ As a person using VOS, I want to pin the notes I reach for most, so that they st
 - Pinning does not change the Edited time.
 - Deleting a pinned note unpins it.
 - A deleted note cannot be pinned.
-
-## Related
-
-- Design: [Notes window](../designs/002-notes-window.md)

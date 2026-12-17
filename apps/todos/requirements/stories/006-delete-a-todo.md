@@ -14,8 +14,3 @@ As a person using VOS, I want to delete a todo I no longer need, so that my list
 - Undo puts the todo back where it was, with its notes, day and flag.
 - The button reads "Undo Delete" and ⌘Z does the same.
 - The offer stays at least 10 seconds, and for as long as the pointer or keyboard focus is on it; it can also be dismissed, and it goes when its own list is deleted.
-
-## Related
-
-- Design: [Todos window](../designs/002-todos-window.md)
-- Decision: [Delete a todo at once and offer Undo](../decisions/005-delete-a-todo-at-once-and-offer-undo.md)

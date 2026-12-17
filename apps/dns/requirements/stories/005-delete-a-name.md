@@ -14,9 +14,3 @@ As the person who runs my home network, I want to delete a name, so that the ser
 - Undo puts the record back and opens it; if the same name and address were added meanwhile, nothing is duplicated.
 - After deleting, the detail closes and the list shows the remaining names.
 - The detail says that an address is changed by deleting the name and adding it again.
-
-## Related
-
-- Design: [DNS window](../designs/002-dns-window.md)
-- Decision: [The switch does not ask, and Delete offers Undo instead of asking](../decisions/009-the-switch-and-the-delete-button-do-not-ask.md)
-- Decision: [An address is changed by deleting and adding](../decisions/010-an-address-is-changed-by-deleting-and-adding.md)

@@ -14,8 +14,3 @@ As the person who runs my home network, I want to say which Docker runs the serv
 - Settings > Docker shows which Docker is in use (This machine or an address), its version and the image, and a field to use another; an empty field means this machine.
 - An address that cannot be a Docker address is refused with "The address is not one Docker can be reached at." and Connect stays unavailable until it is changed.
 - Connecting names the Docker now in use.
-
-## Related
-
-- Design: [DNS window](../designs/002-dns-window.md)
-- Decision: [Names and settings stay editable without Docker](../decisions/007-names-and-settings-stay-editable-without-docker.md)

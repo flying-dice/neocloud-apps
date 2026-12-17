@@ -31,32 +31,6 @@ pages in the same workspace.
   at both /apps/projects/ and /apps/projects, and works without a runtime package
   install. Its notices list every bundled package with its licence.
 
-## Verification
-
-On 14 December 2026 the Framework7 build passed the Projects browser suite,
-`tests/browser/check_projects.py`, in Chromium and WebKit through
-`npm run ci`. The suite covers touch moves, both mount URLs, failed saves and
-agent-write conflicts. These tests cover the criteria above:
-
-- `test_loading_draws_the_board_in_place` and
-  `test_failed_first_load_leaves_no_skeleton` cover loading.
-- `test_closing_an_issue_or_a_new_issue_returns_focus_to_its_opener` and
-  `test_focus_follows_the_workspace_across_widths` cover focus.
-- `test_rapid_dismissal_of_transient_controls` covers transient controls.
-
-A clean checkout packaged the tracked runtime files without npm. The responsive
-evidence is attached to [#3](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-projects/-/issues/3).
-
 ## Related
 
-Earlier builds, before Framework7:
-
-| Installed Projects board | Light | Dark |
-| --- | --- | --- |
-| iPad | [Sidebar and board](../designs/images/projects-fleet-ipad-light.png) | [Sidebar and board](../designs/images/projects-fleet-ipad-dark.png) |
-| iPhone | [Compact board](../designs/images/projects-fleet-iphone-light.png) | [Compact board](../designs/images/projects-fleet-iphone-dark.png) |
-
-- [Approved iPhone and iPad baselines](../approval/index.md)
-- [Projects window](../designs/002-projects-window.md)
-- [Projects on Framework7 Svelte](../designs/003-framework7-svelte.md)
 - [Keep or discard unsaved changes](014-keep-or-discard-changes.md)

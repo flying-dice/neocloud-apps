@@ -20,8 +20,3 @@ As a NeoCloud operator, I want to browse the background services approved for th
 ## Verification
 
 The sealed Fleet build passed nine browser acceptance cases in Chromium and nine in WebKit against the qualified provider contract, before this update. Live checks used operator-approved Windows SCM services and a WSL host without a booted systemd, which verified the unavailable and retry states. Live unit readings on a machine with booted systemd remain unverified.
-
-## Related
-
-- [Approved Services NeoCloud design](../designs/003-neocloud-migration.md)
-- [Filters, services, service](../decisions/005-filters-services-service-three-columns.md)

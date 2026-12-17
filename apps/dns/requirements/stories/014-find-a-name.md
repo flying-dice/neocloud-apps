@@ -13,7 +13,3 @@ As the person who runs my home network, I want to search the names, so that I ca
 - No match says so and quotes the text.
 - Clearing the text shows every name again.
 - The count above the list counts what is shown.
-
-## Related
-
-- Design: [DNS window](../designs/002-dns-window.md)

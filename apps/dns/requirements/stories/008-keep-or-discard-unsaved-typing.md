@@ -13,7 +13,3 @@ As the person who runs my home network, I want to be asked before I lose what I 
 - Cancel or Escape after typing in a field, or turning on Every Name Under It, offers Discard Changes and Keep Editing.
 - Keep Editing leaves every field as it was; Discard Changes closes the form and adds nothing.
 - At regular width the choice is a popover under Cancel; at compact width it is an action sheet with a separate Cancel.
-
-## Related
-
-- Design: [DNS window](../designs/002-dns-window.md)

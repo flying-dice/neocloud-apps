@@ -17,8 +17,3 @@ As a person who wants to run an image, I want to create a container from a form,
 - A refusal from Docker appears in a banner at the top of the form (“Couldn’t create “web”:” and Docker’s words) and the typed values stay.
 - Environment values in the form are dots until the person chooses Show Values.
 - After Create the new container is open in the inspector.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Field errors beside the field; Docker refusals in a banner](../decisions/008-field-errors-beside-the-field.md)

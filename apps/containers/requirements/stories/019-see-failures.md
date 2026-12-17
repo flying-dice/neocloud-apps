@@ -14,8 +14,3 @@ As a person whose action failed, I want to read what Docker said, so that I know
 - The banner opens with one sentence naming what was being done (“Couldn’t start “redis-dev”:”), then Docker’s words unchanged.
 - A newer failure replaces an older one; a success does not clear a failure the person has not dismissed.
 - The banner is announced to assistive technology.
-
-## Related
-
-- Design: [Containers window](../designs/002-containers-window.md)
-- Decision: [Field errors beside the field; Docker refusals in a banner](../decisions/008-field-errors-beside-the-field.md)

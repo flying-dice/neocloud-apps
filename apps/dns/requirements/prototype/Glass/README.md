@@ -1,6 +1,6 @@
 # DNS #4 Liquid Glass prototype
 
-A native SwiftUI study for iOS and iPadOS 27. It is a single-window study, so `UIApplicationSupportsMultipleScenes` is false and one store holds the one route. See the [Liquid Glass whole-window study](../../designs/004-liquid-glass.md) and the [UX brief](../../designs/005-liquid-glass-brief.md). See [independent review and replay](../../designs/006-liquid-glass-evidence.md) for simulator evidence.
+A native SwiftUI study for iOS and iPadOS 27. It is a single-window study, so `UIApplicationSupportsMultipleScenes` is false and one store holds the one route. See the Liquid Glass whole-window study and the UX brief. See independent review and replay for simulator evidence.
 
 | File | Contents |
 | --- | --- |

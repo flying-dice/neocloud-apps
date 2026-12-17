@@ -14,9 +14,3 @@ As a person using VOS, I want to tick a todo off and bring it back, so that fini
 - In Completed the checkbox restores the todo to its list in its original place.
 - If the completed todo was open in the details, the details close.
 - Completed titles are dimmed and show their list.
-
-## Related
-
-- Design: [Todos window](../designs/002-todos-window.md)
-- Decision: [Completed todos leave the open lists](../decisions/008-completed-todos-leave-open-lists.md)
-- Decision: [Lists, todos and todo: three columns that collapse to a stack](../decisions/007-three-columns-that-collapse-to-a-stack.md)

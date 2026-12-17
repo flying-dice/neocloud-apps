@@ -17,9 +17,3 @@ As a person using VOS, I want to see at a glance whether my sites are being serv
 - At widths where the sidebar is hidden, the status stays in view as one line above the content.
 - Every site shows as "Not served yet", not served, while the server is being rebuilt.
 - The status also names which Docker the server runs on.
-
-## Related
-
-- Design: [Pages window](../designs/002-pages-window.md)
-- Decision: [Every change rebuilds the server; no site on means no server](../decisions/002-every-change-rebuilds-the-server.md)
-- Decision: [Say what is wrong, and offer one way to try again](../decisions/006-say-what-is-wrong-and-offer-try-again.md)
