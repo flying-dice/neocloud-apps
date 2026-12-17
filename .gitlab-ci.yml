@@ -160,7 +160,7 @@ pages:
         reply=$(printf 'Authorization: Bearer %s\n' "$token" |
           curl -fsS --max-time 90 -H @- -H "Content-Type: application/gzip" --data-binary "@$package" \
             "https://$host:8443/api/apps/dev~$id/deployments?grant_declared=true&label=gitlab%3A$sha") || { failed="$failed $dir"; continue; }
-        revision=$(node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);if(r.pending||r.skipped||!/^[0-9a-f]{16}$/.test(r.revision)){console.error("Incomplete deployment. Check the dev project in NeoCloud.");process.exit(1)}console.log(r.revision)})' <<< "$reply") || { failed="$failed $dir"; continue; }
+        revision=$(node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);const has=v=>Array.isArray(v)?v.length>0:!!v;if(has(r.pending)||has(r.skipped)||!/^[0-9a-f]{16}$/.test(r.revision)){console.error("Incomplete deployment. Check the dev project in NeoCloud. Reply: "+s.slice(0,400));process.exit(1)}console.log(r.revision)})' <<< "$reply") || { failed="$failed $dir"; continue; }
         live="https://$host:8444/apps/$id"
         served=""
         for attempt in {1..10}; do
