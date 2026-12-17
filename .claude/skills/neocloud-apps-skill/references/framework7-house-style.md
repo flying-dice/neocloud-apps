@@ -18,7 +18,7 @@ Framework7.use(Framework7Svelte);
 mount(App, { target: document.body });
 ```
 
-`src/App.svelte` renders an `<App theme="ios">` with the app's one accent colour and, for a library of things, `masterDetailBreakpoint: 700` (list beside detail from 700 px) and `visibleBreakpoint: 900` (sidebar always shown from 900 px). Import only the Framework7 component modules and stylesheets the app uses.
+`src/App.svelte` renders an `<App theme="ios">`. The design decides the accent colour, breakpoints and pane widths. Import only the Framework7 component modules and stylesheets the app uses.
 
 - Components are Svelte components. Icons are Framework7 Icons, named like SF Symbols (`square_pencil`, `folder`, `trash`, `sidebar_left`, `ellipsis`, `plus_slash_minus`, `divide`); the full list is https://framework7.io/icons/. Check a name renders: an unknown one shows its name as text, so `<i class="f7-icons">name</i>` measuring wider than ~30 px means it doesn't exist.
 - Call the backend relative to the page so `@revision` previews work: `fetch(new URL("api/" + path, document.baseURI))`. Opened without its trailing slash (`/apps/notes`), relative URLs resolve one level too high, so on load rewrite the address with `history.replaceState` (no reload needed: `document.baseURI` follows it).
@@ -38,29 +38,11 @@ mount(App, { target: document.body });
 - **Dark mode is checked separately.** Framework7's root paints a background of its own: anything that must show through (a wallpaper) is set on `#app, #app.framework7-root`, not `body`.
 - **Secondary text** is `color-mix(in srgb, currentColor 56%, transparent)`, and a quiet fill is `8%`, so both work in light and dark. **Destructive** actions are red (`var(--f7-color-red)`).
 
-## Layouts
-
-Pick the layout from what the app is:
-
-- **A library of things** (notes, files, items): sidebar, list, detail, below. The template is this layout.
-- **A single-surface tool** (a calculator, a timer, a converter): one page, no sidebar or list, usually no title bar. Its main control may be custom (a keypad) when Framework7 has no component for it: draw it with system colours and system type, keep 44 pt minimum targets, give every control an accessible name and a visible focus ring, and still use Framework7 for everything around it (toasts, dialogs, popovers, sheets). "Never hand-roll" is about glass and Framework7's own components, not about a control Framework7 doesn't have.
-- **A settings or form app:** a Framework7 inset list of rows, grouped, with footers for explanations and errors.
+## Custom controls and logic
 
 A **custom control** needs, beyond its look: a pressed state (and a pending one where it applies), a focus ring that shows on every key in both appearances (two-tone when the control's colours vary), full keyboard use (typed characters, Return, Backspace, Escape, Tab order, Space on the focused key), and contrast computed for every state. **Text fitted to a width** (a calculator's result) doesn't scale exactly linearly: measure after scaling and step down again until it fits, rather than computing one scale.
 
 **Where logic runs:** in the backend whenever agents or another client must get the same answer (one rule, one place); the page keeps only presentation state. Queue the page's requests so presses apply in order while one is in flight.
-
-The design page decides; these are the defaults when it doesn't.
-
-## Layout: sidebar, list, detail
-
-- **Three columns** on an iPad: sidebar (Panel, `--f7-panel-width: 280px`), list (master, `--f7-page-master-width: 340px`), detail. Below 900 px the sidebar is a drawer over the list; below 700 px it's one column (list, then detail with Back), with the drawer at `min(86vw, 320px)`.
-- **The sidebar is flush** and full height, in its own grey, with its buttons in its bar on the trailing edge and no large title. Its rows are one continuous inset list; the selected row is a grey capsule (`rgb(120 120 128 / 0.16)`). A grouped list rounds only its first and last rows, so force the capsule: `li > a.item-content { border-radius: 21px !important; }`.
-- **Rows are content, not links:** set `a.item-content { color: inherit; }` or every row title takes the accent colour.
-- **The list** is plain rows on white: a bold title, then "date  preview" in secondary text, hairlines between rows from the text to the edge, section headings (`Today`, `Previous 7 Days`) at 22 px bold. The **selected row is solid accent** with white text and no hairlines around it. The list's navbar title is leading-aligned with a count under it ("Recently Deleted / 2 Notes").
-- **The detail** is a readable column (`max-width: 680px`). In Notes the first line is the title (28 px bold, `letter-spacing: -0.4px`) and the body is 17 px / 26 px. A read-only view uses the same sizes as an editable one.
-- **Changing the selection doesn't animate** on a wide screen: the detail's content just changes (`router.navigate(url, { animate: !wide() })`). No sheet sliding in on load or on selection.
-- **The same at every width.** Font sizes, gaps and surfaces don't change between breakpoints; only the number of columns does. A narrow layout is the wide one with fewer columns, not a different design.
 
 ## Bars and buttons
 

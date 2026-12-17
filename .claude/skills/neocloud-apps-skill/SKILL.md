@@ -30,7 +30,7 @@ Steps 1 and 2 are product design and stay separate from the implementation (step
 ## Starting a new app
 
 - **a.** Copy `templates/app/` to `apps/<app>/`, rename the package to `@neocloud/<app>` in its `package.json`, fill in `app/neocloud.json`, and add the app to the CI matrix in `.gitlab-ci.yml`. For a trial or spike use a scratchpad folder, not the repo.
-- **b.** Write the backend in `app/main.luau` and the UI in `src/` (the Vite build writes `app/public/`). Start the UI from the template's sidebar / list / detail shell when the app is a library of things; for a single-surface tool (a calculator, a timer) start from an empty page instead (see [layouts](references/framework7-house-style.md#layouts)).
+- **b.** Write the backend in `app/main.luau` and the UI in `src/` (the Vite build writes `app/public/`).
 - **c.** Test it on a scratch node (see [NeoCloud → test locally](references/neocloud.md#test-locally)), in light and dark, at phone and iPad sizes.
 - **d.** Open a merge request against `main`. The app is released with the repo, under its single version.
 - **e.** To appear on the NeoCloud desktop, bind its registry (see [NeoCloud → the desktop](references/neocloud.md#the-desktop)).
