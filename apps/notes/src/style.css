@@ -17,7 +17,7 @@
 }
 
 /* The card's colours. The greys are the system's neutral ones (measured on the 2x card,
-   requirements/designs/images/approved-os27-ipad.png): the section headings and the note's date in the secondary label
+: the section headings and the note's date in the secondary label
    (133,133,139 on the canvas), and the rows' preview, time, folder and the folders' counts at half black. The selection
    uses the shared tint. The folders and the list sit on the grouped
    canvas, the note on the plain background. */

@@ -1,5 +1,5 @@
 // The prototype's SF Symbol names, drawn with Framework7 Icons. Most names are Framework7 Icons names with dots for
-// underscores. The rest take the nearest glyph the font has (requirements/designs/004-framework7.md, Glyphs).
+// underscores. The rest take the nearest glyph the font has.
 const NEAREST = {
   'cpu': 'gauge',
   'memorychip': 'rectangle_grid_3x2',

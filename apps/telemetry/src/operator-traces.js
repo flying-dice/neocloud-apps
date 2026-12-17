@@ -1,5 +1,5 @@
 /* Bounded, read-only trace reads (NEOC-617) and sample probes (NEOC-613), offered only by a provider whose health reports them.
-   Shapes follow the agent telemetry proposal (requirements/designs/001-agent-telemetry.md). */
+   Shapes follow the agent telemetry proposal. */
 
 export const traceLimit = 100;
 const timeout = 10000;
@@ -89,7 +89,7 @@ export async function readCapabilities() {
   }
 }
 
-/** Run a sample probe through the app's own private `_probe` operation (requirements/designs/001-agent-telemetry.md):
+/** Run a sample probe through the app's own private `_probe` operation:
     POST `api/probe` with `{ fail }`. It answers `{ units, trace }`; a failing probe answers 500 with `{ error, trace }`,
     the error it raised on purpose. Either way the call is recorded as the trace named. */
 export async function runProbe(fail, signal) {

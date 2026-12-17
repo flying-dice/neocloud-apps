@@ -1,8 +1,7 @@
 /* What Telemetry customises in Framework7's iOS theme, after Framework7's CSS: the card's layer and severity
    colours, its proportional panes, the rows, the trace's header, timeline and logs, and the callouts. Framework7's
    components are themed through its variables or a product (tl-) class. The approved card:
-   neocloud-apps/design/2026-12-03-migration-review/15-telemetry.png. Material differences:
-   requirements/designs/003-framework7-svelte.md. */
+   neocloud-apps/design/2026-12-03-migration-review/15-telemetry.png. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

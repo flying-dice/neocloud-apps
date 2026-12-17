@@ -14,8 +14,8 @@ local ITEMS = {
 	{
 		id = "requirements",
 		title = "Write the requirements",
-		summary = "Replace the starter vault with the app's stories and decisions.",
-		file = "requirements/index.md",
+		summary = "Replace the starter with the app's stories and prototype.",
+		file = "requirements/stories",
 		detail = "Build and review the SwiftUI prototype before the web UI, then express its design with Framework7's components and theme variables.",
 	},
 	{

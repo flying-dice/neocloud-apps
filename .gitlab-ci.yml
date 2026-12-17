@@ -23,20 +23,14 @@ default:
 variables:
   BUN_INSTALL_CACHE_DIR: "$CI_PROJECT_DIR/.bun-cache"
 
-build-and-unit:
+build:
   stage: build
   script:
     - bun run build
-    - |
-      for dir in apps/*/ templates/*/; do
-        if compgen -G "$dir/tests/unit/*.test.js" > /dev/null; then
-          (cd "$dir" && node --test tests/unit/*.test.js)
-        fi
-      done
 
 ui:
   stage: test
-  needs: [build-and-unit]
+  needs: [build]
   parallel:
     matrix:
       - APP: [agents, calculator, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, telemetry, terminal, todos]

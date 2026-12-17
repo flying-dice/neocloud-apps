@@ -1,12 +1,12 @@
 # Working in the NeoCloud apps monorepo
 
-One Bun workspace holds the NeoCloud launcher and every app that runs in it. Keep this the only `AGENTS.md`. Each app's `README.md` and `requirements/index.md` hold what is specific to it.
+One Bun workspace holds the NeoCloud launcher and every app that runs in it. Keep this the only `AGENTS.md`. Each app's `README.md` and `requirements/stories/` hold what is specific to it.
 
 ## Where things are
 
 | Path | What it is |
 | --- | --- |
-| `apps/<name>/` | One app: `app/` (manifest `neocloud.json` and Luau entry), `src/` (Svelte), `stories/`, `tests/`, `requirements/` (the product vault), `scripts/` (CI and packaging). |
+| `apps/<name>/` | One app: `app/` (manifest `neocloud.json` and Luau entry), `src/` (Svelte), `stories/` (Storybook), `tests/ui/` (Playwright), `requirements/stories/` and `requirements/prototype/`. |
 | `apps/desktop/` | The launcher, app id `apps`: the Home Screen that opens every registered app in a window. |
 | `packages/ui/` | `@neocloud/ui`: the shared iOS frame styles (`@neocloud/ui/ios.css`). Change it here once, for every app. |
 | `packages/tooling/` | `@neocloud/tooling`: the shared Storybook main and Playwright config. Apps re-export them. |
@@ -21,21 +21,16 @@ Run `bun install` once at the root. Then, from the root or an app folder:
 
 - `bun run build` (root builds every app; in an app folder, only that app).
 - `bun run dev` in an app folder for its dev server.
-- `bun run build-storybook && bun run test:ui:built` in an app folder for its Storybook UI suite.
-- `node --test tests/unit/*.test.js` in an app folder, where it has unit tests.
-- `bun run ci` in an app folder runs that app's `scripts/ci.py`: the same steps CI runs, cheapest first, stopping at the first failure. `bun run ci -- --help` lists the flags.
+- `bun run test:ui` in an app folder builds its Storybook and runs its Playwright suite (`tests/ui`). `bun run test:ui:built` reruns against an existing build.
 
-- `node templates/app/scripts/dev-remote.mjs apps/<app>` (or `bun run dev:remote` in an app that has it) rebuilds the app on every save, deploys it to `dev~<app>` on vos-dev and reloads every open page, so a phone on the tailnet shows the change at `https://vos-dev.beluga-sirius.ts.net:8444/apps/<app>/`. It needs the node's API token in `NEOCLOUD_TOKEN` or `~/.neocloud/token`, and the `neocloud` CLI on PATH (inside WSL on Windows). Production on 8443 is untouched.
 
 Dependency versions are pinned once, in `workspaces.catalog` in the root `package.json`. Apps declare `"catalog:"`. Change a version in the catalog and run `bun install`; never put a version range or a different pin in an app.
 
-Tests and checks must never read a lock file. Pins come from the catalog, installed versions and licences from each package's own `package.json`.
-
 ## Working rules
 
-- **Start from the requirements.** Every product change starts in the app's `requirements/index.md` vault: stories, decisions and acceptance criteria, before implementation files. Follow the [Product Requirements and UX Design process](https://flying-dice.atlassian.net/wiki/spaces/NEOC/pages/47874049).
+- **Start from the requirements.** Every product change starts in the app's `requirements/stories/`, read before implementation files. The SwiftUI prototype is in `requirements/prototype/`. Follow the [Product Requirements and UX Design process](https://flying-dice.atlassian.net/wiki/spaces/NEOC/pages/47874049).
 - **Design before UI.** For UI changes, build the native SwiftUI prototype, verify it on the target iPhone and iPad simulators, capture the PNG baselines and record an independent review before building the web UI. When the design and the house style disagree, the design wins.
-- **Migration approval.** For the [NeoCloud app migration](https://flying-dice.atlassian.net/browse/NEOC-580), present one review packet for all 15 product apps (requirements, baseline screenshots, open design decisions). Record the product owner's explicit approval and the packet link in NEOC-580 before starting any implementation in the batch.
+- **Migration approval.** For the [NeoCloud app migration](https://flying-dice.atlassian.net/browse/NEOC-580), present one review packet for all 15 product apps (stories, the prototype, open design decisions). Record the product owner's explicit approval and the packet link in NEOC-580 before starting any implementation in the batch.
 - **Shared code goes in `packages/*`.** If two apps need the same style or config, move it there. Don't copy it between apps.
 - **Boy-scout.** Process fixes a change runs into (a flaky step, a missing pin, a stale instruction) stay in that change.
 - **Push once.** If CI fails, reproduce the failure locally before fixing it. Don't debug by pushing.
@@ -60,4 +55,4 @@ The whole repo carries one version, and a release covers every app. Dev previews
 
 ## Skill
 
-For making, changing or reviewing an app, use `.claude/skills/neocloud-apps-skill/`: requirements vault, SwiftUI prototype, Framework7 build and comparing with the real Apple app. Read it before writing or reviewing any UI.
+For making, changing or reviewing an app, use `.claude/skills/neocloud-apps-skill/`: stories, SwiftUI prototype, Framework7 build and comparing with the real Apple app. Read it before writing or reviewing any UI.

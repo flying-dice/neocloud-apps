@@ -1,8 +1,7 @@
 /* What DNS customises in Framework7's iOS theme, after Framework7's CSS: the approved card's colours
    (neocloud-apps/design/2026-12-03-migration-review/12-dns.png), its proportional panes, the record tiles, the server's
    dot, the field rows and the toast, as the prototype (requirements/prototype/Dns.swift) draws them. Framework7's
-   components are themed through its variables or a product (dn-) class. Material differences:
-   requirements/designs/003-framework7-svelte.md. */
+   components are themed through its variables or a product (dn-) class. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

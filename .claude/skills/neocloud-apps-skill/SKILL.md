@@ -1,6 +1,6 @@
 ---
 name: neocloud-apps-skill
-description: Make house-style apps end to end. Product requirements vault, then a Swift prototype that renders the design, then a Framework7 v9 (iOS 27, Liquid Glass) web app shipped to NeoCloud as a release archive. Use when asked to design, prototype, build, restyle, release or fix a NeoCloud app, a Framework7 app, an "Apple-style" or "iPadOS-style" web app, the NeoCloud desktop, or anything in flying-dice/neocloud-*; also for requirements vaults (requirements/) and Swift prototypes of a screen.
+description: Make house-style apps end to end. User stories, then a SwiftUI prototype of the design, then a Framework7 v9 (iOS 27, Liquid Glass) web app shipped to NeoCloud as a release archive. Use when asked to design, prototype, build, restyle, release or fix a NeoCloud app, a Framework7 app, an "Apple-style" or "iPadOS-style" web app, the NeoCloud desktop, or anything in flying-dice/neocloud-*; also for requirements vaults (requirements/) and Swift prototypes of a screen.
 ---
 
 # NeoCloud apps (house style)
@@ -9,7 +9,7 @@ description: Make house-style apps end to end. Product requirements vault, then 
 
 One skill for the whole path of a house-style app:
 
-1. **Requirements.** A linked Markdown vault (`requirements/`): stories, decisions, index. See [requirements](references/requirements.md).
+1. **Requirements.** User stories in `requirements/stories/`. See [requirements](references/requirements.md).
 2. **Prototype.** A single-file SwiftUI prototype that proves the design and renders every design image. See [prototypes](references/prototypes.md).
 3. **Build.** A Framework7 v9 Svelte app (Vite, bundled locally, iOS theme, Liquid Glass) over a Luau backend. Follow the [house style](references/framework7-house-style.md); it lists hard-won rules, so read it before writing or reviewing any UI.
 4. **Ship.** A `.tar.gz` of the app directory, published as a GitLab or GitHub release and installed from the NeoCloud catalog. See [NeoCloud](references/neocloud.md).
@@ -17,7 +17,7 @@ One skill for the whole path of a house-style app:
 
 Steps 1 and 2 are product design and stay separate from the implementation (step 3). Step 3 implements the design; it doesn't redesign it. Skip steps 1 and 2 only when the user asks for a quick change to an existing app.
 
-**When the design and the house style disagree, the design wins.** A design page (from step 2) is a decision about this product; the house style is the default for whatever the design leaves open. Note each place you followed the design over the house style in your report.
+**When the design and the house style disagree, the design wins.** The prototype (step 2) is a decision about this product; the house style is the default for whatever the design leaves open. Note each place you followed the design over the house style in your report.
 
 ## Principles
 

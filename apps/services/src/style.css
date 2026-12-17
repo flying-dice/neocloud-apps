@@ -1,6 +1,6 @@
 /* What Services customises in Framework7's iOS theme, after Framework7's CSS: the approved card's proportional
    panes, the state tiles, pills and words, and the detail's value columns. Framework7's components are themed through
-   its variables or a product (sv-) class. Material differences: requirements/designs/004-framework7-svelte.md. */
+   its variables or a product (sv-) class. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

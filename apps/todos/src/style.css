@@ -1,8 +1,7 @@
 /* What Todos customises in Framework7's iOS theme, after Framework7's CSS: the prototype's system and text
    colours, the card's proportional panes, the smart-list tiles, the todo rows with their completion control, the
    composer and the grouped Todo pane. Framework7's components are themed through its variables or a product (td-)
-   class. The approved card: neocloud-apps/design/2026-12-03-migration-review/01-todos.png. Material differences:
-   requirements/designs/006-framework7-svelte.md. */
+   class. The approved card: neocloud-apps/design/2026-12-03-migration-review/01-todos.png. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

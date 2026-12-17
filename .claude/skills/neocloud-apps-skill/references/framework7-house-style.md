@@ -87,7 +87,7 @@ When matching an Apple app, compare by looking, not by guessing:
 
 1. Get a screenshot of the real app (ask the user, or use one they gave) in the same state (same folder, a note open, sidebar shown).
 2. Render the web app at the same size and state, light and dark. Give the app a demo mode for repeatable states: `?demo&keys=view:deleted,select:3` with a fixed clock and locale.
-3. Look at both side by side and catalogue every difference in `design/<app>-comparison.md`: what, where, the real app's value, ours, and a status. Look with your eyes; don't diff pixels with PIL.
+3. Look at both side by side and catalogue every difference in the merge request description: what, where, the real app's value, ours, and a status. Look with your eyes; don't diff pixels with PIL.
 4. Work through the list, biggest first (surfaces and colour, then layout and spacing, then type, then details). Re-shoot after each batch.
 
 ## Verify before saying it's fixed

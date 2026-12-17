@@ -1,7 +1,7 @@
 /* What Containers customises in Framework7's iOS theme, after Framework7's CSS: the approved card's colours
    (neocloud-apps/design/2026-12-03-migration-review/09-containers.png), its proportional panes, the cube tiles, the state
    pills, the rows' run switches and the log console. Framework7's components are themed through its variables or a
-   product (ct-) class. Material differences: requirements/designs/004-framework7-svelte.md. */
+   product (ct-) class. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

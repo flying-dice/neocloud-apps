@@ -1,6 +1,6 @@
 /* What Notebooks customises in Framework7's iOS theme, after Framework7's CSS: the prototype's the card's
    proportional panes and their surfaces, the note tiles, the reading page and the graph. Framework7's components are
-   themed through its variables or a product (nb-) modifier class. Material differences: requirements/designs/
+   themed through its variables or a product (nb-) modifier class.
    003-framework7-svelte.md. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines

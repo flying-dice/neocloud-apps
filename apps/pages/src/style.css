@@ -1,7 +1,7 @@
 /* What Pages customises in Framework7's iOS theme, after Framework7's CSS: the approved card's colours
    (neocloud-apps/design/2026-12-03-migration-review/06-pages.png), its proportional panes, the globe tiles, the status
    callout, the state pill and the rows' trailing switch. Framework7's components are themed through its variables or a
-   product (pg-) class. Material differences: requirements/designs/003-framework7-svelte.md. */
+   product (pg-) class. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

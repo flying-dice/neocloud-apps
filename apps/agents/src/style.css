@@ -1,8 +1,7 @@
 /* What Agents customises in Framework7's iOS theme, after Framework7's CSS: the card's content colours, its proportional
    panes, the sidebar's agent tiles and rows, the transcript's bubble, cards and option capsules, and the composer.
    Framework7's components are themed through its variables or a product (ag-) class. The approved card:
-   neocloud-apps/design/2026-12-03-migration-review/08-agents.png, measured at 1032. Material differences:
-   requirements/designs/002-framework7-svelte.md. */
+   neocloud-apps/design/2026-12-03-migration-review/08-agents.png, measured at 1032. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

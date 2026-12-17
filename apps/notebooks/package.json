@@ -5,13 +5,10 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite --host 127.0.0.1",
-    "preview:design": "bun run build && python requirements/prototype/preview.py",
-    "ci": "python3 scripts/ci.py",
     "storybook": "storybook dev -p 6006 --host 127.0.0.1 --no-open",
     "build-storybook": "storybook build -o build/storybook --quiet",
     "test:ui": "bun run build-storybook && playwright test",
-    "test:ui:built": "playwright test",
-    "ci:ui": "node scripts/ui-browsers.mjs && bun run test:ui"
+    "test:ui:built": "playwright test"
   },
   "dependencies": {
     "framework7": "catalog:",

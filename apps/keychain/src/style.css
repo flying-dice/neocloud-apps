@@ -1,6 +1,6 @@
 /* What the approved Keychain card has of its own (neocloud-apps/design/2026-12-03-migration-review/14-keychain.png),
    expressed through Framework7's theme variables and Keychain's product classes (kc-*). Framework7's CSS comes first.
-   Measurements are from the native 1032 and 402 pictures (requirements/designs/approved). */
+   Measurements are from the native 1032 and 402 pictures */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */

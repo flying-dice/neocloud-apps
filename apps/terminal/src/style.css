@@ -1,8 +1,7 @@
 /* What Terminal customises in Framework7's iOS theme, after Framework7's CSS: the card's dark chrome, its 48 pt bar with
    the large title level with the round buttons, the dark console canvas that hosts xterm, the state bar and the touch
    keys. Framework7's components are themed through its variables or a product (tm-) class. The approved card:
-   neocloud-apps/design/2026-12-03-migration-review/11-terminal.png. Material differences:
-   requirements/designs/005-framework7-svelte.md. */
+   neocloud-apps/design/2026-12-03-migration-review/11-terminal.png. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
