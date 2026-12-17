@@ -28,8 +28,8 @@ test('a chat keeps its identity and selection after its agent is removed', async
   await expect(page.getByTestId('agents-no-chats')).toHaveCount(0);
 });
 
-test('the container cube distinguishes the agent kind in both appearances', async ({ page }) => {
-  for (const [colorScheme, color] of [['light', 'rgb(97, 85, 245)'], ['dark', 'rgb(184, 174, 252)']]) {
+test('the container cube marks the agent kind in both appearances, in the system secondary colour', async ({ page }) => {
+  for (const [colorScheme, color] of [['light', 'rgb(108, 108, 112)'], ['dark', 'rgb(174, 174, 178)']]) {
     await page.emulateMedia({ colorScheme });
     await openStory(page, 'atoms-agenttile--container');
     const tile = page.getByTestId('agent-tile-11');

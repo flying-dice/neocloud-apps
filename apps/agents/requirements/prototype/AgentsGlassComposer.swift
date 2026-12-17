@@ -48,22 +48,22 @@ struct ComposerBar: View {
                 .focused($focused)
                 .padding(.horizontal, 18).padding(.vertical, 12)
                 .frame(minHeight: 48)
-                .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .glassEffectID("bar", in: glass)
                 .onChange(of: m.composer) { if m.composerError != nil && !m.composer.isEmpty { m.composerError = nil }; m.scheduleArrival() }
-            Button {
+            // The system's own circular glass button: an icon-only label at the large control size, disabled (and dimmed by the
+            // glass itself) until there is something to send. Stop stays enabled while the agent works.
+            Button(m.waiting ? "Stop" : "Send", systemImage: m.waiting ? "stop.fill" : "arrow.up") {
                 if m.waiting { m.stop() } else { m.send() }
-            } label: {
-                Image(systemName: m.waiting ? "stop.fill" : "arrow.up")
-                    .font(.title3.weight(.semibold)).frame(width: 42, height: 42)
-                    .contentTransition(.symbolEffect(.replace))
             }
+            .labelStyle(.iconOnly)
+            .contentTransition(.symbolEffect(.replace))
             .buttonStyle(.glassProminent)
             .buttonBorderShape(.circle)
-            
+            .controlSize(.large)
+            .disabled(!m.waiting && m.composer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .keyboardShortcut(m.waiting ? "." : .return, modifiers: .command)
             .glassEffectID("action", in: glass)
-            .accessibilityLabel(m.waiting ? "Stop" : "Send")
         }
     }
 }

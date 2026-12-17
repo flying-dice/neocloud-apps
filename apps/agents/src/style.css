@@ -1,7 +1,6 @@
-/* What Agents customises in Framework7's iOS theme, after Framework7's CSS: the card's content colours, its proportional
-   panes, the sidebar's agent tiles and rows, the transcript's bubble, cards and option capsules, and the composer.
-   Framework7's components are themed through its variables or a product (ag-) class. The approved card:
-   neocloud-apps/design/2026-12-03-migration-review/08-agents.png, measured at 1032. */
+/* What Agents customises in Framework7's iOS theme, after Framework7's CSS, to match the vanilla Liquid Glass prototype: the
+   system's own greys and labels, one monochrome accent (the label colour), the window's proportional panes, the sidebar's
+   rows, the transcript and the composer. Framework7's components are themed through its variables or a product (ag-) class. */
 
 /* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
    it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
@@ -18,24 +17,21 @@
   -webkit-font-smoothing: antialiased; text-align: center;
 }
 
-/* The shared dark blue is light, so the filled controls on it (Send, Stop, Allow Once, Edit Agent) carry black labels. */
-:root.dark .ag-workspace, :root.dark .ag-sheet { --f7-button-fill-text-color: #000; }
+/* The one accent is the label colour, as in the prototype: black in light, white in dark. A filled control takes the opposite
+   colour for its label. */
+:root.ios { --f7-ios-primary: #000; --f7-ios-primary-rgb: 0, 0, 0; --f7-ios-primary-shade: #000; --f7-ios-primary-tint: #3c3c43; }
+:root.ios.dark { --f7-ios-primary: #fff; --f7-ios-primary-rgb: 255, 255, 255; --f7-ios-primary-shade: #fff; --f7-ios-primary-tint: #ebebf5; }
+:root.dark { --f7-button-fill-text-color: #000; }
 
-/* The card's colours: the tiles' system tones (they tell the kinds apart, so they keep the card's colours, not the
-   shared control blue), the done check's green, the request's pale orange and its hairline,
-   secondary text and errors, and the two grounds: the sidebar and the forms grouped on the grey, the transcript on
-   white (decision 013). */
+/* The system's colours: secondary text, errors, the hairline and the grounds (the sidebar and forms grouped on the grey, the
+   transcript on white), and one neutral fill for tiles, the person's bubble, the selected row and secondary buttons. */
 :root {
-  --ag-purple: #6155f5; --ag-blue: #007aff; --ag-teal: #00c3d0; --ag-green: #34c759;
-  --ag-request: #fff5ec; --ag-request-rim: #ffe5ce; --ag-request-gray: #e1d9d4;
   --ag-secondary: #6c6c70; --ag-error: #c4152b; --ag-hairline: rgba(60, 60, 67, 0.29);
-  --ag-grouped: #f2f2f7; --ag-plain: #fff; --ag-fill: #f2f2f7;
+  --ag-grouped: #f2f2f7; --ag-plain: #fff; --ag-fill: #f2f2f7; --ag-neutral: rgba(120, 120, 128, 0.16);
 }
 :root.dark {
-  --ag-purple: #b8aefc; --ag-blue: #0a84ff; --ag-teal: #00d2e0; --ag-green: #30d158;
-  --ag-request: #39312b; --ag-request-rim: #574226; --ag-request-gray: #534d4b;
   --ag-secondary: #aeaeb2; --ag-error: #ff7887; --ag-hairline: rgba(84, 84, 88, 0.65);
-  --ag-grouped: #1c1c1e; --ag-plain: #000; --ag-fill: #1c1c1e;
+  --ag-grouped: #1c1c1e; --ag-plain: #000; --ag-fill: #1c1c1e; --ag-neutral: rgba(120, 120, 128, 0.32);
 }
 
 /* The window: the sidebar 283 of the card's 1032, in proportion at every width with no cap (product owner,
@@ -102,13 +98,9 @@
 /* The agents' tiles: the kind's glyph in its tone on a 17 % wash of it, 34 pt with 8 pt corners in the sidebar */
 .ag-tile {
   display: inline-grid; place-items: center; box-sizing: border-box; width: var(--ag-tile-size, 34px); height: var(--ag-tile-size, 34px);
-  border-radius: calc(var(--ag-tile-size, 34px) * 0.24); color: var(--ag-tone);
-  background: color-mix(in srgb, var(--ag-tone) 17%, transparent); --ag-tone: var(--f7-theme-color);
+  border-radius: calc(var(--ag-tile-size, 34px) * 0.24); color: var(--ag-secondary); background: var(--ag-neutral);
 }
 .ag-tile .icon { font-size: calc(var(--ag-tile-size, 34px) * 0.53); }
-.ag-tile[data-tone="purple"] { --ag-tone: var(--ag-purple); }
-.ag-tile[data-tone="blue"] { --ag-tone: var(--ag-blue); }
-.ag-tile[data-tone="teal"] { --ag-tone: var(--ag-teal); }
 .ag-tile-small { --ag-tile-size: 24px; }
 
 /* Sidebar: rows 14 in on 34 pt tiles, two lines with a body-sized name and the address in Caption;
@@ -119,7 +111,7 @@
   --f7-list-item-padding-horizontal: 10px; --f7-list-media-item-padding-vertical: 4px; --f7-list-item-media-margin: 10px;
   --f7-list-item-min-height: 48px; --f7-list-media-item-title-font-weight: 600; --f7-list-item-title-font-size: 15px;
   --f7-list-item-title-line-height: 20px; --f7-list-item-subtitle-font-size: 12px; --f7-list-item-subtitle-line-height: 16px;
-  --f7-list-item-subtitle-text-color: var(--ag-secondary); --f7-list-link-pressed-bg-color: rgba(var(--f7-theme-color-rgb), 0.12);
+  --f7-list-item-subtitle-text-color: var(--ag-secondary); --f7-list-link-pressed-bg-color: var(--ag-neutral);
   --f7-safe-area-left: 0px; --f7-safe-area-right: 0px;
 }
 @media (width < 700px) {
@@ -150,7 +142,7 @@
   --f7-list-item-title-line-height: 18px; --f7-list-item-subtitle-font-size: 11px; }
 .ag-chats ul { display: grid; gap: 6px; }
 .ag-chats li { border-radius: 10px; overflow: hidden; }
-.ag-chats .item-link.item-selected { background: color-mix(in srgb, var(--f7-theme-color) 17%, transparent); }
+.ag-chats .item-link.item-selected { background: var(--ag-neutral); }
 .ag-no-chats { margin: 0; padding-block: 9px 12px; text-align: center; color: var(--ag-secondary); }
 .ag-registry-status { margin: 16px 10px; padding: 0; }
 .ag-registry-status p { margin: 6px 0 12px; }
@@ -164,7 +156,7 @@
   display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; min-height: 0;
   padding: 12px calc(var(--ag-inset) + var(--f7-safe-area-right)) 16px calc(var(--ag-inset) + var(--f7-safe-area-left));
   overflow-wrap: anywhere;
-  --f7-message-sent-bg-color: color-mix(in srgb, var(--f7-theme-color) 14%, var(--ag-plain));
+  --f7-message-sent-bg-color: var(--ag-neutral);
   --f7-message-sent-text-color: var(--f7-text-color); --f7-message-bubble-font-size: 15px;
   --f7-message-bubble-line-height: 20px; --f7-message-bubble-border-radius: 18px; --f7-message-max-width: 80%;
 }
@@ -180,7 +172,7 @@
 /* The transcript's cards as the card draws them: on the grouped fill with 14 pt corners, 15 pt titles, 13 pt plan steps
    with the done check in the card's green; the request on its pale orange with a hairline */
 .ag-card {
-  margin: 0; padding: 12px 14px; display: grid; gap: 8px; --f7-card-bg-color: var(--ag-fill);
+  margin: 0; padding: 4px 0; display: grid; gap: 8px; --f7-card-bg-color: transparent;
   --f7-card-border-radius: 14px; --f7-card-box-shadow: none; --f7-card-margin-horizontal: 0px; --f7-card-margin-vertical: 0px;
 }
 .ag-card-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
@@ -189,9 +181,8 @@
 .ag-steps { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .ag-steps li { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; }
 .ag-step-glyph { font-size: 13px; color: var(--ag-secondary); }
-.ag-steps li[data-state="done"] .ag-step-glyph { color: var(--ag-green); }
 .ag-steps li[data-state="active"] .ag-step-glyph { color: var(--f7-theme-color); }
-.ag-request { --f7-card-bg-color: var(--ag-request); border: 1px solid var(--ag-request-rim); }
+
 .ag-command {
   margin: 0; overflow-x: auto; font: 13px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ag-secondary);
   white-space: pre;
@@ -209,7 +200,7 @@
   .ag-options .ag-option { padding-inline: 6px; }
 }
 .ag-option::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 44px; translate: 0 -50%; }
-.ag-option[data-look="gray"] { --f7-button-tonal-bg-color: var(--ag-request-gray); --f7-button-tonal-text-color: var(--ag-secondary); }
+.ag-option[data-look="gray"] { --f7-button-tonal-bg-color: var(--ag-neutral); --f7-button-tonal-text-color: var(--f7-text-color); }
 .ag-option[data-look="plain"] { --f7-button-text-color: var(--f7-text-color); }
 
 /* The composer at the foot of the reading pane, after the transcript in the DOM: its field a round capsule on the

@@ -120,8 +120,9 @@
                 <Icon f7="stop_fill" aria-hidden="true" />
               </Button>
             {:else}
-              <Button type="button" fill round id="agents-send" class="ag-send" aria-label="Send" data-testid="agents-send"
-                onclick={() => void send()}>
+              <!-- Disabled, and dimmed, until there is something to send, as the system's own send button is. -->
+              <Button type="button" fill round disabled={!draft().trim()} id="agents-send" class="ag-send" aria-label="Send"
+                data-testid="agents-send" {@attach nativeDisabled(!draft().trim())} onclick={() => void send()}>
                 <Icon f7="arrow_up" aria-hidden="true" />
               </Button>
             {/if}
