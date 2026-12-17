@@ -53,7 +53,9 @@ Svelte and Vite on [Framework7 Svelte](https://framework7.io/svelte/introduction
 
 On `main`, a `pages` job publishes one GitLab Pages site: the hub Storybook (`packages/storybook`) at the root and each app's own Storybook under `/<app>/`. Every app's Storybook is built on its own, so apps share the pinned versions and the shared packages but no styles or Framework7 setup at run time. Run the hub locally with `bun run --filter @neocloud/storybook storybook`, and an app's with `bun run storybook` in its folder.
 
-The whole repo carries one version, and a release covers every app. Dev previews and release publishing run from this repo's pipeline, not from a project per app.
+The whole repo carries one version, and a release covers every app. Release publishing runs from this repo's pipeline, not from a project per app.
+
+**Dev previews.** A merge request, or a push to `main`, deploys the apps it changed to the shared `dev~<app>` namespace on vos-dev (every app when `packages/`, the lockfile or the CI file changed). Each app's `app/` folder, with its build, is uploaded and the job waits until the dev listener serves the new revision. To deploy by hand, run a pipeline on a branch from the web UI with `DEV_APPS` set (app folders, or `all`) and play `deploy-dev-manual`. An app's last deploy replaces its previous one, and `NEOCLOUD_API_TOKEN` and `VOS_DEV_HOST` are group variables.
 
 ## Skill
 

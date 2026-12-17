@@ -1,8 +1,5 @@
-# NeoCloud apps monorepo: one install, then build, unit and UI checks for every app in apps/*.
-#
-# Not here yet: the dev-deploy, release and update-vos jobs. neocloud-common-ci's dev-deploy component requires one
-# project per app (CI_PROJECT_PATH == flying-dice/nc/neocloud-<app>), GitHub release mirrors and a per-app update trigger,
-# so it needs reworking for a single repo with one version before deploys return.
+# NeoCloud apps monorepo: one install, then build and UI checks for every app in apps/*, a Pages site of the Storybooks, and
+# dev previews on vos-dev.
 
 workflow:
   rules:
@@ -22,11 +19,18 @@ default:
 
 variables:
   BUN_INSTALL_CACHE_DIR: "$CI_PROJECT_DIR/.bun-cache"
+  DEV_APPS:
+    value: ""
+    description: "Manual dev deploy only: app folders to deploy, separated by spaces, or all. Blank deploys the apps the commit changed."
 
 build:
   stage: build
   script:
     - bun run build
+  rules:
+    - if: '$DEV_APPS'
+      when: never
+    - when: on_success
 
 ui:
   stage: test
@@ -34,6 +38,10 @@ ui:
   parallel:
     matrix:
       - APP: &apps [agents, calculator, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, telemetry, terminal, todos]
+  rules:
+    - if: '$DEV_APPS'
+      when: never
+    - when: on_success
   script:
     - cd apps/$APP
     - bunx playwright install --with-deps --only-shell chromium webkit
@@ -72,4 +80,112 @@ pages:
     paths:
       - public
   rules:
+    - if: '$DEV_APPS'
+      when: never
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+# Dev previews: each app's app/ folder, with its build output, uploaded to the shared dev~<app> namespace on vos-dev. A
+# merge request or a push to main deploys the apps it changed (every app when packages/, the lockfile or this file
+# changed); a manual run names them. The last deploy of an app replaces its previous one, and deploys run one at a time.
+# NEOCLOUD_API_TOKEN and VOS_DEV_HOST are group variables.
+.neocloud-dev:
+  stage: deploy
+  resource_group: neocloud-dev
+  variables:
+    GIT_DEPTH: "0"
+  environment:
+    name: dev
+    url: https://$VOS_DEV_HOST:8444/apps/apps
+  script:
+    - |
+      set -euo pipefail
+      umask 077
+      fail() { echo "$1" >&2; exit 1; }
+      host="${VOS_DEV_HOST:?Set VOS_DEV_HOST to the vos-dev hostname}"
+      token="${NEOCLOUD_API_TOKEN:?Set NEOCLOUD_API_TOKEN in GitLab CI}"
+      unset NEOCLOUD_API_TOKEN
+      # VOS_DEV_HOST confirms the fixed destination. A different host must never receive the token.
+      [[ "$host" == vos-dev.beluga-sirius.ts.net ]] || fail "VOS_DEV_HOST must be the bare hostname vos-dev.beluga-sirius.ts.net."
+
+      # Merged-result pipelines check out a synthetic merge. Build the commit the person pushed.
+      sha="${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-$CI_COMMIT_SHA}"
+      if [[ "$sha" != "$CI_COMMIT_SHA" ]]; then
+        git fetch --no-tags origin "$sha"
+        git checkout --detach "$sha"
+        bun install --frozen-lockfile --ignore-scripts
+      fi
+
+      # Which apps: those named, else those the change touched.
+      all=$(ls apps | tr '\n' ' ')
+      selected="${DEV_APPS:-}"
+      if [[ -z "$selected" ]]; then
+        base="${CI_MERGE_REQUEST_DIFF_BASE_SHA:-${CI_COMMIT_BEFORE_SHA:-}}"
+        if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+          selected=all
+        else
+          changed=$(git diff --name-only "$base" "$sha")
+          if grep -qE '^(packages/|package\.json$|bun\.lock$|\.gitlab-ci\.yml$)' <<< "$changed"; then
+            selected=all
+          else
+            selected=$(sed -nE 's#^apps/([^/]+)/.*#\1#p' <<< "$changed" | sort -u | tr '\n' ' ')
+          fi
+        fi
+      fi
+      if [[ "$selected" == all ]]; then selected="$all"; fi
+      selected=$(echo $selected)
+      if [[ -z "$selected" ]]; then echo "No app changed: nothing to deploy."; exit 0; fi
+      for dir in $selected; do [[ -d "apps/$dir/app" ]] || fail "Unknown app folder: $dir"; done
+      echo "Deploying: $selected"
+
+      version="0.0.0-dev.g${sha:0:12}"
+      out=$(mktemp -d)
+      trap 'rm -rf -- "$out"' EXIT
+      failed=""
+      for dir in $selected; do
+        echo "== $dir"
+        id=$(node -p "require('./apps/$dir/app/neocloud.json').app")
+        [[ "$id" =~ ^[a-z][a-z0-9-]{0,47}$ ]] || fail "Bad app id in apps/$dir/app/neocloud.json: $id"
+        (cd "apps/$dir" && bun run build) || { failed="$failed $dir"; continue; }
+        # The app folder, with the build laid over its public/ when the build is not written there.
+        stage=$(mktemp -d -p "$out")
+        cp -R "apps/$dir/app/." "$stage/"
+        if [[ -d "apps/$dir/build/public" ]]; then
+          mkdir -p "$stage/public"
+          cp -R "apps/$dir/build/public/." "$stage/public/"
+        fi
+        if [[ ! -s "$stage/public/index.html" ]]; then echo "apps/$dir has no public/index.html" >&2; failed="$failed $dir"; continue; fi
+        package="$out/$id-$version.tar.gz"
+        (cd "$stage" && tar -czf "$package" -- *)
+        # Only the upload gets the operator credential. Never follow redirects.
+        reply=$(printf 'Authorization: Bearer %s\n' "$token" |
+          curl -fsS --max-time 90 -H @- -H "Content-Type: application/gzip" --data-binary "@$package" \
+            "https://$host:8443/api/apps/dev~$id/deployments?grant_declared=true&label=gitlab%3A$sha") || { failed="$failed $dir"; continue; }
+        revision=$(node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);if(r.pending||r.skipped||!/^[0-9a-f]{16}$/.test(r.revision)){console.error("Incomplete deployment. Check the dev project in NeoCloud.");process.exit(1)}console.log(r.revision)})' <<< "$reply") || { failed="$failed $dir"; continue; }
+        live="https://$host:8444/apps/$id"
+        served=""
+        for attempt in {1..10}; do
+          if headers=$(curl -fsS --max-time 5 -D - -o /dev/null "$live/index.html") &&
+             grep -qE '^HTTP/[^ ]+ 200([[:space:]]|$)' <<< "$headers" &&
+             grep -iq "^x-neocloud-revision: $revision[[:space:]]*$" <<< "$headers"; then served=1; break; fi
+          sleep 1
+        done
+        if [[ -z "$served" ]]; then echo "Dev listener did not serve $revision for $id" >&2; failed="$failed $dir"; continue; fi
+        echo "Live: $live/ ($revision)"
+      done
+      [[ -z "$failed" ]] || fail "Deploy failed for:$failed"
+
+deploy-dev:
+  extends: .neocloud-dev
+  needs: [build]
+  rules:
+    - if: '$DEV_APPS'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+deploy-dev-manual:
+  extends: .neocloud-dev
+  needs: []
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
+      when: manual
