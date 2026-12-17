@@ -1,6 +1,6 @@
 # Working in the NeoCloud apps monorepo
 
-One Bun workspace holds the NeoCloud launcher and every app that runs in it. Read this file first, then the app's own `AGENTS.md`.
+One Bun workspace holds the NeoCloud launcher and every app that runs in it. This is the only `AGENTS.md`: there are none per app. Each app's `README.md` and `requirements/index.md` hold what is specific to it.
 
 ## Where things are
 
@@ -24,6 +24,8 @@ Run `bun install` once at the root. Then, from the root or an app folder:
 - `bun run build-storybook && bun run test:ui:built` in an app folder for its Storybook UI suite.
 - `node --test tests/unit/*.test.js` in an app folder, where it has unit tests.
 - `bun run ci` in an app folder runs that app's `scripts/ci.py`: the same steps CI runs, cheapest first, stopping at the first failure. `bun run ci -- --help` lists the flags.
+
+- `node templates/app/scripts/dev-remote.mjs apps/<app>` (or `bun run dev:remote` in an app that has it) rebuilds the app on every save, deploys it to `dev~<app>` on vos-dev and reloads every open page, so a phone on the tailnet shows the change at `https://vos-dev.beluga-sirius.ts.net:8444/apps/<app>/`. It needs the node's API token in `NEOCLOUD_TOKEN` or `~/.neocloud/token`, and the `neocloud` CLI on PATH (inside WSL on Windows). Production on 8443 is untouched.
 
 Dependency versions are pinned once, in `workspaces.catalog` in the root `package.json`. Apps declare `"catalog:"`. Change a version in the catalog and run `bun install`; never put a version range or a different pin in an app.
 
