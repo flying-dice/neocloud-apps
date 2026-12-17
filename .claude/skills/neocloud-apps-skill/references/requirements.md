@@ -33,7 +33,7 @@ For a repository, `requirements/` is the vault root: plain Markdown that any edi
 Use a three-digit sort prefix and a descriptive lowercase slug (`001-renew-membership.md`); sequence each folder independently; keep filenames stable when titles change. Use relative Markdown links everywhere, never wikilinks or Obsidian embeds: `[Renewal flow](../designs/001-renewal-flow.md)`, `<img src="images/renewal-light.png" width="200" alt="…">`. Link to a heading with its GitHub slug (`[Verify](#verify)`). Close each page with `## Related` linking its stories, designs and decisions. After writing or moving pages run:
 
 ```sh
-python3 -I ~/.claude/skills/neocloud-apps/scripts/check_links.py <vault>
+python3 -I .claude/skills/neocloud-apps-skill/scripts/check_links.py <vault>
 ```
 
 and fix every broken link and wikilink it reports.
