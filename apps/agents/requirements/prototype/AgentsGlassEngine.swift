@@ -25,6 +25,12 @@ struct Agent: Equatable, Identifiable {
     var picture: String? = nil
     var subtitle: String { switch kind { case .remote: url; case .container: "Container"; case .program: command } }
 }
+/// How hard the agent works on a message: chosen beside the message field, applied to what is sent next.
+enum Effort: String, CaseIterable, Identifiable {
+    case low = "Low", medium = "Medium", high = "High"
+    var id: String { rawValue }
+    var symbol: String { switch self { case .low: "gauge.with.dots.needle.33percent"; case .medium: "gauge.with.dots.needle.50percent"; case .high: "gauge.with.dots.needle.100percent" } }
+}
 struct Chat: Equatable, Identifiable { var id: Int; var title: String; var agent: Int; var updated: Int; var background = false }
 
 enum PlanState: Equatable { case done, active, todo }
@@ -274,6 +280,9 @@ let longTranscript: [Item] = [
     @Published var blankAgent: Int?
     @Published var column: Col = .sidebar
     @Published var composer = ""
+    @Published var effort: Effort = .medium
+    /// Launch key `focus`: start with the message field focused, as when the person taps it.
+    @Published var focusComposer = false
     @Published var composerError: String?
     @Published var streaming = false
     /// A refusal from Save (serverIssue) is about what was typed then: it goes as soon as the field it names changes.
@@ -427,6 +436,9 @@ let longTranscript: [Item] = [
             let v = t.contains(":") ? String(t[t.index(after: t.firstIndex(of: ":")!)...]) : ""
             switch k {
             case "chat": open(Int(v) ?? 11)
+            case "effort": effort = Effort(rawValue: v.capitalized) ?? .medium
+            case "typed": composer = v
+            case "focus": focusComposer = true
             case "newchat": startBlank(Int(v) ?? 1)
             case "col": column = v == "detail" ? .detail : .sidebar
             case "empty": agents = []; chats = []; transcripts = [:]; openChat = nil; blankAgent = nil

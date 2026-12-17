@@ -17,7 +17,7 @@ export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 export const app = $state({
   registry: null, loading: false, loadError: '', failed: false,
   open: null, showDetail: false, compact: compact.matches,
-  chat: null, chatError: '', drafts: {}, composerError: '', sending: false,
+  chat: null, chatError: '', drafts: {}, composerError: '', sending: false, effort: 'Medium',
   info: null, editor: null, confirm: null, popup: null, announcement: '',
 });
 
@@ -36,6 +36,10 @@ let popupKey = 0;
 // Focus goes back once Svelte has made the window behind the sheet or alert live again (App.svelte).
 const afterSheet = restore => void tick().then(restore);
 const rowButton = id => element('agent-' + id);
+
+/** How hard the agent works on the next message, chosen beside the message field and sent with it. */
+export const EFFORTS = ['Low', 'Medium', 'High'];
+export const chooseEffort = effort => { app.effort = effort; };
 
 export const agents = () => app.registry?.agents ?? [];
 export const agentById = id => agents().find(agent => agent.id === id);
@@ -212,9 +216,9 @@ export async function send() {
   app.composerError = '';
   if (app.open?.chat && app.chat) {
     app.chat.working = true;
-    await follow(`chats/${app.chat.id}/messages`, { text }, app.chat.id);
+    await follow(`chats/${app.chat.id}/messages`, { text, effort: app.effort }, app.chat.id);
   } else {
-    await follow('chats', { agent: agent.id, text });
+    await follow('chats', { agent: agent.id, text, effort: app.effort });
   }
 }
 

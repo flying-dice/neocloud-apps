@@ -41,30 +41,64 @@ struct ComposerBar: View {
             .animation(.smooth(duration: 0.35), value: m.composerError)
         }
     }
+    var canSend: Bool { m.waiting || !m.composer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    /// At rest the field is one line of glass. Once the person focuses it, types, or the agent is working, a second row
+    /// opens beneath the text with the effort chosen for the next message and Send (or Stop).
+    var expanded: Bool { focused || !m.composer.isEmpty || m.waiting }
+    /// The chip and the button are flat inside the card's glass (glass is never nested).
     var field: some View {
-        HStack(alignment: .bottom, spacing: 10) {
+        VStack(alignment: .leading, spacing: 10) {
             TextField(composerPlaceholder(agent: m.current?.name ?? "", answering: false), text: $m.composer, axis: .vertical)
                 .lineLimit(1...5)
                 .focused($focused)
-                .padding(.horizontal, 18).padding(.vertical, 12)
-                .frame(minHeight: 48)
-                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .glassEffectID("bar", in: glass)
+                .padding(.horizontal, expanded ? 6 : 8).padding(.top, expanded ? 4 : 0)
                 .onChange(of: m.composer) { if m.composerError != nil && !m.composer.isEmpty { m.composerError = nil }; m.scheduleArrival() }
-            // The system's own circular glass button: an icon-only label at the large control size, disabled (and dimmed by the
-            // glass itself) until there is something to send. Stop stays enabled while the agent works.
-            Button(m.waiting ? "Stop" : "Send", systemImage: m.waiting ? "stop.fill" : "arrow.up") {
-                if m.waiting { m.stop() } else { m.send() }
+            if expanded {
+                HStack(spacing: 10) {
+                    EffortMenu()
+                    Spacer(minLength: 8)
+                    // Icon-only at the large control size, disabled (and dimmed) until there is something to send. Stop
+                    // stays enabled while the agent works.
+                    Button(m.waiting ? "Stop" : "Send", systemImage: m.waiting ? "stop.fill" : "arrow.up") {
+                        if m.waiting { m.stop() } else { m.send() }
+                    }
+                    .labelStyle(.iconOnly)
+                    .contentTransition(.symbolEffect(.replace))
+                    .foregroundStyle(canSend ? Color(uiColor: .systemBackground) : Color.secondary)
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.circle)
+                    .controlSize(.large)
+                    .disabled(!canSend)
+                    .keyboardShortcut(m.waiting ? "." : .return, modifiers: .command)
+                }
+                .transition(.opacity)
             }
-            .labelStyle(.iconOnly)
-            .contentTransition(.symbolEffect(.replace))
-            .buttonStyle(.glassProminent)
-            .buttonBorderShape(.circle)
-            .controlSize(.large)
-            .disabled(!m.waiting && m.composer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            .keyboardShortcut(m.waiting ? "." : .return, modifiers: .command)
-            .glassEffectID("action", in: glass)
         }
+        .padding(.horizontal, expanded ? 14 : 12).padding(.vertical, expanded ? 12 : 13)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: expanded ? 28 : 24, style: .continuous))
+        .glassEffectID("bar", in: glass)
+        .animation(.smooth(duration: 0.25), value: expanded)
+        .onAppear { if m.focusComposer { focused = true } }
+    }
+}
+
+/// The effort selector: a menu of the efforts with a checkmark on the current one, in a plain capsule.
+struct EffortMenu: View {
+    @EnvironmentObject var m: Model
+    var body: some View {
+        Menu {
+            Picker("Effort", selection: $m.effort) {
+                ForEach(Effort.allCases) { e in Label(e.rawValue, systemImage: e.symbol).tag(e) }
+            }
+        } label: {
+            Label(m.effort.rawValue, systemImage: m.effort.symbol)
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .foregroundStyle(.primary)
+        .tint(.secondary)
+        .accessibilityLabel("Effort")
+        .accessibilityValue(m.effort.rawValue)
     }
 }
 

@@ -14,6 +14,7 @@ export const RemovedAgent = pair('removed', 'ipad-orphan');                     
 
 // A conversation, turn by turn: the same chat cut at each step of what an agent does
 export const NewChat = pair('newchat', 'ipad-newchat');                           // newchat:1
+export const NewChatWithMessage = pair('typed', 'ipad-typed');                    // newchat:1,typed:Check the dev branch too,effort:high
 export const Conversation = pair('conversation', 'ipad-conversation');            // chat:12
 export const Reasoning = pair('reasoning', 'ipad-reasoning');                     // chat:11,upto:2,thoughts
 export const Plan = pair('plan', 'ipad-plan');                                    // chat:11,upto:3

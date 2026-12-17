@@ -58,6 +58,7 @@ export const scenarios = {
   filechange: { registry: full, act: ['chat', 11], upto: 8 },                         // chat:11,upto:8
   working: { registry: full, act: ['chat', 11], upto: 7, working: true },             // chat:11,upto:7,streaming
   newchat: { registry: full, act: ['newchat', 1] },                                   // newchat:1
+  typed: { registry: full, act: ['typed', { agent: 1, text: 'Check the dev branch too', effort: 'High' }] }, // newchat:1,typed:…,effort:high
   info: { registry: full, act: ['info', 1] },                                         // info:1
   add: { registry: full, act: ['add'] },                                              // add
   register: { registry: full, act: ['register'] },                                    // form:remote,fill

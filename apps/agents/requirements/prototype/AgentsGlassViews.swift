@@ -38,7 +38,7 @@ extension EnvironmentValues { var splitCollapsed: Bool { get { self[SplitCollaps
 
 /// A subtitle whose ending matters (an address's port and path, a command's name): the start is cut, the end kept.
 struct EndKeptText: View {
-    var text: String; var color: Color
+    var text: String
     var parts: (String, String) {
         if text.hasPrefix("ws://") || text.hasPrefix("wss://"), let r = text.range(of: ":", options: .backwards), r.lowerBound > text.index(text.startIndex, offsetBy: 6) {
             return (String(text[..<r.lowerBound]), String(text[r.lowerBound...]))
@@ -52,7 +52,7 @@ struct EndKeptText: View {
             Text(head).lineLimit(1).truncationMode(.middle)
             Text(tail).lineLimit(1).truncationMode(.head).layoutPriority(1)
         }
-        .font(.subheadline).foregroundStyle(color)
+        .font(.subheadline).foregroundStyle(.secondary)
         .accessibilityElement(children: .ignore).accessibilityLabel(text)
     }
 }
@@ -183,7 +183,7 @@ struct AgentRow: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack { AgentTile(agent: agent, size: tile); Spacer(); infoButton }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(agent.name).font(.body).lineLimit(3)
+                        Text(agent.name).font(.body).foregroundStyle(.primary).lineLimit(3)
                         subtitle
                     }
                     .accessibilityElement(children: .ignore)
@@ -195,7 +195,7 @@ struct AgentRow: View {
                     HStack(spacing: 12) {
                         AgentTile(agent: agent, size: tile)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(agent.name).font(.body).lineLimit(1).truncationMode(.tail)
+                            Text(agent.name).font(.body).foregroundStyle(.primary).lineLimit(1).truncationMode(.tail)
                             subtitle
                         }
                         Spacer(minLength: 4)
@@ -211,8 +211,8 @@ struct AgentRow: View {
     }
 
     @ViewBuilder var subtitle: some View {
-        if agent.kind == .container { Text(agent.subtitle).font(.subheadline).foregroundStyle(Color.sub).lineLimit(1) }
-                else { EndKeptText(text: agent.subtitle, color: Color.sub) }
+        if agent.kind == .container { Text(agent.subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(1) }
+                else { EndKeptText(text: agent.subtitle) }
     }
     var infoButton: some View {
             Button { m.info = agent.id } label: {
@@ -233,21 +233,20 @@ struct ChatRow: View {
     var chat: Chat
     @Environment(\.splitCollapsed) var collapsed
     var selected: Bool { m.openChat == chat.id && !collapsed }
-    var sub: Color { Color.sub }
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             if typeSize.isAccessibilitySize {
-                Text(chat.title).font(.body.weight(.medium)).lineLimit(2).truncationMode(.tail)
-                Text(ago(m.now - chat.updated)).font(.subheadline).foregroundStyle(sub).monospacedDigit()
+                Text(chat.title).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(2).truncationMode(.tail)
+                Text(ago(m.now - chat.updated)).font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
             } else {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(chat.title).font(.body.weight(.medium)).lineLimit(1).truncationMode(.tail)
+                    Text(chat.title).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(1).truncationMode(.tail)
                     Spacer(minLength: 8)
-                    Text(ago(m.now - chat.updated)).font(.subheadline).foregroundStyle(sub).monospacedDigit()
+                    Text(ago(m.now - chat.updated)).font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
                 }
             }
             HStack(spacing: 6) {
-                Text(m.agentName(chat)).font(.subheadline).foregroundStyle(sub).lineLimit(1)
+                Text(m.agentName(chat)).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                 if chat.background {
                     Label("Working in the background", systemImage: "circle.dotted.circle").labelStyle(.iconOnly)
                         .font(.subheadline).foregroundStyle(Color.tint).symbolEffect(.rotate, options: .repeat(.continuous))
@@ -325,7 +324,8 @@ struct Sidebar: View {
             }
         }
         .listStyle(.sidebar)
-        .tint(Color(uiColor: .systemGray4))
+        // The system's selection, in a system grey that carries its white text in both appearances.
+        .tint(Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .systemGray4 : .systemGray }))
         
         .overlay {
             if m.agents.isEmpty && m.chats.isEmpty && !m.loadFailed && collapsed {
@@ -384,17 +384,6 @@ struct EmptyDetail: View {
         } actions: {
             if m.agents.isEmpty { Button("Add Agent", systemImage: "plus") { m.startAdd() }.buttonStyle(.glass).controlSize(.large) }
         }
-    }
-}
-
-struct AgentHeader: View {
-    var agent: Agent?; var name: String
-    var body: some View {
-        HStack(spacing: 8) {
-            AgentTile(agent: agent, size: 26)
-            Text(name).font(.subheadline.weight(.semibold)).lineLimit(1)
-        }
-        .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -548,7 +537,6 @@ struct Transcript: View {
                     .buttonStyle(.borderless).font(.subheadline.weight(.medium)).frame(maxWidth: .infinity, minHeight: 44).padding(.bottom, 4)
             }
             ForEach(Array(rows.enumerated()), id: \.offset) { n, row in
-                if startsTurn(rows, n) { AgentHeader(agent: m.current, name: m.chat.map { m.agentName($0) } ?? "").padding(.top, 6) }
                 switch row {
                 case .tools(let t, _): ToolsRow(tools: t)
                 case .item(let it, let i):
@@ -574,11 +562,6 @@ struct Transcript: View {
         }
     }
     /// The agent's name heads each of its turns: the first non-user row after a user message.
-    func startsTurn(_ rows: [TranscriptRow], _ n: Int) -> Bool {
-        func isUser(_ r: TranscriptRow) -> Bool { if case .item(.user, _) = r { return true }; if case .item(.note, _) = r { return true }; return false }
-        if isUser(rows[n]) { return false }
-        return n == 0 || isUser(rows[n - 1])
-    }
 }
 
 /// A blank chat: nothing exists until the first message (decision 003).

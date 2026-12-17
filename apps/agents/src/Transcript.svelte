@@ -8,8 +8,7 @@
   import { answered, optionStyle, rows, toolSummary } from './agent.js';
   import { answer } from './agents.svelte.js';
 
-  /** `author` draws the agent's tile and name (Detail.svelte), as above the unavailable card. */
-  let { chat, agent, author } = $props();
+  let { chat } = $props();
 
   const glyph = { done: 'checkmark_circle_fill', active: 'smallcircle_fill_circle', todo: 'circle' };
   const stateName = { done: 'done', active: 'in progress', todo: 'to do' };
@@ -20,9 +19,7 @@
      started. -->
 <Messages init={false} class="ag-chat" data-testid="agents-chat">
   {#each rows(chat.items) as row (row.id)}
-    {#if row.kind === 'author'}
-      {@render author(agent)}
-    {:else if row.kind === 'user'}
+    {#if row.kind === 'user'}
       <Message type="sent" class="ag-said" data-testid="agents-said">
         {#snippet text()}<span class="ag-visually-hidden">{'You: '}</span>{row.text}{/snippet}
       </Message>

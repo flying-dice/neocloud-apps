@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import App from '../src/App.svelte';
-  import { agentById, app, chooseAgent, chooseChat, chooseType, editAgent, showInfo } from '../src/agents.svelte.js';
+  import { agentById, app, chooseAgent, chooseChat, chooseType, editAgent, setDraft, showInfo } from '../src/agents.svelte.js';
   import { install, scenarios } from './fixtures.js';
 
   /** One of `scenarios` in fixtures.js. */
@@ -14,6 +14,7 @@
     newchat: id => chooseAgent(id),
     info: id => showInfo(id, null),
     add: () => chooseType(null),
+    typed: ({ agent, text, effort }) => { chooseAgent(agent); setDraft(text); app.effort = effort; },
     edit: id => editAgent(agentById(id), null),
     register: () => {
       editAgent(null, null);

@@ -8,13 +8,13 @@
   import Icon from 'framework7-svelte/components/icon.svelte';
   import Input from 'framework7-svelte/components/input.svelte';
   import Card from 'framework7-svelte/components/card.svelte';
+  import Popover from 'framework7-svelte/components/popover.svelte';
   import Transcript from './Transcript.svelte';
   import EmptyState from './EmptyState.svelte';
   import { nativeDisabled } from './attachments.js';
-  import AgentTile from './components/atoms/AgentTile.svelte';
   import { placeholder } from './agent.js';
   import {
-    agentById, agents, app, canChat, chatAgent, chats, draft, openAgent, send, setDraft, showInfo, showList, stop, working,
+    agentById, agents, app, canChat, chatAgent, chats, chooseEffort, draft, EFFORTS, openAgent, send, setDraft, showInfo, showList, stop, working,
   } from './agents.svelte.js';
 
   // While a chat loads, its agent is known from the list, so the composer is already in place (Send does nothing until
@@ -48,13 +48,6 @@
     <Icon f7="info_circle" aria-hidden="true" />
   </Link>
 {/snippet}
-{#snippet author(who)}
-  <p class="ag-author" data-testid="agents-author">
-    <AgentTile agent={who} small />
-    <span>{who?.name || 'Removed agent'}</span>
-  </p>
-{/snippet}
-
 <!-- The reading pane on the primary ground (decision 013): the chat, the blank chat, the agent that cannot chat yet, or
      the empty pane. The composer follows the transcript in the DOM, so Tab meets it last, as on screen. -->
 <section id="detail-pane" class="ag-pane ag-detail" aria-label="Agent detail" data-testid="agents-detail">
@@ -75,7 +68,6 @@
         {#if agent && !live}
           <!-- The real provider today: the registration and why it can't chat (story 020). -->
           <div class="ag-chat">
-            {@render author(agent)}
             <Card class="ag-card" aria-labelledby="availability-title" data-testid="agents-chat-unavailable">
               <h3 id="availability-title" class="ag-card-title"><Icon f7="info_circle" aria-hidden="true" /><span>Chat unavailable</span></h3>
               <p class="ag-card-text">{app.registry.providers[agent.kind]?.reason || 'This node has no provider for this agent.'}</p>
@@ -95,14 +87,13 @@
               <p class="ag-visually-hidden" role="status">Loading the chat</p>
               <div class="skeleton-text skeleton-effect-wave" aria-hidden="true">
                 <p class="ag-skeleton-bubble">Review the release notes before we share them.</p>
-                <p class="ag-author"><span class="ag-tile ag-tile-small skeleton-block"></span><span>Release reviewer</span></p>
                 <p class="ag-reply">I’ll check the draft for missing changes and call out anything that needs a clearer explanation.</p>
               </div>
             </div>
           {/if}
         {:else}
           <div data-testid="agents-transcript">
-            <Transcript chat={app.chat} agent={chatAgent(app.chat)} {author} />
+            <Transcript chat={app.chat} />
           </div>
         {/if}
       </PageContent>
@@ -112,20 +103,40 @@
             <p class="ag-error ag-composer-error" role="alert" data-testid="agents-composer-error">{app.composerError}</p>
           {/if}
           {#if live}
-            <Input type="textarea" wrap={false} resizable class="ag-field" aria-label="Message" placeholder={placeholder(agent.name)}
-              rows="1" value={draft()} data-testid="agents-message" oninput={event => setDraft(event.currentTarget.value)}
-              onkeydown={keydown} />
-            {#if working()}
-              <Button type="button" fill round id="agents-send" class="ag-send" aria-label="Stop" data-testid="agents-stop" onclick={stop}>
-                <Icon f7="stop_fill" aria-hidden="true" />
-              </Button>
-            {:else}
-              <!-- Disabled, and dimmed, until there is something to send, as the system's own send button is. -->
-              <Button type="button" fill round disabled={!draft().trim()} id="agents-send" class="ag-send" aria-label="Send"
-                data-testid="agents-send" {@attach nativeDisabled(!draft().trim())} onclick={() => void send()}>
-                <Icon f7="arrow_up" aria-hidden="true" />
-              </Button>
-            {/if}
+            <!-- One line of field at rest. Once the person focuses it, types, or the agent is working, a second row opens
+                 with the effort for the next message and Send (or Stop). -->
+            <div class="ag-composer-card" class:ag-composer-open={working()}>
+              <Input type="textarea" wrap={false} resizable class="ag-field" aria-label="Message" placeholder={placeholder(agent.name)}
+                rows="1" value={draft()} data-testid="agents-message" oninput={event => setDraft(event.currentTarget.value)}
+                onkeydown={keydown} />
+              <div class="ag-composer-row">
+                <Button type="button" small round tonal class="ag-effort" popoverOpen=".ag-effort-popover" aria-haspopup="menu"
+                  aria-label={'Effort: ' + app.effort} data-testid="agents-effort">
+                  <Icon f7="speedometer" aria-hidden="true" /><span>{app.effort}</span>
+                </Button>
+                {#if working()}
+                  <Button type="button" fill round id="agents-send" class="ag-send" aria-label="Stop" data-testid="agents-stop" onclick={stop}>
+                    <Icon f7="stop_fill" aria-hidden="true" />
+                  </Button>
+                {:else}
+                  <!-- Disabled, and dimmed, until there is something to send, as the system's own send button is. -->
+                  <Button type="button" fill round disabled={!draft().trim()} id="agents-send" class="ag-send" aria-label="Send"
+                    data-testid="agents-send" {@attach nativeDisabled(!draft().trim())} onclick={() => void send()}>
+                    <Icon f7="arrow_up" aria-hidden="true" />
+                  </Button>
+                {/if}
+              </div>
+            </div>
+            <Popover class="ag-effort-popover">
+              <div class="ag-effort-list" role="menu" aria-label="Effort">
+                {#each EFFORTS as effort (effort)}
+                  <Link popoverClose role="menuitemradio" aria-checked={app.effort === effort} class="ag-effort-item"
+                    data-testid={'agents-effort-' + effort.toLowerCase()} onclick={() => chooseEffort(effort)}>
+                    <span>{effort}</span>{#if app.effort === effort}<Icon f7="checkmark" aria-hidden="true" />{/if}
+                  </Link>
+                {/each}
+              </div>
+            </Popover>
           {:else}
             <Input type="textarea" wrap={false} class="ag-field" aria-label="Message unavailable" placeholder="Chat unavailable"
               rows="1" disabled data-testid="agents-message" />

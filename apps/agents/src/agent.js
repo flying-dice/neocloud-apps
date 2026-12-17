@@ -43,17 +43,11 @@ export function ago(iso, now = new Date()) {
   return then.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
 
-/**
- * The transcript's rows: consecutive tool calls collapse into one (decision 010), and the agent's name heads each of
- * its turns (the card's tile and name above the reply).
- */
+/** The transcript's rows: consecutive tool calls collapse into one (decision 010). The chat is with one agent, named in the
+ *  bar, so no row names the sender. */
 export function rows(items) {
   const out = [];
-  let previous;
   for (const item of items) {
-    const fromAgent = item.kind !== 'user' && item.kind !== 'note';
-    if (fromAgent && (!previous || previous.kind === 'user')) out.push({ kind: 'author', id: 'author-' + item.id });
-    previous = item;
     const last = out[out.length - 1];
     if (item.kind === 'tool' && last?.kind === 'tools') last.tools.push(item.title);
     else if (item.kind === 'tool') out.push({ kind: 'tools', id: item.id, tools: [item.title] });

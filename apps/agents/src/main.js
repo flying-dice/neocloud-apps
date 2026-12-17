@@ -3,6 +3,7 @@ import Framework7 from 'framework7/lite';
 import Dialog from 'framework7/components/dialog';
 import Input from 'framework7/components/input';
 import Popup from 'framework7/components/popup';
+import Popover from 'framework7/components/popover';
 import Framework7Svelte from 'framework7-svelte/shared/plugin.js';
 import 'framework7/css';
 import 'framework7/components/card/css';
@@ -10,6 +11,7 @@ import 'framework7/components/dialog/css';
 import 'framework7/components/input/css';
 import 'framework7/components/messages/css';
 import 'framework7/components/popup/css';
+import 'framework7/components/popover/css';
 import 'framework7/components/preloader/css';
 import 'framework7/components/skeleton/css';
 import '@neocloud/ui/ios.css';
@@ -20,7 +22,7 @@ import App from './App.svelte';
 // composer's resizable Input and the Info and registration sheet's Popup. The transcript's Messages and Card, Working…'s
 // Preloader and the Skeleton styles need no module code. Page, Navbar, Toolbar, List, Block, Button, Link and Icon are
 // styled by the core.
-Framework7.use([Dialog, Input, Popup]);
+Framework7.use([Dialog, Input, Popup, Popover]);
 Framework7.use(Framework7Svelte);
 
 // Safari leaves links and buttons out of the Tab order unless they set tabindex: keep rows and bar items reachable by

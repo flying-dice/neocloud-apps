@@ -161,7 +161,6 @@
   --f7-message-bubble-line-height: 20px; --f7-message-bubble-border-radius: 18px; --f7-message-max-width: 80%;
 }
 .ag-said { margin: 0; }
-.ag-author { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 15px; font-weight: 600; }
 .ag-reply, .ag-skeleton-bubble { margin: 0; font-size: 15px; line-height: 20px; white-space: pre-wrap; }
 .ag-skeleton-bubble { align-self: flex-end; max-width: 80%; }
 .ag-tools, .ag-working, .ag-note { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--ag-secondary); min-width: 0; }
@@ -228,6 +227,19 @@
   --f7-button-height: 44px; --f7-button-padding-horizontal: 0px;
 }
 .ag-send .icon { font-size: 18px; }
+/* The card: one line of field at rest, and a second row with the effort and Send once the field is focused, has text, or the
+   agent is working. */
+.ag-composer-card { flex: 1; min-width: 0; display: grid; gap: 4px; box-sizing: border-box; border-radius: 22px; background: var(--ag-fill); }
+.ag-composer-card .ag-field { background: transparent; border-radius: 22px; }
+.ag-composer-row { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px 8px 12px; }
+.ag-composer-card:focus-within .ag-composer-row, .ag-composer-card:has(.ag-field:not(:placeholder-shown)) .ag-composer-row,
+.ag-composer-open .ag-composer-row { display: flex; }
+.ag-composer-card:focus-within, .ag-composer-card:has(.ag-field:not(:placeholder-shown)), .ag-composer-open { border-radius: 24px; }
+.ag-effort { width: auto; gap: 6px; padding-inline: 12px; --f7-button-tonal-bg-color: var(--ag-neutral); --f7-button-tonal-text-color: var(--f7-text-color); --f7-button-small-height: 32px; --f7-button-small-font-size: 15px; }
+.ag-effort .icon { font-size: 16px; }
+.ag-effort-list { display: grid; min-width: 160px; padding: 6px; }
+.ag-effort-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--f7-text-color); font-size: 17px; }
+.ag-effort-item .icon { font-size: 17px; }
 @media (width >= 700px) {
   .ag-field { min-height: 36px; padding-block: 8px; font-size: 15px; border-radius: 18px; }
   .ag-send { width: 36px; height: 36px; --f7-button-height: 36px; }
