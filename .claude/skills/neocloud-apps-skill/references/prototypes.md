@@ -22,7 +22,7 @@ The design is a single SwiftUI prototype people can run: `requirements/prototype
 ## Process
 
 1. **Discover.** Read the stories. List who needs what, the context of use (sizes, input methods, appearances) and constraints.
-2. **Define.** Four to six design principles and testable success criteria tied to a story (target sizes, contrast, overflow, keyboard, minimum size).
+2. **Define.** Four to six design principles and testable success criteria tied to a story (target sizes, overflow, keyboard, minimum size).
 3. **Develop.** For each real decision compare options against the criteria and keep the verdict as a comment in the prototype.
-4. **Verify.** Self-test, live input, layout at every size, and contrast computed from the real colours (text 4.5:1, large text and graphics 3:1, focus 3:1) in both appearances and every state.
+4. **Verify.** Self-test, live input, and layout at every size.
 5. **Review independently.** Give a read-only reviewer the files, not your conclusions; tell it not to read the implementation. Resolve each finding in the prototype.

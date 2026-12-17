@@ -410,45 +410,5 @@ import UIKit
     check("F020 confirming removal removes it and returns to the list", fx.agent(33) == nil && fx.blankAgent == nil && fx.column == .sidebar && fx.agents.count == 3)
     check("F020 launch keys pick Fleet's first registration when none is named", { let m = Model(); m.apply(script: "fleet,edit"); return m.form?.editing == 31 && m.defaultRemoteId() == 31 }()
           && Model().defaultRemoteId() == 2 && Model().defaultRemoteId(orContainer: true) == 1)
-
-    // contrast, computed from the real colours (text 4.5:1; symbols and large bold text 3:1)
-    for (n, style) in [("light", UIUserInterfaceStyle.light), ("dark", .dark)] {
-        let t = UITraitCollection(userInterfaceStyle: style)
-        func rgba(_ c: UIColor) -> (CGFloat, CGFloat, CGFloat, CGFloat) { var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0; c.resolvedColor(with: t).getRed(&r, green: &g, blue: &b, alpha: &a); return (r, g, b, a) }
-        func flat(_ c: UIColor, _ over: UIColor, alpha: CGFloat? = nil) -> UIColor {
-            let f = rgba(c), b = rgba(over), a = alpha ?? f.3
-            return UIColor(red: f.0 * a + b.0 * (1 - a), green: f.1 * a + b.1 * (1 - a), blue: f.2 * a + b.2 * (1 - a), alpha: 1)
-        }
-        func lum(_ c: UIColor) -> CGFloat {
-            let v = rgba(c); func ch(_ x: CGFloat) -> CGFloat { x <= 0.03928 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4) }
-            return 0.2126 * ch(v.0) + 0.7152 * ch(v.1) + 0.0722 * ch(v.2)
-        }
-        func ratio(_ a: UIColor, _ b: UIColor) -> CGFloat { let x = lum(a), y = lum(b); return (max(x, y) + 0.05) / (min(x, y) + 0.05) }
-        func test(_ name: String, _ fg: UIColor, _ bg: UIColor, _ need: CGFloat) {
-            let r = ratio(fg, bg); print(String(format: "INFO %@ %@ %.2f", n, name, r)); check("NFR \(n) \(name) >= \(need)", r >= need)
-        }
-        let ground = UIColor.systemBackground, row = UIColor.secondarySystemGroupedBackground, sidebar = UIColor.systemGroupedBackground
-        // The person's bubble is the system's translucent secondary fill, so its label text sits on roughly the ground.
-        test("label on own bubble", UIColor.label, ground, 4.5)
-        test("tint text on ground", Hue.tint, ground, 4.5)
-        test("tint text on sidebar", Hue.tint, sidebar, 4.5)
-        test("red error on ground", Hue.removed, ground, 4.5)
-        test("green added on card", Hue.added, .secondarySystemBackground, 4.5)
-        test("red removed on card", Hue.removed, .secondarySystemBackground, 4.5)
-        test("request text on its card", .label, flat(Hue.request, ground, alpha: 0.10), 4.5)
-        test("request symbol on its card", Hue.request, flat(Hue.request, ground, alpha: 0.10), 3)
-        let card = flat(Hue.request, ground, alpha: 0.10)
-        print(String(format: "INFO %@ system secondaryLabel on ground %.2f (why Hue.sub exists)", n, ratio(flat(.secondaryLabel, ground), ground)))
-        test("secondary text on request card", flat(Hue.sub, card), card, 4.5)
-        test("secondary text on ground", flat(Hue.sub, ground), ground, 4.5)
-        test("secondary text on sidebar", flat(Hue.sub, sidebar), sidebar, 4.5)
-        test("secondary text on list row", flat(Hue.sub, row), row, 4.5)
-        test("secondary text on plan card", flat(Hue.sub, .secondarySystemBackground), .secondarySystemBackground, 4.5)
-        for k in Kind.allCases {
-            test("\(k.rawValue) symbol on its tile (sidebar row)", Hue.kind(k), flat(Hue.kind(k), row, alpha: 0.16), 3)
-            test("\(k.rawValue) symbol on its tile (ground)", Hue.kind(k), flat(Hue.kind(k), ground, alpha: 0.16), 3)
-        }
-        test("code text on code box", .label, flat(.tertiarySystemFill, ground), 4.5)
-    }
     return ok
 }

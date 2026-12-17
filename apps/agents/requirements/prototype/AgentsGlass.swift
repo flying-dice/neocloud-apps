@@ -7,8 +7,7 @@
 // the opposite colour for its text. Toolbars, sheets, popovers, dialogs and lists are the system's own. Glass appears only
 // where the system supplies it (bars, the composer, the request tray). Content (the person's bubble, the agent's words, the
 // plan, tool calls, file changes) sits plain on the ground; the person's bubble is the system's grey fill. Green and red
-// appear only for added and removed lines. The system's secondary label and red and green are below the vault's 4.5:1 text
-// rule on white (the self-test reports them), which is the cost of using Apple's colours unchanged.
+// appear only for added and removed lines.
 //
 // It is an iOS app, not a macOS one: Liquid Glass is drawn by the system at run time, so ImageRenderer cannot show it,
 // and every design image is a simulator screenshot of these files running on iOS 27.

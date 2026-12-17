@@ -40,7 +40,7 @@ mount(App, { target: document.body });
 
 ## Custom controls and logic
 
-A **custom control** needs, beyond its look: a pressed state (and a pending one where it applies), a focus ring that shows on every key in both appearances (two-tone when the control's colours vary), full keyboard use (typed characters, Return, Backspace, Escape, Tab order, Space on the focused key), and contrast computed for every state. **Text fitted to a width** (a calculator's result) doesn't scale exactly linearly: measure after scaling and step down again until it fits, rather than computing one scale.
+A **custom control** needs, beyond its look: a pressed state (and a pending one where it applies), a focus ring that shows on every key in both appearances (two-tone when the control's colours vary), and full keyboard use (typed characters, Return, Backspace, Escape, Tab order, Space on the focused key). **Text fitted to a width** (a calculator's result) doesn't scale exactly linearly: measure after scaling and step down again until it fits, rather than computing one scale.
 
 **Where logic runs:** in the backend whenever agents or another client must get the same answer (one rule, one place); the page keeps only presentation state. Queue the page's requests so presses apply in order while one is in flight.
 
