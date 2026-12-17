@@ -11,5 +11,5 @@ As a developer, I want to know whether a step ran in the page, the host or the b
 
 - A legend names Page, Host and Backend with their colours.
 - Each timeline step carries its layer’s glyph and colour.
-- The step’s details and a screen reader’s description say the layer in words.
+- The step’s details say the layer in words.
 - Layer colours differ by name and glyph as well as colour.

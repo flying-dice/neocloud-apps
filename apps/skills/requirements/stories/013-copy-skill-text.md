@@ -10,4 +10,4 @@ As a person using VOS, I want to copy the text of the file I am reading, so that
 ## Acceptance criteria
 
 - Copy copies (a button in the reading view's bar at wide widths, an item in its More menu when narrow) the whole text of the shown file, including front matter for SKILL.md.
-- A short confirmation says it was copied, is announced to a screen reader, and goes away by itself.
+- A short confirmation says it was copied and goes away by itself.

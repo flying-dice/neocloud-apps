@@ -9,7 +9,7 @@ As the person who runs my home network, I want the window to follow changes made
 
 ## Acceptance criteria
 
-- A name added or removed by an agent shows in an open window within 2 seconds of the change reaching the app.
+- A name added or removed by an agent shows in an open window.
 - A server that stops or restarts outside the app shows its new status and warning in the same time.
 - The window refreshes by itself when the app reconnects to the host.
 - A name open in the detail that was removed elsewhere closes the detail.

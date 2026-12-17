@@ -15,4 +15,3 @@ As a person running containers, I want to start, stop or restart a container in 
 - A start Docker refuses (a host port already in use, for example) leaves the container stopped and shows Docker’s own words in the banner.
 - Start on a paused container resumes it. A restarting container shows its switch on and Stop stops it.
 - On narrow widths the row has no switch (it opens the inspector); Start and Stop remain in the inspector.
-- Every control that changes state announces the new state to assistive technology.

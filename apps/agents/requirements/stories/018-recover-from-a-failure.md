@@ -12,4 +12,4 @@ As a person using VOS, I want to see what went wrong and what to do, so that a f
 - When the lists do not load, a banner says so with Retry.
 - A failure on Save appears as one sentence in the footer of the section it concerns; the form stays open and keeps every value.
 - A failure on Send appears above the composer as one sentence; the message stays in the transcript.
-- Errors are plain sentences without codes and are announced to assistive technology.
+- Errors are plain sentences without codes.

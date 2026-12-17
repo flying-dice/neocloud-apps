@@ -13,4 +13,3 @@ As a person whose action failed, I want to read what Docker said, so that I know
 - The banner is selectable, so the text can be copied.
 - The banner opens with one sentence naming what was being done (“Couldn’t start “redis-dev”:”), then Docker’s words unchanged.
 - A newer failure replaces an older one; a success does not clear a failure the person has not dismissed.
-- The banner is announced to assistive technology.

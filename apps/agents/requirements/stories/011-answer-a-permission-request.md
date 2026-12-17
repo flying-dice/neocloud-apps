@@ -15,5 +15,4 @@ As a person using VOS, I want to decide what an agent may do when it asks, so th
 - Choosing replaces that request's buttons with "You chose <option>."; with two requests in the transcript, choosing on one leaves the other waiting.
 - A request stays until it is answered, however far the person scrolls or however many items follow it.
 - While a request waits the agent counts as working: the composer offers Stop, no message can be sent, and Stop marks the request "Stopped before you answered."
-- The request is announced to assistive technology when it appears.
 - The request's command is shown whole and scrolls sideways inside its box when it is wider than the card; it is never cut, because the person must be able to read all of it before allowing it; a long title wraps.
