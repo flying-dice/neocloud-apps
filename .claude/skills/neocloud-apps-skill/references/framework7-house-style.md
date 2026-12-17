@@ -1,6 +1,6 @@
 # Framework7 house style
 
-House-style apps look and behave like Apple's own apps on iPadOS/iOS 26 (Liquid Glass). They're built with **Framework7 v9** from the CDN, one `index.html` per app, with no build step. The notes app (`flying-dice/neocloud-notes`, `app/public/index.html`) is the worked example. Every rule below came from a correction, so treat them as binding.
+House-style apps look and behave like Apple's own apps on iPadOS/iOS 27 (Liquid Glass). They're built with **Framework7 v9** from the CDN, one `index.html` per app, with no build step. The notes app (`flying-dice/neocloud-notes`, `app/public/index.html`) is the worked example. Every rule below came from a correction, so treat them as binding.
 
 ## Setup
 

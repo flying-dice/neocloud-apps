@@ -1,6 +1,6 @@
 ---
 name: neocloud-apps-skill
-description: Make house-style apps end to end. Product requirements vault, then a Swift prototype that renders the design, then a Framework7 v9 (iOS 26, Liquid Glass) web app shipped to NeoCloud as a release archive. Use when asked to design, prototype, build, restyle, release or fix a NeoCloud app, a Framework7 app, an "Apple-style" or "iPadOS-style" web app, the NeoCloud desktop, or anything in flying-dice/neocloud-*; also for requirements vaults (requirements/) and Swift prototypes of a screen.
+description: Make house-style apps end to end. Product requirements vault, then a Swift prototype that renders the design, then a Framework7 v9 (iOS 27, Liquid Glass) web app shipped to NeoCloud as a release archive. Use when asked to design, prototype, build, restyle, release or fix a NeoCloud app, a Framework7 app, an "Apple-style" or "iPadOS-style" web app, the NeoCloud desktop, or anything in flying-dice/neocloud-*; also for requirements vaults (requirements/) and Swift prototypes of a screen.
 ---
 
 # NeoCloud apps (house style)
@@ -22,7 +22,7 @@ Steps 1 and 2 are product design and stay separate from the implementation (step
 ## Principles
 
 - **The platform first.** Use Framework7's own components (Navbar, Searchbar, List, Panel, Popover, Toolbar, Dialog, Sheet, Toast) and their Liquid Glass. Write custom CSS only for layout, or for what Framework7 has no answer for (home-screen icons, window chrome). Never hand-roll glass or override Framework7's material.
-- **Match the real thing.** The reference is the Apple app as it ships today (iOS/iPadOS 26). When asked how something should look, find or ask for a screenshot of the real app, and compare at the same size and state.
+- **Match the real thing.** The reference is the Apple app as it ships today (iPadOS/iOS 27). When asked how something should look, find or ask for a screenshot of the real app, and compare at the same size and state.
 - **The same at every size.** Type sizes, gaps and surfaces stay the same across breakpoints; only the layout changes (columns, drawer).
 - **Measure, then say.** Check a claim with a script that drives the page (playwright-core) and reads computed styles and boxes, in light and dark, before reporting it fixed. Look at the screenshot too.
 - **Ship small, ship often.** Each fix goes out as a tagged release; the catalog deploys it. Tell the user the version and that a reload picks it up.
