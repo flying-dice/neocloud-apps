@@ -1,0 +1,152 @@
+/* What the approved Calculator card customises (neocloud-apps/design/2026-12-03-migration-review/03-calculator.png),
+   through Framework7's theme variables and Calculator's own classes. Framework7's CSS comes first (main.js). */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. Backspace draws its delete_left. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* Calculator and its Storybook examples follow the same system appearance. */
+:root.ios {
+  --calc-surface: #fff; --calc-caption: #64646b;
+  --calc-digit: #f2f2f7; --calc-function: #d1d1d6; --calc-pressed-digit: #c2c2c6; --calc-pressed-function: #a7a7ab;
+  --calc-ink: #111; --calc-op-ink: #fff;
+}
+:root.ios.dark {
+  --calc-surface: #000; --calc-caption: #b2b4b8;
+  --calc-digit: #1c1c1e; --calc-function: #3a3a3c; --calc-pressed-digit: #161618; --calc-pressed-function: #2e2e30;
+  --calc-ink: #fff; --calc-op-ink: #111;
+}
+.calculator {
+  --f7-page-bg-color: var(--calc-surface);
+  /* The failure notice on the card's slate, opaque so the title never shows through it. */
+  --f7-toast-bg-color: #303b4d;
+  --f7-toast-text-color: #fff;
+  background: var(--calc-surface);
+}
+
+/* One column: the 358 phone grid and the 450 iPad grid (desktop keeps that cap), inside the safe areas; the title
+   27 pt down on the phone card and 62 on the iPad card. The Page Content is the column's scroller: below the minimum
+   window the column scrolls. */
+.calc {
+  --pad: 22px; --gap: 11px;
+  /* The title's line (the 22 pt title, 29 tall). */
+  --title: 29px;
+  /* The output's share of the window, the space between it and the keys, and the 44 pt key floor. */
+  --display-floor: 56px; --display: clamp(var(--display-floor), 16vh, 150px); --lift: 0px;
+  /* The working's size and its space over the result. */
+  --caption-size: 20px; --display-gap: 5px;
+  --key-floor: calc(5 * 44px + 4 * var(--gap));
+  --foot: clamp(12px, 4vh, 45px);
+  /* Framework7 adds the bottom safe area itself. */
+  --f7-page-content-extra-padding-top: max(var(--f7-safe-area-top), clamp(10px, 7vh - 38px, 56px));
+  --f7-page-content-extra-padding-bottom: max(0px, var(--foot) - var(--f7-safe-area-bottom));
+  display: flex; flex-direction: column;
+  padding-inline: max(env(safe-area-inset-left, 0px), var(--pad)) max(env(safe-area-inset-right, 0px), var(--pad));
+}
+/* The title, then the output over the keypad at the window's foot. The keypad keeps the card's square keys: as tall
+   as the column's width gives (the card's 450 grid at most), never taller than the space the title and output leave,
+   and narrower when the window is short. The title starts where the keys start, as on the iPad card. */
+.stage {
+  --keys-h: max(var(--key-floor), min(566px, (100cqw - 3 * var(--gap)) * 1.25 + 4 * var(--gap),
+    100cqh - var(--title) - var(--display) - 2 * var(--gap) - var(--lift)));
+  --keys-w: min(100cqw, (var(--keys-h) - 4 * var(--gap)) * 0.8 + 3 * var(--gap));
+  flex: 1 1 0; container-type: size; width: 100%; max-width: 450px; margin-inline: auto;
+  min-height: calc(var(--title) + var(--display-floor) + 2 * var(--gap) + var(--lift) + var(--key-floor));
+  display: flex; flex-direction: column; align-items: center; gap: var(--gap);
+}
+/* The card's title: Framework7's large Block Title at 22 pt semibold, on the keypad's leading edge. */
+.calc-title {
+  --f7-block-title-large-font-size: 22px;
+  --f7-block-title-large-font-weight: 600;
+  --f7-block-title-large-line-height: var(--title);
+  --f7-block-title-large-text-color: var(--calc-ink);
+  --f7-block-margin-vertical: 0px;
+  --f7-block-title-margin-bottom: 0px;
+  --f7-block-padding-horizontal: 0px;
+  --f7-safe-area-left: 0px;
+  --f7-safe-area-right: 0px;
+  flex: none; width: var(--keys-w);
+}
+.calc-heading, .calc-title h1 { margin: 0; font: inherit; }
+@media (width < 700px) and (height > 480px) {
+  .calc { --title: 0px; --f7-page-content-extra-padding-top: 0px; }
+}
+/* The output: working over the result, right-aligned with the keypad and bottom-aligned above it. Each line keeps its
+   full height (the flex column must not squeeze it) and the font's own line height, so no glyph is cut; in a short
+   window the result's type shrinks to the room left instead (calculator.svelte.js). */
+.display {
+  flex: 1 1 0; min-height: 0; width: var(--keys-w); margin-bottom: var(--lift);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--display-gap);
+}
+.caption, .result { flex: none; margin: 0; text-align: right; white-space: pre; overflow: hidden; line-height: normal; }
+.caption { min-height: 1lh; font-size: var(--caption-size); color: var(--calc-caption); }
+.result { font-size: var(--result-size); font-weight: 300; color: var(--calc-ink); }
+.result.failed { font-weight: 400; color: var(--f7-color-red); }
+/* The 4 × 5 keypad. */
+.keys {
+  flex: none; width: var(--keys-w); height: var(--keys-h); display: grid; gap: var(--gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+/* Square cells have circular keys. A short landscape layout makes them capsules. */
+.calc-key {
+  --f7-button-height: 100%;
+  --f7-button-min-width: 0px;
+  --f7-button-padding-horizontal: 0px;
+  --f7-button-border-radius: var(--key-radius);
+  --f7-button-font-size: var(--key-glyph);
+  --f7-button-font-weight: 500;
+  --f7-button-border-width: 0px;
+  --f7-button-text-color: var(--calc-ink);
+  --f7-button-pressed-text-color: var(--f7-button-text-color);
+  --f7-button-pressed-bg-color: var(--calc-pressed);
+}
+.calc-key-digit { --f7-button-bg-color: var(--calc-digit); --calc-pressed: var(--calc-pressed-digit); }
+.calc-key-function { --f7-button-bg-color: var(--calc-function); --calc-pressed: var(--calc-pressed-function); }
+.calc-key-op {
+  --f7-button-bg-color: var(--f7-ios-primary); --calc-pressed: var(--f7-ios-primary-shade);
+  --f7-button-text-color: var(--calc-op-ink);
+  --f7-button-font-weight: 600;
+}
+.calc-key-pending {
+  --f7-button-bg-color: #fff; --calc-pressed: #ccc;
+  --f7-button-text-color: #0066cc;
+  --f7-button-border-color: var(--f7-ios-primary); --f7-button-border-width: 3px;
+}
+/* The prototype's focus ring: white outside, black inside, so it reads on every key. */
+.calc-key:focus-visible { --f7-button-box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #000; }
+.calc-key .icon { font-size: inherit; }
+
+/* A short window (phone landscape): tighter spacing, a larger share for the output, and keys the column's width,
+   wide and flat, never below 44 pt. */
+@media (max-height: 480px) {
+  .calc {
+    --gap: 8px; --display-floor: 52px; --display: clamp(var(--display-floor), 22vh, 84px); --foot: 12px;
+    --f7-page-content-extra-padding-top: max(10px, var(--f7-safe-area-top));
+  }
+  .stage { --keys-w: 100cqw; }
+}
+/* Phone landscape, also under a launcher bar (about 360 tall): the least spacing and a smaller working, so the title,
+   both output lines and the fifth key row fit. */
+@media (max-height: 420px) {
+  .calc {
+    --gap: 6px; --display-floor: 48px; --foot: 6px; --caption-size: 15px; --display-gap: 2px;
+    --f7-page-content-extra-padding-top: max(6px, var(--f7-safe-area-top));
+  }
+}
+
+/* A tall portrait window (iPhone, iPad): the card's lower keypad and the result 45 pt over it. */
+@media (orientation: portrait) and (min-height: 760px) {
+  .calc { --lift: 12px; --foot: clamp(45px, 6vh, 68px); }
+}

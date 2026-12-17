@@ -1,0 +1,316 @@
+/* What Telemetry customises in Framework7's iOS theme, after Framework7's CSS: the card's layer and severity
+   colours, its proportional panes, the rows, the trace's header, timeline and logs, and the callouts. Framework7's
+   components are themed through its variables or a product (tl-) class. The approved card:
+   neocloud-apps/design/2026-12-03-migration-review/15-telemetry.png. Material differences:
+   requirements/designs/003-framework7-svelte.md. */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+:root.dark {
+  --f7-button-fill-text-color: #101116;
+}
+
+/* The card's colours, on the root so the alert and notice, outside the workspace, share them: layers (decision 006: Page
+   the accent, Host mint, Backend violet), severities, the failure red, the labels and the timeline's track. */
+:root {
+  --tl-red: #a52436; --tl-orange: #9c4e05; --tl-mint: #0c6d70; --tl-violet: #813fb3; --tl-gray: #515c70;
+  --tl-label: #101116; --tl-secondary: #515c70; --tl-separator: #e4e4eb; --tl-hairline: rgba(60, 60, 67, 0.29);
+  --tl-pane-bg: #fff; --tl-grouped-bg: #f2f2f7; --tl-island-bg: #fff; --tl-raised-bg: #f2f2f7;
+  --tl-red-fill: rgba(165, 36, 54, 0.1); --tl-gray-fill: rgba(118, 118, 128, 0.12);
+  --tl-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+:root.dark {
+  --tl-red: #ffa4ae; --tl-orange: #ffbd7a; --tl-mint: #6fd0d2; --tl-violet: #d0a2f2; --tl-gray: #babecd;
+  --tl-label: #f5f5fb; --tl-secondary: #babecd; --tl-separator: #3a3a44; --tl-hairline: rgba(84, 84, 88, 0.65);
+  --tl-pane-bg: #000; --tl-grouped-bg: #000; --tl-island-bg: #1c1c1e; --tl-raised-bg: #1c1c1e;
+  --tl-red-fill: rgba(255, 164, 174, 0.14); --tl-gray-fill: rgba(118, 118, 128, 0.24);
+}
+[data-tone="red"] { --tl-tone: var(--tl-red); }
+[data-tone="orange"] { --tl-tone: var(--tl-orange); }
+[data-tone="mint"] { --tl-tone: var(--tl-mint); }
+[data-tone="violet"] { --tl-tone: var(--tl-violet); }
+[data-tone="gray"] { --tl-tone: var(--tl-gray); }
+[data-tone="tint"] { --tl-tone: var(--f7-theme-color); }
+.tl-tone { color: var(--tl-tone, inherit); }
+
+/* ---- The window: sidebar, list and detail (decision 002) ----
+   The card's dividers, 182 and 493 of the 1032 window, in proportion at every width with no cap (product owner, 13
+   December); from 700 to 899 the sidebar is an overlay beside a 360 list; under 700 one pane at a time, as a stack. Each
+   pane reaches the screen's edges under the system bars; Framework7's safe-area insets keep its bars and rows clear. */
+.tl-workspace {
+  position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+  background: var(--tl-pane-bg); color: var(--tl-label);
+  --f7-safe-area-left: env(safe-area-inset-left, 0px);
+  --f7-safe-area-right: env(safe-area-inset-right, 0px);
+  --f7-navbar-link-color: var(--f7-theme-color);
+  --f7-navbar-bg-color: transparent;
+  --f7-bars-bg-color: transparent;
+  --f7-page-bg-color: var(--tl-pane-bg);
+  --f7-list-bg-color: transparent;
+  --f7-list-strong-bg-color: var(--tl-raised-bg);
+  --f7-block-strong-bg-color: var(--tl-raised-bg);
+  --f7-list-item-border-color: var(--tl-hairline);
+  --f7-text-color: var(--tl-label);
+  /* The bars' glass, read here before each bar side clears its capsule */
+  --tl-glass: var(--f7-glass-bg-color); --tl-glass-shadow: var(--f7-glass-shadow);
+}
+/* The iPad card uses 60 pt bars. Rotated phones retain the shared compact metrics. */
+@media (width >= 700px) and (height >= 500px) {
+  .tl-workspace { --f7-navbar-height: 60px; }
+}
+.tl-pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+/* The sidebar's grouped ground under its white (dark: raised) islands; the list and detail are plain. */
+.tl-sidebar {
+  --f7-page-bg-color: var(--tl-grouped-bg); --f7-list-strong-bg-color: var(--tl-island-bg);
+  background: var(--tl-grouped-bg);
+}
+.tl-scrim { display: none; position: absolute; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.2); }
+
+@media (width < 700px) {
+  .tl-pane { grid-area: 1 / 1; }
+  .tl-sidebar, .tl-detail-pane { display: none; }
+  .show-primary .tl-sidebar { display: block; }
+  .show-primary .tl-list, .show-detail .tl-list { display: none; }
+  .show-detail:not(.show-primary) .tl-detail-pane { display: block; }
+}
+@media (700px <= width < 900px) {
+  .tl-workspace { grid-template-columns: 360px minmax(0, 1fr); }
+  .tl-list { grid-column: 1; }
+  .tl-detail-pane { grid-column: 2; }
+  .tl-sidebar {
+    position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 20; width: 280px; visibility: hidden;
+    transform: translateX(-100%); transition: transform 0.3s, visibility 0s 0.3s; box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
+    --f7-safe-area-right: 0px;
+  }
+  .show-primary .tl-sidebar { visibility: visible; transform: none; transition: transform 0.3s; }
+  .show-primary .tl-scrim { display: block; }
+}
+/* Keep navigation full width when a phone rotates into the two-pane layout. */
+@media (700px <= width < 900px) and (height < 500px) {
+  .tl-sidebar { width: 100%; box-shadow: none; --f7-safe-area-right: inherit; }
+}
+@media (width >= 700px) {
+  .tl-list { border-inline-end: 0.5px solid var(--tl-hairline); --f7-safe-area-right: 0px; }
+  .tl-detail-pane { --f7-safe-area-left: 0px; }
+  .tl-workspace .tl-bar a.tl-detail-back { display: none; }
+}
+@media (width >= 900px) {
+  .tl-workspace { grid-template-columns: calc(100vw * 182 / 1032) calc(100vw * 311 / 1032) minmax(0, 1fr); }
+  .tl-sidebar { border-inline-end: 0.5px solid var(--tl-hairline); --f7-safe-area-right: 0px; }
+  /* Below the card's 1032 the sidebar's insets shrink with its column, so its labels keep their 17 pt and still fit
+     the launcher's 900-wide window. */
+  .tl-sidebar .tl-sidebar-content {
+    --f7-list-inset-side-margin: min(16px, 100vw * 16 / 1032); --f7-menu-list-offset: min(16px, 100vw * 16 / 1032);
+    --f7-list-item-padding-horizontal: min(16px, 100vw * 16 / 1032); --f7-list-item-media-margin: min(17px, 100vw * 17 / 1032);
+  }
+  .tl-list { --f7-safe-area-left: 0px; }
+  .tl-workspace .tl-bar a:is(.tl-sidebar-toggle, .tl-sidebar-close) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-sidebar, .show-primary .tl-sidebar { transition: none; }
+}
+
+/* ---- Bars: each pane's heading centred in the bar's title type; icon items are 44 pt glass circles of their own, 8
+   apart (Framework7's iOS bar draws each side as one capsule). ---- */
+.tl-bar-title { margin: 0; font: inherit; font-weight: var(--f7-navbar-title-font-weight); }
+.tl-bar .title-large .tl-bar-title { font-weight: inherit; }
+.tl-bar .tl-bar-title:focus-visible { outline: none; text-decoration: underline; }
+.tl-workspace .tl-bar :is(.left, .right) { --f7-glass-bg-color: transparent; --f7-glass-shadow: none; backdrop-filter: none; }
+.tl-workspace .tl-bar a.tl-bar-icon {
+  justify-content: center; align-self: center; box-sizing: border-box; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%;
+  background-color: var(--tl-glass); box-shadow: var(--tl-glass-shadow); backdrop-filter: saturate(180%) blur(16px);
+  --f7-navbar-link-height: 44px;
+}
+.tl-bar-icon .icon { font-size: 22px; }
+.tl-workspace .tl-bar a.tl-bar-icon + a.tl-bar-icon { margin-inline-start: 8px; }
+/* The trace search's magnifying glass in the label colour, as on the card */
+.tl-plain-icon { color: var(--tl-label); }
+
+/* Keyboard focus: Framework7 sets a { outline: 0 }, and rows, bar items and nav items are links. The accent ring sits
+   inside each control's box. */
+:is(a, button, select, input, [role="button"]):focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: -2px; }
+[tabindex="-1"]:focus-visible { outline: none; }
+.tl-visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+.tl-heading { margin: 0; font: inherit; }
+.tl-mono { font-family: var(--tl-mono); }
+.tl-secondary { color: var(--tl-secondary); }
+
+/* ---- Sidebar, as on the card: Activity 14 under the bar and its rows 13 under it, 16 in from the pane; 17 pt rows 48
+   tall with the selected one washed in the accent; the Try It island and the retention note rounded 20, the groups 35
+   apart. ---- */
+.tl-sidebar-content {
+  --f7-list-margin-vertical: 0px; --f7-list-inset-side-margin: 16px; --f7-list-inset-border-radius: 20px;
+  --f7-menu-list-offset: 16px; --f7-menu-list-border-radius: 12px; --f7-menu-list-item-min-height: 48px;
+  --f7-menu-list-font-size: 17px; --f7-menu-list-item-title-font-size: 17px;
+  --f7-menu-list-item-selected-bg-color: rgba(var(--f7-theme-color-rgb), 0.12);
+  --f7-menu-list-item-selected-text-color: var(--tl-label);
+  --f7-list-item-media-margin: 17px; --f7-block-title-margin-bottom: 13px;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 35px; padding-bottom: 16px;
+}
+.tl-sidebar-content > :first-child { margin-top: 14px; }
+.tl-sidebar .tl-group-title { margin: 0 calc(var(--f7-menu-list-offset) + 20px + var(--f7-safe-area-right)) 13px calc(var(--f7-menu-list-offset) + 20px + var(--f7-safe-area-left)); color: var(--tl-secondary); font-size: 15px; font-weight: 600; }
+.tl-sidebar .tl-group-title + .list { margin-top: 0; }
+.tl-nav-glyph { min-width: 24px; font-size: 20px; color: var(--f7-theme-color); }
+.tl-island { --f7-menu-list-offset: 0px; --f7-menu-list-border-radius: 20px; }
+.tl-retention { --f7-list-item-padding-vertical: 13px; --f7-list-item-min-height: 80px; }
+.tl-retention-glyph { min-width: 24px; font-size: 17px; color: var(--tl-secondary); }
+.tl-retention-text { white-space: normal; color: var(--tl-secondary); font-size: 13px; line-height: 18px; }
+
+/* ---- List: the search and filters 16 in, the notices and counts 8 apart and 4 over the rows ---- */
+.tl-scroll { overflow-anchor: none; }
+/* Framework7's inset lists and blocks (the filters, a read failure) take their side margins from its outer safe areas,
+   which it sets only on its own edge classes: give them the list's insets, so each keeps 16 plus that edge's own. */
+.tl-list .tl-scroll { --f7-safe-area-outer-left: var(--f7-safe-area-left); --f7-safe-area-outer-right: var(--f7-safe-area-right); }
+.tl-search { --f7-searchbar-in-page-content-margin: 8px calc(16px + var(--f7-safe-area-right)) 8px calc(16px + var(--f7-safe-area-left));
+  margin: var(--f7-searchbar-in-page-content-margin); }
+.tl-filters { --f7-list-margin-vertical: 8px; --f7-list-strong-bg-color: var(--tl-raised-bg); }
+.tl-filters { --f7-list-item-min-height: 44px; --f7-input-height: 44px; --f7-label-font-size: 17px; --f7-label-text-color: var(--tl-label);
+  --f7-input-text-color: var(--tl-secondary); --f7-input-font-size: 17px; }
+/* The card's picker rows: the label at the leading edge, the value and its chevron at the trailing edge of one row
+   (Framework7 9 stacks a field under its label) */
+.tl-filters .item-inner { display: flex; flex-direction: row; align-items: center; gap: 12px; padding-block: 0; }
+.tl-filters .item-label { flex: none; margin: 0; }
+.tl-filters .item-input-wrap { flex: 1; min-width: 0; margin: 0; }
+.tl-filters select { text-align: end; text-align-last: end; padding-inline-end: 20px; }
+.tl-summary {
+  display: flex; align-items: center; gap: 8px; margin: 8px calc(16px + var(--f7-safe-area-right)) 4px calc(16px + var(--f7-safe-area-left));
+  color: var(--tl-secondary); font-size: 13px; font-weight: 400; line-height: 18px;
+}
+.tl-summary-flush { margin-inline: 0; }
+
+/* Rows straight on the pane: 19 x 16 in (the card's 102.5 pt trace rows), separated 16 from both edges, the open one a
+   full-width 8 % wash; a trace's call or a log's message in the card's monospaced Subheadline, semibold; the app (or
+   level and writer) line in Subheadline 4 below with its duration or time at the trailing edge; the failure badge 10
+   after the time and spans, its words 20 after its glyph. */
+.tl-rows {
+  --f7-list-margin-vertical: 0px; --f7-list-media-item-padding-vertical: 19px; --f7-list-media-item-padding-horizontal: 16px;
+  --f7-list-item-title-white-space: normal; --f7-list-item-subtitle-font-size: 15px; --f7-list-item-text-font-size: 13px;
+  --f7-list-item-text-line-height: 18px; --f7-list-item-text-text-color: var(--tl-secondary);
+  --f7-list-item-footer-font-size: 13px; --f7-list-item-footer-text-color: var(--tl-secondary);
+  --f7-list-chevron-icon-color: var(--tl-secondary);
+}
+.tl-rows [aria-current="true"] { background-color: rgba(var(--f7-theme-color-rgb), 0.08); }
+:root.dark .tl-rows [aria-current="true"] { background-color: rgba(var(--f7-theme-color-rgb), 0.16); }
+.tl-rows .call { display: block; font: 600 15px/20px var(--tl-mono); overflow-wrap: anywhere; }
+.tl-line { display: flex; gap: 8px; margin-top: 4px; font-size: 15px; line-height: 20px; color: var(--tl-secondary); }
+.tl-trailing { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.tl-footnote { display: flex; align-items: center; gap: 10px; }
+.tl-failed { display: inline-flex; align-items: center; gap: 8px; }
+.tl-failed .icon { font-size: 16px; }
+.tl-probe-glyph { min-width: 24px; font-size: 20px; color: var(--f7-theme-color); }
+.tl-rows .tl-loading-row { pointer-events: none; }
+
+/* ---- Detail: 24 apart and 24 in (18 on a phone), headings in Title 3 (20/25); the header 26 under the bar (21 on a
+   phone). Its islands reach the content edge. ---- */
+.tl-detail {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px;
+  padding: 26px calc(24px + var(--f7-safe-area-right)) 32px calc(24px + var(--f7-safe-area-left));
+  --f7-list-margin-vertical: 0px; --f7-list-inset-side-margin: 0px; --f7-list-inset-border-radius: 12px;
+  --f7-block-margin-vertical: 0px; --f7-block-inset-side-margin: 0px; --f7-block-inset-border-radius: 12px;
+  --f7-block-title-margin-bottom: 8px; --f7-block-title-font-size: 20px; --f7-block-title-line-height: 25px;
+  --f7-block-title-font-weight: 600; --f7-block-title-text-color: var(--tl-label); --f7-block-title-white-space: normal;
+  --f7-list-item-after-text-color: var(--tl-secondary);
+}
+@media (width < 700px) {
+  .tl-detail { padding: 21px calc(18px + var(--f7-safe-area-right)) 32px calc(18px + var(--f7-safe-area-left)); }
+}
+.tl-detail .block-title { margin: 0 0 8px; padding: 0; }
+.tl-section { min-width: 0; }
+.tl-header { display: grid; gap: 6px; min-width: 0; }
+.tl-header > * { margin: 0; }
+.tl-detail-title { font-size: 28px; line-height: 34px; font-weight: 700; }
+.tl-message { font-size: 15px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tl-footer { margin: 8px 0 0; color: var(--tl-secondary); font-size: 13px; line-height: 18px; }
+.tl-action { width: auto; justify-self: start; display: inline-flex; gap: 6px; padding-inline: 20px; }
+.tl-action .icon { font-size: 17px; }
+/* Key and value rows: long values wrap at the trailing edge rather than clip */
+.tl-facts { --f7-list-item-title-white-space: normal; }
+.tl-facts .item-after { flex-shrink: 1; min-width: 0; max-width: 70%; white-space: normal; overflow-wrap: anywhere; text-align: end; }
+.tl-facts .tl-mono { font-size: 15px; }
+.tl-explain { margin: 0; }
+
+/* A trace: the header, failure, Timeline and Trace Logs 16 apart, as on the card; its call in the card's monospaced large
+   title, the facts in medium Subheadline, the start time and trace ID in monospaced Caption that breaks anywhere. */
+.tl-trace { gap: 16px; }
+.tl-trace-title { font: 400 34px/41px var(--tl-mono); overflow-wrap: anywhere; }
+.tl-trace-facts { font-size: 15px; line-height: 20px; font-weight: 500; }
+.tl-trace-id { font-size: 12px; line-height: 16px; color: var(--tl-secondary); overflow-wrap: anywhere; }
+
+/* Callouts: the fault card and the notices, their title semibold with a glyph and their details in 15 pt red; the
+   fault 20 above Timeline */
+.tl-callout { display: grid; gap: 4px; margin-block: 8px; padding: 12px 14px; border-radius: 12px; }
+.tl-detail .tl-callout { margin: 0; }
+.tl-detail .tl-fault { margin-bottom: 4px; }
+.tl-callout[data-tone="red"] { --f7-block-strong-bg-color: var(--tl-red-fill); color: var(--tl-red); }
+.tl-callout[data-tone="gray"] { --f7-block-strong-bg-color: var(--tl-gray-fill); color: var(--tl-secondary); }
+.tl-callout p { margin: 0; display: grid; gap: 4px; font-size: 15px; line-height: 20px; }
+.tl-callout-title { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tl-tone, inherit); }
+.tl-callout-title .icon { font-size: 17px; }
+.tl-callout-action { justify-self: start; margin-top: 4px; }
+
+/* The trace's scale: its ends in footnote type, 8 under the Timeline heading (10 on an iPad) */
+.tl-scale { display: flex; justify-content: space-between; margin: 0; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+@media (width >= 700px) {
+  .tl-scale { margin-top: 2px; }
+}
+
+/* Steps and trace logs reach the content edge, their text near the top of each 44 pt target: steps 51 apart on a phone
+   and 52 on an iPad, the first log 30 under its heading, as on the card. A step: glyph and name indented 8.5 per depth,
+   the layer and duration at the end in footnote type; a failed step's name in red. */
+.tl-steps {
+  --f7-list-margin-vertical: 0px; --f7-list-item-padding-horizontal: 0px; --f7-list-item-min-height: 44px;
+  --f7-list-item-padding-vertical: 0px; --f7-list-item-border-color: transparent;
+  --f7-safe-area-left: 0px; --f7-safe-area-right: 0px;
+}
+.tl-steps > ul > li > .item-link .item-inner { display: block; padding-block: 4.5px 12.5px; padding-inline-end: 0; }
+@media (width >= 700px) {
+  .tl-steps > ul > li > .item-link .item-inner { padding-block-end: 13.5px; }
+}
+.tl-trace-logs > ul > li > .item-link .item-inner { padding-block: 5.5px 18.5px; }
+.tl-steps [aria-current="true"] { background-color: rgba(var(--f7-theme-color-rgb), 0.08); border-radius: 8px; }
+.tl-step-line { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; }
+.tl-step[data-indent="1"] .tl-step-line { padding-inline-start: 8.5px; }
+.tl-step[data-indent="2"] .tl-step-line { padding-inline-start: 17px; }
+.tl-step[data-indent="3"] .tl-step-line { padding-inline-start: 25.5px; }
+.tl-step[data-indent="4"] .tl-step-line { padding-inline-start: 34px; }
+.tl-step-name { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; font-size: 15px; }
+.tl-step-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-step-glyph { min-width: 20px; font-size: 18px; }
+.tl-step-duration { font-variant-numeric: tabular-nums; }
+.tl-log-line { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; }
+.tl-log-line > span { overflow-wrap: anywhere; }
+.tl-log-glyph { min-width: 18px; font-size: 17px; }
+.tl-steps .tl-facts { margin: 4px 0 12px; --f7-list-item-padding-horizontal: 16px; --f7-list-item-padding-vertical: 8px;
+  --f7-list-item-border-color: var(--tl-hairline); }
+
+/* Loading: Framework7's skeletons in the real rows' and steps' boxes; a step's track an 8 pt bar under its line */
+.tl-loading-heading { font-size: 20px; line-height: 25px; font-weight: 600; margin-bottom: 8px; }
+.tl-loading-step { display: grid; gap: 6px; padding-block: 4.5px 18.5px; }
+.tl-loading-track { display: block; height: 8px; border-radius: 4px; }
+
+
+/* Render Error's alert at the prototype's 270, and the Copied notice's glyph */
+.tl-alert { --f7-dialog-width: 270px; }
+.tl-toast .toast-text { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.tl-toast-glyph { font-size: 20px; }
+
+.tl-rows.inset { --f7-list-media-item-padding-vertical: 10px; }
+#log-list.inset .call { font: 600 17px/22px var(--f7-font-family); }
+#log-list.inset .tl-line { margin-top: 0; color: var(--nc-caption); }
+#log-list.inset .tl-line > span:first-child { min-width: 0; overflow-wrap: anywhere; }

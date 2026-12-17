@@ -1,0 +1,30 @@
+{
+  "name": "@neocloud/desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "ci": "python3 scripts/ci.py",
+    "storybook": "storybook dev -p 6006 --host 127.0.0.1 --no-open",
+    "build-storybook": "storybook build -o build/storybook --quiet",
+    "test:ui": "bun run build-storybook && playwright test",
+    "test:ui:built": "playwright test",
+    "ci:ui": "playwright install --only-shell chromium webkit && bun run test:ui"
+  },
+  "dependencies": {
+    "framework7": "catalog:",
+    "framework7-icons": "catalog:",
+    "framework7-svelte": "catalog:",
+    "svelte": "catalog:"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@storybook/svelte-vite": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "postcss": "catalog:",
+    "storybook": "catalog:",
+    "vite": "catalog:",
+    "@neocloud/tooling": "workspace:*"
+  }
+}

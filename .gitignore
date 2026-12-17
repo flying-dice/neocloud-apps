@@ -1,10 +1,2 @@
 node_modules/
-/build/
-__pycache__/
-.qa-deps/
-.browser-venv/
-debug.log
-/build/storybook/
-/test-results/
-/playwright-report/
-/storybook-static/
+.DS_Store

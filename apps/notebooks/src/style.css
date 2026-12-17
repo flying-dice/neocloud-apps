@@ -1,0 +1,240 @@
+/* What Notebooks customises in Framework7's iOS theme, after Framework7's CSS: the prototype's the card's
+   proportional panes and their surfaces, the note tiles, the reading page and the graph. Framework7's components are
+   themed through its variables or a product (nb-) modifier class. Material differences: requirements/designs/
+   003-framework7-svelte.md. */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* The window: the card's dividers at 205 and 471 of 1032, scaled with the window; from 700 to 899 the list keeps the
+   card's list-to-note proportion (266 : 561) beside the 280-pixel overlay Library; under 700 one pane at a time. Each
+   pane reaches the screen's edges under the system bars; Framework7's safe-area insets keep its bars and rows clear. */
+.nb-workspace {
+  position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+  --f7-safe-area-left: env(safe-area-inset-left, 0px);
+  --f7-safe-area-right: env(safe-area-inset-right, 0px);
+  --f7-navbar-link-color: var(--f7-theme-color);
+  --f7-menu-list-item-selected-bg-color: rgba(var(--f7-theme-color-rgb), 0.12);
+  --f7-menu-list-item-selected-text-color: var(--f7-text-color);
+  --nb-inset: 20px;
+  --nb-pane-bg: #fff;
+  --nb-hairline: rgba(60, 60, 67, 0.29);
+  --nb-secondary: rgba(60, 60, 67, 0.6);
+  --nb-card-bg: #f2f2f7;
+}
+.dark .nb-workspace {
+  --nb-pane-bg: #000;
+  --nb-hairline: rgba(84, 84, 88, 0.65);
+  --nb-secondary: rgba(235, 235, 245, 0.6);
+  --nb-card-bg: #1c1c1e;
+}
+.nb-pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; --f7-navbar-bg-color: var(--f7-page-bg-color); }
+/* The Library keeps Framework7's grouped background; the list and the note are plain. */
+.nb-list, .nb-detail { --f7-page-bg-color: var(--nb-pane-bg); }
+.nb-scrim { display: none; position: absolute; inset: 0; z-index: 10; padding: 0; border: 0; background: rgba(0, 0, 0, 0.2); }
+
+@media (width < 700px) {
+  .nb-pane { grid-area: 1 / 1; }
+  .nb-library, .nb-detail { display: none; }
+  .show-primary .nb-library, .show-detail:not(.show-primary) .nb-detail { display: block; }
+  .show-primary .nb-list, .show-detail:not(.show-primary) .nb-list { display: none; }
+}
+@media (width >= 700px) {
+  /* The iPad card's bars: titles at the leading edge in Title 3, plain tinted items without the glass capsule */
+  .nb-workspace { --nb-inset: 32px; --f7-navbar-title-font-size: 20px; --f7-glass-bg-color: transparent; --f7-glass-shadow: none; }
+  .nb-list { border-inline-end: 0.5px solid var(--nb-hairline); --f7-safe-area-right: 0px; }
+  .nb-detail { --f7-safe-area-left: 0px; }
+}
+@media (700px <= width < 900px) {
+  /* The list scales with the viewport in this layout. Fit Field Notes in wider system fonts at the narrow end. */
+  .nb-list .page-title { --f7-page-title-font-size: min(34px, 4.3vw); }
+  .nb-workspace { grid-template-columns: calc(100vw * 266 / 827) minmax(0, 1fr); }
+  .nb-library {
+    position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 20; width: 280px; visibility: hidden;
+    transform: translateX(-100%); transition: transform 0.3s, visibility 0s 0.3s; box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
+    --f7-safe-area-right: 0px;
+  }
+  .show-primary .nb-library { visibility: visible; transform: none; transition: transform 0.3s; }
+  .show-primary .nb-scrim { display: block; }
+}
+/* Keep navigation full width when a phone rotates into the two-pane layout. */
+@media (700px <= width < 900px) and (height < 500px) {
+  .nb-library { width: 100%; box-shadow: none; --f7-safe-area-right: inherit; }
+}
+@media (width >= 900px) {
+  /* The bar titles scale with the panes below 1032, so Notebooks stays whole beside More. */
+  .nb-workspace {
+    grid-template-columns: calc(100vw * 205 / 1032) calc(100vw * 266 / 1032) minmax(0, 1fr);
+    --f7-navbar-title-font-size: clamp(17px, calc(100vw * 20 / 1032), 20px);
+  }
+  .nb-library { border-inline-end: 0.5px solid var(--nb-hairline); --f7-safe-area-right: 0px; }
+  .nb-list { --f7-safe-area-left: 0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-library, .show-primary .nb-library { transition: none; }
+}
+
+/* Bar titles are the panes' headings, in the bar's title type. The iPhone reader centres its title between Back and
+   the capsule. */
+.nb-bar-title { margin: 0; font: inherit; }
+.nb-heading { margin: 0; font: inherit; }
+.nb-caps { text-transform: uppercase; font-size: 13px; font-weight: 400; color: var(--nb-secondary); }
+
+/* Library: the notebook in an inset card with its tile; rows with the prototype's glyphs */
+.nb-library { --f7-block-title-text-color: var(--f7-text-color); }
+.nb-picker { --f7-list-margin-vertical: 8px; }
+.nb-sidebar { --f7-list-margin-vertical: 8px; }
+
+/* Tiles: the note's tone over a pale fill of it, as the card's hierarchical glyphs */
+.nb-tile {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; flex: none;
+  color: var(--nb-tone); background: color-mix(in srgb, var(--nb-tone) 14%, transparent); font-size: 18px;
+  --nb-tone: var(--f7-theme-color);
+}
+.nb-tile[data-tone="green"] { --nb-tone: #34c759; }
+.nb-tile[data-tone="orange"] { --nb-tone: #ff9500; }
+.nb-tile[data-tone="blue"] { --nb-tone: #007aff; }
+.nb-tile[data-tone="purple"] { --nb-tone: #af52de; }
+.dark .nb-tile[data-tone="green"] { --nb-tone: #30d158; }
+.dark .nb-tile[data-tone="orange"] { --nb-tone: #ff9f0a; }
+.dark .nb-tile[data-tone="blue"] { --nb-tone: #0a84ff; }
+.dark .nb-tile[data-tone="purple"] { --nb-tone: #bf5af2; }
+
+/* Notes list: search and the count under the bar, then the rows: 15 pt titles over two lines of Footnote preview and
+   the meta line, the bookmark at the title's trailing edge */
+.nb-notes {
+  --f7-list-margin-vertical: 12px; --f7-list-item-title-font-size: 15px; --f7-list-item-title-font-weight: 600;
+  --f7-list-item-text-font-size: 13px; --f7-list-item-text-line-height: 18px; --f7-list-item-footer-font-size: 12px;
+  --f7-list-item-text-max-lines: 2;
+}
+.nb-bookmark { color: var(--f7-theme-color); }
+
+/* In a pane that fills its height, the state takes the space under the search field and count. */
+.nb-fill { display: flex; flex-direction: column; }
+/* The pane scrolls; its title, search and list keep their heights in a short window. */
+.nb-fill > * { flex-shrink: 0; }
+
+/* Reader: Read/Write under the bar, the page 32 in (20 on the phone) */
+.nb-reader {
+  box-sizing: border-box; padding: 16px calc(var(--nb-inset) + var(--f7-safe-area-right)) 32px calc(var(--nb-inset) + var(--f7-safe-area-left));
+  --f7-block-inset-side-margin: 0px; --f7-list-inset-side-margin: 0px; --f7-block-margin-vertical: 0px;
+  --f7-block-padding-horizontal: 0px; --f7-block-title-text-color: var(--f7-text-color);
+}
+.nb-reader.writing { min-height: 100%; display: flex; flex-direction: column; }
+.nb-reader-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.nb-callout p { margin: 0; }
+.nb-callout[data-tone="orange"] { --f7-block-strong-bg-color: rgba(255, 149, 0, 0.14); }
+.nb-callout[data-tone="red"] { --f7-block-strong-bg-color: rgba(255, 59, 48, 0.14); }
+.nb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+/* Each action is a Framework7 Button in a span of its own, which keeps the button at its content's width. */
+.nb-actions > span { display: inline-flex; }
+.nb-page { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding-block-start: 20px; }
+
+/* The note's title in Large Title; the date 7 under it in Subheadline, its tags 9 under that and the text 20 under
+   them */
+.nb-note-title {
+  margin: 0; overflow-wrap: anywhere; line-height: 1.15; font-size: var(--f7-page-title-font-size);
+  font-weight: var(--f7-page-title-font-weight); letter-spacing: var(--f7-page-title-letter-spacing);
+}
+.nb-changed { margin: 7px 0 0; font-size: 15px; color: var(--nb-secondary); }
+.nb-tags { margin-block-start: 9px; }
+
+/* Reading: 17 pt text with 25 pt leading; links in the accent; a link to a note not written yet fainter and dotted
+   (story 004, decision 003); code scrolls inside its box (decision 012); tasks as rounded-square checkboxes 53 apart */
+.nb-prose { margin-block-start: 20px; font-size: 17px; line-height: 25px; overflow-wrap: anywhere; --f7-checkbox-border-radius: 4px; }
+.nb-prose > :first-child { margin-block-start: 0; }
+.nb-prose h1, .nb-prose h2, .nb-prose h3 { line-height: 1.25; margin-block: 24px 8px; }
+.nb-prose h1 { font-size: 24px; }
+.nb-prose h2 { font-size: 20px; }
+.nb-prose h3 { font-size: 17px; }
+.nb-prose a { color: var(--f7-theme-color); }
+.nb-prose .missing-link { color: var(--nb-secondary); text-decoration-style: dotted; }
+.nb-prose pre { overflow-x: auto; padding: 12px; border-radius: 10px; background: rgba(120, 120, 128, 0.12); }
+.nb-prose :not(pre) > code { padding: 1px 4px; border-radius: 4px; background: rgba(120, 120, 128, 0.12); }
+.nb-prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; }
+.nb-prose mark { background: rgba(255, 204, 0, 0.35); color: inherit; }
+.nb-prose blockquote { margin-inline: 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--nb-hairline); color: var(--nb-secondary); }
+.nb-prose img { max-width: 100%; }
+.nb-prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.nb-prose ul:has(> li > .nb-task, > li > p > .nb-task) { padding-inline-start: 0; }
+.nb-prose li ul:has(> li > .nb-task, > li > p > .nb-task) { padding-inline-start: 32px; }
+.nb-prose li:has(> .nb-task, > p > .nb-task) { list-style: none; }
+.nb-prose li:has(> .nb-task, > p > .nb-task) + li { margin-block-start: 28px; }
+.nb-task { margin-inline-end: 10px; vertical-align: -5px; }
+/* Framework7 hides the native box: here it lies, transparent, over Framework7's icon, so the task keeps its checkbox
+   role, its name and Space. */
+.nb-task input[type="checkbox"] { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.nb-task:has(input:focus-visible) { outline: 2px solid var(--f7-theme-color); outline-offset: 2px; border-radius: 6px; }
+
+/* Related note and Linked from 20 under the text, a hairline between them, their cards 8 apart with the titles in the
+   accent */
+.nb-section {
+  margin-block-start: 20px; --f7-list-margin-vertical: 8px; --f7-list-item-title-text-color: var(--f7-theme-color);
+  --f7-list-item-title-font-weight: 600; --f7-list-strong-bg-color: var(--nb-card-bg); --f7-list-inset-border-radius: 10px;
+}
+.nb-related { padding-block-end: 20px; border-block-end: 0.5px solid var(--nb-hairline); }
+
+/* Write: the title cut at two lines over the Markdown source in mono, filling the pane, and its status line */
+.nb-write-title {
+  margin: 20px 0 8px; font-size: 22px; font-weight: 700; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.nb-draft {
+  flex: 1; min-height: 12em; width: 100%; box-sizing: border-box; padding: 12px 0; border: 0; resize: none;
+  background: transparent; color: inherit; font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.nb-editor-status { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding-block: 8px; }
+
+/* Menus, alerts and Go to Note */
+.nb-menu { --f7-popover-width: 250px; }
+.nb-danger { --f7-list-item-title-text-color: var(--f7-color-red); --f7-menu-list-item-text-color: var(--f7-color-red); --f7-list-item-after-text-color: var(--f7-color-red); }
+.nb-dialog-error { margin: 8px 0 0; color: var(--f7-color-red); font-size: 13px; }
+.nb-dialog-error:empty { display: none; }
+.nb-goto-body { padding-block: 8px; }
+
+/* Graph (the prototype; not on the card): notes as dots in the accent on a 1000 x 650 field, links as hairlines, each
+   dot a 44-pixel target under its label */
+.graph-network { position: relative; aspect-ratio: 1000 / 650; min-height: 272px; margin: 12px 0; overflow: hidden; }
+.graph-network svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.graph-network line { stroke: var(--nb-hairline); vector-effect: non-scaling-stroke; }
+.graph-node {
+  position: absolute; left: var(--node-left); top: var(--node-top); transform: translate(-50%, -7px);
+  display: grid; justify-items: center; align-content: start; width: 94px; min-height: 44px; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer;
+}
+.graph-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--f7-theme-color); }
+.open-node .graph-dot { outline: 2px solid var(--f7-theme-color); outline-offset: 3px; }
+.graph-label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (width < 700px) {
+  .nb-list .nc-count:not(:has(+ .nc-search-inset)) {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0;
+  }
+  .nb-notes.inset .nb-tile {
+    background: transparent;
+    color: var(--nc-caption);
+    width: 22px;
+  }
+  .nb-notes.inset { --f7-list-item-text-line-height: 20px; }
+}
+
+/* Inset the whole card once on notched phones. The rows then use its inner gutter. */
+@media (width < 700px) {
+  .nb-list .nb-fill {
+    --nb-card-start: calc(var(--nc-gutter) + var(--f7-safe-area-left));
+    --nb-card-end: calc(var(--nc-gutter) + var(--f7-safe-area-right));
+  }
+  .nb-list .nb-notes.inset { margin-inline: var(--nb-card-start) var(--nb-card-end); }
+}

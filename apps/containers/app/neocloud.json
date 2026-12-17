@@ -1,0 +1,19 @@
+{
+  "app": "containers",
+  "name": "Containers",
+  "description": "Inspect containers in an approved Docker scope and manage image recipes.",
+  "version": "0.1.0-recipe-preview.1",
+  "entry": "main.luau",
+  "apis": [
+    "@neocloud/http",
+    "@neocloud/sql",
+    "@neocloud/env",
+    "@neoc/hash",
+    "@neoc/hex",
+    "@neoc/hmac",
+    "@neoc/tracing"
+  ],
+  "resource_allowlist": [
+    "kv://apps/registry"
+  ]
+}

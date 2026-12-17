@@ -1,0 +1,55 @@
+name: ServicesStudy
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    iOS: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGNING_ALLOWED: "NO"
+targets:
+  ServicesStudy:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Services
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.ServicesStudy
+        TARGETED_DEVICE_FAMILY: "1,2"
+  Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{target: ServicesStudy}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.ServicesStudy.Tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ServicesStudy.app/ServicesStudy"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [{path: UITests, optional: true}]
+    dependencies: [{target: ServicesStudy}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.ServicesStudy.UITests
+        TEST_TARGET_NAME: ServicesStudy
+schemes:
+  ServicesStudy:
+    build:
+      targets: {ServicesStudy: all, Tests: [test], UITests: [test]}
+    test:
+      targets: [Tests, UITests]

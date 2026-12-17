@@ -1,0 +1,112 @@
+/* Shared with all NeoCloud apps. Edit in neocloud-app-template and run scripts/sync-ios.mjs.
+   The launcher reads the version before sharing a toolbar. Direct visits keep WebKit's insets. */
+:root.ios {
+  /* The same control tint in every app. Keep distinct colours for status and content. */
+  --f7-ios-primary: #0066cc;
+  --f7-ios-primary-rgb: 0, 102, 204;
+  --f7-ios-primary-shade: #0052a3;
+  --f7-ios-primary-tint: #007af5;
+  --nc-frame-version: 1;
+  --nc-action: 44px;
+  --nc-gutter: 16px;
+  --nc-body: 17px;
+  --nc-row: 52px;
+  --nc-subtitle-row: 62px;
+  --nc-menu: 0px;
+}
+:root.ios.dark {
+  --f7-ios-primary: #409cff;
+  --f7-ios-primary-rgb: 64, 156, 255;
+  --f7-ios-primary-shade: #1786ff;
+  --f7-ios-primary-tint: #69b2ff;
+}
+:root.ios[data-nc-frame] { --f7-safe-area-top: 0px; }
+:root.ios[data-nc-frame="window"] {
+  --f7-safe-area-left: 0px;
+  --f7-safe-area-right: 0px;
+  --f7-safe-area-bottom: 0px;
+}
+:root.ios[data-nc-frame="phone"] { --nc-menu: calc(var(--nc-action) + 8px); }
+
+/* Use the same compact metrics inside a narrow tablet window and on a phone.
+   F7 calculates page offsets and the collapsing title from these variables. */
+@media (width < 700px), (height < 500px) {
+  :root.ios {
+    --f7-navbar-height: calc(var(--nc-action) + 10px);
+    --f7-navbar-large-title-height: 52px;
+    --f7-navbar-large-title-padding-left: var(--nc-gutter);
+    --f7-navbar-inner-padding-left: var(--nc-gutter);
+    --f7-navbar-inner-padding-right: var(--nc-gutter);
+    --f7-searchbar-inline-input-height: var(--nc-action);
+    --f7-searchbar-inline-input-border-radius: 22px;
+    --f7-list-item-min-height: var(--nc-row);
+  }
+  :root.ios .media-list { --f7-list-item-min-height: var(--nc-subtitle-row); }
+
+  :root.ios .navbar-inner { padding-block: var(--f7-safe-area-top) 10px; }
+  :root.ios { --nc-bar-layout: grid; }
+}
+
+/* Equal side tracks centre the inline title until an action needs the space.
+   The leading side shrinks to one action, so a long Back label ends in an
+   ellipsis and never pushes the trailing actions out of the bar.
+   Desktop bars can request the same alignment with nc-centered. In a flex
+   bar the grid placements are inert and Framework7 handles positioning. */
+:root.ios .nc-centered { --nc-bar-layout: grid; }
+:root.ios .navbar-inner {
+  display: var(--nc-bar-layout, flex);
+  grid-template: 100% / minmax(var(--nc-action), 1fr) minmax(0, auto) minmax(max-content, 1fr);
+}
+:root.ios .navbar-inner > .left { grid-area: 1 / 1; justify-self: start; min-width: 0; max-width: 100%; }
+:root.ios .navbar-inner > .left > .link { min-width: 0; }
+:root.ios .navbar-inner > .left > .link > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root.ios .navbar-inner > .title { grid-area: 1 / 2; }
+:root.ios .navbar-inner > .right { grid-area: 1 / 3; justify-self: end; }
+:root.ios .nc-centered .navbar-inner > .title { position: static; text-align: center; margin-inline: 0; }
+:root.ios .navbar-inner > .title > :is(h1, h2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (width < 700px), (height < 500px) {
+  :root.ios .navbar-inner > .title { position: static; text-align: center; margin-inline: 0; }
+  :root.ios .navbar-inner > .right { position: static; margin-right: var(--nc-menu); }
+  :root.ios .navbar-inner::after { content: ''; grid-area: 1 / 3; width: var(--nc-menu); pointer-events: none; }
+}
+
+/* Phase 2 collection surfaces. Opt in on the list page so forms, editors and
+   the desktop split panes keep their own backgrounds and scrolling rules. */
+:root.ios {
+  --nc-grouped: #f2f2f7;
+  --nc-card: #fff;
+  --nc-caption: #64646b;
+  --nc-card-radius: 22px;
+}
+:root.ios.dark {
+  --nc-grouped: #000;
+  --nc-card: #1c1c1e;
+  --nc-caption: #a1a1aa;
+}
+@media (width < 700px) {
+  :root.ios .page:is(.nc-collection, :has(> .nc-collection-toolbar)) {
+    --f7-page-bg-color: var(--nc-grouped);
+    --f7-navbar-bg-color: var(--nc-grouped);
+    --f7-toolbar-bg-color: var(--nc-grouped);
+    --f7-list-strong-bg-color: var(--nc-card);
+    --f7-list-inset-border-radius: var(--nc-card-radius);
+  }
+  :root.ios .nc-records.list {
+    --f7-list-inset-side-margin: var(--nc-gutter);
+    --f7-list-inset-border-radius: var(--nc-card-radius);
+    --f7-list-strong-bg-color: var(--nc-card);
+    --f7-list-item-title-font-size: 17px;
+    --f7-list-item-subtitle-font-size: 15px;
+    --f7-list-item-subtitle-text-color: var(--nc-caption);
+    --f7-list-item-text-font-size: 15px;
+    --f7-list-item-text-text-color: var(--nc-caption);
+    --f7-list-margin-vertical: 0px;
+    margin-block: 0 16px;
+  }
+  :root.ios .nc-records .item-title { font-weight: 600; }
+  :root.ios .nc-records .item-link:focus-visible { outline-offset: -3px; }
+}
+@media (prefers-contrast: more) {
+  :root.ios, :root.ios.dark { --nc-caption: var(--f7-text-color); }
+}

@@ -1,0 +1,179 @@
+/* What Terminal customises in Framework7's iOS theme, after Framework7's CSS: the card's dark chrome, its 48 pt bar with
+   the large title level with the round buttons, the dark console canvas that hosts xterm, the state bar and the touch
+   keys. Framework7's components are themed through its variables or a product (tm-) class. The approved card:
+   neocloud-apps/design/2026-12-03-migration-review/11-terminal.png. Material differences:
+   requirements/designs/005-framework7-svelte.md. */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* The window. The light appearance keeps Framework7's grouped grey chrome (decision 004, product owner 13 December
+   2026); the dark one takes the card's navy, its round glass and keys a step lighter, with white glyphs. The window ends
+   above a software keyboard (--tm-keyboard-inset, terminal.svelte.js), so the prompt and keys stay in view. */
+.tm-workspace {
+  position: fixed; inset: 0 0 var(--tm-keyboard-inset, 0px); overflow: hidden;
+  --tm-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --tm-key-fill: transparent;
+  --tm-label: #f5f5fb; --tm-secondary: #babecd; --tm-error: #ffa4ae;
+  --f7-page-bg-color: #000;
+  --f7-navbar-bg-color: transparent;
+  --tm-glass: #242426; --tm-glass-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
+  --f7-navbar-link-color: var(--tm-label);
+  --f7-button-tonal-text-color: var(--tm-label);
+  background: #000;
+}
+
+@media (width >= 700px) and (height >= 500px) {
+  .tm-page { --f7-navbar-height: 74px; }
+  .tm-bar .navbar-inner { padding-block: 17px 13px; }
+}
+.tm-title {
+  margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--tm-label);
+  font: 700 34px/41px var(--f7-font-family); letter-spacing: 0.01em;
+}
+@media (width < 700px), (height < 500px) {
+  .tm-title { font: 600 var(--f7-navbar-title-font-size)/22px var(--f7-font-family); }
+}
+/* Framework7's iOS bar draws each side as one glass capsule. The card's title stands on the bar itself, and each of its
+   round buttons is a glass circle of its own, 8 apart. */
+.tm-workspace .tm-bar :is(.left, .right) { --f7-glass-bg-color: transparent; --f7-glass-shadow: none; backdrop-filter: none; }
+.tm-round {
+  justify-content: center; box-sizing: border-box; width: 44px; height: 44px; min-width: 44px; padding: 0;
+  border-radius: 50%; --f7-navbar-link-height: 44px;
+  background-color: var(--tm-glass); box-shadow: var(--tm-glass-shadow); backdrop-filter: saturate(180%) blur(16px);
+}
+.tm-bar .tm-round + .tm-round { margin-inline-start: 8px; }
+.tm-round .icon { font-size: 20px; }
+
+/* One column (decision 003) under the bar: canvas, state bar and keys 10 apart and 12 in on a phone; 11 apart and 23.5
+   in on the iPad card. At the 320 minimum the seven 44 pt keys need nearly the whole width. */
+.tm-stack {
+  position: absolute; inset: var(--f7-page-navbar-offset) 0 0; display: flex;
+  flex-direction: column; gap: 10px; padding-block: 0 max(12px, var(--f7-safe-area-bottom));
+  padding-inline: calc(12px + var(--f7-safe-area-left)) calc(12px + var(--f7-safe-area-right));
+}
+@media (width >= 700px) {
+  .tm-stack {
+    gap: 11px; padding-inline: calc(23.5px + var(--f7-safe-area-left)) calc(23.5px + var(--f7-safe-area-right));
+  }
+}
+@media (width < 350px) {
+  .tm-stack .tm-keys { margin-inline: -10px; }
+}
+
+/* The canvas is always dark (decision 004): the card's near-black island in a hairline rim, its monospaced output 13 pt
+   23.5 apart on the phone, 17 pt 29 apart from 700 (about 90 columns at 1032). xterm draws its rows at exactly this
+   line height (terminal.svelte.js) and fills the padding box. xterm paints its scrolling viewport in its own theme
+   colour, so the island's surface would not show under the last partial row; and iOS Safari zooms the page into any
+   field under 16 px when it takes focus, so xterm's hidden input field is 16 px (it is never drawn). The island's
+   #000000 and #f5f5fb are xterm's canvas and foreground in src/session.js: change them together. */
+.tm-screen {
+  color-scheme: dark; position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; box-sizing: border-box;
+  padding: 12px 16px; border: 0; border-radius: 0; background: #000000; color: #f5f5fb;
+  font: 400 13px/23.5px var(--tm-mono);
+}
+@media (width >= 700px) {
+  .tm-screen { padding: 18px 23.5px; font: 400 17px/29px var(--tm-mono); }
+}
+.tm-canvas, .tm-canvas .xterm { height: 100%; }
+.tm-canvas .xterm-viewport { background: transparent; }
+.tm-canvas .xterm-helper-textarea { font-size: 16px; }
+
+/* Latest floats at the canvas's trailing foot, over the output: the tint capsule, 44 tall to touch. */
+.tm-latest {
+  position: absolute; z-index: 20; inset: auto 16px 12px auto; width: auto; gap: 6px; padding-inline: 16px;
+  --f7-button-small-height: 44px; --f7-button-font-size: 15px;
+}
+
+/* The state bar (decision 006): spinner and sentence in a row, its one action at the trailing end; a narrow window puts
+   the action under the sentence. */
+.tm-status { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.tm-status[hidden] { display: none; }
+.tm-message { margin: 0; flex: 1 1 auto; color: var(--tm-secondary); font-size: 13px; line-height: 18px; }
+.tm-message.tm-error { color: var(--tm-error); }
+/* The console stays black even when the system is light. Use the dark-surface tint. */
+.tm-status .tm-action {
+  flex: none; width: auto; min-height: 44px; font-weight: 600;
+  --f7-button-font-size: 17px; --f7-button-text-color: #409cff;
+}
+@media (width < 400px) {
+  .tm-status:has(.tm-action) { flex-wrap: wrap; }
+  .tm-status:has(.tm-action) .tm-message { flex-basis: calc(100% - 28px); }
+  .tm-status .tm-action { margin-inline-start: -10px; }
+}
+
+/* The touch keys (decision 007): seven 44 pt keys in the card's key colour, Ctrl filled with the tint while held. They
+   are for touch: from 700 a fine pointer with hover (a desktop with a keyboard) hides them, unless the device also
+   reports a coarse pointer (an iPad with a trackpad, a touch laptop). From 700 the row is centred, as wide as the
+   card's at 1032. */
+.tm-keys { border-radius: 24px; background: var(--tm-glass); box-shadow: var(--tm-glass-shadow); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); gap: 4px; min-width: 0; }
+.tm-keys[hidden] { display: none; }
+@media (width >= 700px) {
+  .tm-keys { align-self: center; width: min(608px, 100%); }
+}
+@media (width >= 700px) and (hover: hover) and (pointer: fine) {
+  .tm-keys { display: none; }
+}
+@media (width >= 700px) and (any-pointer: coarse) {
+  .tm-keys:not([hidden]) { display: grid; }
+}
+@media (width < 350px) {
+  .tm-keys { gap: 0; }
+}
+.tm-key {
+  min-width: 44px; height: 44px; padding: 0; font: 600 13px/18px var(--tm-mono); color: var(--tm-label);
+  --f7-button-height: 44px; --f7-button-border-radius: 22px;
+  --f7-button-tonal-bg-color: var(--tm-key-fill); --f7-button-tonal-text-color: var(--tm-label);
+  --f7-button-tonal-pressed-bg-color: color-mix(in srgb, var(--tm-key-fill), var(--tm-label) 12%);
+}
+.tm-key.button-fill { color: #fff; }
+.tm-key .icon { font-size: 17px; }
+
+/* More's menu: the prototype's 250 pt pull-down, each choice's glyph at its trailing edge. */
+.tm-menu { --f7-popover-width: 250px; }
+.tm-menu .icon { font-size: 20px; color: var(--f7-theme-color); }
+.tm-menu .disabled .icon { color: inherit; }
+
+/* The Session sheet as the prototype draws it: up to 540 wide on the grouped ground, so its island shows; its bar
+   (centred title, Done) over the section, whose header is the prototype's small capitals. */
+.tm-sheet {
+  --f7-popup-tablet-width: 540px; --f7-popup-tablet-height: min(500px, calc(100vh - 80px));
+  --f7-navbar-bg-color: transparent;
+}
+.tm-sheet-ground { position: absolute; inset: 0; background: #f2f2f7; }
+:root.dark .tm-sheet-ground { background: #1c1c1e; --f7-list-strong-bg-color: #2c2c2e; }
+.tm-section-title { text-transform: uppercase; font-size: 13px; font-weight: 400; color: var(--f7-block-footer-text-color); }
+.tm-sheet-title { margin: 0; font: inherit; }
+.tm-sheet-body { position: absolute; inset: var(--f7-navbar-height) 0 0; overflow: auto; }
+.tm-strong { font-weight: 600; }
+
+/* The confirmations are the prototype's 270 pt alert. */
+.tm-alert { --f7-dialog-width: 270px; }
+
+/* Notices clear the touch keys. */
+.tm-notice { margin-bottom: calc(max(12px, var(--f7-safe-area-bottom)) + 64px); }
+
+/* Keyboard focus: Framework7 sets a { outline: 0 }, and bar items and menu items are links. The tint ring sits inside
+   each control's box. */
+:is(a, button, [role="button"]):focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: -2px; }
+.tm-visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
+/* The launcher and Done share the trailing track on narrow phones. */
+@media (width < 700px) {
+  :root.ios .tm-sheet .navbar-inner { column-gap: 8px; }
+}

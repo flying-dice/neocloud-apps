@@ -1,0 +1,14 @@
+{
+  "app": "skills",
+  "requirements": ["python", "scripts/check_requirements.py", "requirements"],
+  "checks": [
+    ["bun", "run", "ci:ui"],
+    ["node", "--test", "tests/unit/*.test.js"]],
+  "tests": ["python", "-m", "unittest", "discover", "-s", "tests"],
+  "package": ["python", "scripts/package_release.py", "{tag}", "{out}"],
+  "browser": {
+    "check": ["python", "-B", "tests/browser/check_skills.py", "--browser", "{browser}"],
+    "browsers": ["chromium", "webkit"],
+    "assets": "release"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "app": "keychain",
+  "name": "Keychain",
+  "version": "0.1.0-preview.1",
+  "description": "Host credential interface. A credential adapter and owner authorization are required.",
+  "entry": "main.luau",
+  "apis": ["neocloud:http"],
+  "resource_allowlist": ["kv://apps/registry"]
+}

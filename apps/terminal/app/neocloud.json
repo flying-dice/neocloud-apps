@@ -1,0 +1,15 @@
+{
+  "app": "terminal",
+  "name": "Terminal",
+  "description": "Open a terminal session on the attached machine.",
+  "version": "0.1.0-preview.1",
+  "entry": "main.luau",
+  "apis": [
+    "neocloud:http",
+    "neocloud:env",
+    "@neoc/http"
+  ],
+  "resource_allowlist": [
+    "kv://apps/registry"
+  ]
+}

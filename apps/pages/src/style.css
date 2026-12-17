@@ -1,0 +1,250 @@
+/* What Pages customises in Framework7's iOS theme, after Framework7's CSS: the approved card's colours
+   (neocloud-apps/design/2026-12-03-migration-review/06-pages.png), its proportional panes, the globe tiles, the status
+   callout, the state pill and the rows' trailing switch. Framework7's components are themed through its variables or a
+   product (pg-) class. Material differences: requirements/designs/003-framework7-svelte.md. */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* The card's colours: the status marks (prototype Tok.green and Tok.orange, the switch's green as the card draws it),
+   secondary text, hairlines, the grouped canvas and the rows on it. */
+.pg-workspace, .pg-sheet, .pg-menu, .pg-question {
+  --pg-green: #1b7042; --pg-orange: #a65b00; --pg-red: #d70015; --pg-gray: #6e6e73;
+  --pg-secondary: rgba(60, 60, 67, 0.75); --pg-hairline: rgba(60, 60, 67, 0.29);
+  --pg-grouped: #f2f2f7; --pg-surface: #fff; --pg-row-on-surface: #f2f2f7; --pg-callout-base: #e5e5ea;
+}
+.dark .pg-workspace, .dark .pg-sheet, .dark .pg-menu, .dark .pg-question {
+  --pg-green: #30d158; --pg-orange: #ff9f0a; --pg-red: #ff6961; --pg-gray: #98989d;
+  --pg-secondary: rgba(235, 235, 245, 0.6); --pg-hairline: rgba(84, 84, 88, 0.6);
+  --pg-grouped: #000; --pg-surface: #1c1c1e; --pg-row-on-surface: #2c2c2e; --pg-callout-base: #2c2c2e;
+}
+[data-tone="green"] { --pg-tone: var(--pg-green); }
+[data-tone="orange"] { --pg-tone: var(--pg-orange); }
+[data-tone="red"] { --pg-tone: var(--pg-red); }
+[data-tone="gray"] { --pg-tone: var(--pg-gray); }
+[data-tone="tint"] { --pg-tone: var(--f7-theme-color); }
+
+/* The window: the card's dividers at 210 and 530 of 1032, scaled with the window (product owner, 13 December); from
+   700 to 899 a 320-pixel list beside the site with the sidebar as an overlay; under 700 one pane at a time, the sidebar
+   still an overlay. Settings and Server Log take the list's and the site's room. Each pane reaches the screen's edges
+   under the system bars; Framework7's safe-area insets keep its bars and rows clear. */
+.pg-workspace {
+  position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+  background: var(--pg-grouped);
+  --f7-safe-area-left: env(safe-area-inset-left, 0px);
+  --f7-safe-area-right: env(safe-area-inset-right, 0px);
+  --f7-navbar-link-color: var(--f7-theme-color);
+  --f7-menu-list-item-selected-bg-color: rgba(var(--f7-theme-color-rgb), 0.08);
+  --f7-menu-list-item-selected-text-color: var(--f7-text-color);
+  --f7-list-strong-bg-color: var(--pg-surface);
+}
+.pg-pane {
+  position: relative; min-width: 0; min-height: 0; overflow: hidden;
+  --f7-page-bg-color: var(--pg-grouped); --f7-navbar-bg-color: var(--pg-grouped);
+}
+.pg-scrim { display: none; position: absolute; inset: 0; z-index: 10; padding: 0; border: 0; background: rgba(0, 0, 0, 0.2); }
+
+/* The sidebar is an overlay under 900: from the leading edge, over a scrim. */
+@media (width < 900px) {
+  .pg-sidebar {
+    position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 20; width: min(280px, 85vw); visibility: hidden;
+    transform: translateX(-100%); transition: transform 0.3s, visibility 0s 0.3s; box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
+    --f7-safe-area-right: 0px;
+  }
+  .show-primary .pg-sidebar { visibility: visible; transform: none; transition: transform 0.3s; }
+  .show-primary .pg-scrim { display: block; }
+}
+/* Phone navigation occupies the whole app, including in landscape. */
+@media (width < 700px), (width < 900px) and (height < 500px) {
+  .pg-sidebar, .show-primary .pg-sidebar {
+    width: 100%; box-shadow: none; --f7-safe-area-right: inherit; transition: none; transform: none;
+  }
+  .show-primary .pg-scrim { display: none; }
+  .show-primary :is(.pg-list, .pg-detail) { visibility: hidden; }
+}
+@media (width < 700px) {
+  .pg-list, .pg-detail { grid-area: 1 / 1; }
+  .pg-detail { display: none; }
+  .show-detail .pg-detail { display: block; }
+  .show-detail:not(.pg-no-detail) .pg-list { display: none; }
+}
+/* Beside another pane, the list and the site sit on the window's surface, their rows on the grouped fill. */
+@media (width >= 700px) {
+  .pg-workspace { grid-template-columns: 320px minmax(0, 1fr); }
+  .pg-workspace.pg-no-detail { grid-template-columns: minmax(0, 1fr); }
+  .pg-list { border-inline-end: 0.5px solid var(--pg-hairline); --f7-safe-area-right: 0px; }
+  .pg-no-detail .pg-list { border-inline-end: 0; --f7-safe-area-right: env(safe-area-inset-right, 0px); }
+  .pg-list, .pg-detail { --f7-page-bg-color: var(--pg-surface); --f7-navbar-bg-color: var(--pg-surface); }
+  /* Keep the same dark canvas under search when rotation reveals a second column. */
+  .dark .pg-list, .pg-no-detail .pg-list { --f7-page-bg-color: var(--pg-grouped); --f7-navbar-bg-color: var(--pg-grouped); }
+  .pg-detail { --f7-safe-area-left: 0px; --f7-list-strong-bg-color: var(--pg-row-on-surface); }
+}
+@media (width >= 900px) {
+  .pg-workspace { grid-template-columns: calc(100vw * 210 / 1032) calc(100vw * 320 / 1032) minmax(0, 1fr); }
+  .pg-workspace.pg-no-detail { grid-template-columns: calc(100vw * 210 / 1032) minmax(0, 1fr); }
+  .pg-sidebar { border-inline-end: 0.5px solid var(--pg-hairline); --f7-safe-area-right: 0px; }
+  .pg-list { --f7-safe-area-left: 0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-sidebar, .show-primary .pg-sidebar { transition: none; }
+}
+
+/* Titles: headings take their bar's or block's type. The phone's list bar centres the window's name between its round
+   buttons; beside the sidebar "Sites" sits over its count. */
+.pg-heading { margin: 0; font: inherit; }
+.pg-subtitle { display: block; }
+
+/* A pane's content scrolls; an empty state fills the space under the title. */
+.pg-fill { display: flex; flex-direction: column; }
+.pg-fill > * { flex-shrink: 0; }
+
+/* Sidebar: the sections with their glyphs in the tint and the site count; the server's status at its foot */
+.pg-sections { --f7-list-margin-vertical: 8px; --f7-list-item-media-icon-color: var(--f7-theme-color); }
+.pg-sidebar { --f7-menu-list-item-selected-bg-color: rgba(var(--f7-theme-color-rgb), 0.12); }
+.pg-foot { margin-block-start: auto; padding-block-end: var(--f7-safe-area-bottom); }
+
+/* Status and notices: the card's callout, a pale fill of the state's tone with its label in the tone over the Docker in
+   use */
+.pg-callout {
+  --f7-block-strong-bg-color: color-mix(in srgb, var(--pg-tone) 10%, var(--pg-callout-base));
+  --f7-block-margin-vertical: 12px; --f7-block-font-size: 15px; --f7-block-text-color: var(--pg-secondary);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.pg-callout-title { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 600; color: var(--pg-tone); }
+/* As the card, Try Again is as wide as its label, not the callout: a Framework7 button fills its box. */
+.pg-callout-action { margin-block-start: 6px; display: inline-flex; align-self: flex-start; }
+.pg-sidebar .pg-callout { --f7-block-font-size: 12px; --f7-block-margin-vertical: 12px; }
+.pg-sidebar .pg-callout-title { font-size: 13px; }
+
+/* A flex item keeps the skeleton font’s descender from changing the count’s line box. */
+.pg-count { display: flex; }
+/* Only the wide toolbar needs a search toggle. */
+.pg-search-toggle { --f7-link-highlight-color: transparent; color: var(--pg-secondary); }
+.pg-limits { --f7-block-margin-vertical: 4px; }
+
+/* Rows: a 34-pixel globe tile, the name over the folder in mono and the address in the tint (or why it is not served);
+   the switch, or the read-only state, in the row's trailing column, outside its link. */
+.pg-sites {
+  --f7-list-margin-vertical: 8px; --f7-list-item-title-font-size: 17px; --f7-list-item-title-line-height: 22px;
+  --f7-list-item-title-font-weight: 600; --f7-list-item-subtitle-font-size: 14px; --f7-list-item-subtitle-line-height: 20px;
+  --f7-list-item-subtitle-font-weight: 400; --f7-list-item-subtitle-text-color: var(--pg-secondary);
+  --f7-list-item-text-font-size: 15px; --f7-list-item-text-line-height: 20px; --f7-list-item-text-text-color: var(--pg-secondary);
+  --f7-list-item-text-max-lines: 1;
+  --pg-trailing-width: var(--f7-toggle-width);
+  /* The trailing column is the chevron's area (its glyph transparent), centred on the row. */
+  --f7-list-chevron-icon-area: calc(var(--pg-trailing-width) + 8px); --f7-list-chevron-icon-color: transparent;
+}
+.pg-sites--read-only { --pg-trailing-width: 44px; }
+@media (width >= 700px) {
+  /* The iPad card's denser rows: the name at 15, the folder at 12 and the address at 13 */
+  .pg-sites {
+    --f7-list-item-title-font-size: 15px; --f7-list-item-title-line-height: 20px; --f7-list-item-subtitle-font-size: 12px;
+    --f7-list-item-subtitle-line-height: 16px; --f7-list-item-text-font-size: 13px; --f7-list-item-text-line-height: 18px;
+  }
+}
+.pg-trailing {
+  position: absolute; z-index: 2; inset-block-start: 50%; transform: translateY(-50%);
+  inset-inline-end: calc(16px + var(--f7-safe-area-right));
+}
+.pg-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* A row's folder and address each fill their line on their own, so the line is as tall in any font (the skeleton's). */
+.pg-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-address { color: var(--f7-theme-color); --f7-list-item-title-text-color: var(--f7-theme-color); --f7-list-item-after-text-color: var(--f7-theme-color); }
+/* The read-only state answers a press across 44 pixels centred on it, so a tap beside the word does not open the row. */
+.pg-state {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--pg-secondary);
+  font-size: 15px;
+}
+.pg-trailing.pg-state { margin-inline-end: -8px; }
+
+/* Tiles: the globe in the tint over a pale fill of it, grey when the site is off; 34 in the list, 48 in the site */
+.pg-tile {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; flex: none; font-size: 18px;
+  color: var(--pg-tone, var(--f7-theme-color)); background: color-mix(in srgb, var(--pg-tone, var(--f7-theme-color)) 12%, transparent);
+}
+.pg-tile--large { width: 48px; height: 48px; border-radius: 12px; font-size: 26px; }
+
+/* Switches: on in the card's green, a 44-pixel target over Framework7's 28-pixel toggle. Framework7 hides the native
+   box: here it lies, transparent, over the toggle, so the switch keeps its role, its name and Space. */
+.pg-toggle { --f7-toggle-active-bg-color: var(--pg-green); }
+.pg-toggle input[type="checkbox"] {
+  display: block; position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; opacity: 0;
+  cursor: pointer; z-index: 3;
+}
+.pg-toggle input[type="checkbox"]:disabled { cursor: default; }
+.pg-toggle:has(input:focus-visible) { outline: 2px solid var(--f7-theme-color); outline-offset: 2px; border-radius: 16px; }
+
+/* Site: its tile beside the name in the large title's type, the state pill under it; the groups under headline titles;
+   Edit Site as the card's tonal capsule */
+.pg-detail { --f7-block-title-font-size: 17px; --f7-block-title-font-weight: 600; --f7-block-title-text-color: var(--f7-text-color); }
+.pg-hero {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px calc(16px + var(--f7-safe-area-right)) 4px calc(16px + var(--f7-safe-area-left));
+}
+.pg-hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.pg-hero-title { margin: 0; font-size: var(--f7-page-title-font-size, 34px); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+.pg-pill {
+  --f7-chip-bg-color: color-mix(in srgb, var(--pg-tone) 12%, transparent); --f7-chip-text-color: var(--pg-tone);
+  --f7-chip-height: 22px; --f7-chip-font-size: 12px; --f7-chip-padding-horizontal: 8px; --f7-chip-font-weight: 500;
+}
+.pg-pill .icon { margin-inline-end: 4px; vertical-align: -1px; }
+/* Groups 20 apart; Framework7 pulls a footer up under its group by the block margin, so the two margins stay equal. */
+.pg-detail, .pg-list, .pg-sheet { --f7-list-margin-vertical: 20px; --f7-block-margin-vertical: 20px; }
+.pg-values { --f7-list-item-after-text-color: var(--pg-secondary); --f7-list-item-media-icon-color: var(--f7-theme-color); }
+.pg-values .pg-mono { font-size: 14px; overflow-wrap: anywhere; white-space: normal; }
+.pg-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); }
+.pg-actions > span { display: inline-flex; }
+.pg-edit {
+  --f7-button-small-height: 34px; --f7-button-small-font-size: 17px; --f7-button-small-padding-horizontal: 14px;
+  gap: 6px; overflow: visible;
+}
+/* The capsule answers a press across 44 pixels. */
+.pg-edit::before { content: ''; position: absolute; inset: -5px 0; }
+.pg-note { margin: 4px 0 0; padding: 0 calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); font-size: 13px; color: var(--pg-secondary); }
+.pg-note--error, .pg-error { color: var(--pg-red); --f7-block-footer-text-color: var(--pg-red); }
+
+/* The sheet: the card's grouped canvas, the fields' keys in one column before their values, a field in the wrong in
+   red */
+.pg-sheet { --f7-page-bg-color: var(--pg-grouped); --f7-navbar-bg-color: var(--pg-grouped); --f7-list-strong-bg-color: var(--pg-surface); }
+.pg-fields {
+  --f7-label-font-size: 17px; --f7-label-height: 44px; --f7-input-height: 44px; --f7-input-font-size: 17px;
+  --f7-list-item-padding-vertical: 0px;
+}
+.pg-fields .item-inner { flex-direction: row; align-items: center; gap: 12px; }
+.pg-fields .item-label { width: 6.5em; }
+.pg-invalid { --f7-input-text-color: var(--pg-red); --f7-label-text-color: var(--pg-red); }
+
+/* Menus and questions: Remove Site in red */
+.pg-menu { --f7-popover-width: 220px; }
+.pg-danger { --f7-list-item-title-text-color: var(--pg-red); color: var(--pg-red); }
+
+.pg-visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
+/* Keep text actions intact even when the phone bar also holds the launcher.
+   The title can truncate between Cancel and the primary action. */
+@media (width < 700px) {
+  :root.ios .pg-sheet .navbar-inner {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+    column-gap: 8px;
+  }
+}
+
+@media (width < 700px) {
+  .pg-sites.inset .item-media { display: none; }
+  .pg-sites.inset .pg-mono { font: inherit; }
+}

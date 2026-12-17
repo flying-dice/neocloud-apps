@@ -1,0 +1,12 @@
+{
+  "checks": [["bun", "run", "ci:ui"]],
+  "app": "projects",
+  "requirements": ["python", "scripts/check_requirements.py", "requirements"],
+  "tests": ["python", "-m", "unittest", "discover", "-s", "tests"],
+  "package": ["python", "scripts/package_release.py", "{tag}", "{out}"],
+  "browser": {
+    "check": ["python", "-B", "tests/browser/check_projects.py", "--browser", "{browser}"],
+    "browsers": ["chromium", "webkit"],
+    "assets": "release"
+  }
+}

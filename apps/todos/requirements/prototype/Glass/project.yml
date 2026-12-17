@@ -1,0 +1,64 @@
+name: TodosGlass
+options:
+  bundleIdPrefix: dev.neocloud.prototype
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.2"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGNING_ALLOWED: "NO"
+    GENERATE_INFOPLIST_FILE: "YES"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TodosGlass:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.prototype.TodosGlass
+        INFOPLIST_KEY_CFBundleDisplayName: Todos
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: "YES"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+  TodosGlassTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: TodosGlass
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.prototype.TodosGlassTests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/TodosGlass.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TodosGlass"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  TodosGlassUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: TodosGlass
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.prototype.TodosGlassUITests
+        TEST_TARGET_NAME: TodosGlass
+schemes:
+  TodosGlass:
+    build:
+      targets:
+        TodosGlass: all
+        TodosGlassTests: [test]
+        TodosGlassUITests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: TodosGlassTests
+          parallelizable: false
+        - name: TodosGlassUITests
+          parallelizable: false
