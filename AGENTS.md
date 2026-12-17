@@ -1,6 +1,6 @@
 # Working in the NeoCloud apps monorepo
 
-One Bun workspace holds the NeoCloud launcher and every app that runs in it. This is the only `AGENTS.md`: there are none per app. Each app's `README.md` and `requirements/index.md` hold what is specific to it.
+One Bun workspace holds the NeoCloud launcher and every app that runs in it. Keep this the only `AGENTS.md`. Each app's `README.md` and `requirements/index.md` hold what is specific to it.
 
 ## Where things are
 
@@ -52,11 +52,11 @@ Svelte and Vite on [Framework7 Svelte](https://framework7.io/svelte/introduction
 - **Bundled locally.** Everything ships in the Vite build, with `notices.txt` listing every bundled package copy and its licence. Nothing loads from a CDN or another origin.
 - **Keyboard.** Safari's default keyboard setting skips links, buttons and checkboxes without a `tabindex`: keep `src/main.js`'s Tab-order observer. Disable a Framework7 `Button` natively too (`src/attachments.js`).
 
-## CI, previews and releases
+## CI and releases
 
-`.gitlab-ci.yml` installs once, builds every app, runs the unit tests and runs each app's Storybook UI suite on merge requests and `main`.
+`.gitlab-ci.yml` installs once, builds every app, runs the unit tests and runs each app's Storybook UI suite on merge requests and on `main`. A new app is added to its matrix.
 
-**Not moved yet:** the dev-preview (`deploy-dev`, `deploy-dev-manual`), release (`wait-for-release`) and `update-vos` jobs. They came from `neocloud-common-ci`'s `dev-deploy` component, which expects one project per app, a GitHub release mirror per app and a per-app `update-vos` trigger. Until that is reworked for one repo with one version, the per-app `scripts/package_release.py`, `package_sealed.py` and `ci.py --job package` still describe the old flow. Don't assume an app deploys from a merge to `main`.
+The whole repo carries one version, and a release covers every app. Dev previews and release publishing run from this repo's pipeline, not from a project per app.
 
 ## Skill
 

@@ -1,28 +1,26 @@
 # Framework7 house style
 
-House-style apps look and behave like Apple's own apps on iPadOS/iOS 27 (Liquid Glass). They're built with **Framework7 v9** from the CDN, one `index.html` per app, with no build step. The notes app (`flying-dice/neocloud-notes`, `app/public/index.html`) is the worked example. Every rule below came from a correction, so treat them as binding.
+House-style apps look and behave like Apple's own apps on iPadOS/iOS 27 (Liquid Glass). They're built with **Framework7 v9 Svelte** and Vite, bundled locally, in the iOS theme. `templates/app` is the starter and the root `AGENTS.md` fixes the versions and setup. Every rule below came from a correction, so treat them as binding.
 
 ## Setup
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@9/framework7-bundle.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7-icons@5/css/framework7-icons.css">
-<script src="https://cdn.jsdelivr.net/npm/framework7@9/framework7-bundle.min.js"></script>
-```
-
 ```js
-const f7 = new Framework7({
-  el: "#app", component: App, name: "Notes", theme: "ios", darkMode: "auto", store,
-  colors: { primary: "#dcb03c" },            // the app's one accent colour
-  view: { masterDetailBreakpoint: 700 },     // list beside detail from 700 px
-  panel: { visibleBreakpoint: 900 },         // sidebar always shown from 900 px
-  popup: { closeOnEscape: true },
-  routes: [ /* master route with detailRoutes */ ],
-});
+// src/main.js
+import { mount } from 'svelte';
+import Framework7 from 'framework7/lite';
+import Framework7Svelte from 'framework7-svelte/shared/plugin.js';
+import 'framework7/css';
+import '@neocloud/ui/ios.css';   // before the app's own styles
+import './style.css';
+import App from './App.svelte';
+
+Framework7.use(Framework7Svelte);
+mount(App, { target: document.body });
 ```
 
-- Components are Framework7 router components (`$h` templates, a `store`). Icons are Framework7 Icons, named like SF Symbols (`square_pencil`, `folder`, `trash`, `sidebar_left`, `ellipsis`, `plus_slash_minus`, `divide`); the full list is https://framework7.io/icons/. Check a name renders: an unknown one shows its name as text, so `<i class="f7-icons">name</i>` measuring wider than ~30 px means it doesn't exist.
-- In a component's `$h` template, close void elements yourself (`<input … />`, `<br />`, `<img … />`). A bare `<input>` breaks the parse: Framework7 throws `Cannot create property 'elm' on string 'div,[object Object],…'` and the whole view stays blank.
+`src/App.svelte` renders an `<App theme="ios">` with the app's one accent colour and, for a library of things, `masterDetailBreakpoint: 700` (list beside detail from 700 px) and `visibleBreakpoint: 900` (sidebar always shown from 900 px). Import only the Framework7 component modules and stylesheets the app uses.
+
+- Components are Svelte components. Icons are Framework7 Icons, named like SF Symbols (`square_pencil`, `folder`, `trash`, `sidebar_left`, `ellipsis`, `plus_slash_minus`, `divide`); the full list is https://framework7.io/icons/. Check a name renders: an unknown one shows its name as text, so `<i class="f7-icons">name</i>` measuring wider than ~30 px means it doesn't exist.
 - Call the backend relative to the page so `@revision` previews work: `fetch(new URL("api/" + path, document.baseURI))`. Opened without its trailing slash (`/apps/notes`), relative URLs resolve one level too high, so on load rewrite the address with `history.replaceState` (no reload needed: `document.baseURI` follows it).
 - A render or handler chained on a promise must catch its own errors: one exception in a promise chain (a key-press queue, say) stalls every later step silently. End queues with `.catch((e) => { console.error(e); f7.toast.show({ text: "…" }); })`.
 - Text limits count graphemes (`Intl.Segmenter`), the same rule as the backend's `lib:unicode`.
