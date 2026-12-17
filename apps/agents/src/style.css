@@ -235,6 +235,9 @@
 .ag-composer-card:focus-within .ag-composer-row, .ag-composer-card:has(.ag-field:not(:placeholder-shown)) .ag-composer-row,
 .ag-composer-open .ag-composer-row { display: flex; }
 .ag-composer-card:focus-within, .ag-composer-card:has(.ag-field:not(:placeholder-shown)), .ag-composer-open { border-radius: 24px; }
+/* Send and Stop in the row are the chip's height. */
+.ag-composer-row .ag-send { width: 32px; height: 32px; --f7-button-height: 32px; }
+.ag-composer-row .ag-send .icon { font-size: 16px; }
 .ag-effort { width: auto; gap: 6px; padding-inline: 12px; --f7-button-tonal-bg-color: var(--ag-neutral); --f7-button-tonal-text-color: var(--f7-text-color); --f7-button-small-height: 32px; --f7-button-small-font-size: 15px; }
 .ag-effort .icon { font-size: 16px; }
 .ag-effort-list { display: grid; min-width: 160px; padding: 6px; }

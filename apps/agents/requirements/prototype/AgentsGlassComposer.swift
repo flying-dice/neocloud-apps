@@ -57,7 +57,7 @@ struct ComposerBar: View {
                 HStack(spacing: 10) {
                     EffortMenu()
                     Spacer(minLength: 8)
-                    // Icon-only at the large control size, disabled (and dimmed) until there is something to send. Stop
+                    // Icon-only at the standard control size, the chip's height, disabled (and dimmed) until there is something to send. Stop
                     // stays enabled while the agent works.
                     Button(m.waiting ? "Stop" : "Send", systemImage: m.waiting ? "stop.fill" : "arrow.up") {
                         if m.waiting { m.stop() } else { m.send() }
@@ -67,7 +67,6 @@ struct ComposerBar: View {
                     .foregroundStyle(canSend ? Color(uiColor: .systemBackground) : Color.secondary)
                     .buttonStyle(.borderedProminent)
                     .buttonBorderShape(.circle)
-                    .controlSize(.large)
                     .disabled(!canSend)
                     .keyboardShortcut(m.waiting ? "." : .return, modifiers: .command)
                 }
