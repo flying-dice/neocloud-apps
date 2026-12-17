@@ -1,0 +1,8 @@
+{
+  "app": "notebooks",
+  "name": "Notebooks",
+  "description": "Read and write Markdown notes with links, backlinks and tags.",
+  "version": "0.0.0-dev",
+  "apis": ["neocloud:http", "neocloud:sql", "@neoc/json", "@neoc/unicode"],
+  "resource_allowlist": ["kv://apps/registry"]
+}

@@ -1,33 +1,60 @@
-# Working in Apps, the NeoCloud desktop
+# Working in the NeoCloud apps monorepo
 
-Apps is the NeoCloud desktop, on Framework7 Svelte: a Home Screen of the registered apps, each opened in a window. Start a product change in the [requirements vault](requirements/index.md); the [README](README.md) explains the layout.
+One Bun workspace holds the NeoCloud launcher and every app that runs in it. Keep this the only `AGENTS.md`. Each app's `README.md` and `requirements/stories/` hold what is specific to it.
 
-## Before you push: run CI locally
+## Where things are
 
-Run `npm run ci` before every push. The GitHub workflows call the same `scripts/ci.py`, so it runs exactly what CI runs: cheapest step first, stopping at the first failure. It ends with a “Ran locally” summary: the commit, then each step as pass, FAIL or skipped with the reason. `npm run ci -- --help` lists the flags that run one job or one browser.
+| Path | What it is |
+| --- | --- |
+| `apps/<name>/` | One app: `app/` (manifest `neocloud.json` and Luau entry), `src/` (Svelte), `stories/` (Storybook), `tests/ui/` (Playwright), `requirements/stories/` and `requirements/prototype/`. |
+| `apps/desktop/` | The launcher, app id `apps`: the Home Screen that opens every registered app in a window. |
+| `packages/ui/` | `@neocloud/ui`: the shared iOS frame styles (`@neocloud/ui/ios.css`). Change it here once, for every app. |
+| `packages/tooling/` | `@neocloud/tooling`: the shared Storybook main and Playwright config. Apps re-export them. |
+| `templates/app/` | The starter for a new app. Copy it to `apps/<name>`. |
+| `.claude/skills/neocloud-apps-skill/` | The skill for making an app here. See [Skill](#skill). |
 
-- **On Windows**, the host run covers install, build, checks and packaging. Run the Linux browser checks (chromium **and** webkit, as CI does) and the sealed packaging in WSL 2. Use a clone in the Linux file system (`git clone -c core.autocrlf=input <url> ~/src/<repo>`) so files keep LF line endings: a CRLF checkout breaks scripts with `bash\r`. If WSL lacks Playwright’s system libraries and you can’t install them with sudo, run `npm run ci -- --docker`. The browser checks then run in the official Playwright image that `tests/browser/requirements.txt` pins.
-- **Push once.** If CI still fails, reproduce the failure locally before you fix it. Don’t debug by pushing.
-- **A red push holds the [default app update](#release-updates).** Both `update-vos` and the hourly vos-dev updater require that the tag’s commit is `main` HEAD and that push CI for `release.yml` succeeded on it. Svelte apps also need the built release assets. [GitLab dev previews](#dev-previews) deploy independently of GitHub push CI.
-- **Declare the CI environment once.** Node is in `.nvmrc`, Python in `.python-version`, browser test packages in `tests/browser/requirements.txt`, and the steps and pinned downloads in `scripts/ci.json`. The workflows keep only triggers, permissions, the matrix, secrets, artifacts and release publishing. `scripts/ci.py` is identical in every NeoCloud app: change it in `neocloud-app-template`, then copy it.
-- **Boy-scout.** Process fixes a change runs into, such as a flaky step, a missing pin or a stale instruction, stay in that change.
+Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `calculator`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `telemetry`, `terminal` and `todos`.
 
-## Dev previews
+## Commands
 
-GitLab CI builds previews in the shared `dev` namespace and records MR previews with Spotlight. Both preview jobs replace the same deployment and share its data. A feature branch push alone does not start a pipeline.
+Run `bun install` once at the root. Then, from the root or an app folder:
 
-The [pinned shared component](https://gitlab.beluga-sirius.ts.net/flying-dice/neocloud-common-ci/-/blob/4d99f758f22939eaedc427f5edbcc8e097fce6a0/templates/dev-deploy.yml) in `.gitlab-ci.yml` provides the preview jobs below and both [release jobs](#release-updates). It includes [Barricade 2.3.0](https://gitlab.beluga-sirius.ts.net/flying-dice/neocloud-common-ci/-/blob/4d99f758f22939eaedc427f5edbcc8e097fce6a0/templates/bun-review.yml) for MR review.
+- `bun run build` (root builds every app; in an app folder, only that app).
+- `bun run dev` in an app folder for its dev server.
+- `bun run test:ui` in an app folder builds its Storybook and runs its Playwright suite (`tests/ui`). `bun run test:ui:built` reruns against an existing build.
 
-- **Automatic preview.** On each same-project merge request (MR), `deploy-dev` builds the current source head and deploys it to `dev~apps` on vos-dev.
-- **Manual preview.** Open `deploy-dev-manual` in the MR pipeline or use **Build > Pipelines > Run pipeline** on a branch whose `.gitlab-ci.yml` includes the component. Set the job variable `DEV_REF` to a branch, tag or full commit SHA, then run the job. A blank value builds the pipeline head. The selected ref must build and be compatible with the NeoCloud version on vos-dev. This job skips recording.
 
-On the MR, select **View exposed artifact** and then **Spotlight demo**. The recorder opens the [dev Home Screen](https://vos-dev.beluga-sirius.ts.net:8444/apps/apps) and runs `tests/spotlight/demo.ts` from the deployed commit. Keep the walkthrough repeatable and avoid sensitive data and destructive actions. A failed recording can leave the preview live.
+Dependency versions are pinned once, in `workspaces.catalog` in the root `package.json`. Apps declare `"catalog:"`. Change a version in the catalog and run `bun install`; never put a version range or a different pin in an app.
 
-## Release updates
+## Working rules
 
-When a merge reaches `main`, the shared component runs two jobs in order.
+- **Start from the requirements.** Every product change starts in the app's `requirements/stories/`, read before implementation files. The SwiftUI prototype is in `requirements/prototype/`. Follow the [Product Requirements and UX Design process](https://flying-dice.atlassian.net/wiki/spaces/NEOC/pages/47874049).
+- **Design before UI.** For UI changes, build the native SwiftUI prototype, verify it on the target iPhone and iPad simulators, capture the PNG baselines and record an independent review before building the web UI. When the design and the house style disagree, the design wins.
+- **Migration approval.** For the [NeoCloud app migration](https://flying-dice.atlassian.net/browse/NEOC-580), present one review packet for all 15 product apps (stories, the prototype, open design decisions). Record the product owner's explicit approval and the packet link in NEOC-580 before starting any implementation in the batch.
+- **Shared code goes in `packages/*`.** If two apps need the same style or config, move it there. Don't copy it between apps.
+- **Boy-scout.** Process fixes a change runs into (a flaky step, a missing pin, a stale instruction) stay in that change.
+- **Push once.** If CI fails, reproduce the failure locally before fixing it. Don't debug by pushing.
+- **Commits** are made only when the user asks. End messages with the session's attribution lines.
+- **Secrets** never go into files or commits. Scratch output (screenshots, test scripts) goes in the session scratchpad, never in the repo.
 
-1. `wait-for-release` uses semantic-release to select an unstable `v0.x.x` version. Features and breaking changes advance the minor version. Other changes advance the patch. GitLab creates the tag and mirrors it to GitHub. The job waits for GitHub Actions to publish the archive.
-2. `update-vos` asks VOS Ansible to deploy this app in the default namespace immediately. The [same release checks](#before-you-push-run-ci-locally) apply as for the hourly vos-dev updater.
+## Web UI stack (every app)
 
-A manually pushed version tag on GitLab runs the same wait and update with the supplied tag. Setting `DEV_REF` only updates the shared preview.
+Svelte and Vite on [Framework7 Svelte](https://framework7.io/svelte/introduction.html) in the iOS theme.
+
+- **Exact versions.** `framework7` and `framework7-svelte` 9.4.0, `svelte` 5.59.2, `vite` 8.4.0, `@sveltejs/vite-plugin-svelte` 7.3.2, from the root catalog. Change them only with the launcher.
+- **Setup.** `src/main.js` mounts with Svelte 5's `mount`, uses Framework7's lite core and `Framework7.use(Framework7Svelte)`, imports only the component modules and stylesheets the app uses, and imports `@neocloud/ui/ios.css` before the app's own styles. `src/App.svelte` renders an `App` with `theme="ios"`.
+- **Real Framework7 controls.** Use Framework7 Svelte's components (Page, Navbar, List, Searchbar, Popover, Sheet, Button and the like). Express the prototype's colours, type and pane widths with Framework7's variables or a product class. Don't restyle Framework7's component classes, copy or patch Framework7, or wrap another kit.
+- **Bundled locally.** Everything ships in the Vite build, with `notices.txt` listing every bundled package copy and its licence. Nothing loads from a CDN or another origin.
+- **Keyboard.** Safari's default keyboard setting skips links, buttons and checkboxes without a `tabindex`: keep `src/main.js`'s Tab-order observer. Disable a Framework7 `Button` natively too (`src/attachments.js`).
+
+## CI and releases
+
+`.gitlab-ci.yml` installs once, builds every app, runs the unit tests and runs each app's Storybook UI suite on merge requests and on `main`. A new app is added to its matrix.
+
+On `main`, a `pages` job publishes one GitLab Pages site: the hub Storybook (`packages/storybook`) at the root and each app's own Storybook under `/<app>/`. Every app's Storybook is built on its own, so apps share the pinned versions and the shared packages but no styles or Framework7 setup at run time. Run the hub locally with `bun run --filter @neocloud/storybook storybook`, and an app's with `bun run storybook` in its folder.
+
+The whole repo carries one version, and a release covers every app. Dev previews and release publishing run from this repo's pipeline, not from a project per app.
+
+## Skill
+
+For making, changing or reviewing an app, use `.claude/skills/neocloud-apps-skill/`: stories, SwiftUI prototype, Framework7 build and comparing with the real Apple app. Read it before writing or reviewing any UI.

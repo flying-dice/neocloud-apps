@@ -1,0 +1,7 @@
+node_modules/
+/build/
+debug.log
+/build/storybook/
+/test-results/
+/playwright-report/
+/storybook-static/

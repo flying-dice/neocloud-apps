@@ -1,0 +1,9 @@
+{
+  "app": "dns",
+  "name": "DNS",
+  "version": "0.1.0-fleet.1",
+  "description": "DNS names and settings. The DNS server requires an operator-installed host adapter.",
+  "entry": "main.luau",
+  "apis": ["neocloud:http", "neocloud:sql"],
+  "resource_allowlist": ["kv://apps/registry"]
+}

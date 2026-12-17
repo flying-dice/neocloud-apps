@@ -1,0 +1,13 @@
+*.pyc
+dist/
+node_modules/
+*.tar.gz
+.env
+.env.*
+.DS_Store
+
+/app/public/
+/build/storybook/
+/test-results/
+/playwright-report/
+/storybook-static/

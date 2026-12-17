@@ -1,0 +1,17 @@
+{
+  "name": "@neocloud/storybook",
+  "private": true,
+  "type": "module",
+  "description": "The hub Storybook: one sidebar over every app's own Storybook, each built and served separately.",
+  "scripts": {
+    "storybook": "storybook dev -p 6007 --host 127.0.0.1 --no-open",
+    "build-storybook": "storybook build -o build/storybook --quiet"
+  },
+  "devDependencies": {
+    "@storybook/svelte-vite": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "storybook": "catalog:",
+    "svelte": "catalog:",
+    "vite": "catalog:"
+  }
+}

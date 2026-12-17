@@ -1,0 +1,348 @@
+/* What Containers customises in Framework7's iOS theme, after Framework7's CSS: the approved card's colours
+   (neocloud-apps/design/2026-12-03-migration-review/09-containers.png), its proportional panes, the cube tiles, the state
+   pills, the rows' run switches and the log console. Framework7's components are themed through its variables or a
+   product (ct-) class. */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* The card's colours: the state tones as its pills draw them, secondary text, hairlines, the grouped canvas, the rows on
+   it and the log console's navy island with its level colours. */
+.ct-workspace, .ct-sheet, .ct-menu, .ct-question {
+  --ct-green: #066c47; --ct-orange: #9f5000; --ct-purple: #5e53f5; --ct-red: #d70015; --ct-gray: #515c6f;
+  --ct-secondary: rgba(60, 60, 67, 0.75); --ct-hairline: rgba(60, 60, 67, 0.29);
+  --ct-grouped: #f2f2f7; --ct-surface: #fff; --ct-row-on-surface: #f2f2f7;
+  --ct-console: #12192b; --ct-console-text: #e5e9f0; --ct-console-gray: #8b93a5; --ct-console-green: #68b494; --ct-console-orange: #d6a559;
+  --ct-console-red: #ff6961;
+}
+.dark .ct-workspace, .dark .ct-sheet, .dark .ct-menu, .dark .ct-question {
+  --ct-green: #30d158; --ct-orange: #ff9f0a; --ct-purple: #a49bff; --ct-red: #ff6961; --ct-gray: #98989d;
+  --ct-secondary: rgba(235, 235, 245, 0.6); --ct-hairline: rgba(84, 84, 88, 0.6);
+  --ct-grouped: #000; --ct-surface: #1c1c1e; --ct-row-on-surface: #2c2c2e;
+  --ct-console: #0b1020;
+}
+[data-tone="green"] { --ct-tone: var(--ct-green); }
+[data-tone="orange"] { --ct-tone: var(--ct-orange); }
+[data-tone="purple"] { --ct-tone: var(--ct-purple); }
+[data-tone="red"] { --ct-tone: var(--ct-red); }
+[data-tone="gray"] { --ct-tone: var(--ct-gray); }
+
+/* The window: the card's dividers at 222 and 574 of 1032, scaled with the window (product owner, 13 December); from
+   700 to 899 a 320-pixel list beside the inspector with the sidebar as an overlay; under 700 one pane at a time, the
+   sidebar still an overlay. The Docker inventory and the recipes take the list's and the inspector's room. Each pane
+   reaches the screen's edges under the system bars; Framework7's safe-area insets keep its bars and rows clear. */
+.ct-workspace {
+  position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+  background: var(--ct-grouped);
+  --f7-safe-area-left: env(safe-area-inset-left, 0px);
+  --f7-safe-area-right: env(safe-area-inset-right, 0px);
+  --f7-navbar-link-color: var(--f7-theme-color);
+  --f7-menu-list-item-selected-bg-color: rgba(var(--f7-theme-color-rgb), 0.08);
+  --f7-menu-list-item-selected-text-color: var(--f7-text-color);
+  --f7-list-strong-bg-color: var(--ct-surface);
+}
+.ct-pane {
+  position: relative; min-width: 0; min-height: 0; overflow: hidden;
+  --f7-page-bg-color: var(--ct-grouped); --f7-navbar-bg-color: var(--ct-grouped);
+}
+.ct-scrim { display: none; position: absolute; inset: 0; z-index: 10; padding: 0; border: 0; background: rgba(0, 0, 0, 0.2); }
+
+/* The sidebar is an overlay under 900: from the leading edge, over a scrim. */
+@media (width < 900px) {
+  .ct-sidebar {
+    position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 20; width: min(280px, 85vw); visibility: hidden;
+    transform: translateX(-100%); transition: transform 0.3s, visibility 0s 0.3s; box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
+    --f7-safe-area-right: 0px;
+  }
+  .show-primary .ct-sidebar { visibility: visible; transform: none; transition: transform 0.3s; }
+  .show-primary .ct-scrim { display: block; }
+}
+/* Phone navigation occupies the whole app, including in landscape. */
+@media (width < 700px), (width < 900px) and (height < 500px) {
+  .ct-sidebar { width: 100%; box-shadow: none; --f7-safe-area-right: inherit; }
+}
+@media (width < 700px) {
+  .ct-list, .ct-detail { grid-area: 1 / 1; }
+  .ct-detail { display: none; }
+  .show-detail:not(.ct-no-detail) .ct-detail { display: block; }
+  .show-detail:not(.ct-no-detail) .ct-list { display: none; }
+}
+@media (width >= 700px) {
+  .ct-workspace { grid-template-columns: 320px minmax(0, 1fr); }
+  .ct-list { border-inline-end: 0.5px solid var(--ct-hairline); --f7-safe-area-right: 0px; }
+  .ct-detail { --f7-safe-area-left: 0px; --f7-page-bg-color: var(--ct-grouped); }
+}
+@media (width >= 900px) {
+  .ct-workspace { grid-template-columns: calc(100vw * 222 / 1032) calc(100vw * 352 / 1032) minmax(0, 1fr); }
+  .ct-sidebar { border-inline-end: 0.5px solid var(--ct-hairline); --f7-safe-area-right: 0px; }
+  .ct-list { --f7-safe-area-left: 0px; }
+}
+/* The Docker inventory and the recipes have no inspector: the list takes its room. */
+@media (width >= 700px) {
+  .ct-workspace.ct-no-detail { grid-template-columns: minmax(0, 1fr); }
+  .ct-no-detail .ct-detail { display: none; }
+  .ct-no-detail .ct-list { border-inline-end: 0; --f7-safe-area-right: env(safe-area-inset-right, 0px); }
+}
+@media (width >= 900px) {
+  .ct-workspace.ct-no-detail { grid-template-columns: calc(100vw * 222 / 1032) minmax(0, 1fr); }
+}
+@media (width < 700px) {
+  .ct-no-detail .ct-detail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-sidebar, .show-primary .ct-sidebar { transition: none; }
+}
+
+/* Titles: headings take their bar's or block's type, at the leading edge. The phone's list bar carries the large title,
+   as the iPhone card draws it beside New Container. */
+.ct-heading { margin: 0; font: inherit; }
+.ct-bar-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+@media (width >= 700px) and (height >= 500px) {
+  .ct-list, .ct-detail { --f7-navbar-title-font-size: 22px; --f7-navbar-title-font-weight: 700; }
+}
+
+/* A pane's content scrolls; an empty state fills the space under the title. */
+.ct-fill { display: flex; flex-direction: column; }
+.ct-fill > * { flex-shrink: 0; }
+
+/* Sidebar: the places with their glyphs in the tint and their counts, Compose Stacks in footnote type, a hairline over
+   the resources, and the Docker in use at its foot */
+.ct-places {
+  --f7-list-margin-vertical: 4px;
+  --f7-menu-list-font-size: 15px; --f7-menu-list-item-title-font-size: 15px; --f7-menu-list-item-after-font-size: 15px;
+}
+.ct-sidebar { --f7-menu-list-item-selected-bg-color: rgba(var(--f7-theme-color-rgb), 0.12); }
+.ct-group-title {
+  margin: 12px 0 0; padding: 0 calc(20px + var(--f7-safe-area-right)) 0 calc(20px + var(--f7-safe-area-left));
+  font-size: 13px; font-weight: 600; color: var(--ct-secondary);
+}
+.ct-places--resources {
+  margin-block-start: 12px; padding-block-start: 8px; border-block-start: 0.5px solid var(--ct-hairline);
+  margin-inline: calc(16px + var(--f7-safe-area-left)) calc(16px + var(--f7-safe-area-right));
+}
+.ct-places--resources > ul { margin-inline: calc(-16px - var(--f7-safe-area-left)) calc(-16px - var(--f7-safe-area-right)); }
+.ct-foot {
+  margin-block-start: auto; display: grid; justify-items: start; gap: 2px; min-width: 0;
+  padding: 12px calc(16px + var(--f7-safe-area-right)) calc(4px + var(--f7-safe-area-bottom)) calc(16px + var(--f7-safe-area-left));
+}
+.ct-footnote {
+  margin: 0; display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; font-size: 13px;
+  color: var(--ct-secondary);
+}
+.ct-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-foot-link { font-size: 13px; min-height: 44px; }
+
+/* The list's head: the place under the title with the sidebar button, and New Container or the Docker in use at its end;
+   then Find a container, and the count over the rows */
+.ct-place-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px;
+  padding: 0 calc(8px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left));
+}
+.ct-place { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; color: var(--f7-theme-color); }
+.ct-add { min-width: 44px; min-height: 44px; justify-content: center; }
+.nc-collection-toolbar .ct-search { flex: 1; min-width: 0; padding: 0; }
+.ct-search { padding: 0 calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); }
+.ct-caption {
+  margin: 12px 0 0; padding: 0 calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left));
+  display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ct-secondary);
+}
+
+/* Rows: a 32-pixel cube tile, the name over the image in mono, the state in its tone and Docker's status and ports in
+   footnote type; the run switch in the row's trailing column, outside its link. On the phone the state pill sits after
+   the name. */
+.ct-rows {
+  --f7-list-margin-vertical: 8px; --f7-list-item-title-font-size: 17px; --f7-list-item-title-line-height: 22px;
+  --f7-list-item-title-font-weight: 600; --f7-list-item-subtitle-font-size: 14px; --f7-list-item-subtitle-line-height: 20px;
+  --f7-list-item-subtitle-font-weight: 400; --f7-list-item-subtitle-text-color: var(--ct-secondary);
+  --f7-list-item-footer-text-color: var(--ct-secondary);
+  --f7-list-item-media-margin: 12px;
+}
+.ct-rows .item-subtitle { white-space: normal; }
+@media (width >= 700px) {
+  /* The iPad card's denser rows: the name at 15, the image at 12 and the lines under it at 12 */
+  .ct-rows {
+    --f7-list-item-title-font-size: 15px; --f7-list-item-title-line-height: 20px; --f7-list-item-subtitle-font-size: 12px;
+    --f7-list-item-subtitle-line-height: 16px; --f7-list-media-item-padding-vertical: 6px;
+    --f7-menu-list-item-title-font-size: 15px; --f7-menu-list-item-subtitle-font-size: 12px; --f7-menu-list-font-size: 15px;
+  }
+}
+/* With run switches, the trailing column is the chevron's area (its glyph transparent), centred on the row. */
+.ct-rows--switches { --f7-list-chevron-icon-area: calc(var(--f7-toggle-width) + 8px); --f7-list-chevron-icon-color: transparent; }
+.ct-trailing {
+  position: absolute; z-index: 2; inset-block-start: 50%; transform: translateY(-50%);
+  inset-inline-end: calc(16px + var(--f7-safe-area-right));
+}
+.ct-row-busy { display: grid; place-items: center; width: var(--f7-toggle-width); }
+.ct-switch-block { display: block; width: var(--f7-toggle-width); height: var(--f7-toggle-height); border-radius: 14px; }
+/* A glyph in the tint: the sidebar's places and the forms' Add rows */
+.ct-tinted { color: var(--f7-theme-color); }
+.ct-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ct-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-wrap { white-space: normal; }
+/* Placeholder rows keep the loaded rows' markup and fonts, not Framework7's skeleton font: its glyph widths (and its
+   fallbacks, such as for the arrow) differ from the system font's, so a line would wrap elsewhere. No word is drawn:
+   `!important` because Framework7, the tones and the pill each set their own text colour with more specific rules.
+   The words are bars, one for each line they take, and the phone's state pill a block. */
+.ct-placeholder, .ct-placeholder * { color: transparent !important; }
+.ct-bar {
+  background: var(--skeleton-color); border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.ct-placeholder .ct-pill { --f7-chip-bg-color: var(--skeleton-color); }
+.ct-state { display: flex; align-items: center; gap: 4px; color: var(--ct-tone); }
+.ct-footnote.ct-state { display: inline-flex; }
+
+/* Tiles: the cube in the tint over a pale fill of it; 32 in the list, 54 with 14-pixel corners in the inspector */
+.ct-tile {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; flex: none; font-size: 17px;
+  color: var(--f7-theme-color); background: rgba(var(--f7-theme-color-rgb), 0.12);
+}
+.ct-tile--small { width: 26px; height: 26px; border-radius: 7px; font-size: 15px; }
+.ct-tile--large { width: 54px; height: 54px; border-radius: 14px; font-size: 28px; }
+
+/* State pills: the state's tone over a pale fill of it */
+.ct-pill {
+  --f7-chip-bg-color: color-mix(in srgb, var(--ct-tone) 10%, transparent); --f7-chip-text-color: var(--ct-tone);
+  --f7-chip-height: 24px; --f7-chip-font-size: 13px; --f7-chip-padding-horizontal: 8px; --f7-chip-font-weight: 500;
+  --f7-preloader-color: var(--ct-tone);
+}
+.ct-pill .icon, .ct-pill .preloader { margin-inline-end: 4px; }
+@media (width >= 700px) {
+  .ct-detail .ct-pill { --f7-chip-height: 20px; --f7-chip-font-size: 11px; }
+}
+
+/* Switches: on in the card's tint, a 44-pixel target over Framework7's 28-pixel toggle. Framework7 hides the native
+   box: here it lies, transparent, over the toggle, so the switch keeps its role, its name and Space. */
+.ct-toggle { --f7-toggle-active-bg-color: var(--f7-theme-color); }
+.ct-toggle input[type="checkbox"] {
+  display: block; position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; opacity: 0;
+  cursor: pointer; z-index: 3;
+}
+.ct-toggle input[type="checkbox"]:disabled { cursor: default; }
+.ct-toggle:has(input:focus-visible) { outline: 2px solid var(--f7-theme-color); outline-offset: 2px; border-radius: 16px; }
+
+/* Inspector: the tile beside the name, image and stack with the state pill at the end; Stop and Restart as tonal
+   capsules; Logs and Details; the groups 19 apart */
+.ct-detail { --f7-block-title-font-size: 15px; --f7-block-title-font-weight: 600; --f7-block-title-text-color: var(--f7-text-color); }
+.ct-detail, .ct-sheet { --f7-list-margin-vertical: 19px; --f7-block-margin-vertical: 19px; }
+.ct-detail-body { padding-block-end: 16px; }
+.ct-hero {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px calc(16px + var(--f7-safe-area-right)) 4px calc(16px + var(--f7-safe-area-left));
+}
+.ct-hero-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.ct-hero-text p { margin: 0; }
+.ct-hero-title { margin: 0; font-size: 22px; font-weight: 700; line-height: 28px; overflow-wrap: anywhere; }
+.ct-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); }
+.ct-actions > span { display: inline-flex; }
+.ct-action {
+  --f7-button-small-height: 34px; --f7-button-small-font-size: 15px; --f7-button-small-padding-horizontal: 14px;
+  gap: 6px; overflow: visible;
+}
+/* The capsule answers a press across 44 pixels. */
+.ct-action::before { content: ''; position: absolute; inset: -5px 0; }
+.ct-action-block { display: inline-block; width: 180px; height: 34px; border-radius: 17px; }
+.ct-views { margin: 16px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); }
+.ct-views .button { min-height: 28px; }
+.ct-note {
+  margin: 8px 0 0; padding: 0 calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left));
+  font-size: 13px; color: var(--ct-secondary);
+}
+.ct-error, .ct-note.ct-error { color: var(--ct-red); --f7-block-footer-text-color: var(--ct-red); }
+.ct-logs { margin-block-start: 19px; padding: 0 calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); }
+.ct-logs .ct-note { padding: 0; }
+.ct-logs-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 11.5px; }
+.ct-section-title { margin: 0; font-size: 15px; font-weight: 600; }
+/* The log console: the card's navy island in both appearances, its lines in mono with the time grey and the level in its
+   colour */
+.ct-console {
+  display: grid; margin: 0; padding: 8px 12px; border-radius: 12px; overflow-x: auto; color-scheme: dark;
+  background: var(--ct-console); color: var(--ct-console-text); font: 400 13px/23.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+pre.ct-console { display: block; }
+.ct-console [data-tone="gray"] { color: var(--ct-console-gray); }
+.ct-console [data-tone="green"] { color: var(--ct-console-green); }
+.ct-console [data-tone="orange"] { color: var(--ct-console-orange); }
+.ct-console [data-tone="red"] { color: var(--ct-console-red); }
+.ct-facts { --f7-list-item-after-text-color: var(--ct-secondary); --f7-list-item-title-white-space: normal; }
+.ct-facts .item-after { max-width: 60%; text-align: end; overflow-wrap: anywhere; white-space: normal; }
+.ct-facts .ct-mono { font-size: 13px; }
+
+/* Sheets: the card's grouped canvas, the fields' keys in one column before their values, a field in the wrong in red, the
+   banner over the groups */
+.ct-sheet { --f7-page-bg-color: var(--ct-grouped); --f7-navbar-bg-color: var(--ct-grouped); --f7-list-strong-bg-color: var(--ct-surface); }
+/* On keyboard resize, leave room for the scroll offset to round to a whole pixel without clipping the field. */
+.ct-sheet :is(input, textarea) { scroll-margin-block: 8px; }
+.ct-sheet--wide { --f7-popup-tablet-width: 600px; }
+.ct-bar-busy { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.ct-fields {
+  --f7-label-font-size: 17px; --f7-label-height: 44px; --f7-input-height: 44px; --f7-input-font-size: 17px;
+  --f7-list-item-padding-vertical: 0px;
+}
+.ct-fields .item-input .item-inner { flex-direction: row; align-items: center; gap: 12px; }
+.ct-fields .item-input .item-label { width: 8.5em; flex: none; }
+.ct-fields--stacked .item-input .item-inner { flex-direction: column; align-items: stretch; gap: 0; }
+.ct-fields--stacked .item-input .item-label { width: auto; }
+.ct-dockerfile { --f7-textarea-height: 180px; }
+.ct-dockerfile textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+.ct-invalid { --f7-input-text-color: var(--ct-red); --f7-label-text-color: var(--ct-red); }
+.ct-row-head { --f7-list-item-title-text-color: var(--ct-secondary); }
+.ct-add-row { --f7-list-item-title-text-color: var(--f7-theme-color); }
+.ct-menu-value { display: inline-flex; align-items: center; gap: 4px; color: var(--f7-theme-color); }
+.ct-choice { width: auto; }
+.ct-banner {
+  margin: 16px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); padding: 12px 16px;
+  border-radius: 12px; background: color-mix(in srgb, var(--ct-red) 10%, var(--ct-surface)); color: var(--ct-red); font-size: 15px;
+}
+.ct-sheet-actions { display: grid; padding: 0 calc(16px + var(--f7-safe-area-right)) 16px calc(16px + var(--f7-safe-area-left)); }
+
+/* Menus and questions: a destructive choice in red; the Restart Policy menu's check by the current choice */
+.ct-menu { --f7-popover-width: 220px; }
+.ct-danger { --f7-list-item-title-text-color: var(--ct-red); color: var(--ct-red); }
+.ct-menu .ct-unchecked { visibility: hidden; }
+
+.ct-visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
+@media (width < 700px) {
+  .ct-places--resources { padding-block-start: 0; border: 0; }
+  .ct-places--resources > ul { margin-inline: 0; }
+}
+
+/* Keep text actions intact even when the phone bar also holds the launcher.
+   The title can truncate between Cancel and the primary action. */
+@media (width < 700px) {
+  :root.ios .ct-sheet .navbar-inner {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+    column-gap: 8px;
+  }
+}
+
+/* On the smallest phones give a long form title its own line below the actions. */
+@media (width < 390px) {
+  :root.ios[data-nc-frame="phone"] .ct-sheet:has(.navbar .left) {
+    --f7-navbar-height: 84px;
+    & .navbar-inner { grid-template-rows: var(--nc-action) 30px; }
+    & .navbar-inner > .title { grid-area: 2 / 1 / 3 / -1; }
+  }
+}
+
+.ct-tile--recipe {
+  background: transparent;
+  color: var(--nc-caption);
+  width: 24px;
+}

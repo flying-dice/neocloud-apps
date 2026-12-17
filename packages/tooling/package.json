@@ -1,0 +1,14 @@
+{
+  "name": "@neocloud/tooling",
+  "private": true,
+  "type": "module",
+  "description": "Shared Storybook and Playwright configuration for the NeoCloud apps.",
+  "exports": {
+    "./playwright": "./playwright.js",
+    "./storybook-main": "./storybook-main.js",
+    "./prototype-panel": "./prototype-panel.js"
+  },
+  "peerDependencies": {
+    "@playwright/test": "*"
+  }
+}

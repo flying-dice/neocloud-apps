@@ -1,0 +1,201 @@
+/* What the approved Keychain card has of its own (neocloud-apps/design/2026-12-03-migration-review/14-keychain.png),
+   expressed through Framework7's theme variables and Keychain's product classes (kc-*). Framework7's CSS comes first.
+   Measurements are from the native 1032 and 402 pictures */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; font-size: 28px; line-height: 1;
+  letter-spacing: normal; display: inline-block;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* The key tile and selected row use different strengths of the shared tint in dark mode. */
+:root {
+  --kc-grouped-bg: #f2f2f7;
+  --kc-plain-bg: #ffffff;
+  --kc-secondary: rgba(60, 60, 67, 0.75);
+  --kc-tertiary: rgba(60, 60, 67, 0.3);
+  --kc-fill: rgba(118, 118, 128, 0.12);
+  --kc-tile-wash: rgba(var(--f7-theme-color-rgb), 0.13);
+  --kc-selected-wash: var(--kc-tile-wash);
+}
+:root.dark {
+  --kc-grouped-bg: #000000;
+  --kc-plain-bg: #000;
+  --kc-secondary: rgba(235, 235, 245, 0.6);
+  --kc-tertiary: rgba(235, 235, 245, 0.3);
+  --kc-fill: rgba(118, 118, 128, 0.24);
+  --kc-tile-wash: rgba(var(--f7-theme-color-rgb), 0.2);
+  --kc-selected-wash: rgba(var(--f7-theme-color-rgb), 0.22);
+}
+
+.kc-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---- The workspace: three panes from 900, two with the Library over them from 700, a stack below (decision 006) ----
+   The card's dividers sit at 196 and 517 of its 1032 window and scale with the window (the 13 December ruling). */
+.kc-workspace {
+  --kc-library-width: calc(100vw * 196 / 1032);
+  --kc-list-width: calc(100vw * 321 / 1032);
+  position: absolute; inset: 0; display: flex; overflow: hidden;
+  background: var(--f7-page-bg-color);
+}
+.kc-pane { position: relative; min-width: 0; height: 100%; overflow: hidden; }
+.kc-library { flex: 0 0 var(--kc-library-width); --f7-page-bg-color: var(--kc-grouped-bg); }
+.kc-items {
+  flex: 0 0 var(--kc-list-width); border-inline: 0.5px solid var(--f7-list-item-border-color);
+  --f7-page-bg-color: var(--kc-plain-bg);
+}
+.kc-detail { flex: 1 1 auto; --f7-page-bg-color: var(--kc-grouped-bg); }
+.kc-scrim { display: none; }
+
+@media (width < 900px) {
+  .kc-library {
+    position: absolute; inset: 0 auto 0 0; width: min(320px, 85vw); z-index: 20;
+    transform: translateX(-105%); visibility: hidden;
+    transition: transform 0.3s, visibility 0s 0.3s;
+    box-shadow: 0 0 24px rgb(0 0 0 / 0.18);
+  }
+  .show-primary .kc-library { transform: none; visibility: visible; transition: transform 0.3s; }
+  .show-primary .kc-scrim { display: block; position: absolute; inset: 0; z-index: 19; background: rgb(0 0 0 / 0.2); }
+  .kc-items { flex-basis: 320px; border-inline-start: 0; }
+}
+@media (width < 700px), (width < 900px) and (height < 500px) {
+  .kc-library { width: 100%; box-shadow: none; }
+  .show-primary .kc-scrim { display: none; }
+}
+@media (width < 700px) {
+  .kc-items { flex: 1 1 auto; border: 0; }
+  .kc-detail { position: absolute; inset: 0; visibility: hidden; }
+  .show-detail .kc-detail { visibility: visible; }
+  .show-detail .kc-items, .show-primary .kc-items { visibility: hidden; }
+}
+
+/* ---- Pane surfaces and bars ----
+   The card's sidebar and detail are the grouped background, the list is plain. Its bars take the pane's colour, which
+   Framework7's iOS bar fades into the content scrolling under it; the toolbar buttons are its glass controls. */
+.kc-bar {
+  --f7-navbar-bg-color: var(--f7-page-bg-color);
+  --f7-navbar-border-color: transparent;
+  --f7-navbar-large-title-font-size: 34px;
+  --f7-navbar-link-color: var(--f7-theme-color);
+}
+.kc-bar h1, .kc-bar h2 { margin: 0; font: inherit; overflow: hidden; text-overflow: ellipsis; }
+/* A long account name as the title ends in an ellipsis instead of running under the pane's edge. */
+.kc-bar .title-large-text { min-width: 0; }
+/* From 900 the Library is 196 of the card's 1032 wide and scales with the window: so does its title. */
+@media (width >= 900px) {
+  .kc-library .kc-bar {
+    --f7-navbar-large-title-font-size: min(34px, calc(100vw * 34 / 1032));
+    /* Give wider system fonts room before the divider without moving the leading edge or shrinking the title. */
+    --f7-navbar-large-title-padding-right: 4px;
+  }
+}
+/* The small title waits, invisible, where the large one starts until the pane scrolls: taps reach the buttons. */
+.kc-bar .title { pointer-events: none; }
+.kc-back-title { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kc-strong { font-weight: 600; }
+
+/* ---- Sidebar: All Items with the accent's wash, then the accounts in use ---- */
+.kc-library-list, .kc-item-list {
+  --f7-menu-list-item-selected-bg-color: var(--kc-selected-wash);
+  --f7-menu-list-item-selected-text-color: var(--f7-text-color);
+}
+.kc-library-list {
+  --f7-menu-list-font-size: 17px;
+  --f7-menu-list-item-title-font-size: 17px;
+  --f7-menu-list-item-after-font-size: 13px;
+  --f7-menu-list-item-min-height: 44px;
+  --f7-list-item-after-text-color: var(--kc-secondary);
+  --f7-list-margin-vertical: 8px;
+}
+.kc-library .kc-library-list .f7-icons, .kc-library .kc-key { color: var(--f7-theme-color); }
+/* Below 700 an item leads to a screen of its own and shows Framework7's chevron, which a menu list hides. */
+@media (width < 700px) {
+  .kc-item-list { --f7-list-chevron-icon-color: var(--kc-tertiary); }
+}
+.kc-section-title { --f7-block-title-font-size: 17px; --f7-block-title-font-weight: 600; --f7-block-title-text-color: inherit; }
+.kc-section-title h3 { margin: 0; font: inherit; }
+.kc-name { display: block; overflow: hidden; white-space: nowrap; }
+
+/* ---- List: the count and search under the title, then rows with the key tile ---- */
+.kc-list-header:has(~ .kc-item-list) { padding-bottom: 8px; }
+.nc-collection-toolbar .kc-search-field { flex: 1; min-width: 0; }
+.kc-search-field { position: relative; }
+.kc-search { --f7-searchbar-input-extra-padding-right: 8px; }
+/* Over the searchbar, which Framework7 raises to 200 while it is in use. */
+.kc-search-clear {
+  position: absolute; inset: 0 0 0 auto; z-index: 201; width: 44px; height: 44px; padding: 0;
+  --f7-button-text-color: var(--kc-secondary);
+}
+.kc-item-list {
+  --f7-list-margin-vertical: 0;
+  --f7-list-item-title-font-size: 17px;
+  --f7-list-item-subtitle-font-size: 15px;
+  --f7-list-item-subtitle-text-color: var(--kc-secondary);
+  --f7-list-item-min-height: 58.5px;
+  --f7-list-media-item-padding-vertical: 9.5px;
+  --f7-list-media-item-title-font-weight: 600;
+  --f7-list-link-pressed-bg-color: var(--kc-selected-wash);
+}
+.kc-tile-skeleton { display: block; width: 38px; height: 38px; border-radius: 11px; }
+
+/* ---- Detail: the tile, the service and "Saved credential", then the credential island and Delete Item ---- */
+.kc-detail-body { padding: 23px 0 24px; }
+.kc-detail-header { padding: 0 22px; }
+.kc-detail-header h2 { margin: 12px 0 4px; font-size: 28px; font-weight: 700; overflow-wrap: anywhere; }
+.kc-detail-header p { margin: 0; font-size: 17px; color: var(--kc-secondary); }
+.kc-credential {
+  --f7-list-item-min-height: 57.5px;
+  --f7-list-inset-side-margin: 22px;
+  --f7-list-item-after-text-color: var(--kc-secondary);
+  --f7-list-item-after-font-size: 17px;
+}
+.kc-account { overflow-wrap: anywhere; text-align: end; }
+.kc-password { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; overflow-wrap: anywhere; color: var(--f7-text-color); }
+.kc-masked { letter-spacing: 1px; color: var(--f7-text-color); }
+.kc-reveal { margin-inline-start: 12px; min-width: 64px; }
+.kc-asking { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; }
+.kc-error { --f7-block-footer-text-color: var(--f7-color-red); color: var(--f7-color-red); }
+.kc-delete { --f7-block-margin-vertical: 22.5px; --f7-block-padding-horizontal: 22px; }
+.kc-delete .f7-icons { margin-inline-end: 8px; }
+/* The card's Delete Item is a capsule as wide as its words, not a full-width button. */
+.kc-delete-button { display: inline-flex; width: auto; padding-inline: 20px; }
+
+/* ---- Empty states and availability ---- */
+.kc-availability { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.kc-headline { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; }
+.kc-footnote { margin: 4px 0 0; font-size: 15px; color: var(--kc-secondary); }
+#availability-unavailable:focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 4px; border-radius: 6px; }
+
+/* ---- The sheet, the menu and the alert ---- */
+.kc-sheet { --f7-page-bg-color: var(--kc-grouped-bg); }
+.kc-fields { --f7-list-margin-vertical: 20px; }
+.kc-more { --f7-popover-width: 250px; }
+.kc-discard-popover { --f7-popover-width: 280px; }
+.kc-discard-title { margin: 0; padding: 14px 16px 4px; text-align: center; font-size: 13px; color: var(--kc-secondary); }
+.kc-destructive { color: var(--f7-color-red); }
+
+/* Keyboard focus is always visible on Keychain's controls. */
+.kc-workspace :is(a, button, [tabindex]):focus-visible,
+.kc-sheet :is(a, button):focus-visible,
+.kc-more [role="menuitem"]:focus-visible,
+.kc-discard [role="button"]:focus-visible,
+.kc-alert button:focus-visible {
+  outline: 3px solid var(--f7-theme-color); outline-offset: -3px;
+}
+
+@media (width < 700px) {
+  .kc-item-list .item-media { color: var(--nc-caption); }
+  .kc-items .nc-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

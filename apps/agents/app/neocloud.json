@@ -1,0 +1,9 @@
+{
+  "app": "agents",
+  "name": "Agents",
+  "version": "0.1.0-preview.1",
+  "description": "Remote agent registrations. Chat and execution require an operator-approved provider.",
+  "entry": "main.luau",
+  "apis": ["neocloud:http", "neocloud:sql", "@neoc/url", "@neoc/unicode"],
+  "resource_allowlist": ["kv://apps/registry"]
+}

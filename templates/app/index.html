@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="same-origin">
+  <title>NeoCloud starter</title>
+  <base href="./">
+  <script>
+    // NeoCloud serves the app at its mount with or without a trailing slash: resolve the app's files and API against
+    // the mount either way.
+    if (/^\/apps\/[^/]+$/.test(location.pathname)) {
+      document.querySelector("base").href = location.pathname + "/";
+    }
+  </script>
+</head>
+<body>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

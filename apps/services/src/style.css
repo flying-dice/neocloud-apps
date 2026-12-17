@@ -1,0 +1,206 @@
+/* What Services customises in Framework7's iOS theme, after Framework7's CSS: the approved card's proportional
+   panes, the state tiles, pills and words, and the detail's value columns. Framework7's components are themed through
+   its variables or a product (sv-) class. */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* The prototype's state marks (TileColor.mark): deep enough to read on a white row, lighter in the dark appearance. */
+:root {
+  --sv-green: #1f7a35; --sv-orange: #b25000; --sv-red: #d70015; --sv-gray: #6e6e73;
+  --sv-secondary: rgba(60, 60, 67, 0.75);
+  --sv-hairline: rgba(60, 60, 67, 0.29);
+}
+:root.dark {
+  --sv-green: #30d158; --sv-orange: #ff9f0a; --sv-red: #ff6961; --sv-gray: #98989d;
+  --sv-secondary: rgba(235, 235, 245, 0.6);
+  --sv-hairline: rgba(84, 84, 88, 0.6);
+}
+[data-tone="green"] { --sv-tone: var(--sv-green); }
+[data-tone="orange"] { --sv-tone: var(--sv-orange); }
+[data-tone="red"] { --sv-tone: var(--sv-red); }
+[data-tone="gray"] { --sv-tone: var(--sv-gray); }
+[data-tone="tint"] { --sv-tone: var(--f7-theme-color); }
+
+/* The window: the card's dividers at 225 and 560 of 1032, scaled with the window (product owner, 13 December); from
+   700 to 899 a 320-pixel list beside the service with the filters as an overlay; under 700 one pane at a time. Until
+   the first reading arrives, or when no service manager answers, the list's state fills the window. Each pane reaches
+   the screen's edges under the system bars; Framework7's safe-area insets keep its bars and rows clear. */
+.sv-workspace {
+  position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+  background: var(--f7-page-bg-color);
+  --f7-safe-area-left: env(safe-area-inset-left, 0px);
+  --f7-safe-area-right: env(safe-area-inset-right, 0px);
+  --f7-navbar-link-color: var(--f7-theme-color);
+  --f7-menu-list-item-selected-bg-color: rgba(var(--f7-theme-color-rgb), 0.12);
+  --f7-menu-list-item-selected-text-color: var(--f7-text-color);
+}
+.sv-pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; --f7-navbar-bg-color: var(--f7-page-bg-color); }
+.sv-scrim { display: none; position: absolute; inset: 0; z-index: 10; padding: 0; border: 0; background: rgba(0, 0, 0, 0.2); }
+.sv-workspace:not(.sv-loaded) .sv-filters, .sv-workspace:not(.sv-loaded) .sv-detail { display: none; }
+
+@media (width < 700px) {
+  .sv-pane { grid-area: 1 / 1; }
+  .sv-filters, .sv-detail { display: none; }
+  .show-primary .sv-filters, .sv-loaded.show-detail:not(.show-primary) .sv-detail { display: block; }
+  .show-primary .sv-list, .sv-loaded.show-detail:not(.show-primary) .sv-list { display: none; }
+}
+@media (width >= 700px) {
+  .sv-loaded { grid-template-columns: 320px minmax(0, 1fr); }
+  .sv-loaded .sv-list { border-inline-end: 0.5px solid var(--sv-hairline); --f7-safe-area-right: 0px; }
+  .sv-detail { --f7-safe-area-left: 0px; }
+}
+@media (700px <= width < 900px) {
+  .sv-filters {
+    position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 20; width: 280px; visibility: hidden;
+    transform: translateX(-100%); transition: transform 0.3s, visibility 0s 0.3s; box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
+    --f7-safe-area-right: 0px;
+  }
+  .show-primary .sv-filters { visibility: visible; transform: none; transition: transform 0.3s; }
+  .show-primary .sv-scrim { display: block; }
+}
+/* Keep navigation full width when a phone rotates into the two-pane layout. */
+@media (700px <= width < 900px) and (height < 500px) {
+  .sv-filters { width: 100%; box-shadow: none; --f7-safe-area-right: inherit; }
+}
+@media (width >= 900px) {
+  .sv-loaded { grid-template-columns: calc(100vw * 225 / 1032) calc(100vw * 335 / 1032) minmax(0, 1fr); }
+  .sv-filters { border-inline-end: 0.5px solid var(--sv-hairline); --f7-safe-area-right: 0px; }
+  .sv-loaded .sv-list { --f7-safe-area-left: 0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-filters, .show-primary .sv-filters { transition: none; }
+}
+
+/* Titles: the list's and the service's large titles sit in their bars beside their buttons, as on the cards; the
+   sidebar's name sits in its bar beside the app's tile. */
+.sv-heading { margin: 0; font: inherit; }
+@media (width >= 700px) and (height >= 500px) {
+  .sv-title-bar {
+    --f7-navbar-title-font-size: var(--f7-page-title-font-size); --f7-navbar-title-font-weight: var(--f7-page-title-font-weight);
+    letter-spacing: var(--f7-page-title-letter-spacing);
+  }
+}
+.sv-page-title { margin: 0; }
+.sv-bar-title { display: inline-flex; align-items: center; gap: 8px; }
+
+/* A pane's content scrolls; a state message fills the space under the title and search field. */
+.sv-fill { display: flex; flex-direction: column; }
+.sv-fill > * { flex-shrink: 0; }
+
+/* Sidebar: the filters with their glyphs in the tint and their counts; the service manager at its foot */
+.sv-filter-list { --f7-list-margin-vertical: 8px; --f7-list-item-media-icon-color: var(--f7-theme-color); }
+.sv-foot {
+  display: flex; align-items: center; gap: 6px; margin: auto 0 0; padding: 12px calc(16px + var(--f7-safe-area-right))
+    calc(12px + var(--f7-safe-area-bottom)) calc(16px + var(--f7-safe-area-left));
+  font-size: 13px; color: var(--sv-secondary);
+}
+
+/* Tiles: the state's glyph in its tone over a pale fill of it, 36 in the list and 44 in the service's header */
+.sv-tile {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; flex: none; font-size: 20px;
+  color: var(--sv-tone, var(--f7-theme-color)); background: color-mix(in srgb, var(--sv-tone, var(--f7-theme-color)) 14%, transparent);
+}
+.sv-tile--small { width: 28px; height: 28px; border-radius: 7px; font-size: 17px; }
+.sv-tile--large { width: 44px; height: 44px; border-radius: 10px; font-size: 24px; }
+
+/* Pills and state words: the state in its tone, the pill over a pale fill of it */
+.sv-pill {
+  --f7-chip-bg-color: color-mix(in srgb, var(--sv-tone) 14%, transparent); --f7-chip-text-color: var(--sv-tone);
+  --f7-chip-height: 24px; --f7-chip-font-size: 13px; --f7-chip-padding-horizontal: 8px;
+  flex: none;
+}
+/* The pill's glyph sits in its label, so it takes the state's tone (a chip's media is drawn white). */
+.sv-pill .icon { margin-inline-end: 4px; vertical-align: -2px; }
+.sv-state { color: var(--sv-tone); font-weight: 600; }
+
+/* List: search under the large title, then the filter's name in the tint and the count at either end */
+.sv-search { padding: 6px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left)); }
+.sv-summary {
+  display: flex; justify-content: space-between; gap: 8px; margin: 0;
+  padding: 11px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left));
+  font-size: 15px; color: var(--sv-secondary);
+}
+.sv-summary-filter { color: var(--f7-theme-color); font-weight: 600; }
+.sv-notice { --f7-block-margin-vertical: 12px; }
+.sv-notice p { margin: 0 0 8px; }
+/* Rows: the name over the description, the reading and the start mode, as the card sets them */
+.sv-services {
+  --f7-list-margin-vertical: 11px; --f7-list-item-title-font-size: 16px; --f7-list-item-title-font-weight: 600;
+  --f7-list-item-subtitle-font-size: 14px; --f7-list-item-subtitle-font-weight: 400;
+  --f7-list-item-text-font-size: 13px; --f7-list-item-text-line-height: 18px; --f7-list-item-text-max-lines: 2;
+  --f7-list-item-footer-font-size: 12px; --f7-list-item-text-text-color: var(--sv-secondary);
+}
+@media (width >= 700px) {
+  /* The iPad card's denser rows: the name at 15, the description at 13 and the reading and start mode at 12 */
+  .sv-services {
+    --f7-list-item-title-font-size: 15px; --f7-list-item-subtitle-font-size: 13px; --f7-list-item-text-font-size: 12px;
+    --f7-list-item-text-line-height: 16px; --f7-list-item-footer-font-size: 11px;
+  }
+}
+.sv-start-mode { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Service: its tile, name, reading and pill; Start or Stop and Restart under them */
+.sv-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left));
+}
+.sv-header-text { flex: 1; min-width: 0; }
+.sv-header-title { margin: 0; font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.sv-header-reading { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 13px; color: var(--sv-secondary); }
+.sv-actions {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 14px calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left));
+  /* The labels stay readable (WCAG AA) on the shared blue: the pale Restart takes the blue's shade in light. */
+  --f7-button-tonal-text-color: var(--f7-theme-color-shade);
+}
+/* In dark the blue is light: Restart keeps it, and the filled Start takes dark ink, as EmptyState's action does. */
+.dark .sv-actions { --f7-button-tonal-text-color: var(--f7-theme-color); --f7-button-fill-text-color: var(--nc-action-ink, #111); }
+/* Each action is a Framework7 Button in a span of its own, which keeps the button at its content's width. */
+.sv-actions > span { display: inline-flex; }
+.sv-note {
+  margin: 12px 0 0; padding: 0 calc(16px + var(--f7-safe-area-right)) 0 calc(16px + var(--f7-safe-area-left));
+  font-size: 13px; color: var(--sv-secondary);
+}
+.sv-note--error { color: var(--sv-red); }
+
+/* Settings and Definition: the value wrapping in the row's trailing 186 pixels, as the card sets "Refreshes the
+   workspace / search index." and "/opt/atlas/ / index-worker"; definition paths in mono */
+.sv-settings, .sv-definition { --f7-list-margin-vertical: 8px; --f7-list-item-after-text-color: var(--sv-secondary); }
+.sv-value { max-width: 186px; white-space: pre-line; overflow-wrap: anywhere; text-align: end; }
+.sv-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+
+/* Menus */
+.sv-menu { --f7-popover-width: 220px; }
+
+/* Framework7 hides the toggle's native box: here it lies, transparent, over the toggle, so Start Automatically keeps its
+   checkbox role, its name and Space. */
+.sv-toggle input[type="checkbox"] {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 3;
+}
+.sv-toggle:has(input:focus-visible) { outline: 2px solid var(--f7-theme-color); outline-offset: 2px; border-radius: 16px; }
+
+@media (width < 700px) {
+  .sv-services:not(.menu-list) :is(.item-media, .item-text:has(.sv-secondary-reading), .item-footer:empty) { display: none; }
+  .sv-services .sv-pill {
+    background: transparent;
+    color: var(--nc-caption);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 0;
+  }
+  .sv-services .sv-pill[data-tone="red"] { color: var(--sv-tone); }
+  .sv-services .sv-pill .icon { display: none; }
+}

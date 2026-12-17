@@ -1,0 +1,20 @@
+---
+type: story
+importance: "Must have"
+---
+
+# Browse containers
+
+As a person running Docker, I want to see every container, grouped by Compose stack, with its state at a glance, so that I know what is running without opening anything.
+
+## Acceptance criteria
+
+- The sidebar lists All Containers with a count, each Compose stack by name with its count, and Images, Volumes and Networks with counts.
+- Choosing All Containers or a stack lists its containers sorted by name (natural order, ignoring case).
+- Each row shows a state indicator, the name, the image, the status and the published ports.
+- The state indicator is a shape as well as a colour: running, restarting, paused, stopped and never-started are five distinct glyphs.
+- A port published on IPv4 and IPv6 appears once, as `8080→80/tcp`; an unpublished port appears as `80/tcp`.
+- A line above the list says how many containers there are and how many are running.
+- With no containers, the list says so and offers New Container.
+- While the containers, a container, its output or a resource list load, the pane draws a Framework7 skeleton of the rows, inspector or console it will show, with one hidden status naming what is loading, and the loaded content lands in the same boxes. No "Loading" or "Reading" line and no spinner stands in for the content.
+- Keyboard focus survives a resize across the 700 and 900 pixel layouts in both directions. A focused control that stays visible keeps focus; when it disappears, focus moves to the sidebar title, the sidebar button or the pane title that now stands in its place.

@@ -1,0 +1,336 @@
+/* What the approved Skills card has of its own (neocloud-apps/design/2026-12-03-migration-review/07-skills.png),
+   measured at 1032, set through Framework7's variables and Skills' own classes (skills-*). The shared frame supplies the control tint. */
+
+/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
+   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@font-face {
+  font-family: 'Framework7 Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
+}
+.f7-icons {
+  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased; text-align: center;
+}
+
+/* Selection and tile backgrounds use the shared control tint. */
+:root {
+  --skills-wash: rgba(var(--f7-theme-color-rgb), 12%);
+  --skills-tile: rgba(var(--f7-theme-color-rgb), 10%);
+  --skills-secondary: rgb(60 60 67 / 60%);
+  --skills-sidebar: #f2f2f7;
+  /* Paths, the source view and code: San Francisco Mono on Apple devices. */
+  --skills-mono-font: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --skills-ground: #fff;
+  --skills-card: #f2f2f7;
+}
+:root.dark {
+  --skills-wash: rgba(var(--f7-theme-color-rgb), 18%);
+  --skills-tile: rgba(var(--f7-theme-color-rgb), 16%);
+  --skills-secondary: rgb(235 235 245 / 60%);
+  --skills-sidebar: #1c1c1e;
+  --skills-ground: #000;
+  --skills-card: #1c1c1e;
+}
+
+/* A list's chevron is a glyph of the icon font drawn as generated content, which browsers read into the row's name
+   ("chevron_right checks.md"): it is decoration, so it gets empty alternative text. */
+:root {
+  --f7-list-chevron-icon-right: 'chevron_right' / '';
+  --f7-list-chevron-icon-left: 'chevron_left' / '';
+}
+
+/* ---- The window: three columns from 900, the Library over the list from 700, one stack below (decision 005) ---- */
+
+/* The card's dividers: 198 and 458 at 1032 wide, scaled with the window (product owner, 13 December 2026); the list
+   260 beside the 238 Library that opens over it from 700 to 899. */
+.skills-workspace {
+  --skills-library-width: calc(100vw * 198 / 1032);
+  --skills-list-width: calc(100vw * 260 / 1032);
+  position: fixed; inset: 0; display: flex; overflow: clip;
+}
+@media (width < 900px) {
+  .skills-workspace { --skills-library-width: 238px; --skills-list-width: 260px; }
+}
+.skills-pane { position: relative; box-sizing: border-box; height: 100%; min-width: 0; }
+.skills-library { flex: 0 0 var(--skills-library-width); --f7-page-bg-color: var(--skills-sidebar); }
+.skills-list { flex: 0 0 var(--skills-list-width); --f7-page-bg-color: var(--skills-ground); }
+.skills-reader { flex: 1 1 0; --f7-page-bg-color: var(--skills-ground); }
+/* The panes' dividers take the list hairline here, before the skill list clears it for its rows. */
+.skills-workspace { --skills-divider: var(--f7-list-item-border-color); }
+.skills-library, .skills-list { border-inline-end: 0.5px solid var(--skills-divider); }
+
+/* 700 to 899: the Library slides over the list from the leading edge, with a scrim over the rest. */
+.skills-scrim { display: none; }
+@media (700px <= width < 900px) {
+  /* Keep Framework7's high View stacking order inside each pane so Library
+     paints over the list and reader as well as receiving taps. */
+  .skills-pane { isolation: isolate; }
+  .skills-library {
+    position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 20; width: var(--skills-library-width);
+    transform: translateX(-100%); visibility: hidden; transition: transform 250ms ease, visibility 0s linear 250ms;
+    box-shadow: 0 0 24px rgb(0 0 0 / 18%);
+  }
+  .skills-library-shown .skills-library { transform: none; visibility: visible; transition: transform 250ms ease; }
+  .skills-library-shown .skills-scrim {
+    display: block; position: absolute; inset: 0; z-index: 15; border: 0; padding: 0; background: rgb(0 0 0 / 20%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-library { transition: none !important; }
+}
+
+/* Below 700: one full-width column at a time, the stack's top (app.page). */
+@media (width < 700px) {
+  .skills-pane { flex: 1 1 0; border-inline-end: 0; }
+  .skills-workspace:not([data-page='library']) .skills-library,
+  .skills-workspace:not([data-page='list']) .skills-list,
+  .skills-workspace:not([data-page='detail']) .skills-reader { display: none; }
+}
+
+/* ---- Bars ---- */
+
+/* The bars' buttons in the card's plain from 700 and on Framework7's round glass below. */
+.skills-navbar { --f7-navbar-link-color: var(--f7-theme-color); }
+/* ios.css lays out compact bars (below 700 wide or 500 high) as a three-track grid around Framework7's title. A wide
+   pane's bar holds one .skills-bar row instead, so it stays on flex in landscape phone windows too. */
+.skills-navbar-wide { --nc-bar-layout: flex; }
+/* Only the trailing pane shares its bar with the launcher. */
+.skills-list .skills-navbar-wide, .skills-library .skills-navbar-wide { --nc-menu: 0px; }
+
+/* Each pane's heading is its bar's title, in the bar's title type. */
+.skills-heading {
+  font: inherit; margin: 0; outline-offset: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.skills-visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+.skills-secondary { color: var(--skills-secondary); }
+.skills-mono { font-family: var(--skills-mono-font); }
+
+/* The iPad card's bars: the title at the pane's leading edge in Headline with plain bar buttons beside it, the hairline
+   at 57; the list's bar reaches 81, its count under its title, centred 57.5 down. Each pane's content starts under
+   its own bar (Framework7 offsets a page by its bar's height). */
+@media (width >= 700px) {
+  .skills-pane { --f7-navbar-height: 57px; }
+  .skills-list { --f7-navbar-height: 81px; }
+  .skills-list .skills-bar { align-items: flex-start; }
+  .skills-list .skills-bar-heading { margin-block-start: 10.5px; }
+  .skills-list .skills-bar-buttons { margin-block: 0; }
+}
+.skills-bar { display: flex; align-items: center; gap: 4px; width: 100%; height: 100%; min-width: 0; }
+.skills-bar-heading { flex: 1 1 auto; min-width: 0; font-weight: 600; font-size: 17px; line-height: 22px; }
+/* Framework7's iOS bar leaves its row 16 above and below: a bar button keeps its 44 pt target across the row. */
+.skills-bar-buttons { display: flex; flex: none; align-items: center; height: 44px; margin-block: -9.5px; }
+.skills-count { margin: 0; font-size: 13px; font-weight: 400; line-height: 18px; color: var(--skills-secondary); }
+
+/* ---- Library ---- */
+
+.skills-library {
+  --f7-menu-list-item-selected-bg-color: var(--skills-wash);
+  --f7-menu-list-item-selected-text-color: var(--f7-text-color);
+  --f7-menu-list-item-text-color: var(--f7-text-color);
+  /* Row titles follow the shared iOS frame's body size (ios.css); the counts beside them keep the card's 15px. */
+  --f7-menu-list-font-size: 15px;
+  --f7-menu-list-item-title-font-size: var(--nc-body, 17px);
+  --f7-menu-list-item-title-font-weight: 400;
+  --f7-menu-list-item-selected-font-weight: 600;
+  --f7-menu-list-offset: 10px;
+  --f7-menu-list-border-radius: 10px;
+  --f7-menu-list-item-min-height: var(--nc-row);
+  --f7-list-item-padding-horizontal: 12px;
+  --f7-list-item-media-margin: 12px;
+  --f7-block-title-font-size: 13px;
+  --f7-block-title-font-weight: 600;
+  --f7-block-title-line-height: 18px;
+  --f7-block-title-text-transform: uppercase;
+  --f7-block-title-text-color: var(--skills-secondary);
+  --f7-block-title-margin-bottom: 2px;
+}
+@media (width < 700px) {
+  .skills-library { --f7-list-margin-vertical: 8px; }
+  .skills-library-list { --f7-menu-list-offset: var(--nc-gutter); }
+}
+.skills-library-list:not(:first-child) { --f7-list-margin-vertical: 6px; }
+@media (width >= 700px) {
+  .skills-library { --f7-list-margin-vertical: 6px; --f7-menu-list-item-min-height: 44px; }
+}
+/* A tag keeps its name in the narrower wide Library (900 to 1031, 173 to 197 wide): the rows' insets and gaps shrink
+   towards 6. */
+@media (900px <= width < 1032px) {
+  .skills-library { --f7-menu-list-offset: 6px; --f7-list-item-padding-horizontal: 6px; --f7-list-item-media-margin: 6px; }
+}
+.skills-library-glyph { font-size: 20px; color: var(--f7-theme-color); }
+.skills-library-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skills-library-count { font-size: 15px; color: var(--skills-secondary); }
+.skills-tags-title { margin-block-start: 15px; }
+
+/* ---- Skill list: the card's 38 pt tiles, Footnote 13/18 descriptions over two lines, the tags in the accent and the
+   version and files under them, the open skill on the selection wash ---- */
+
+.skills-list {
+  --f7-list-inset-side-margin: 10px;
+  --f7-list-inset-border-radius: 12px;
+  --f7-list-bg-color: transparent;
+  --f7-list-margin-vertical: 10px;
+  --f7-list-item-title-font-size: 15px;
+  --f7-list-item-title-font-weight: 600;
+  --f7-list-item-text-font-size: 13px;
+  --f7-list-item-text-line-height: 18px;
+  --f7-list-item-text-text-color: var(--skills-secondary);
+  --f7-list-media-item-padding-vertical: 14px;
+  --f7-list-media-item-padding-horizontal: 10px;
+  --f7-list-item-media-margin: 10px;
+  --f7-list-item-border-color: transparent;
+}
+@media (width < 700px) {
+  .skills-list { --f7-list-margin-vertical: 12px; --f7-list-item-title-font-size: var(--nc-body); }
+}
+.skills-row-current { background: var(--skills-wash); border-radius: var(--f7-list-inset-border-radius); }
+.skills-search { margin: 0 10px 4px; width: auto; }
+
+/* The list reserves 24 pt for a document glyph. The reader uses a 48 pt tile. */
+.skills-tile {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box;
+}
+.skills-tile-row { width: 24px; height: 38px; color: var(--f7-text-color); font-size: 20px; }
+.skills-tile-hero {
+  width: 48px; height: 48px; border-radius: 12px; font-size: 26px;
+  background: var(--skills-tile); color: var(--f7-theme-color);
+}
+.skills-tile .f7-icons { font-size: inherit; }
+
+.skills-error { --f7-block-footer-text-color: var(--f7-color-red); color: var(--f7-color-red); }
+
+/* ---- Reader: 20 in, 20 between groups; the 48 pt tile beside the Title 1 name and its file; Headline group titles;
+   Properties and Files as cards on the white reading ground (decision 010) ---- */
+
+.skills-reader {
+  --f7-block-title-font-size: 17px;
+  --f7-block-title-font-weight: 600;
+  --f7-block-title-line-height: 22px;
+  --f7-block-title-text-transform: none;
+  --f7-block-title-text-color: var(--f7-text-color);
+  --f7-block-title-margin-bottom: 8px;
+  --f7-block-margin-vertical: 0px;
+  --f7-list-inset-side-margin: 20px;
+  --f7-list-inset-border-radius: 14px;
+  --f7-list-strong-bg-color: var(--skills-card);
+  --f7-list-margin-vertical: 0;
+  --f7-list-item-title-font-size: 15px;
+  --f7-list-item-min-height: 44px;
+  --f7-block-padding-horizontal: 20px;
+  --f7-block-title-padding-horizontal: 20px;
+  --f7-chip-height: 24px;
+  --f7-chip-font-size: 12px;
+  --f7-chip-font-weight: 600;
+  --f7-chip-padding-horizontal: 10px;
+  --f7-segmented-strong-padding: 2px;
+}
+.skills-reader-content { padding-bottom: 32px; }
+.skills-hero { display: flex; align-items: center; gap: 12px; margin: 21px 20px 18px; min-width: 0; }
+.skills-hero-text { min-width: 0; }
+.skills-hero-title {
+  margin: 0; font-size: 28px; font-weight: 700; line-height: 34px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.skills-hero-text .skills-mono { margin: 0; font-size: 13px; line-height: 18px; }
+.skills-properties { width: 100%; min-width: 0; padding-block: 4px; }
+.skills-description { margin: 0; overflow-wrap: anywhere; }
+.skills-properties-row { --f7-list-item-after-text-color: var(--skills-secondary); }
+.skills-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+.skills-version { --f7-chip-bg-color: rgb(120 120 128 / 16%); --f7-chip-text-color: var(--skills-secondary); }
+.skills-tag { --f7-chip-bg-color: var(--skills-wash); --f7-chip-text-color: var(--f7-theme-color); cursor: pointer; max-width: 100%; }
+/* A 24 pt chip, a 44 pt target: the press area reaches 10 above and below, and at least 44 wide. */
+.skills-tag::before { content: ''; position: absolute; inset-block: -10px; left: 50%; width: max(100%, 44px); transform: translateX(-50%); }
+.skills-tag:focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 2px; }
+.skills-file-glyph { font-size: 20px; color: var(--f7-theme-color); }
+/* A file's path cut in the middle: the folders shrink with an ellipsis, the file name stays (decision 009). */
+.skills-path { display: flex; min-width: 0; font-size: 15px; }
+.skills-path-head { flex: 0 1 auto; min-width: 1ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skills-path-head:empty { display: none; }
+.skills-path-tail { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skills-reader section + section { margin-block-start: 20px; }
+/* The card's 32 pt Preview/Source: 28 pt segments in the strong control's 2 pt track; the area around it takes
+   presses 6 above and below (ModeSwitch.svelte). */
+.skills-mode-area { padding-block: 6px; margin: 14px 20px 8px; cursor: pointer; }
+.skills-mode { --f7-button-height: 28px; margin: 0; }
+.skills-reader .skills-mode { --f7-segmented-strong-button-active-box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
+
+/* The reading text: the paragraphs' 10 under a subheading, code and tables scrolling inside their own boxes, long
+   words wrapping (decision 009). */
+.skills-prose { margin: 0 20px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; min-width: 0; }
+.skills-prose :is(h1, h2, h3, h4) { margin: 10px 0 6px; line-height: 1.25; }
+.skills-prose > :first-child { margin-block-start: 0; }
+.skills-prose h1 { font-size: 22px; }
+.skills-prose h2 { font-size: 17px; }
+.skills-prose h3, .skills-prose h4 { font-size: 15px; }
+.skills-prose p { margin: 0 0 10px; }
+.skills-prose :is(ul, ol) { margin: 0 0 10px; padding-inline-start: 22px; }
+.skills-prose a { color: var(--f7-theme-color); }
+.skills-prose pre, .skills-prose table { display: block; max-width: 100%; overflow-x: auto; }
+.skills-prose pre {
+  padding: 10px 12px; border-radius: 10px; background: var(--skills-card); font-size: 13px; line-height: 18px;
+  overflow-wrap: normal; white-space: pre;
+}
+.skills-prose code { font-family: var(--skills-mono-font); font-size: 0.9em; }
+.skills-prose table { border-collapse: collapse; }
+.skills-prose :is(th, td) { padding: 4px 8px; border: 0.5px solid var(--f7-list-item-border-color); }
+.skills-prose :is(pre, table):focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 2px; }
+.skills-source { font-size: 13px; line-height: 18px; }
+.skills-source-line { display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: 12px; }
+.skills-source-line > :first-child { text-align: end; }
+.skills-source-line > :last-child { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- Skill actions, forms and questions ---- */
+
+.skills-menu { --f7-popover-width: 240px; }
+.skills-menu-leaving { pointer-events: none; }
+.skills-destructive { --f7-menu-list-item-text-color: var(--f7-color-red); color: var(--f7-color-red); }
+.skills-menu :is([role='menuitem']:focus-visible) { outline: 2px solid var(--f7-theme-color); outline-offset: -2px; }
+.skills-form { --f7-list-margin-vertical: 20px; }
+.skills-form textarea { min-height: 88px; }
+
+/* The editor fills what the software keyboard leaves of the window: Cancel, the file and Save over the mode, the text
+   filling the rest, then its count. */
+.skills-editor { --f7-page-bg-color: var(--skills-ground); }
+.skills-editor-form {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 10px;
+  height: var(--skills-editor-height, 100%); max-height: 100%;
+  padding: calc(var(--f7-navbar-height) + var(--f7-safe-area-top) + 8px) 16px calc(var(--f7-safe-area-bottom) + 10px);
+}
+.skills-editor-form .skills-mode-area { margin: -6px 0; flex: none; }
+.skills-draft {
+  flex: 1 1 0; min-height: 4em; width: 100%; box-sizing: border-box; resize: none; margin: 0; padding: 10px 12px;
+  border: 0.5px solid var(--f7-list-item-border-color); border-radius: 12px; background: var(--skills-ground);
+  color: var(--f7-text-color); font-size: 14px; line-height: 20px;
+}
+.skills-draft:focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 1px; }
+.skills-draft[hidden] { display: none; }
+.skills-editor-preview { flex: 1 1 0; min-height: 0; overflow: auto; margin: 0; }
+.skills-editor-status { flex: none; font-size: 13px; color: var(--skills-secondary); }
+
+/* Keyboard focus on Framework7's links and rows, which draw none of their own. */
+.skills-navbar a:focus-visible, .skills-workspace a.item-link:focus-visible {
+  outline: 2px solid var(--f7-theme-color); outline-offset: -2px; border-radius: 10px;
+}
+
+/* Keep navigation full width when a phone rotates into the two-pane layout. */
+@media (700px <= width < 900px) and (height < 500px) {
+  .skills-library { width: 100%; box-shadow: none; }
+}
+
+.skills-rows {
+  --f7-list-item-subtitle-text-color: var(--nc-caption);
+  --f7-list-item-subtitle-font-size: 13px;
+  --f7-list-item-after-font-size: 13px;
+  --f7-list-item-after-text-color: var(--nc-caption);
+  --f7-list-item-border-color: rgb(128 128 128 / 25%);
+  --f7-list-media-item-padding-vertical: 10px;
+  --f7-list-item-text-line-height: 18px;
+}
+.skills-rows .item-after { overflow: hidden; text-overflow: ellipsis; max-width: 38%; }
+.skills-rows .item-subtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
