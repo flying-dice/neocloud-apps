@@ -312,6 +312,16 @@
         "vite": "catalog:",
       },
     },
+    "packages/storybook": {
+      "name": "@neocloud/storybook",
+      "devDependencies": {
+        "@storybook/svelte-vite": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "storybook": "catalog:",
+        "svelte": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "packages/tooling": {
       "name": "@neocloud/tooling",
       "peerDependencies": {
@@ -462,6 +472,8 @@
     "@neocloud/services": ["@neocloud/services@workspace:apps/services"],
 
     "@neocloud/skills": ["@neocloud/skills@workspace:apps/skills"],
+
+    "@neocloud/storybook": ["@neocloud/storybook@workspace:packages/storybook"],
 
     "@neocloud/telemetry": ["@neocloud/telemetry@workspace:apps/telemetry"],
 

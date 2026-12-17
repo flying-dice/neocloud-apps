@@ -7,6 +7,7 @@ One Bun workspace for the NeoCloud desktop and every app that runs in it. It rep
 | `apps/*` | One folder per app: `agents`, `calculator`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `telemetry`, `terminal`, `todos`. Each keeps its own `app/` (manifest and Luau entry), `src/`, `stories/`, `tests/ui/` (Playwright) and `requirements/` (stories and prototype). |
 | `packages/ui` | `@neocloud/ui`: the iOS frame styles every Framework7 app imports (`@neocloud/ui/ios.css`). |
 | `packages/tooling` | `@neocloud/tooling`: the shared Storybook and Playwright configuration. |
+| `packages/storybook` | `@neocloud/storybook`: the hub that lists every app's own Storybook in one sidebar. |
 | `templates/app` | The starter for a new app. Copy it to `apps/<name>`. |
 
 ## Working here

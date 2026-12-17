@@ -51,6 +51,8 @@ Svelte and Vite on [Framework7 Svelte](https://framework7.io/svelte/introduction
 
 `.gitlab-ci.yml` installs once, builds every app, runs the unit tests and runs each app's Storybook UI suite on merge requests and on `main`. A new app is added to its matrix.
 
+On `main`, a `pages` job publishes one GitLab Pages site: the hub Storybook (`packages/storybook`) at the root and each app's own Storybook under `/<app>/`. Every app's Storybook is built on its own, so apps share the pinned versions and the shared packages but no styles or Framework7 setup at run time. Run the hub locally with `bun run --filter @neocloud/storybook storybook`, and an app's with `bun run storybook` in its folder.
+
 The whole repo carries one version, and a release covers every app. Dev previews and release publishing run from this repo's pipeline, not from a project per app.
 
 ## Skill

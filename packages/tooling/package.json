@@ -5,7 +5,10 @@
   "description": "Shared Storybook and Playwright configuration for the NeoCloud apps.",
   "exports": {
     "./playwright": "./playwright.js",
-    "./storybook-main": "./storybook-main.js"
+    "./storybook-main": "./storybook-main.js",
+    "./prototype-panel": "./prototype-panel.js"
   },
-  "peerDependencies": { "@playwright/test": "*" }
+  "peerDependencies": {
+    "@playwright/test": "*"
+  }
 }

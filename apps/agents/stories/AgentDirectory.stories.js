@@ -8,6 +8,7 @@ const registrations = [
 export default {
   title: 'Organisms/AgentDirectory',
   component: AgentDirectory,
+  parameters: { prototype: { ipad: { image: 'ipad-chat-11.png', state: 'chat:11' }, iphone: { image: 'phone-sidebar.png', state: 'col:sidebar' } } },
   args: {
     registrations, conversations: [], compact: false, open: { agent: 11 }, infoId: null,
     agentById: id => registrations.find(agent => agent.id === id),
@@ -22,9 +23,9 @@ export const Registry = {
     await expect(args.chooseAgent).not.toHaveBeenCalled();
   },
 };
-export const Phone = { args: { compact: true, conversations: [
+export const Phone = { parameters: { prototype: { ipad: { image: 'ipad-chat-11.png', state: 'chat:11' }, iphone: { image: 'phone-sidebar.png', state: 'col:sidebar' } } }, args: { compact: true, conversations: [
   { id: 6, agent: 12, title: 'Release checklist', updated: '2025-03-01T12:00:00Z' },
 ] } };
-export const RemovedAgent = { args: {
+export const RemovedAgent = { parameters: { prototype: { ipad: { image: 'ipad-orphan.png', state: 'orphan' }, iphone: { image: 'phone-orphan.png', state: 'orphan' } } }, args: {
   open: { chat: 7 }, conversations: [{ id: 7, agent: 99, title: 'Deployment', updated: '2025-02-02T12:00:00Z' }],
 } };

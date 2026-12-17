@@ -12,3 +12,6 @@ node_modules/
 /test-results/
 /playwright-report/
 /storybook-static/
+
+# Screenshots of the SwiftUI prototype, shown beside the stories. Rendered locally, not committed.
+.storybook/prototype/*.png
