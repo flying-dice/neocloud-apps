@@ -2,6 +2,7 @@ local http = require("neocloud:http")
 local sql = require("neocloud:sql")
 local url = require("@neoc/url")
 local unicode = require("@neoc/unicode")
+local kv = require("neocloud:kv")
 local Request = require("request")
 
 local providers = {
@@ -17,6 +18,9 @@ pcall(function()
     })
 end)
 
+-- A picture is a data URL in the app's own KV, under picture/<agent id>.
+local PICTURES = "picture/"
+
 local ready = false
 local function setup()
     if ready then return end
@@ -28,7 +32,6 @@ local function setup()
             endpoint text NOT NULL,
             folder text NOT NULL
         );
-        ALTER TABLE agents ADD COLUMN IF NOT EXISTS picture text;
         CREATE OR REPLACE FUNCTION register_agent(agent_name text, agent_endpoint text, agent_folder text)
             RETURNS integer LANGUAGE plpgsql AS $$
         DECLARE new_id integer;
@@ -51,7 +54,7 @@ end
 local function board()
     local row = sql.query([[SELECT json_build_object(
         'agents', coalesce(json_agg(json_build_object(
-            'id', id, 'name', name, 'kind', 'remote', 'endpoint', endpoint, 'folder', folder, 'picture', picture)
+            'id', id, 'name', name, 'kind', 'remote', 'endpoint', endpoint, 'folder', folder)
             ORDER BY lower(name), id), '[]'::json),
         'providers', $1::jsonb) AS doc FROM agents]], { providers }):get(1)
     return Request.json(200, row:get("doc"))
@@ -60,7 +63,7 @@ end
 local function save(req, id)
     -- Older registrations may have expanded during percent encoding. A PUT can
     -- carry that stored address only so the operator can keep it during an edit.
-    -- The body can carry a picture: a small image as a base64 data URL.
+    -- The body can carry a picture: a small image as a base64 data URL, stored in KV.
     local body, failure = Request.body(req, 131072)
     if not body then return failure end
     if body:get("kind") ~= "remote" then
@@ -112,9 +115,9 @@ local function save(req, id)
 
     local saved_id = id
     if id then
-        local updated = sql.exec([[UPDATE agents SET name = $1, endpoint = $2, folder = $3,
-            picture = NULLIF($6::text, '') WHERE id = $4 AND ($5::boolean OR endpoint = $2)]],
-            { name, info.href, folder, id, address_fits, picture })
+        local updated = sql.exec([[UPDATE agents SET name = $1, endpoint = $2, folder = $3
+            WHERE id = $4 AND ($5::boolean OR endpoint = $2)]],
+            { name, info.href, folder, id, address_fits })
         if updated == 0 then
             if not address_fits then return Request.failure(422, address_limit) end
             return Request.failure(404, "There is no such agent.")
@@ -124,7 +127,11 @@ local function save(req, id)
             { name, info.href, folder }):get(1)
         saved_id = result:get("id")
         if not saved_id then return Request.failure(409, "Remove an agent before registering more than 200.") end
-        if picture ~= "" then sql.exec("UPDATE agents SET picture = $1 WHERE id = $2", { picture, saved_id }) end
+    end
+    if picture ~= "" then
+        kv.put(PICTURES .. saved_id, picture)
+    elseif id then
+        kv.delete(PICTURES .. saved_id)
     end
     return Request.json(id and 200 or 201, {
         id = saved_id, name = name, kind = "remote", endpoint = info.href, folder = folder,
@@ -135,6 +142,10 @@ end
 http.on_request(function(req)
     if req.method == "GET" and req.path == "/api/health" then
         return Request.json(200, { status = "ok", readiness = "partial", providers = providers })
+    end
+    if req.method == "GET" and req.path == "/api/pictures" then
+        -- every stored picture as { key = "picture/<id>", value = "<data URL>" }
+        return Request.json(200, kv.list({ prefix = PICTURES, limit = 1000 }))
     end
     local item = req.path:match("^/api/agents/(%d+)$")
     local collection = req.path == "/api/agents"
@@ -156,5 +167,6 @@ http.on_request(function(req)
     if req.method == "PUT" and item then return save(req, tonumber(item)) end
     local count = sql.exec("DELETE FROM agents WHERE id = $1", { tonumber(item) })
     if count == 0 then return Request.failure(404, "There is no such agent.") end
+    kv.delete(PICTURES .. item)
     return Request.json(200, { removed = true })
 end)
