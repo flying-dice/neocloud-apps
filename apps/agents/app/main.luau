@@ -5,6 +5,7 @@ local unicode = require("@neoc/unicode")
 local kv = require("neocloud:kv")
 local bollard = require("@bollard")
 local jsonlib = require("@neoc/json")
+local queue = require("neocloud:queue")
 local Request = require("request")
 local Json = require("json")
 local Chat = require("chat")
@@ -406,8 +407,10 @@ local function chats_route(req, rest)
     end
     if tail == "/messages" then return add_message(req, id) end
     if tail == "/run" then
-        local ran, reason = Chat.run(id)
-        if not ran then return Request.failure(409, "This chat is already running or has nothing to send.") end
+        -- The turn runs from the queue, not from this request, so a closed tab or a reload cannot cut it off.
+        local job = jsonlib.object()
+        job:set("chat", id)
+        queue.send("turns", job)
         return Request.json(200, chat_doc(id))
     end
     if tail == "/cancel" then
@@ -420,6 +423,11 @@ local function chats_route(req, rest)
 end
 
 -- ---- Routes ----
+
+queue.on_message("turns", function(message)
+    setup()
+    pcall(Chat.run, message:body():get("chat"))
+end)
 
 http.on_request(function(req)
     if req.method == "GET" and req.path == "/api/health" then

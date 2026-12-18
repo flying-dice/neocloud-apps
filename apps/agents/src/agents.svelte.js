@@ -190,7 +190,8 @@ function watch(id) {
 function runTurn(id) {
   api(`chats/${id}/run`, { method: 'POST', write: 'chat' }).then(chat => {
     show(chat);
-    if (reading?.chat === id) stopReading();
+    // The turn runs on the server after this answers: keep polling while the chat is still working.
+    if (!chat.working && reading?.chat === id) stopReading();
   }, async error => {
     // A request that failed without an answer (a proxy's timeout) leaves the turn running: the polling goes on.
     if (!error.status) return;

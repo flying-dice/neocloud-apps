@@ -11,7 +11,8 @@
     "@neoc/url",
     "@neoc/unicode",
     "@neoc/task",
-    "@neoc/json"
+    "@neoc/json",
+    "neocloud:queue"
   ],
   "resource_allowlist": [
     "kv://apps/registry",

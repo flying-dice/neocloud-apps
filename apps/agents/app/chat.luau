@@ -281,7 +281,7 @@ end
 
 --- Stops a running turn: the chat is idle, a waiting card is stopped, and the container is killed so the read ends.
 function Chat.cancel(chat_id)
-    sql.exec("UPDATE chats SET working = false, updated = now() WHERE id = $1", { chat_id })
+    sql.exec("UPDATE chats SET working = false, running = false, updated = now() WHERE id = $1", { chat_id })
     sql.exec([[UPDATE items SET doc = jsonb_set(doc, '{chosen}', '"stopped"')
         WHERE chat_id = $1 AND doc->>'kind' = 'permission' AND doc->>'chosen' IS NULL]], { chat_id })
     pcall(function()
