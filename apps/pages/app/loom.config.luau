@@ -3,7 +3,7 @@ return {
 	neoc = {
 		runtime = "0.4.0-alpha.2",
 		entry = "main.luau",
-		allow = { "hyper" },
+		allow = { "bollard" },
 		targets = { "linux_x64" },
 	},
 }

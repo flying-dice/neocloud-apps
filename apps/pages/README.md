@@ -1,6 +1,6 @@
 # NeoCloud Pages
 
-Publish operator-approved folders of static files through the node operator's Pages provider.
+Publish folders of static files under this node's Pages root, through nginx containers on the node's Docker.
 
 App id `pages`. Rules and commands are in the [root AGENTS.md](../../AGENTS.md).
 
