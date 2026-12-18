@@ -1,19 +1,34 @@
 local http = require("neocloud:http")
 local sql = require("neocloud:sql")
+local dns = require("@dns")
 local Request = require("request")
 
-local service = {
-    supported = false,
-    state = "absent",
-    enabled = false,
-    docker_reachable = false,
-    problem = "This NeoCloud node has no operator-installed DNS service adapter.",
-}
+-- The resolver is the dns module's: it answers A and AAAA from the records below, on these addresses. An app cannot
+-- read its own namespace, so the port is the dev namespace's constant (prod is 18831); the tailnet address is vos-dev's.
+local PORT = 18841
+local ADDRESSES = { "127.0.0.1", "100.112.107.70" }
+local served, problem = false, nil
+
+-- Up on every address (a no-op for one that is up: the process is shared by every VM of the app). A refused bind is
+-- reported in `problem`, not worked around.
+local function serve()
+    local failure
+    for _, address in ADDRESSES do
+        local _, err = dns.serve({ address = address, port = PORT })
+        if err then failure = failure or err.message end
+    end
+    problem, served = failure, failure == nil
+end
+
+local function server()
+    return { supported = true, enabled = true, state = served and "running" or "failed", port = PORT,
+        current = true, capabilities = {}, problem = problem }
+end
 
 pcall(function()
     require("kv://apps/registry"):put("dns", {
         title = "DNS", url = "/apps/dns/", icon = "globe", color = "#007d80",
-        description = "Manage names and settings. DNS service requires a host adapter.",
+        description = "Manage names and settings.",
     })
 end)
 
@@ -113,17 +128,32 @@ local function canonical_name(input)
     return name
 end
 
+-- The answer table is replaced as a whole from the records, after a write and on every read of the board.
+local function publish()
+    serve()
+    local rows = sql.query("SELECT name, host(address) AS address, subdomains FROM records")
+    local records = {}
+    for i = 1, rows:len() do
+        local row = rows:get(i)
+        records[i] = { name = row:get("name"), address = row:get("address"), subdomains = row:get("subdomains") }
+    end
+    local _, err = dns.set_records(records)
+    if err then problem, served = err.message, false end
+end
+
 local function board(agent)
+    publish()
+    local current = server()
     local row = first([[SELECT jsonb_build_object(
-        'server', json_build_object('supported', false, 'enabled', false, 'state', 'absent',
-            'docker_reachable', false, 'port', port, 'problem', $1::text),
+        'server', json_build_object('supported', $3::boolean, 'enabled', $3::boolean, 'state', $4::text,
+            'port', $5::integer, 'current', true, 'capabilities', '[]'::json, 'problem', $1::text),
         'upstream', CASE WHEN upstream = '' THEN '[]'::json ELSE to_json(string_to_array(upstream, ', ')) END,
         'records', (SELECT coalesce(json_agg(json_build_object(
             'name', name, 'address', host(address), 'subdomains', subdomains)
             ORDER BY natural_name(name), name, address), '[]'::json) FROM records)
     ) || CASE WHEN $2::boolean THEN '{}'::jsonb ELSE jsonb_build_object(
-        'settings', jsonb_build_object('port', port, 'upstream', upstream, 'log_every', log_every)
-    ) END AS doc FROM settings WHERE singleton]], { service.problem, agent == true })
+        'settings', jsonb_build_object('port', $5::integer, 'upstream', upstream, 'log_every', log_every)
+    ) END AS doc FROM settings WHERE singleton]], { problem, agent == true, current.supported, current.state, PORT })
     return Request.json(200, row:get("doc"))
 end
 
@@ -146,7 +176,8 @@ local function add(req)
     if result ~= "added" then
         return Request.failure(409, "Remove a record before adding more than 500.")
     end
-    return Request.json(201, { name = name, address = address, subdomains = subdomains == true, server = service })
+    publish()
+    return Request.json(201, { name = name, address = address, subdomains = subdomains == true, server = server() })
 end
 
 local function remove(req, whole_name_allowed)
@@ -162,7 +193,8 @@ local function remove(req, whole_name_allowed)
         count = sql.exec("DELETE FROM records WHERE name = $1", { name })
     end
     if count == 0 then return Request.failure(404, "There is no such record.") end
-    return Request.json(200, { removed = count, server = service })
+    publish()
+    return Request.json(200, { removed = count, server = server() })
 end
 
 local function save_settings(req, field)
@@ -204,7 +236,7 @@ end
 
 http.on_request(function(req)
     if req.method == "GET" and req.path == "/api/health" then
-        return Request.json(200, { status = "ok", readiness = "partial", capability = service })
+        return Request.json(200, { status = "ok", readiness = served and "ready" or "partial", capability = server() })
     end
     local agent = req.path == "/api/agent/records"
     local setting = req.path:match("^/api/settings/([a-z_]+)$")
