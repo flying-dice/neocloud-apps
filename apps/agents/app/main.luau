@@ -57,7 +57,15 @@ local function board()
             'id', id, 'name', name, 'kind', 'remote', 'endpoint', endpoint, 'folder', folder)
             ORDER BY lower(name), id), '[]'::json),
         'providers', $1::jsonb) AS doc FROM agents]], { providers }):get(1)
-    return Request.json(200, row:get("doc"))
+    local doc = row:get("doc")
+    -- Pictures are in KV, not the table: attach each agent's, so the list carries them.
+    local agents = doc:get("agents")
+    for i = 1, agents:len() do
+        local agent = agents:get(i)
+        local picture = kv.get(PICTURES .. agent:get("id"))
+        if picture ~= nil then agent:set("picture", picture) end
+    end
+    return Request.json(200, doc)
 end
 
 local function save(req, id)
@@ -142,10 +150,6 @@ end
 http.on_request(function(req)
     if req.method == "GET" and req.path == "/api/health" then
         return Request.json(200, { status = "ok", readiness = "partial", providers = providers })
-    end
-    if req.method == "GET" and req.path == "/api/pictures" then
-        -- every stored picture as { key = "picture/<id>", value = "<data URL>" }
-        return Request.json(200, kv.list({ prefix = PICTURES, limit = 1000 }))
     end
     local item = req.path:match("^/api/agents/(%d+)$")
     local collection = req.path == "/api/agents"

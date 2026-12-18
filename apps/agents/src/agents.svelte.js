@@ -68,14 +68,6 @@ async function api(path, options = {}) {
 
 // ---- The registry (story 020) ----
 
-/** Pictures live in the app's KV, apart from the registry: attach each to its agent. A failed read leaves the glyphs. */
-async function attachPictures() {
-  try {
-    const stored = new Map((await api('pictures')).map(entry => [Number(entry.key.slice('picture/'.length)), entry.value]));
-    for (const agent of app.registry.agents) agent.picture = stored.get(agent.id) || '';
-  } catch { /* pictures are optional */ }
-}
-
 export async function load() {
   if (app.loading) return;
   const retrying = document.activeElement === element('agents-retry');
@@ -83,7 +75,6 @@ export async function load() {
   app.loadError = '';
   try {
     app.registry = await api('agents');
-    await attachPictures();
     app.failed = false;
     if (app.open?.agent && !agentById(app.open.agent)) closeDetail();
     if (retrying) void focus('agents-add');

@@ -82,7 +82,6 @@ export function install(name) {
   globalThis.fetch = async input => {
     const path = new URL(input instanceof Request ? input.url : input, document.baseURI).pathname.replace(/^.*\/api\//, '');
     if (path === 'agents') return reply(scenario.registry());
-    if (path === 'pictures') return reply([]);
     const chat = path.match(/^chats\/(\d+)$/);
     if (chat?.[1] === '11') return reply(chat11(scenario));
     if (chat && transcripts[chat[1]]) return reply(transcripts[chat[1]]);
