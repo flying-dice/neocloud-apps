@@ -322,3 +322,29 @@ http.on_request(function(req)
 	if path_known then return fail(405, "That method isn't allowed here.") end
 	return fail(404, "Not found.")
 end)
+
+-- For the Agents app: the skill names, and one skill's files by name. Shared with agents alone (neocloud.json).
+local function name_of(input)
+	if type(input) == "table" then return trim(input.name) end
+	if type(input) == "userdata" then return trim(input:get("name")) end
+	return ""
+end
+
+return {
+	skills_list = function()
+		setup()
+		local rows = sql.query("SELECT name FROM skills ORDER BY lower(name)", {})
+		local names = {}
+		for i = 1, rows:len() do table.insert(names, rows:get(i):get("name")) end
+		return { skills = names }
+	end,
+	skill_files = function(input)
+		setup()
+		return doc([[SELECT json_build_object('name', s.name, 'text', entry.text, 'files',
+			(SELECT coalesce(json_agg(json_build_object('path', f.path, 'text', f.text) ORDER BY f.path), '[]')
+			 FROM files f WHERE f.skill_id = s.id AND f.path <> 'SKILL.md')) AS doc
+			FROM skills s JOIN files entry ON entry.skill_id = s.id AND entry.path = 'SKILL.md'
+			WHERE lower(s.name COLLATE pg_c_utf8) = lower($1 COLLATE pg_c_utf8)]], { name_of(input) })
+			or { error = "There is no such skill." }
+	end,
+}

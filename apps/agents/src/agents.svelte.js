@@ -1,7 +1,7 @@
 // The Agents window's state, its requests and where focus goes. The panes render from `app`.
 import { tick } from 'svelte';
 import { f7 } from 'framework7-svelte/shared/f7.js';
-import { byName, pending, validate } from './agent.js';
+import { byName, containerBody, containerReady, fieldsFor, pending, validate } from './agent.js';
 
 const compact = matchMedia('(width < 700px)');
 // Framework7 animates its sheet and alerts unless the person asked for reduced motion.
@@ -19,6 +19,7 @@ export const app = $state({
   open: null, showDetail: false, compact: compact.matches,
   chat: null, chatError: '', drafts: {}, composerError: '', sending: false, effort: 'Medium',
   info: null, editor: null, confirm: null, popup: null, announcement: '',
+  choices: null, choicesError: '',
 });
 
 const element = id => document.getElementById(id);
@@ -58,9 +59,8 @@ async function api(path, options = {}) {
   if (options.method && options.method !== 'GET') headers.set('X-Agents-Request', options.write || 'registry');
   if (options.body !== undefined) headers.set('Content-Type', 'application/json');
   const response = await fetch(new URL('api/' + path, document.baseURI), {
-    method: options.method, body: options.body, signal: options.signal, headers, cache: 'no-store', redirect: 'error',
+    method: options.method, body: options.body, headers, cache: 'no-store', redirect: 'error',
   });
-  if (options.stream && response.ok) return response;
   const data = await response.json();
   if (!response.ok) throw Object.assign(new Error(data.error || 'The request failed.'), { status: response.status });
   return data;
@@ -116,7 +116,10 @@ export async function chooseChat(id) {
   if (compact.matches) void focus('detail-title');
   try {
     const chat = await api('chats/' + id);
-    if (app.open?.chat === id) app.chat = chat;
+    if (app.open?.chat === id) {
+      app.chat = chat;
+      if (chat.working) watch(id);
+    }
   } catch {
     if (app.open?.chat === id) app.chatError = 'This chat didn’t load. Choose it again to retry.';
   }
@@ -131,74 +134,95 @@ export function showList() {
 
 // ---- Chat (stories 009-012), live with a capable provider ----
 
+// NeoCloud cannot stream a response, so a turn is three requests: one stores the message, one runs the turn and answers
+// when it is over, and meanwhile the chat is polled about once a second until it is no longer working.
+const POLL = 1000;
 let reading;
 
 function stopReading() {
-  reading?.abort();
+  if (reading) reading.stopped = true;
   reading = undefined;
   app.sending = false;
 }
 
-/** Applies a provider update: chat metadata, an item (new or replacing one with its id), text for an item, or the state. */
-function apply(update, chatId) {
-  if (update.chat) {
-    const known = chats().filter(chat => chat.id !== update.chat.id);
-    app.registry.chats = [{ ...update.chat }, ...known];
-    if (!app.chat || app.chat.id !== update.chat.id) {
-      app.chat = { ...update.chat, items: app.chat?.items ?? [], working: true };
-      app.open = { chat: update.chat.id };
-    }
-    return;
-  }
-  const chat = app.chat;
-  if (!chat || chat.id !== chatId) return;
-  if (update.item) {
-    const index = chat.items.findIndex(item => item.id === update.item.id);
-    if (index < 0) chat.items.push(update.item);
-    else chat.items[index] = update.item;
-    if (update.item.kind === 'permission' && !update.item.chosen) app.announcement = 'Permission request: ' + update.item.title;
-  }
-  if (update.text) {
-    const item = chat.items.find(entry => entry.id === update.text.id);
-    if (item) item.text += update.text.delta;
-  }
-  if ('working' in update) chat.working = update.working;
+/** Shows what the provider says of a chat: the list's entry and, if it is the chat on screen, the transcript. `top` moves
+ *  the chat to the head of the list, as a message does. */
+function show(chat, { top = false } = {}) {
+  const { items, working: busy, ...entry } = chat;
+  const known = chats();
+  if (top || !known.some(item => item.id === chat.id)) app.registry.chats = [entry, ...known.filter(item => item.id !== chat.id)];
+  else app.registry.chats = known.map(item => (item.id === chat.id ? entry : item));
+  if (app.chat?.id !== chat.id) return;
+  const seen = new Set(app.chat.items.map(item => item.id));
+  const request = chat.items.find(item => item.kind === 'permission' && !item.chosen && !seen.has(item.id));
+  if (request) app.announcement = 'Permission request: ' + request.title;
+  app.chat = chat;
 }
 
-/** Reads a provider's stream of updates (newline-delimited JSON) until the turn ends or waits for an answer. */
-async function follow(path, body, chatId) {
+/** Polls a working chat until it stops, whether or not the request running its turn has come back. */
+function watch(id) {
+  if (reading?.chat === id) return;
   stopReading();
-  const controller = new AbortController();
-  reading = controller;
-  app.sending = true;
-  let id = chatId;
-  try {
-    const response = await api(path, { method: 'POST', write: 'chat', body: JSON.stringify(body), signal: controller.signal, stream: true });
-    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buffer = '';
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += value;
-      const lines = buffer.split('\n');
-      buffer = lines.pop();
-      for (const line of lines.filter(Boolean)) {
-        const update = JSON.parse(line);
-        if (update.chat) id = update.chat.id;
-        apply(update, id);
-        app.sending = false;
+  const run = reading = { chat: id, stopped: false };
+  void (async () => {
+    let failures = 0;
+    while (!run.stopped) {
+      await new Promise(resolve => setTimeout(resolve, POLL));
+      if (run.stopped) return;
+      try {
+        const chat = await api('chats/' + id);
+        if (run.stopped) return;
+        failures = 0;
+        show(chat);
+        if (!chat.working) break;
+      } catch {
+        if (++failures >= 5 && !run.stopped) {
+          app.composerError = 'The chat stopped updating. Choose it again to reload.';
+          break;
+        }
       }
     }
+    if (reading === run) reading = undefined;
+  })();
+}
+
+/** The turn's last request: it answers once the agent has finished, and the chat is final. */
+function runTurn(id) {
+  api(`chats/${id}/run`, { method: 'POST', write: 'chat' }).then(chat => {
+    show(chat);
+    if (reading?.chat === id) stopReading();
+  }, async error => {
+    // A request that failed without an answer (a proxy's timeout) leaves the turn running: the polling goes on.
+    if (!error.status) return;
+    if (app.chat?.id === id) app.composerError = error.message;
+    const chat = await api('chats/' + id).catch(() => app.chat);
+    if (chat) show({ ...chat, working: false });
+    if (reading?.chat === id) stopReading();
+  });
+}
+
+/** Stores a message (and creates the chat, for the first), then runs the turn and follows it. */
+async function turn(path, body, agentId) {
+  stopReading();
+  app.sending = true;
+  let chat;
+  try {
+    chat = await api(path, { method: 'POST', write: 'chat', body: JSON.stringify(body) });
   } catch (error) {
-    if (controller.signal.aborted) return;
     app.composerError = error.status ? error.message : 'The agent didn’t answer. Send your message again to retry.';
-    if (app.chat?.id === id) app.chat.working = false;
+    return;
   } finally {
-    if (reading === controller) {
-      reading = undefined;
-      app.sending = false;
-    }
+    app.sending = false;
   }
+  // The person may have gone elsewhere meanwhile: the chat is still stored and run, and shows when they come back.
+  const here = agentId ? app.open?.agent === agentId : app.open?.chat === chat.id;
+  if (here && agentId) {
+    app.chat = { ...chat, items: [] };
+    app.open = { chat: chat.id };
+  }
+  show(chat, { top: true });
+  runTurn(chat.id);
+  if (here) watch(chat.id);
 }
 
 /** Sends the composer's text: a blank chat is created by its first message (decision 003). */
@@ -211,22 +235,23 @@ export async function send() {
     app.composerError = 'Write something first.';
     return;
   }
-  const key = draftKey();
-  app.drafts[key] = '';
+  app.drafts[draftKey()] = '';
   app.composerError = '';
-  if (app.open?.chat && app.chat) {
-    app.chat.working = true;
-    await follow(`chats/${app.chat.id}/messages`, { text, effort: app.effort }, app.chat.id);
-  } else {
-    await follow('chats', { agent: agent.id, text, effort: app.effort });
-  }
+  if (app.open?.chat && app.chat) await turn(`chats/${app.chat.id}/messages`, { text, effort: app.effort });
+  else await turn('chats', { agent: agent.id, text, effort: app.effort }, agent.id);
 }
 
-/** Answers a permission request with one of the agent's options (story 011). */
+/** Answers a permission request with one of the agent's options (story 011). The turn waiting for it carries on. */
 export async function answer(request, option) {
   if (!app.chat || request.chosen) return;
   const id = app.chat.id;
-  await follow(`chats/${id}/permissions/${encodeURIComponent(request.id)}`, { option: option.id }, id);
+  try {
+    const { chat } = await api(`chats/${id}/permissions/${encodeURIComponent(request.id)}`, { method: 'POST', write: 'chat', body: JSON.stringify({ option: option.id }) });
+    show(chat);
+    if (chat.working) watch(id);
+  } catch (error) {
+    app.composerError = error.status ? error.message : 'The answer didn’t reach the agent. Try again.';
+  }
 }
 
 /** Stop asks the agent to stop: what it said stays, a waiting request is marked stopped (story 012). */
@@ -278,25 +303,37 @@ export function chooseType(origin) {
   showSheet();
 }
 
-export function editAgent(agent, origin) {
-  const fields = agent ? { name: agent.name, endpoint: agent.endpoint, folder: agent.folder, picture: agent.picture || '' }
-    : { name: '', endpoint: '', folder: '/', picture: '' };
+/** What a container's form chooses from: images, keychain items and skills (names only). */
+async function loadChoices() {
+  app.choicesError = '';
+  try {
+    app.choices = await api('choices');
+  } catch (error) {
+    app.choices ??= { images: [], secrets: [], skills: [] };
+    app.choicesError = error.status ? error.message : 'Could not load the images, secrets and skills. Close the form and try again.';
+  }
+}
+
+/** Opens the form for an agent, or for a new one of `kind`. */
+export function editAgent(agent, origin, kind = agent?.kind ?? 'remote') {
+  const fields = fieldsFor(kind, agent);
   app.editor = {
-    step: 'form', id: agent?.id, origin: origin ?? app.editor?.origin, fields: { ...fields }, initial: fields,
+    step: 'form', id: agent?.id, origin: origin ?? app.editor?.origin, fields: structuredClone(fields), initial: structuredClone(fields),
     error: '', pending: false,
   };
+  if (kind === 'container') void loadChoices();
   showSheet();
 }
 
 export const editorErrors = () => (app.editor?.step === 'form' ? validate(app.editor.fields, app.editor.initial.endpoint) : {});
 export const canSave = () => {
   const editor = app.editor;
-  return editor?.step === 'form' && !editor.pending && !!editor.fields.name.trim() && !!editor.fields.endpoint.trim()
-    && !Object.keys(editorErrors()).length;
+  if (editor?.step !== 'form' || editor.pending || !editor.fields.name.trim() || Object.keys(editorErrors()).length) return false;
+  return editor.fields.kind === 'container' ? containerReady(editor.fields) : !!editor.fields.endpoint.trim();
 };
 const dirty = () => {
   const editor = app.editor;
-  return editor?.step === 'form' && Object.keys(editor.fields).some(key => editor.fields[key] !== editor.initial[key]);
+  return editor?.step === 'form' && JSON.stringify(editor.fields) !== JSON.stringify(editor.initial);
 };
 
 export function closeEditor(target) {
@@ -339,7 +376,7 @@ function openConfirm(request) {
   let chosen = false;
   const instance = f7.dialog.create({
     title: discard ? 'Discard changes?' : `Remove “${escapeHtml(request.agent?.name ?? '')}”?`,
-    text: discard ? 'Your unsaved changes will be lost.' : 'This removes the remote registration from Agents.',
+    text: discard ? 'Your unsaved changes will be lost.' : 'This removes the registration from Agents.',
     // Stacked, as iOS stacks an alert's choices when they do not fit side by side ("Discard Changes" does not)
     cssClass: 'ag-alert', destroyOnClose: true, verticalButtons: true, animate: !reducedMotion.matches,
     buttons: [
@@ -400,7 +437,7 @@ export async function write(remove = false) {
   editor.error = '';
   try {
     const saved = await api(editor.id ? 'agents/' + editor.id : 'agents', remove ? { method: 'DELETE' } : {
-      method: editor.id ? 'PUT' : 'POST', body: JSON.stringify({ kind: 'remote', ...editor.fields }),
+      method: editor.id ? 'PUT' : 'POST', body: JSON.stringify(editor.fields.kind === 'container' ? containerBody(editor.fields) : editor.fields),
     });
     const entries = agents().filter(agent => agent.id !== editor.id);
     if (!remove) entries.push(saved);

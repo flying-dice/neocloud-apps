@@ -17,6 +17,11 @@ function Request.registry_write(req)
     return req:header("x-agents-request") == "registry" and (not site or site == "same-origin")
 end
 
+function Request.chat_write(req)
+    local site = req:header("sec-fetch-site")
+    return req:header("x-agents-request") == "chat" and (not site or site == "same-origin")
+end
+
 function Request.body(req, max_bytes)
     if req:length() > max_bytes then
         return nil, Request.failure(413, "The request is too large.")

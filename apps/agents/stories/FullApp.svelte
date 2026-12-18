@@ -16,6 +16,7 @@
     add: () => chooseType(null),
     typed: ({ agent, text, effort }) => { chooseAgent(agent); setDraft(text); app.effort = effort; },
     edit: id => editAgent(agentById(id), null),
+    container: () => editAgent(null, null, 'container'),
     register: () => {
       editAgent(null, null);
       Object.assign(app.editor.fields, { name: 'Build Bot', endpoint: 'ws://build.example.com:5424/acp' });

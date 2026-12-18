@@ -40,11 +40,11 @@ export function itemLink(attributes = {}) {
 /**
  * Framework7's ListInput puts its own attributes on the <li> and draws its label as text beside the field. `field` names
  * the field by that label, unless an `aria-label` is given, and sets attributes on it, such as its test ID. It targets
- * the first `input` or `textarea` inside the item. Use it as `{@attach field({ ... })}`.
+ * the first `input`, `textarea` or `select` inside the item. Use it as `{@attach field({ ... })}`.
  */
 export function field(attributes = {}) {
   return item => {
-    const control = item.querySelector('input, textarea');
+    const control = item.querySelector('input, textarea, select');
     const label = item.querySelector('.item-label');
     if (!control) return;
     if (label && !('aria-label' in attributes)) control.setAttribute('aria-labelledby', label.id ||= `ag-label-${++nextId}`);

@@ -63,7 +63,23 @@ export const scenarios = {
   add: { registry: full, act: ['add'] },                                              // add
   register: { registry: full, act: ['register'] },                                    // form:remote,fill
   edit: { registry: full, act: ['edit', 2] },                                         // edit:2
+  container: { registry: full, act: ['container'] },                                  // form:container
+  containerchat: { registry: full, act: ['newchat', 1] },                             // a container agent's turn, polled
 };
+
+// What the container form chooses from, as `GET api/choices` lists it (names only)
+const choices = {
+  images: ['sysadmin:latest', 'ghcr.io/example/coder:1.4'],
+  secrets: [{ service: 'github', account: 'deploy-token' }, { service: 'anthropic', account: 'api-key' }],
+  skills: ['flying-dice-infra', 'release-notes'],
+};
+// A container agent's turn: `run` never answers while the agent waits for permission, so only polling shows progress.
+const turn = { answered: null };
+const permission = () => ({ id: 3, kind: 'permission', title: 'Run kubectl get pods?', detail: 'kubectl get pods', chosen: turn.answered,
+  options: [{ id: 'allow', label: 'Allow', kind: 'allow' }, { id: 'reject', label: 'Refuse', kind: 'reject' }] });
+const turnChat = (working = true) => ({ id: 21, agent: 1, title: 'Check the cluster', updated: minutes(0), working: working && !turn.answered,
+  items: [{ id: 1, kind: 'user', text: 'Check the cluster' },
+    { id: 2, kind: 'agent', text: turn.answered ? 'All pods are running.' : 'Looking at the pods…' }, permission()] });
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -79,9 +95,21 @@ export function install(name) {
     addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   globalThis.matchMedia = query => (/prefers-color-scheme:\s*dark/.test(query) ? light(query) : matchMedia(query));
   const scenario = scenarios[name];
-  globalThis.fetch = async input => {
+  // Every request the window makes, for the tests: method, path, body and the write header.
+  globalThis.__requests = [];
+  globalThis.fetch = async (input, init = {}) => {
     const path = new URL(input instanceof Request ? input.url : input, document.baseURI).pathname.replace(/^.*\/api\//, '');
+    const method = init.method ?? 'GET';
+    const body = init.body ? JSON.parse(init.body) : undefined;
+    globalThis.__requests.push({ method, path, body, write: new Headers(init.headers).get('X-Agents-Request') });
+    if (path === 'agents' && method === 'POST') return reply({ id: 40, ...body }, 201);
     if (path === 'agents') return reply(scenario.registry());
+    if (path === 'choices') return reply(choices);
+    if (path === 'chats' && method === 'POST') return reply(turnChat(), 201);
+    if (path === 'chats/21/messages') return reply(turnChat());
+    if (path === 'chats/21') return reply(turnChat());
+    if (path === 'chats/21/run') return new Promise(() => {});
+    if (path === 'chats/21/permissions/3') { turn.answered = body.option; return reply({ chat: turnChat() }); }
     const chat = path.match(/^chats\/(\d+)$/);
     if (chat?.[1] === '11') return reply(chat11(scenario));
     if (chat && transcripts[chat[1]]) return reply(transcripts[chat[1]]);

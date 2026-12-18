@@ -116,8 +116,12 @@ http.on_request(function(req)
     return reply(200, { items = list() })
 end)
 
--- For the Agents app: the secret behind a service and account, or nothing.
+-- For the Agents app: the stored names (never the secrets), and the secret behind a service and account.
 return {
+    secrets_list = function()
+        setup()
+        return { items = list() }
+    end,
     secrets_get = function(input)
         local service, account = pair(input)
         if not service then return { error = "Give a service and an account." } end

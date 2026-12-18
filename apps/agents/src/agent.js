@@ -79,11 +79,15 @@ export const pending = items => items.some(item => item.kind === 'permission' &&
 const graphemes = new Intl.Segmenter();
 const count = text => [...graphemes.segment(text)].length;
 
-/** Checks a remote registration as it is typed (decision 007). Returns errors by field. */
-export function validate({ name, endpoint, folder }, initialEndpoint) {
+/** Checks a registration as it is typed (decision 007). Returns errors by field; a container's environment rows are
+ *  errors.env, by row number. */
+export function validate(fields, initialEndpoint) {
+  const { name, folder } = fields;
   const errors = {};
   if (count(name.trim()) > 80) errors.name = 'Use a name of 1 to 80 characters.';
-  const value = endpoint.trim();
+  if (folder.trim() && !folder.trim().startsWith('/')) errors.folder = 'Use an absolute work folder, such as /.';
+  if (fields.kind === 'container') return Object.assign(errors, validateContainer(fields));
+  const value = fields.endpoint.trim();
   if (value) {
     let address;
     try { address = new URL(value); } catch { /* The field error below describes invalid URLs. */ }
@@ -95,8 +99,58 @@ export function validate({ name, endpoint, folder }, initialEndpoint) {
       errors.endpoint = 'Use a WebSocket address of at most 2,000 characters after normalisation.';
     }
   }
-  if (folder.trim() && !folder.trim().startsWith('/')) errors.folder = 'Use an absolute work folder, such as /.';
   return errors;
+}
+
+// ---- Container agents (stories 004, 015, 016) ----
+
+export const ENV_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+export const ENV_VALUE_MAX = 2000;
+export const newRow = () => ({ name: '', mode: 'value', value: '', secret: null });
+/** A keychain item as one string, for the picker's option value. */
+export const secretKey = secret => (secret ? secret.service + '\u001f' + secret.account : '');
+export const secretLabel = secret => secret.service + ' · ' + secret.account;
+
+/** Checks a container's skills folder and environment rows. A blank name or an unchosen secret only blocks Save. */
+function validateContainer({ skillsDir, env }) {
+  const errors = {};
+  if (skillsDir.trim() && !skillsDir.trim().startsWith('/')) errors.skillsDir = 'Use an absolute skills folder, such as /root/.claude/skills.';
+  const rows = {};
+  env.forEach((row, index) => {
+    const name = row.name.trim();
+    if (name && !ENV_NAME.test(name)) rows[index] = 'Use letters, digits and underscores, not starting with a digit, up to 64.';
+    else if (name && env.some((other, at) => at < index && other.name.trim() === name)) rows[index] = 'This name is already used.';
+    else if (row.mode === 'value' && count(row.value) > ENV_VALUE_MAX) rows[index] = 'Use a value of at most 2,000 characters.';
+  });
+  if (Object.keys(rows).length) errors.env = rows;
+  return errors;
+}
+
+/** What a container needs before it can be saved, beyond having no errors. */
+export const containerReady = ({ image, command, env }) => !!image.trim() && !!command.trim()
+  && env.every(row => row.name.trim() && (row.mode === 'value' || row.secret));
+
+/** The registry's body for a container agent. */
+export const containerBody = fields => ({
+  kind: 'container', name: fields.name, folder: fields.folder, image: fields.image.trim(), command: fields.command.trim(),
+  skills_dir: fields.skillsDir.trim(),
+  env: fields.env.map(row => (row.mode === 'secret'
+    ? { name: row.name.trim(), secret: { service: row.secret.service, account: row.secret.account } }
+    : { name: row.name.trim(), value: row.value })),
+  skills: [...fields.skills], picture: fields.picture,
+});
+
+/** The editor's fields for an agent of a kind (or a new one), as plain data. */
+export function fieldsFor(kind, agent) {
+  const common = { kind, name: agent?.name ?? '', folder: agent?.folder ?? (kind === 'container' ? '/workspace' : '/'), picture: agent?.picture || '' };
+  if (kind !== 'container') return { ...common, endpoint: agent?.endpoint ?? '' };
+  return {
+    ...common, image: agent?.image ?? '', command: agent?.command ?? '', skillsDir: agent?.skills_dir ?? '/root/.claude/skills',
+    env: (agent?.env ?? []).map(entry => (entry.secret
+      ? { name: entry.name, mode: 'secret', value: '', secret: { ...entry.secret } }
+      : { name: entry.name, mode: 'value', value: entry.value ?? '', secret: null })),
+    skills: [...(agent?.skills ?? [])],
+  };
 }
 
 export const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.id - b.id;

@@ -4,9 +4,23 @@
   "version": "0.1.0-preview.1",
   "description": "Store and reveal credentials for the apps and agents on this machine.",
   "entry": "main.luau",
-  "apis": ["neocloud:http", "neocloud:sql"],
-  "resource_allowlist": ["kv://apps/registry"],
+  "apis": [
+    "neocloud:http",
+    "neocloud:sql"
+  ],
+  "resource_allowlist": [
+    "kv://apps/registry"
+  ],
   "exports": {
-    "secrets_get": { "share": ["agents"] }
+    "secrets_get": {
+      "share": [
+        "agents"
+      ]
+    },
+    "secrets_list": {
+      "share": [
+        "agents"
+      ]
+    }
   }
 }
