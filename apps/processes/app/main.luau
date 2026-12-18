@@ -39,6 +39,10 @@ end
 -- before its first reading. Later readings refresh the processes; one asked sooner than the module allows reads the
 -- last measurement.
 local system
+-- When the networks were last measured (whole seconds). A rate is over the time between two refreshes, so one
+-- taken right after another (a new System has just measured everything) reads a few milliseconds of traffic: 0.
+local networks_at = 0
+local NETWORKS_EVERY_S = 2
 local function measure()
 	if not system then
 		local fresh, err = sysinfo.system()
@@ -47,6 +51,7 @@ local function measure()
 		end
 		task.wait(sysinfo.MIN_CPU_INTERVAL_MS / 1000)
 		fresh:refresh()
+		networks_at = os.time()
 		system = fresh
 		return system
 	end
@@ -103,7 +108,10 @@ end
 local function machine(s)
 	s:refresh_memory()
 	s:refresh_disks()
-	s:refresh_networks()
+	if os.time() - networks_at >= NETWORKS_EVERY_S then
+		s:refresh_networks()
+		networks_at = os.time()
+	end
 	local host, cpu, memory, swap = s:host(), s:cpu(), s:memory(), s:swap()
 	local disk_total, disk_free, seen = 0, 0, {}
 	for _, disk in s:disks() do
