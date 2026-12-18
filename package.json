@@ -29,6 +29,8 @@
   "scripts": {
     "build": "bun run --filter \"./apps/*\" build",
     "build-storybook": "bun run --filter \"./apps/*\" build-storybook",
-    "test:ui": "bun run --filter \"./apps/*\" test:ui"
+    "test:ui": "bun run --filter \"./apps/*\" test:ui",
+    "deploy:dev": "bun scripts/deploy.mjs",
+    "deploy:dev:all": "bun scripts/deploy.mjs --all"
   }
 }

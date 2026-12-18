@@ -102,12 +102,13 @@ local function save(req, id)
         return Request.failure(422, "Use an absolute work folder, such as /.")
     end
 
-    -- A picture is a PNG, JPEG or WebP data URL, never SVG: it is drawn in an <img>, and an empty one removes it.
+    -- A picture is a PNG, JPEG or WebP data URL, never SVG: it is drawn in an <img>, and an empty one removes it. 60,000
+    -- characters keeps the request under the gateway's 64 KiB body limit.
     local picture = body:get("picture")
     if picture == nil or picture == "" then
         picture = ""
     else
-        local kind = type(picture) == "string" and #picture <= 100000
+        local kind = type(picture) == "string" and #picture <= 60000
             and picture:match("^data:image/(%a+);base64,[A-Za-z0-9+/]+=?=?$")
         if kind ~= "png" and kind ~= "jpeg" and kind ~= "webp" then
             return Request.failure(422, "Choose a PNG, JPEG or WebP picture that is small enough to store.")

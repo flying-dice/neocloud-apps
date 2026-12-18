@@ -1,0 +1,243 @@
+#!/usr/bin/env bun
+// Deploy apps to the NeoCloud dev namespace: one sealed package per app, built by the pinned neoc CLI and uploaded to
+// dev~<app>. The pipeline's deploy jobs run this same script, so a local run and CI do the same thing.
+//
+//   bun run deploy:dev                   the apps changed since origin/main, committed or not
+//   bun run deploy:dev -- agents dns     the named apps (folders under apps/)
+//   bun run deploy:dev:all               every app
+//   bun run deploy:dev -- --dry-run      show what would be deployed
+//   bun run deploy:dev -- --seal-only    build and seal the packages without uploading them
+//
+// The target and the credential come from .env (copy .env.example), or from the environment:
+//   VOS_DEV_HOST        the node's bare hostname (its API is on :8443 and its dev listener on :8444)
+//   NEOCLOUD_API_TOKEN  the node operator's token
+// The pipeline also sets DEV_APPS (names, or all), DEPLOY_BASE (the commit to diff from), DEPLOY_SHA and DEPLOY_LABEL.
+
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const RUNTIME = '0.4.0-alpha.2';
+const TARGET = 'linux_x64';
+const NEOC_BASE = 'https://github.com/flying-dice/neoc/releases/download/v' + RUNTIME + '/';
+// The pinned CLI for each platform that can run it, with the release's published SHA-256.
+const NEOC = {
+  'linux-x64': ['neoc-x86_64-unknown-linux-gnu', '6b0840c21e73bf29e868f3c9cf2e9a1f5de8a90fc727f3e46badb45c22534dd4'],
+  'linux-arm64': ['neoc-aarch64-unknown-linux-gnu', '65be72ee544b8afeec3fd1833ba867b80c42a1b7821f75b17501fbaa410e58cf'],
+  'darwin-arm64': ['neoc-aarch64-apple-darwin', '5796db9d018493c81966732aa7d6c1eacc521855f53a36448809bdd21d1ada36'],
+  'win32-x64': ['neoc-x86_64-pc-windows-gnu.exe', '6b0f1c523832f02519051ffd1ca3ccd1d1e2a9274430f698f94aecdd72e3cb9a'],
+};
+// Apps whose loom config allows Hyper get this native library, which the runtime checks against its ABI.
+const HYPER_URL = 'https://github.com/flying-dice/neoc-vnd-hyper/releases/download/v0.1.0/neoc-hyper-0.1.0-x86_64-unknown-linux-gnu.tar.gz';
+const HYPER_SHA256 = '1bb54da5e7732fcd7923b17d533c26acd584360c941a377031ef414850f6811d';
+const HYPER_ABI = 'neoc-module/1 luau/740 mlua/0.12.2';
+const CACHE = '.neoc-cache';
+// A change to any of these touches every app.
+const SHARED = /^(packages\/|package\.json$|bun\.lock$|\.gitlab-ci\.yml$|scripts\/deploy\.mjs$)/;
+
+const fail = message => { console.error(message); process.exit(1); };
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const flags = new Set(process.argv.slice(2).filter(arg => arg.startsWith('--')));
+const names = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
+
+// ---- Which apps ----
+
+const allApps = readdirSync('apps').filter(dir => existsSync(`apps/${dir}/app/neocloud.json`)).sort();
+
+function changedApps() {
+  let base = process.env.DEPLOY_BASE || '';
+  if (!base) {
+    try { base = git('merge-base', 'HEAD', 'origin/main'); } catch { fail('No origin/main to compare with: name the apps, or use --all.'); }
+  }
+  if (/^0+$/.test(base)) return allApps;
+  const changed = [
+    ...git('diff', '--name-only', base).split('\n'),
+    ...git('ls-files', '--others', '--exclude-standard').split('\n'),
+  ].filter(Boolean);
+  if (changed.some(path => SHARED.test(path))) return allApps;
+  return allApps.filter(dir => changed.some(path => path.startsWith(`apps/${dir}/`)));
+}
+
+function selection() {
+  if (flags.has('--all')) return allApps;
+  const requested = names.length ? names : (process.env.DEV_APPS || '').split(/\s+/).filter(Boolean);
+  if (requested.length === 1 && requested[0] === 'all') return allApps;
+  if (requested.length) {
+    const unknown = requested.filter(dir => !allApps.includes(dir));
+    if (unknown.length) fail(`Unknown app folder: ${unknown.join(', ')}. Apps: ${allApps.join(', ')}.`);
+    return requested;
+  }
+  return changedApps();
+}
+
+const selected = selection();
+if (!selected.length) { console.log('No app changed: nothing to deploy.'); process.exit(0); }
+
+// ---- Version and label ----
+
+const sha = process.env.DEPLOY_SHA || git('rev-parse', 'HEAD');
+const dirty = !process.env.DEPLOY_SHA && git('status', '--porcelain') !== '';
+const version = `0.0.0-dev.g${sha.slice(0, 12)}${dirty ? '.dirty' : ''}`;
+const label = process.env.DEPLOY_LABEL || `local:${sha.slice(0, 12)}${dirty ? '-dirty' : ''}`;
+console.log(`Deploying ${selected.join(' ')} as ${version}`);
+if (flags.has('--dry-run')) process.exit(0);
+
+// ---- Target ----
+
+const sealOnly = flags.has('--seal-only');
+const host = process.env.VOS_DEV_HOST || '';
+const token = process.env.NEOCLOUD_API_TOKEN || '';
+if (!sealOnly) {
+  if (!host || !token) fail('Set VOS_DEV_HOST and NEOCLOUD_API_TOKEN in .env (see .env.example) or the environment.');
+  // A bare hostname only, so the token can only go to the host named: no scheme, port, path or credentials.
+  if (!/^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$/.test(host)) fail('VOS_DEV_HOST must be a bare hostname, such as vos-dev.example.ts.net.');
+}
+const apiOrigin = `https://${host}:${process.env.NEOCLOUD_API_PORT || 8443}`;
+const listenerOrigin = `https://${host}:${process.env.NEOCLOUD_LISTENER_PORT || 8444}`;
+
+// ---- The pinned tools ----
+
+async function pinned(file, url, expected, mode) {
+  mkdirSync(CACHE, { recursive: true });
+  const path = join(CACHE, file);
+  if (!existsSync(path) || sha256(readFileSync(path)) !== expected) {
+    console.log(`Downloading ${file}`);
+    const response = await fetch(url);
+    if (!response.ok) fail(`Could not download ${file} (HTTP ${response.status}).`);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (sha256(bytes) !== expected) fail(`${file} failed SHA-256 verification.`);
+    writeFileSync(path, bytes);
+  }
+  if (mode) chmodSync(path, mode);
+  return path;
+}
+
+let neocPath;
+async function neoc() {
+  if (neocPath) return neocPath;
+  const pin = NEOC[`${process.platform}-${process.arch}`];
+  if (!pin) fail(`There is no pinned neoc CLI for ${process.platform} ${process.arch}.`);
+  neocPath = await pinned(pin[0], NEOC_BASE + pin[0], pin[1], 0o755);
+  return neocPath;
+}
+
+/** The pinned Hyper library, checked against the runtime ABI. */
+async function hyperLibrary(scratch) {
+  const archive = await pinned('hyper-0.1.0.tar.gz', HYPER_URL, HYPER_SHA256);
+  const dir = join(scratch, 'hyper');
+  mkdirSync(dir, { recursive: true });
+  if (spawnSync('tar', ['-xzf', archive, '-C', dir], { stdio: 'inherit' }).status !== 0) fail('Could not unpack the Hyper release.');
+  const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+  if (manifest.name !== 'hyper' || manifest.target !== 'x86_64-unknown-linux-gnu' || manifest.abi !== HYPER_ABI) {
+    fail('The Hyper release does not match the runtime ABI.');
+  }
+  const library = readFileSync(join(dir, manifest.library));
+  if (library.subarray(0, 4).toString('latin1') !== '\x7fELF') fail('Expected an ELF Hyper library.');
+  return library;
+}
+
+// ---- One app ----
+
+async function sealApp(dir, scratch) {
+  const manifest = JSON.parse(readFileSync(`apps/${dir}/app/neocloud.json`, 'utf8'));
+  const id = manifest.app;
+  if (!/^[a-z][a-z0-9-]{0,47}$/.test(id)) throw new Error(`Bad app id in apps/${dir}/app/neocloud.json: ${id}`);
+
+  const built = spawnSync('bun', ['run', 'build'], { cwd: `apps/${dir}`, stdio: 'inherit' });
+  if (built.status !== 0) throw new Error('The build failed.');
+
+  // The app folder, with the build laid over its public/ when the build is not written there.
+  const stage = mkdtempSync(join(scratch, `${dir}-`));
+  cpSync(`apps/${dir}/app`, stage, { recursive: true });
+  if (existsSync(`apps/${dir}/build/public`)) cpSync(`apps/${dir}/build/public`, join(stage, 'public'), { recursive: true });
+  const page = join(stage, 'public', 'index.html');
+  if (!existsSync(page) || statSync(page).size === 0) throw new Error(`apps/${dir} has no public/index.html.`);
+
+  // The manifest and the loom config carry the dev version; an app with no loom config gets the default one.
+  manifest.version = version;
+  writeFileSync(join(stage, 'neocloud.json'), JSON.stringify(manifest, null, 2) + '\n');
+  const loomPath = join(stage, 'loom.config.luau');
+  const loom = existsSync(loomPath)
+    ? readFileSync(loomPath, 'utf8').replace(/version = "[^"]*"/, `version = "${version}"`)
+    : `return {\n    package = { name = ${JSON.stringify(id)}, version = ${JSON.stringify(version)} },\n    neoc = { runtime = "${RUNTIME}", entry = ${JSON.stringify(manifest.entry || 'main.luau')}, targets = { "${TARGET}" } },\n}\n`;
+  writeFileSync(loomPath, loom);
+
+  const extra = [];
+  if (/allow\s*=\s*\{[^}]*"hyper"/.test(loom)) {
+    // Supplied for the Linux target from a file, so the package builds the same on any machine that runs neoc.
+    const library = await hyperLibrary(scratch);
+    const file = join(scratch, `${dir}-hyper.so`);
+    writeFileSync(file, library);
+    extra.push('--native', `${TARGET}:native/hyper.so=${file}`, '--sha256', `${TARGET}:native/hyper.so=${sha256(library)}`);
+  }
+
+  const out = join(scratch, `${id}-out`);
+  mkdirSync(out, { recursive: true });
+  const sealed = spawnSync(await neoc(), ['build', '--project', stage, '--target', TARGET, '--out', out, ...extra], { stdio: 'inherit' });
+  if (sealed.status !== 0) throw new Error('neoc could not build the package.');
+  const file = readdirSync(out).find(name => name.endsWith('.app.ntar'));
+  if (!file) throw new Error('neoc built no .app.ntar package.');
+  return { id, path: join(out, file) };
+}
+
+async function upload({ id, path }) {
+  // Only this request carries the credential, and a redirect is never followed.
+  const response = await fetch(`${apiOrigin}/api/apps/dev~${id}/deployments?grant_declared=true&label=${encodeURIComponent(label)}`, {
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(90_000), body: readFileSync(path),
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/vnd.neoc.app+ntar' },
+  });
+  if (!response.ok) throw new Error(`The node refused the upload (HTTP ${response.status}).`);
+  const reply = await response.json();
+  const has = value => (Array.isArray(value) ? value.length > 0 : Boolean(value));
+  if (has(reply.pending) || !/^[0-9a-f]{16}$/.test(reply.revision ?? '')) {
+    throw new Error(`Incomplete deployment. Check the dev project in NeoCloud. Reply: ${JSON.stringify(reply).slice(0, 400)}`);
+  }
+  if (has(reply.skipped)) console.warn(`Warning: not stored: ${reply.skipped.join(', ')}`);
+  return reply.revision;
+}
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+/** The dev listener serves the new revision, and the backend loads: its first request registers the app with the
+ *  launcher, and one that fails to load answers 5xx (the static page would not show it). A 404 only means no such route. */
+async function verify(id, revision) {
+  const live = `${listenerOrigin}/apps/${id}`;
+  let served = false;
+  for (let attempt = 0; attempt < 10 && !served; attempt++) {
+    try {
+      const page = await fetch(`${live}/index.html`, { signal: AbortSignal.timeout(5000) });
+      served = page.status === 200 && page.headers.get('x-neocloud-revision') === revision;
+    } catch { /* the listener is still switching */ }
+    if (!served) await wait(1000);
+  }
+  if (!served) throw new Error(`The dev listener did not serve ${revision}.`);
+  let status = 0;
+  try { status = (await fetch(`${live}/api/health`, { signal: AbortSignal.timeout(20_000) })).status; } catch { /* below */ }
+  if (status < 100 || status >= 500) throw new Error(`The backend did not load (HTTP ${status || 'no answer'}).`);
+  return live;
+}
+
+// ---- Run ----
+
+const scratch = mkdtempSync(join(tmpdir(), 'neocloud-deploy-'));
+const failed = [];
+try {
+  for (const dir of selected) {
+    console.log(`\n== ${dir}`);
+    try {
+      const sealed = await sealApp(dir, scratch);
+      if (sealOnly) { console.log(`Sealed: ${sealed.path}`); continue; }
+      const revision = await upload(sealed);
+      console.log(`Live: ${await verify(sealed.id, revision)}/ (${revision})`);
+    } catch (error) {
+      console.error(`${dir}: ${error.message}`);
+      failed.push(dir);
+    }
+  }
+} finally {
+  if (!sealOnly) rmSync(scratch, { recursive: true, force: true });
+}
+if (failed.length) fail(`Deploy failed for: ${failed.join(' ')}`);
