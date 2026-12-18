@@ -10,7 +10,8 @@
     "neocloud:sql",
     "@neoc/url",
     "@neoc/unicode",
-    "@neoc/task"
+    "@neoc/task",
+    "@neoc/json"
   ],
   "resource_allowlist": [
     "kv://apps/registry",

@@ -4,6 +4,7 @@ local url = require("@neoc/url")
 local unicode = require("@neoc/unicode")
 local kv = require("neocloud:kv")
 local bollard = require("@bollard")
+local jsonlib = require("@neoc/json")
 local Request = require("request")
 local Json = require("json")
 local Chat = require("chat")
@@ -311,6 +312,13 @@ local function chat_doc(id)
     return rows:get(1):get("doc")
 end
 
+-- { chat = <the chat> }: a handle cannot sit inside a plain table, so build the object.
+local function with_chat(id)
+    local out = jsonlib.object()
+    out:set("chat", chat_doc(id))
+    return out
+end
+
 local function missing_chat() return Request.failure(404, "There is no such chat.") end
 
 local function message_text(body)
@@ -367,7 +375,7 @@ local function answer_permission(req, id, card)
         WHERE chat_id = $1 AND id = $2 AND doc->>'kind' = 'permission' AND doc->>'chosen' IS NULL
           AND doc->'options' @> jsonb_build_array(jsonb_build_object('id', $3::text))]], { id, card, option })
     if changed == 0 then return Request.failure(409, "That request has already been answered.") end
-    return Request.json(200, { chat = chat_doc(id) })
+    return Request.json(200, with_chat(id))
 end
 
 local function chats_route(req, rest)
@@ -404,7 +412,7 @@ local function chats_route(req, rest)
     end
     if tail == "/cancel" then
         Chat.cancel(id)
-        return Request.json(200, { chat = chat_doc(id) })
+        return Request.json(200, with_chat(id))
     end
     local card = tail:match("^/permissions/([%w]+)$")
     if card then return answer_permission(req, id, card) end
