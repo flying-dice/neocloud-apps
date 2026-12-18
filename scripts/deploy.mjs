@@ -36,7 +36,7 @@ const MODULES = {
   hyper: ['neoc-vnd-hyper', '0.1.0', '1bb54da5e7732fcd7923b17d533c26acd584360c941a377031ef414850f6811d'],
   keyring: ['neoc-vnd-keyring', '0.1.0', '0514a24168f2bffec1ff97fa06f8656981f4a8bfd16f4a8eee4ba7e5a7d73047'],
   agent_client_protocol: ['neoc-vnd-agent-client-protocol', '0.1.0', '2a91539a48ae12fbef72e82c92f2850bbaa8acf3466e1920acab3ca4cc1d8941'],
-  portable_pty: ['neoc-vnd-portable-pty', '0.1.0', '1d5d8eb45c4dd66457d3a1662bee98e2c6bcad7f5d98d5a1f3a380240c272bcc'],
+  portable_pty: ['neoc-vnd-portable-pty', '0.2.0', 'a633bd8796d6291a406f57e97d0abd5ada9e1e587bd51f4b6db5a2564b8c57f7'],
   service_manager: ['neoc-vnd-service-manager', '0.1.1', '648f5d95aae0a8defdac6e30cb7d3ace13ed05417797acfa5392849e41fdf0cd'],
   sysinfo: ['neoc-vnd-sysinfo', '0.1.0', 'e5636f70cd27591a874a9dce04958e752c4a4a0d8ebb90257147dd07ef52b55c'],
   dns: ['neoc-vnd-dns', '0.1.0', '7204e45e5173df1b6ef997b1ed1df686a2d51cd7347e92ed2060fc038c7092b7'],
