@@ -117,6 +117,10 @@
         "vite": "catalog:",
       },
     },
+    "apps/native-spike": {
+      "name": "@neocloud/native-spike",
+      "version": "0.0.0",
+    },
     "apps/notebooks": {
       "name": "@neocloud/notebooks",
       "dependencies": {
@@ -458,6 +462,8 @@
     "@neocloud/dns": ["@neocloud/dns@workspace:apps/dns"],
 
     "@neocloud/keychain": ["@neocloud/keychain@workspace:apps/keychain"],
+
+    "@neocloud/native-spike": ["@neocloud/native-spike@workspace:apps/native-spike"],
 
     "@neocloud/notebooks": ["@neocloud/notebooks@workspace:apps/notebooks"],
 
