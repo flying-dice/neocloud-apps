@@ -93,6 +93,12 @@ pages:
   resource_group: neocloud-dev
   variables:
     GIT_DEPTH: "0"
+  cache:
+    - key:
+        files: [bun.lock]
+      paths: [.bun-cache/]
+    - key: neoc-0.4.0-alpha.2
+      paths: [.neoc-cache/]
   environment:
     name: dev
     url: https://$VOS_DEV_HOST:8444/apps/apps
@@ -106,6 +112,31 @@ pages:
       unset NEOCLOUD_API_TOKEN
       # VOS_DEV_HOST confirms the fixed destination. A different host must never receive the token.
       [[ "$host" == vos-dev.beluga-sirius.ts.net ]] || fail "VOS_DEV_HOST must be the bare hostname vos-dev.beluga-sirius.ts.net."
+
+      # A sealed package is built by the pinned neoc CLI, whose runtime the apps' loom configs name.
+      NEOC_URL=https://github.com/flying-dice/neoc/releases/download/v0.4.0-alpha.2/neoc-x86_64-unknown-linux-gnu
+      NEOC_SHA256=6b0840c21e73bf29e868f3c9cf2e9a1f5de8a90fc727f3e46badb45c22534dd4
+      HYPER_URL=https://github.com/flying-dice/neoc-vnd-hyper/releases/download/v0.1.0/neoc-hyper-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+      HYPER_SHA256=1bb54da5e7732fcd7923b17d533c26acd584360c941a377031ef414850f6811d
+      verified() { echo "$2  $1" | sha256sum --check --status; }
+      fetch() {
+        mkdir -p .neoc-cache
+        if [[ ! -f "$1" ]] || ! verified "$1" "$3"; then
+          curl -fsSL --proto '=https' --retry 2 --max-time 180 -o "$1" "$2"
+          verified "$1" "$3" || fail "$(basename "$1") failed SHA-256 verification."
+        fi
+      }
+      neoc=.neoc-cache/neoc-v0.4.0-alpha.2
+      ensure_neoc() { fetch "$neoc" "$NEOC_URL" "$NEOC_SHA256"; chmod 755 "$neoc"; }
+      # The pinned Hyper library, checked against the runtime ABI, for apps whose loom config allows it.
+      hyper_library() {
+        fetch .neoc-cache/hyper-0.1.0.tar.gz "$HYPER_URL" "$HYPER_SHA256"
+        rm -rf "$out/hyper"; mkdir -p "$out/hyper"
+        tar -xzf .neoc-cache/hyper-0.1.0.tar.gz -C "$out/hyper"
+        node -e 'const m=require(process.argv[1]+"/manifest.json");if(m.name!=="hyper"||m.target!=="x86_64-unknown-linux-gnu"||m.abi!=="neoc-module/1 luau/740 mlua/0.12.2"){console.error("The Hyper release does not match the runtime ABI.");process.exit(1)}console.log(m.library)' "$out/hyper" > "$out/hyper/library-path"
+        library="$out/hyper/$(cat "$out/hyper/library-path")"
+        [[ "$(head -c 4 "$library" | od -An -c | tr -d ' ')" == '177ELF' ]] || fail "Expected an ELF Hyper library."
+      }
 
       # Merged-result pipelines check out a synthetic merge. Build the commit the person pushed.
       sha="${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-$CI_COMMIT_SHA}"
@@ -154,11 +185,27 @@ pages:
           cp -R "apps/$dir/build/public/." "$stage/public/"
         fi
         if [[ ! -s "$stage/public/index.html" ]]; then echo "apps/$dir has no public/index.html" >&2; failed="$failed $dir"; continue; fi
-        package="$out/$id-$version.tar.gz"
-        (cd "$stage" && tar -czf "$package" -- *)
+        # One sealed package (.app.ntar) built by neoc from the app and its build, not the loose files. The manifest and the
+        # loom config carry the dev version; an app with no loom config gets the default one.
+        node -e 'const f=process.argv[1],m=JSON.parse(require("fs").readFileSync(f,"utf8"));m.version=process.argv[2];require("fs").writeFileSync(f,JSON.stringify(m,null,2)+"\n")' "$stage/neocloud.json" "$version"
+        if [[ -f "$stage/loom.config.luau" ]]; then
+          node -e 'const fs=require("fs"),f=process.argv[1];fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace(/version = "[^"]*"/,"version = \""+process.argv[2]+"\""))' "$stage/loom.config.luau" "$version"
+        else
+          node -e 'const m=require(process.argv[1]);console.log("return {\n    package = { name = "+JSON.stringify(m.app)+", version = "+JSON.stringify(m.version)+" },\n    neoc = { runtime = \"0.4.0-alpha.2\", entry = "+JSON.stringify(m.entry||"main.luau")+", targets = { \"linux_x64\" } },\n}")' "$stage/neocloud.json" > "$stage/loom.config.luau"
+        fi
+        ensure_neoc
+        native=()
+        if grep -qE 'allow *= *\{[^}]*"hyper"' "$stage/loom.config.luau"; then
+          hyper_library
+          mkdir -p "$stage/native"; cp "$library" "$stage/native/hyper.so"
+          native=(--sha256 "linux_x64:native/hyper.so=$(sha256sum "$stage/native/hyper.so" | cut -d' ' -f1)")
+        fi
+        mkdir -p "$out/$id"
+        "$neoc" build --project "$stage" --target linux_x64 --out "$out/$id" "${native[@]}" || { failed="$failed $dir"; continue; }
+        package=$(ls "$out/$id"/*.app.ntar | head -n 1)
         # Only the upload gets the operator credential. Never follow redirects.
         reply=$(printf 'Authorization: Bearer %s\n' "$token" |
-          curl -fsS --max-time 90 -H @- -H "Content-Type: application/gzip" --data-binary "@$package" \
+          curl -fsS --max-time 90 -H @- -H "Content-Type: application/vnd.neoc.app+ntar" --data-binary "@$package" \
             "https://$host:8443/api/apps/dev~$id/deployments?grant_declared=true&label=gitlab%3A$sha") || { failed="$failed $dir"; continue; }
         revision=$(node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);const has=v=>Array.isArray(v)?v.length>0:!!v;if(has(r.pending)||!/^[0-9a-f]{16}$/.test(r.revision)){console.error("Incomplete deployment. Check the dev project in NeoCloud. Reply: "+s.slice(0,400));process.exit(1)}if(has(r.skipped))console.error("Warning: not stored, as plain archives keep only UTF-8 files: "+r.skipped.join(", "));console.log(r.revision)})' <<< "$reply") || { failed="$failed $dir"; continue; }
         live="https://$host:8444/apps/$id"
