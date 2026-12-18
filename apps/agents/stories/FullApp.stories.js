@@ -5,3 +5,6 @@ import FullApp from './FullApp.svelte';
 export default { title: 'Full app', component: FullApp, parameters: { fullApp: true, prototype: { disable: true } }, tags: ['!dev'] };
 
 export const App = { args: { scenario: 'chat' } };
+export const AddAgent = { args: { scenario: 'add' } };
+export const ContainerForm = { args: { scenario: 'container' } };
+export const ContainerChat = { args: { scenario: 'containerchat' } };

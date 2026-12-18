@@ -16,7 +16,7 @@
     <List inset strong dividers class="pg-values">
       <ListItem title="Connected to" after={dockerLabel().replace('Docker · ', '')} />
     </List>
-    <BlockFooter>The node operator configures the Pages provider, its Docker daemon, approved folders, and available ports.</BlockFooter>
+    <BlockFooter>Pages publishes folders under the node’s Pages root, each through its own nginx container on the node’s Docker.</BlockFooter>
   </section>
   <section aria-labelledby="addresses-title">
     <BlockTitle><h2 id="addresses-title" class="pg-heading">Addresses</h2></BlockTitle>

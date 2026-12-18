@@ -29,10 +29,18 @@ const NEOC = {
   'darwin-arm64': ['neoc-aarch64-apple-darwin', '5796db9d018493c81966732aa7d6c1eacc521855f53a36448809bdd21d1ada36'],
   'win32-x64': ['neoc-x86_64-pc-windows-gnu.exe', '6b0f1c523832f02519051ffd1ca3ccd1d1e2a9274430f698f94aecdd72e3cb9a'],
 };
-// Apps whose loom config allows Hyper get this native library, which the runtime checks against its ABI.
-const HYPER_URL = 'https://github.com/flying-dice/neoc-vnd-hyper/releases/download/v0.1.0/neoc-hyper-0.1.0-x86_64-unknown-linux-gnu.tar.gz';
-const HYPER_SHA256 = '1bb54da5e7732fcd7923b17d533c26acd584360c941a377031ef414850f6811d';
-const HYPER_ABI = 'neoc-module/1 luau/740 mlua/0.12.2';
+// An app whose loom config allows one of these native modules gets its library in the package. The runtime
+// checks each against its ABI. Name -> [repository, version, archive SHA-256].
+const MODULES = {
+  hyper: ['neoc-vnd-hyper', '0.1.0', '1bb54da5e7732fcd7923b17d533c26acd584360c941a377031ef414850f6811d'],
+  keyring: ['neoc-vnd-keyring', '0.1.0', '0514a24168f2bffec1ff97fa06f8656981f4a8bfd16f4a8eee4ba7e5a7d73047'],
+  agent_client_protocol: ['neoc-vnd-agent-client-protocol', '0.1.0', '2a91539a48ae12fbef72e82c92f2850bbaa8acf3466e1920acab3ca4cc1d8941'],
+  portable_pty: ['neoc-vnd-portable-pty', '0.1.0', '1d5d8eb45c4dd66457d3a1662bee98e2c6bcad7f5d98d5a1f3a380240c272bcc'],
+  service_manager: ['neoc-vnd-service-manager', '0.1.1', '648f5d95aae0a8defdac6e30cb7d3ace13ed05417797acfa5392849e41fdf0cd'],
+  sysinfo: ['neoc-vnd-sysinfo', '0.1.0', 'e5636f70cd27591a874a9dce04958e752c4a4a0d8ebb90257147dd07ef52b55c'],
+  bollard: ['neoc-vnd-bollard', '0.1.0', '58a2d79139f8e0cdd6f78f31bd10aa690e3c30e39f2e44f296a9e469c0d47edf'],
+};
+const MODULE_ABI = 'neoc-module/1 luau/740 mlua/0.12.2';
 const CACHE = '.neoc-cache';
 // A change to any of these touches every app.
 const SHARED = /^(packages\/|package\.json$|bun\.lock$|\.gitlab-ci\.yml$|scripts\/deploy\.mjs$)/;
@@ -124,19 +132,21 @@ async function neoc() {
   return neocPath;
 }
 
-/** The pinned Hyper library, checked against the runtime ABI. */
-async function hyperLibrary(scratch) {
-  const archive = await pinned('hyper-0.1.0.tar.gz', HYPER_URL, HYPER_SHA256);
-  const dir = join(scratch, 'hyper');
+/** A pinned native library, checked against the runtime ABI. */
+async function moduleLibrary(name, scratch) {
+  const [repository, moduleVersion, expected] = MODULES[name];
+  const url = `https://github.com/flying-dice/${repository}/releases/download/v${moduleVersion}/neoc-${name}-${moduleVersion}-x86_64-unknown-linux-gnu.tar.gz`;
+  const archive = await pinned(`${name}-${moduleVersion}.tar.gz`, url, expected);
+  const dir = join(scratch, name);
   mkdirSync(dir, { recursive: true });
-  if (spawnSync('tar', ['-xzf', archive, '-C', dir], { stdio: 'inherit' }).status !== 0) fail('Could not unpack the Hyper release.');
+  if (spawnSync('tar', ['-xzf', archive, '-C', dir], { stdio: 'inherit' }).status !== 0) fail(`Could not unpack the ${name} release.`);
   const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
-  if (manifest.name !== 'hyper' || manifest.target !== 'x86_64-unknown-linux-gnu' || manifest.abi !== HYPER_ABI) {
-    fail('The Hyper release does not match the runtime ABI.');
+  if (manifest.name !== name || manifest.target !== 'x86_64-unknown-linux-gnu' || manifest.abi !== MODULE_ABI) {
+    fail(`The ${name} release does not match the runtime ABI.`);
   }
-  const library = readFileSync(join(dir, manifest.library));
-  if (library.subarray(0, 4).toString('latin1') !== '\x7fELF') fail('Expected an ELF Hyper library.');
-  return library;
+  const bytes = readFileSync(join(dir, manifest.library));
+  if (bytes.subarray(0, 4).toString('latin1') !== '\x7fELF') fail(`Expected an ELF ${name} library.`);
+  return bytes;
 }
 
 // ---- One app ----
@@ -166,12 +176,14 @@ async function sealApp(dir, scratch) {
   writeFileSync(loomPath, loom);
 
   const extra = [];
-  if (/allow\s*=\s*\{[^}]*"hyper"/.test(loom)) {
+  const allowed = /allow\s*=\s*\{([^}]*)\}/.exec(loom)?.[1].match(/"([a-z_]+)"/g)?.map(entry => entry.slice(1, -1)) ?? [];
+  for (const name of allowed) {
+    if (!MODULES[name]) fail(`apps/${dir} allows "${name}", which has no pinned library in scripts/deploy.mjs.`);
     // Supplied for the Linux target from a file, so the package builds the same on any machine that runs neoc.
-    const library = await hyperLibrary(scratch);
-    const file = join(scratch, `${dir}-hyper.so`);
+    const library = await moduleLibrary(name, scratch);
+    const file = join(scratch, `${dir}-${name}.so`);
     writeFileSync(file, library);
-    extra.push('--native', `${TARGET}:native/hyper.so=${file}`, '--sha256', `${TARGET}:native/hyper.so=${sha256(library)}`);
+    extra.push('--native', `${TARGET}:native/${name}.so=${file}`, '--sha256', `${TARGET}:native/${name}.so=${sha256(library)}`);
   }
 
   const out = join(scratch, `${id}-out`);

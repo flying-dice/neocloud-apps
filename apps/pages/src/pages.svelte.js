@@ -116,7 +116,7 @@ export async function reload({ checkHealth = true, quiet = false } = {}) {
     let provider = app.provider;
     if (checkHealth) {
       const health = await request('health');
-      provider = health.provider ?? 'not-configured';
+      provider = health.provider ?? 'error';
     }
     const result = provider === 'reachable' ? await request('sites') : null;
     if (!current()) return;

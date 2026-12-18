@@ -6,8 +6,7 @@
   "entry": "main.luau",
   "apis": [
     "neocloud:http",
-    "neocloud:env",
-    "@neoc/http"
+    "@neoc/task"
   ],
   "resource_allowlist": [
     "kv://apps/registry"

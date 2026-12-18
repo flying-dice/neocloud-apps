@@ -1,0 +1,6 @@
+{
+	"aliases": {
+		"bollard": "./native/bollard",
+		"agent_client_protocol": "./native/agent_client_protocol"
+	}
+}
