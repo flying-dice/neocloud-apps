@@ -253,25 +253,6 @@
         "vite": "catalog:",
       },
     },
-    "apps/telemetry": {
-      "name": "@neocloud/telemetry",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@neocloud/tooling": "workspace:*",
-        "@playwright/test": "catalog:",
-        "@storybook/svelte-vite": "catalog:",
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "storybook": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
     "apps/terminal": {
       "name": "@neocloud/terminal",
       "dependencies": {
@@ -474,8 +455,6 @@
     "@neocloud/skills": ["@neocloud/skills@workspace:apps/skills"],
 
     "@neocloud/storybook": ["@neocloud/storybook@workspace:packages/storybook"],
-
-    "@neocloud/telemetry": ["@neocloud/telemetry@workspace:apps/telemetry"],
 
     "@neocloud/terminal": ["@neocloud/terminal@workspace:apps/terminal"],
 
