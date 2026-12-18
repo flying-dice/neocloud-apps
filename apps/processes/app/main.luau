@@ -4,6 +4,7 @@
 -- decides what NeoCloud's user may signal: a refusal is the module's `permission_denied`.
 local http = require("neocloud:http")
 local sysinfo = require("@sysinfo")
+local task = require("@neoc/task")
 
 -- Show up on the NeoCloud desktop (flying-dice/neocloud-apps owns the shared `registry` namespace and this app
 -- allowlists its URI in neocloud.json). The entry updates whenever the app loads.
