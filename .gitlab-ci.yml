@@ -217,6 +217,10 @@ pages:
           sleep 1
         done
         if [[ -z "$served" ]]; then echo "Dev listener did not serve $revision for $id" >&2; failed="$failed $dir"; continue; fi
+        # The first request to an app's backend loads it, which registers the app with the launcher, and a backend that
+        # fails to load answers 5xx (the static page above would not show it). A 404 only means the route is not there.
+        code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$live/api/health" || true)
+        if [[ ! "$code" =~ ^[1-4][0-9][0-9]$ ]]; then echo "The $id backend did not load (HTTP $code)" >&2; failed="$failed $dir"; continue; fi
         echo "Live: $live/ ($revision)"
       done
       [[ -z "$failed" ]] || fail "Deploy failed for:$failed"
