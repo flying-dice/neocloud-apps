@@ -26,7 +26,7 @@ extension Color {
 }
 
 enum Fixtures {
-    /// The 15 apps of the shipping registry (neocloud-apps main, app/main.luau), title-sorted.
+    /// The 14 apps of the shipping registry (neocloud-apps main, app/main.luau), title-sorted.
     static let registry: [AppEntry] = [
         .init(id: "agents", title: "Agents", detail: "Register remote agents. Chat requires an approved ACP provider.", symbol: "cube.box", hex: 0x5742ce),
         .init(id: "calculator", title: "Calculator", detail: "Everyday arithmetic on a keypad, and a calculate operation for agents.", symbol: "plus.forwardslash.minus", hex: 0xb85000),
@@ -40,7 +40,6 @@ enum Fixtures {
         .init(id: "projects", title: "Projects", detail: "Boards, issues and pages for your projects.", symbol: "square.grid.2x2", hex: 0x4644ae),
         .init(id: "services", title: "Services", detail: "Status of this machine's approved background services.", symbol: "gearshape", hex: 0x5b5fc7),
         .init(id: "skills", title: "Skills", detail: "Review and maintain the skills agents receive.", symbol: "checkmark.seal", hex: 0x6437a8),
-        .init(id: "telemetry", title: "Telemetry", detail: "Read application logs on this NeoCloud node.", symbol: "chart.bar.fill", hex: 0x5553ab),
         .init(id: "terminal", title: "Terminal", detail: "A terminal session on this machine.", symbol: "chevron.left.forwardslash.chevron.right", hex: 0x1c1c1e),
         .init(id: "todos", title: "Todos", detail: "Keep track of tasks with smart lists and lists of your own.", symbol: "checkmark.circle", hex: 0x2671c4),
     ].sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }

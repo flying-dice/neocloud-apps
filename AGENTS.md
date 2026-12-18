@@ -13,7 +13,7 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 | `templates/app/` | The starter for a new app. Copy it to `apps/<name>`. |
 | `.claude/skills/neocloud-apps-skill/` | The skill for making an app here. See [Skill](#skill). |
 
-Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `calculator`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `telemetry`, `terminal` and `todos`.
+Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `calculator`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `terminal` and `todos`.
 
 ## Commands
 
@@ -31,7 +31,7 @@ Dependency versions are pinned once, in `workspaces.catalog` in the root `packag
 
 - **Start from the requirements.** Every product change starts in the app's `requirements/stories/`, read before implementation files. The SwiftUI prototype is in `requirements/prototype/`. Follow the [Product Requirements and UX Design process](https://flying-dice.atlassian.net/wiki/spaces/NEOC/pages/47874049).
 - **Design before UI.** For UI changes, build the native SwiftUI prototype, verify it on the target iPhone and iPad simulators, capture the PNG baselines and record an independent review before building the web UI. When the design and the house style disagree, the design wins.
-- **Migration approval.** For the [NeoCloud app migration](https://flying-dice.atlassian.net/browse/NEOC-580), present one review packet for all 15 product apps (stories, the prototype, open design decisions). Record the product owner's explicit approval and the packet link in NEOC-580 before starting any implementation in the batch.
+- **Migration approval.** For the [NeoCloud app migration](https://flying-dice.atlassian.net/browse/NEOC-580), present one review packet for all 14 product apps (stories, the prototype, open design decisions). Record the product owner's explicit approval and the packet link in NEOC-580 before starting any implementation in the batch.
 - **Shared code goes in `packages/*`.** If two apps need the same style or config, move it there. Don't copy it between apps.
 - **Boy-scout.** Process fixes a change runs into (a flaky step, a missing pin, a stale instruction) stay in that change.
 - **Push once.** If CI fails, reproduce the failure locally before fixing it. Don't debug by pushing.

@@ -14,14 +14,14 @@ final class ModelChecks: XCTestCase {
         return d
     }
 
-    func testRegistryIsTheShippingFifteenInTitleOrder() {
+    func testRegistryIsTheShippingFourteenInTitleOrder() {
         let titles = Fixtures.registry.map(\.title)
         XCTAssertEqual(titles, ["Agents", "Calculator", "Containers", "DNS", "Keychain", "Notebooks", "Notes", "Pages",
-                                "Processes", "Projects", "Services", "Skills", "Telemetry", "Terminal", "Todos"])
+                                "Processes", "Projects", "Services", "Skills", "Terminal", "Todos"])
         XCTAssertEqual(Fixtures.registry.first { $0.id == "calculator" }?.hex, 0xb85000)
         XCTAssertFalse(Fixtures.registry.contains { $0.frame == .legacy })
         let withLegacy = Fixtures.registry(includingLegacy: true)
-        XCTAssertEqual(withLegacy.count, 16)
+        XCTAssertEqual(withLegacy.count, 15)
         XCTAssertEqual(withLegacy.map(\.title), withLegacy.map(\.title).sorted { $0.localizedStandardCompare($1) == .orderedAscending })
     }
 
@@ -35,7 +35,7 @@ final class ModelChecks: XCTestCase {
         XCTAssertEqual(Search.filter(Fixtures.registry, "note").map(\.id), ["notebooks", "notes"])
         XCTAssertEqual(Search.filter(Fixtures.registry, "docker").map(\.id), ["containers"])
         XCTAssertTrue(Search.filter(Fixtures.registry, "xxxyyy").isEmpty)
-        XCTAssertEqual(Search.filter(Fixtures.registry, "  ").count, 15)
+        XCTAssertEqual(Search.filter(Fixtures.registry, "  ").count, 14)
     }
 
     func testEnterOpensFirstMatchAndResetsSearch() {
