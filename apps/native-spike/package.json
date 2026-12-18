@@ -1,0 +1,1 @@
+{ "name": "@neocloud/native-spike", "private": true, "version": "0.0.0", "scripts": { "build": "mkdir -p build/public && echo '<!doctype html><title>native-spike</title>' > build/public/index.html" } }

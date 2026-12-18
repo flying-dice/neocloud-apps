@@ -1,0 +1,10 @@
+{
+	"aliases": {
+		"sysinfo": "./native/sysinfo",
+		"service_manager": "./native/service_manager",
+		"portable_pty": "./native/portable_pty",
+		"bollard": "./native/bollard",
+		"keyring": "./native/keyring",
+		"agent_client_protocol": "./native/agent_client_protocol"
+	}
+}

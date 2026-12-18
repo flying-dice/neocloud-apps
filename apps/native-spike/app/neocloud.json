@@ -1,0 +1,9 @@
+{
+  "app": "native-spike",
+  "name": "Native spike",
+  "description": "Throwaway: loads each native module and reports what works.",
+  "version": "0.0.0-dev",
+  "entry": "main.luau",
+  "apis": ["neocloud:http"],
+  "resource_allowlist": []
+}
