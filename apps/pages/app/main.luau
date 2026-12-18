@@ -1,34 +1,29 @@
--- Pages: list, add and remove sites from the workspace and agent API.
--- A sealed app (.app.ntar) that carries its own native HTTP client, `hyper`, at native/hyper.so and reaches it as `@hyper`.
--- The library loads only where the operator granted this app the native module `hyper`; without the grant the app still
--- loads and answers, and every route that needs the provider says so.
+-- Pages: publish a folder of static files under this node's Pages root, read-only, through nginx on a loopback port.
 --
--- The app holds no filesystem, process or Docker power. Folders and containers belong to the operator's Pages provider
--- (spec/neocloud/a7-pages/provider.py), which decides which folders and ports exist. This app forwards the three agent
--- operations to the one origin the node admin configured and never invents a path, a flag, a command or a URL.
---
--- Node-admin configuration (app secrets, `PUT /api/apps/<app>/secrets/<NAME>`; secrets keep the sealed bytes the same):
---   PAGES_AGENT_TOKEN_SHA256  SHA-256 (hex) of the bearer an agent must send. Unset: every /api/sites route answers 503.
---   PAGES_PROVIDER_URL        exactly http://127.0.0.1:<port>: the provider's origin. Any other URL is refused here.
---   PAGES_PROVIDER_TOKEN      the provider's bearer. Never logged, never returned.
+-- Docker is reached directly through the native `bollard` module, on the node's dedicated engine socket. Each site is one
+-- nginx container, named `<owner>-site-<id>`, whose labels are the only store: `pages.owner`, `pages.id`, `pages.name`,
+-- `pages.folder` and `pages.port`. The sites the former provider published carry the same labels and are adopted as they are.
 local http = require("@neocloud/http")
-local env = require("@neocloud/env")
-local hash = require("@neoc/hash")
-local hex = require("@neoc/hex")
-local hmac = require("@neoc/hmac")
 local json = require("@neoc/json")
 local tracing = require("@neoc/tracing")
+local bollard = require("@bollard")
 
--- Show up on the NeoCloud desktop. The desktop (flying-dice/neocloud-apps) owns the shared `registry` namespace and this
--- app's carried neocloud.json allowlists exactly `kv://apps/registry`. The entry is Pages' stable identity: the key and the
--- URL are constants, never taken from a request, a secret or the node's address, and the entry is written again on every
--- load, so a fresh deployment, a restart and a redeploy leave the one entry. Without the desktop or the resource the app
--- still loads and serves; the failure is logged once per load.
-local LAUNCHER_URL = "/apps/pages/index.html"
+-- This node's dev Pages: the owner label, the folders it publishes, its ports, the pinned nginx and its network.
+local OWNER = "nc-pages-dev"
+local ROOT = "/srv/neocloud/dev"
+local FIRST_PORT, LAST_PORT = 18910, 18919
+local IMAGE = "nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+local NETWORK = "nc-pages"
+local DOCKER = { host = "unix:///run/neocloud-docker/docker.sock", timeout = 60 }
+local WEB_ROOT = "/usr/share/nginx/html"
+local MAX_SITES, MAX_NAME, MAX_FOLDER, MAX_BODY = 100, 80, 1024, 16384
+
+-- Show up on the NeoCloud desktop. The desktop owns the shared `registry` namespace and this app's neocloud.json
+-- allowlists exactly `kv://apps/registry`. The entry is written again on every load.
 local registered, why_not = pcall(function()
 	require("kv://apps/registry"):put("pages", {
-		title = "Pages", url = LAUNCHER_URL, icon = "globe", color = "#5b5bd6",
-		description = "Publish operator-approved folders of static files.",
+		title = "Pages", url = "/apps/pages/index.html", icon = "globe", color = "#5b5bd6",
+		description = "Publish folders of static files.",
 	})
 end)
 if not registered then
@@ -36,206 +31,288 @@ if not registered then
 end
 
 local NO_STORE = { ["cache-control"] = "no-store" }
-local JSON_STORE = { ["cache-control"] = "no-store", ["content-type"] = "application/json" }
-local MAX_BODY = 16384
-local NOT_GRANTED = "The native HTTP capability (hyper) has not been granted to this app."
 
-local function reply(status, payload)
-	return http.response(status, payload, NO_STORE)
+-- A refusal: raised inside `run`, answered as `{ error }` with its status.
+local function refuse(status, message)
+	error({ status = status, message = message }, 0)
 end
 
-local function fail(status, message)
-	return reply(status, { error = message })
-end
-
--- Required on first use, not at load: an app that was not granted `hyper` still loads; what fails is the call that needs it.
-local function load_hyper()
-	local ok, found = pcall(require, "@hyper")
-	if ok then
-		return found
+-- Docker's error, raised as a refusal; `reason` is what Docker said.
+local function must(value, err)
+	if value == nil and err ~= nil then
+		if err.kind == "connect" then
+			refuse(503, "Docker is not reachable.")
+		end
+		refuse(({ not_found = 404, conflict = 409 })[err.kind] or 502, tostring(err.reason or err.message))
 	end
-	return nil
+	return value
+end
+
+local function docker()
+	return must(bollard.connect(DOCKER))
+end
+
+local function site_name(id)
+	return OWNER .. "-site-" .. id
+end
+
+-- A site from its container summary; nil for a container that is not one of this owner's sites.
+local function site(c)
+	local labels = c.Labels or {}
+	local name = (c.Names and c.Names[1] or ""):gsub("^/", "")
+	local id, port = tonumber(labels["pages.id"]), tonumber(labels["pages.port"])
+	if labels["pages.owner"] ~= OWNER or not id or not port or name ~= site_name(id)
+		or type(labels["pages.name"]) ~= "string" or type(labels["pages.folder"]) ~= "string"
+	then
+		return nil
+	end
+	local running = c.State == "running"
+	return {
+		id = id, name = labels["pages.name"], folder = labels["pages.folder"], port = port, hostnames = json.array():to_table(),
+		enabled = true, served = running, problem = (not running) and ("The server is " .. tostring(c.State) .. ".") or nil,
+		container = { id = c.Id, name = name, state = c.State, image = c.Image },
+	}
+end
+
+local function sites(client)
+	local out = {}
+	for _, c in must(client:list_containers({ all = true, filters = { label = { "pages.owner=" .. OWNER } } })) do
+		local found = site(c)
+		if found then
+			table.insert(out, found)
+		end
+	end
+	table.sort(out, function(a, b)
+		local x, y = a.name:lower(), b.name:lower()
+		return x == y and a.id < b.id or x < y
+	end)
+	return out
+end
+
+local function server(list)
+	local stopped = 0
+	for _, s in list do
+		if not s.served then
+			stopped += 1
+		end
+	end
+	if #list == 0 then
+		return { state = "absent" }
+	end
+	return {
+		state = stopped > 0 and "stopped" or "running",
+		problem = stopped > 0 and (stopped .. " of " .. #list .. " servers are not running.") or nil,
+	}
+end
+
+-- A list for a JSON answer: an empty one is marked as an array, so it is written `[]`, not `{}`.
+local function array(list)
+	return #list > 0 and list or json.array():to_table()
+end
+
+-- A folder this node publishes: an absolute path at or below ROOT, with no `.` or `..` step and no character that could
+-- change Docker's mount (commas, quotes, control characters). Docker refuses a folder that is not there.
+local function folder_problem(folder)
+	if type(folder) ~= "string" or not folder:find("%S") then
+		return 422, "Give the full path of the folder."
+	end
+	if #folder > MAX_FOLDER then
+		return 422, "The folder path is at most " .. MAX_FOLDER .. " characters."
+	end
+	if folder:find("[%c,\"']") then
+		return 422, "The folder path may not contain commas, quotes or control characters."
+	end
+	if folder:sub(1, 1) ~= "/" then
+		return 422, "Use the full path of a folder, like " .. ROOT .. "/blog."
+	end
+	for step in folder:gmatch("[^/]+") do
+		if step == "." or step == ".." then
+			return 422, "Use the full path of a folder, like " .. ROOT .. "/blog."
+		end
+	end
+	local clean = folder:gsub("/+", "/"):gsub("/$", "")
+	if clean ~= ROOT and clean:sub(1, #ROOT + 1) ~= ROOT .. "/" then
+		return 403, "That folder is not one this node publishes."
+	end
+	return nil, clean
+end
+
+local function add_site(req)
+	if req:length() > MAX_BODY then
+		refuse(413, "The request is too large.")
+	end
+	local ok, body = pcall(function()
+		return req:json():to_table()
+	end)
+	if not ok or type(body) ~= "table" then
+		refuse(400, "Use a JSON object.")
+	end
+	local name, port = body.name, body.port
+	if type(name) ~= "string" or not name:find("%S") then
+		refuse(422, "Give the site a name.")
+	end
+	name = name:match("^%s*(.-)%s*$")
+	if #name > MAX_NAME or name:find("%c") then
+		refuse(422, "The name is at most " .. MAX_NAME .. " characters, on one line.")
+	end
+	if type(body.hostnames) == "table" and #body.hostnames > 0 then
+		refuse(422, "Hostnames need the shared-port server, which this node does not offer yet. Use a port.")
+	end
+	local status, folder = folder_problem(body.folder)
+	if status then
+		refuse(status, folder)
+	end
+	if type(port) ~= "number" or port % 1 ~= 0 then
+		refuse(422, "The port is a number, like " .. FIRST_PORT .. ".")
+	end
+	if port < FIRST_PORT or port > LAST_PORT then
+		refuse(403, "Port " .. port .. " is not one this node allows (" .. FIRST_PORT .. " to " .. LAST_PORT .. ").")
+	end
+
+	local client = docker()
+	local existing, next_id = sites(client), 1
+	if #existing >= MAX_SITES then
+		refuse(422, "At most " .. MAX_SITES .. " sites.")
+	end
+	for _, s in existing do
+		if s.port == port then
+			refuse(409, "Port " .. port .. " is the own port of " .. s.name .. ".")
+		end
+		next_id = math.max(next_id, s.id + 1)
+	end
+
+	local created, err = client:create_container({
+		Image = IMAGE,
+		Labels = {
+			["pages.owner"] = OWNER, ["pages.id"] = tostring(next_id), ["pages.name"] = name,
+			["pages.folder"] = folder, ["pages.port"] = tostring(port),
+		},
+		ExposedPorts = { ["80/tcp"] = {} },
+		HostConfig = {
+			NetworkMode = NETWORK,
+			PortBindings = { ["80/tcp"] = { { HostIp = "127.0.0.1", HostPort = tostring(port) } } },
+			Mounts = { { Type = "bind", Source = folder, Target = WEB_ROOT, ReadOnly = true } },
+			ReadonlyRootfs = true,
+			Tmpfs = { ["/var/cache/nginx"] = "", ["/var/run"] = "", ["/tmp"] = "" },
+			CapDrop = { "ALL" }, CapAdd = { "CHOWN", "SETGID", "SETUID", "NET_BIND_SERVICE" },
+			SecurityOpt = { "no-new-privileges" },
+			PidsLimit = 64, Memory = 64 * 1024 * 1024,
+			RestartPolicy = { Name = "no" },
+		},
+	}, { name = site_name(next_id) })
+	if not created then
+		local reason = tostring(err and (err.reason or err.message) or "")
+		if reason:find("bind source path does not exist", 1, true) then
+			refuse(422, "The folder is not there.")
+		end
+		if err and err.kind == "conflict" then
+			refuse(409, "Another site was added at the same time. Try again.")
+		end
+		must(created, err)
+	end
+
+	-- From here the container is this call's own: any failure removes it.
+	local started, problem = pcall(function()
+		local _, start_err = client:start_container(created.Id)
+		if start_err then
+			local reason = tostring(start_err.reason or start_err.message)
+			if reason:find("already allocated", 1, true) or reason:find("address already in use", 1, true) then
+				refuse(409, "Port " .. port .. " is already in use on this machine.")
+			end
+			if reason:find("not a directory", 1, true) then
+				refuse(422, "That is a file, not a folder.")
+			end
+			must(nil, start_err)
+		end
+		local check = must(client:exec(created.Id, { "test", "-f", WEB_ROOT .. "/index.html" }))
+		if check.exit_code ~= 0 then
+			refuse(422, "The folder has no index.html.")
+		end
+	end)
+	if not started then
+		client:remove_container(created.Id, { force = true })
+		error(problem, 0)
+	end
+
+	local now = sites(client)
+	local added
+	for _, s in now do
+		if s.id == next_id then
+			added = s
+		end
+	end
+	return 201, { added = true, id = next_id, site = added, server = server(now) }
+end
+
+local function remove_site(id)
+	local client = docker()
+	for _, s in sites(client) do
+		if s.id == id then
+			must(client:remove_container(s.container.id, { force = true }))
+			return 200, { removed = 1, server = server(sites(client)) }
+		end
+	end
+	return refuse(404, "There is no such site.")
+end
+
+local function list_sites()
+	local ok, list = pcall(function()
+		return sites(docker())
+	end)
+	if not ok then
+		-- listing never fails because Docker is down: the problem is in `server`
+		tracing.warn("could not list the sites", { error = type(list) == "table" and list.message or tostring(list) })
+		return 200, { server = { state = "absent", problem = "Docker is not reachable." }, sites = json.array():to_table() }
+	end
+	return 200, { server = server(list), sites = array(list) }
 end
 
 local function authorize_workspace(req)
 	local fetch_site = req:header("sec-fetch-site")
 	if fetch_site and fetch_site ~= "same-origin" and fetch_site ~= "none" then
-		return fail(403, "Send this change from the Pages workspace.")
+		refuse(403, "Send this change from the Pages workspace.")
 	end
 	-- The custom header makes cross-origin browser writes require a CORS preflight.
 	if req.method ~= "GET" and req.method ~= "HEAD" and req:header("x-workspace-request") ~= "1" then
-		return fail(403, "Send this change from the Pages workspace.")
+		refuse(403, "Send this change from the Pages workspace.")
 	end
-	return nil
 end
 
--- Agents use the bearer configured by the operator.
-local function authorize(req)
-	local digest = env.get("PAGES_AGENT_TOKEN_SHA256")
-	if type(digest) ~= "string" or #digest ~= 64 or not digest:match("^%x+$") then
-		return fail(503, "This deployment is waiting for the operator to configure access.")
+local function route(req)
+	local path, method = req.path, req.method
+	if method == "GET" and path == "/api/health" then
+		local ok = pcall(function()
+			must(docker():ping())
+		end)
+		return 200, { status = "ok", provider = ok and "reachable" or "unreachable" }
 	end
-	local token = (req:header("authorization") or ""):match("^Bearer (%x+)$")
-	if not token or #token ~= 64 or not hmac.verify(hex.encode(hash.hash("sha256", token)), digest:lower()) then
-		return fail(401, "Enter the application access code.")
+	if path == "/api/workspace/sites" then
+		authorize_workspace(req)
+		if method == "GET" then
+			return list_sites()
+		elseif method == "POST" then
+			return add_site(req)
+		end
+		refuse(405, "Method not allowed")
 	end
-	return nil
-end
-
--- The provider: configured, and exactly a loopback origin.
-local function provider()
-	local url, token = env.get("PAGES_PROVIDER_URL"), env.get("PAGES_PROVIDER_TOKEN")
-	if type(url) ~= "string" or type(token) ~= "string" or token == "" then
-		return nil, "not-configured"
+	local id = path:match("^/api/workspace/sites/(%d+)$")
+	if id then
+		authorize_workspace(req)
+		if method == "DELETE" and #id <= 9 then
+			return remove_site(tonumber(id))
+		end
+		refuse(405, "Method not allowed")
 	end
-	if not url:match("^http://127%.0%.0%.1:%d+$") then
-		return nil, "not-loopback"
-	end
-	return { url = url, token = token }, nil
-end
-
-local PROVIDER_PROBLEM = {
-	["not-configured"] = "Pages is waiting for the operator to connect a publication provider.",
-	["not-loopback"] = "The publication provider address must be on this machine (http://127.0.0.1:<port>).",
-}
-
-local function percent(text)
-	return (text:gsub("[^%w%-_%.~]", function(c)
-		return string.format("%%%02X", string.byte(c))
-	end))
-end
-
--- One call to the provider through the app's own hyper. Returns (response, nil) or (nil, why, kind): why is a plain
--- sentence, kind is "denied" (no grant), "unreachable" or "refused" (the provider rejected the credential).
-local function call(p, method, path, body, operation)
-	local hyper = load_hyper()
-	if hyper == nil then
-		tracing.warn("the native hyper module is not granted", { operation = operation })
-		return nil, NOT_GRANTED, "denied"
-	end
-	local headers = { authorization = "Bearer " .. p.token, accept = "application/json" }
-	if body ~= nil then
-		headers["content-type"] = "application/json"
-	end
-	local res, err = hyper.request(method, p.url .. path, body, {
-		headers = headers,
-		timeout = 8,
-		connect_timeout = 3,
-		follow_redirects = false,
-		max_body = 1048576,
-	})
-	if res == nil then
-		tracing.warn("could not reach the publication provider", { error = tostring(err.message), kind = err.kind, operation = operation })
-		return nil, "The publication provider is not reachable.", "unreachable"
-	end
-	if res.status == 401 then
-		tracing.warn("the publication provider refused the app's credential", { operation = operation })
-		return nil, "The publication provider refused this app's credential.", "refused"
-	end
-	return res, nil
-end
-
--- The provider's answer, passed on as the text it is.
-local function relay(res)
-	return http.response(res.status, res.body, JSON_STORE)
-end
-
-local function unavailable(why, kind)
-	return fail(kind == "denied" and 403 or 503, why)
-end
-
--- `list_sites` when there is nothing to list: the problem is in `server`, `sites` is a real (empty) array.
-local function empty_list(problem)
-	local out = json.object()
-	out:set("server", { state = "absent", problem = problem })
-	out:set("sites", json.array())
-	return reply(200, out)
-end
-
-local function list_sites(p)
-	local res, why = call(p, "GET", "/v1/sites", nil, "list_sites")
-	if not res then
-		-- listing never fails because the provider or Docker is down: the problem is in `server`
-		return empty_list(why)
-	end
-	return relay(res)
-end
-
-local function add_site(req, p)
-	if req:length() > MAX_BODY then
-		return fail(413, "The request is too large.")
-	end
-	local ok, body = pcall(req.json, req)
-	if not ok or type(body) ~= "userdata" then
-		return fail(400, "Use a JSON object.")
-	end
-	local res, why, kind = call(p, "POST", "/v1/sites", req:text(), "add_site")
-	if not res then
-		return unavailable(why, kind)
-	end
-	return relay(res)
-end
-
-local function remove(p, path)
-	local res, why, kind = call(p, "DELETE", path, nil, "remove_site")
-	if not res then
-		return unavailable(why, kind)
-	end
-	return relay(res)
+	return refuse(404, "Not found")
 end
 
 http.on_request(function(req)
-	local path, method = req.path, req.method
-	if method == "GET" and path == "/api/health" then
-		-- the scaffold's answer, plus whether the operator's provider is there; no credential is needed or sent to a caller
-		local p, state = provider()
-		if p then
-			local res, _, kind = call(p, "GET", "/v1/health", nil, "health")
-			state = res and (res.status == 200 and "reachable" or "error") or kind
-		end
-		return { status = "ok", provider = state }
+	local ok, status, payload = pcall(route, req)
+	if ok then
+		return http.response(status, payload, NO_STORE)
 	end
-	local workspace = path == "/api/workspace/sites" or path:match("^/api/workspace/sites/%d+$") ~= nil
-	if workspace then
-		path = path:gsub("^/api/workspace/", "/api/")
+	if type(status) == "table" and status.status then
+		return http.response(status.status, { error = status.message }, NO_STORE)
 	end
-	if path ~= "/api/sites" and not path:match("^/api/sites/%d+$") then
-		return fail(404, "Not found")
-	end
-	local denied
-	if workspace then
-		denied = authorize_workspace(req)
-	else
-		denied = authorize(req)
-	end
-	if denied then
-		return denied
-	end
-	local p, state = provider()
-	if not p then
-		if method == "GET" and path == "/api/sites" then
-			return empty_list(PROVIDER_PROBLEM[state])
-		end
-		return fail(503, PROVIDER_PROBLEM[state])
-	end
-	if path == "/api/sites" then
-		if method == "GET" then
-			return list_sites(p)
-		elseif method == "POST" then
-			return add_site(req, p)
-		elseif method == "DELETE" and not workspace then
-			-- `remove_site { name }`: every site with exactly that name; removing by id is the safe form
-			local name = req:param("name")
-			if not name or name == "" then
-				return fail(422, "Give the id or the name of the site to remove.")
-			end
-			return remove(p, "/v1/sites?name=" .. percent(name))
-		end
-	else
-		local id = path:match("^/api/sites/(%d+)$")
-		if method == "DELETE" and #id <= 9 then
-			return remove(p, "/v1/sites/" .. id)
-		end
-	end
-	return fail(405, "Method not allowed")
+	error(status, 0)
 end)

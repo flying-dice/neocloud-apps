@@ -1,6 +1,6 @@
 # Containers
 
-Inspect containers in an approved Docker scope and manage image recipes.
+The containers on this node's Docker, through the native `bollard` module, and image recipes.
 
 App id `containers`. Rules and commands are in the [root AGENTS.md](../../AGENTS.md).
 

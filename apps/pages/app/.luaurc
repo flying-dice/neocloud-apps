@@ -1,5 +1,5 @@
 {
 	"aliases": {
-		"hyper": "./native/hyper"
+		"bollard": "./native/bollard"
 	}
 }

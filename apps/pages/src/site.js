@@ -93,10 +93,6 @@ export function providerField(message) {
 }
 
 export const providerProblems = {
-  'not-configured': 'Ask your node operator to connect a Pages publication provider.',
-  'not-loopback': 'The Pages publication provider must run on this node.',
-  denied: 'Ask your node operator to grant the Hyper capability to Pages.',
-  unreachable: 'The publication provider is not reachable.',
-  refused: 'The publication provider refused this app’s credential.',
-  error: 'The publication provider could not report its status.',
+  unreachable: 'Docker is not reachable on this node.',
+  error: 'Pages could not report its status.',
 };
