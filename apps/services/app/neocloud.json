@@ -1,13 +1,11 @@
 {
   "app": "services",
   "name": "Services",
-  "description": "Inspect the approved background services of the attached machine.",
+  "description": "Inspect the background services of the attached machine.",
   "version": "0.1.0-fleet.1",
   "entry": "main.luau",
   "apis": [
-    "neocloud:http",
-    "neocloud:env",
-    "@neoc/http"
+    "neocloud:http"
   ],
   "resource_allowlist": [
     "kv://apps/registry"

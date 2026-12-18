@@ -1,0 +1,5 @@
+{
+	"aliases": {
+		"service_manager": "./native/service_manager"
+	}
+}
