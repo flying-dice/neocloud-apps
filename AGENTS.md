@@ -22,7 +22,7 @@ Run `bun install` once at the root. Then, from the root or an app folder:
 - `bun run build` (root builds every app; in an app folder, only that app).
 - `bun run dev` in an app folder for its dev server.
 - `bun run test:ui` in an app folder builds its Storybook and runs its Playwright suite (`tests/ui`). `bun run test:ui:built` reruns against an existing build.
-- `bun run deploy:dev` deploys the apps changed since `origin/main` to the dev namespace on vos-dev, as the pipeline does. `bun run deploy:dev -- agents dns` deploys named apps, `bun run deploy:dev:all` every app, and `--dry-run` or `--seal-only` stop before the upload. It reads `VOS_DEV_HOST` and `NEOCLOUD_API_TOKEN` from `.env` (copy `.env.example`; `.env` is gitignored).
+- `bun run deploy:dev` deploys the apps changed since `origin/main` to the dev namespace on vos-dev, as the pipeline does. `bun run deploy:dev -- agents dns` deploys named apps, `bun run deploy:dev:all` every app, `bun run deploy:main` the same to the main namespace (bare app ids, listener 8443; the CI job `deploy-main` is manual), and `--dry-run` or `--seal-only` stop before the upload. It reads `VOS_DEV_HOST` and `NEOCLOUD_API_TOKEN` from `.env` (copy `.env.example`; `.env` is gitignored).
 
 
 Dependency versions are pinned once, in `workspaces.catalog` in the root `package.json`. Apps declare `"catalog:"`. Change a version in the catalog and run `bun install`; never put a version range or a different pin in an app.
