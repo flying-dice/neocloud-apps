@@ -31,6 +31,7 @@
     "build-storybook": "bun run --filter \"./apps/*\" build-storybook",
     "test:ui": "bun run --filter \"./apps/*\" test:ui",
     "deploy:dev": "bun scripts/deploy.mjs",
+    "deploy:main": "DEPLOY_NAMESPACE=main bun scripts/deploy.mjs",
     "deploy:dev:all": "bun scripts/deploy.mjs --all"
   }
 }

@@ -11,6 +11,7 @@
 // The target and the credential come from .env (copy .env.example), or from the environment:
 //   VOS_DEV_HOST        the node's bare hostname (its API is on :8443 and its dev listener on :8444)
 //   NEOCLOUD_API_TOKEN  the node operator's token
+//   DEPLOY_NAMESPACE   dev (the default: dev~<app>, listener 8444) or main (the bare <app>, listener 8443)
 // The pipeline also sets DEV_APPS (names, or all), DEPLOY_BASE (the commit to diff from), DEPLOY_SHA and DEPLOY_LABEL.
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -96,6 +97,10 @@ if (flags.has('--dry-run')) process.exit(0);
 
 // ---- Target ----
 
+// DEPLOY_NAMESPACE picks the target: dev (the default) is dev~<app> on listener 8444; main is the bare <app> on 8443.
+const namespace = process.env.DEPLOY_NAMESPACE || 'dev';
+if (!['dev', 'main'].includes(namespace)) fail('DEPLOY_NAMESPACE must be dev or main.');
+const isMain = namespace === 'main';
 const sealOnly = flags.has('--seal-only');
 const host = process.env.VOS_DEV_HOST || '';
 const token = process.env.NEOCLOUD_API_TOKEN || '';
@@ -105,7 +110,7 @@ if (!sealOnly) {
   if (!/^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$/.test(host)) fail('VOS_DEV_HOST must be a bare hostname, such as vos-dev.example.ts.net.');
 }
 const apiOrigin = `https://${host}:${process.env.NEOCLOUD_API_PORT || 8443}`;
-const listenerOrigin = `https://${host}:${process.env.NEOCLOUD_LISTENER_PORT || 8444}`;
+const listenerOrigin = `https://${host}:${process.env.NEOCLOUD_LISTENER_PORT || (isMain ? 8443 : 8444)}`;
 
 // ---- The pinned tools ----
 
@@ -169,6 +174,7 @@ async function sealApp(dir, scratch) {
 
   // The manifest and the loom config carry the dev version; an app with no loom config gets the default one.
   manifest.version = version;
+  manifest.vars = { ...(manifest.vars || {}), NAMESPACE: namespace }; // the apps that differ by namespace read it
   writeFileSync(join(stage, 'neocloud.json'), JSON.stringify(manifest, null, 2) + '\n');
   const loomPath = join(stage, 'loom.config.luau');
   const loom = existsSync(loomPath)
@@ -198,7 +204,7 @@ async function sealApp(dir, scratch) {
 
 async function upload({ id, path }) {
   // Only this request carries the credential, and a redirect is never followed.
-  const response = await fetch(`${apiOrigin}/api/apps/dev~${id}/deployments?grant_declared=true&label=${encodeURIComponent(label)}`, {
+  const response = await fetch(`${apiOrigin}/api/apps/${isMain ? '' : 'dev~'}${id}/deployments?grant_declared=true&label=${encodeURIComponent(label)}`, {
     method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(90_000), body: readFileSync(path),
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/vnd.neoc.app+ntar' },
   });

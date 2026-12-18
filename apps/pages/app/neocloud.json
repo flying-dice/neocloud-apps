@@ -3,6 +3,7 @@
   "name": "NeoCloud Pages",
   "version": "0.1.0-alpha.2",
   "description": "Publish folders of static files under this node's Pages root, through nginx containers on the node's Docker.",
+  "apis": ["@neocloud/http", "@neocloud/env", "@neoc/json", "@neoc/tracing"],
   "resource_allowlist": [
     "kv://apps/registry"
   ]
