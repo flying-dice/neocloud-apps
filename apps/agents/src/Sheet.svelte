@@ -13,7 +13,7 @@
   import { f7ready } from 'framework7-svelte/shared/f7.js';
   import { middle } from './truncate.js';
   import { field, itemLink, linkClick, nativeDisabled } from './attachments.js';
-  import { KINDS, kindOf, source } from './agent.js';
+  import { KINDS, kindOf, pictureIssue, readPicture, source } from './agent.js';
   import {
     agentById, app, askRemove, canSave, cancelEditor, chats, closeInfo, editAgent, editorErrors, forgetPopup, reducedMotion,
     write,
@@ -31,6 +31,25 @@
   let errors = $derived(editorErrors());
   let blocked = $derived(!canSave());
   let popupRef;
+  let pictureInput;
+  let pictureError = $state('');
+
+  /** The chosen file replaces the picture, or is refused beside the field in one sentence (story 002). */
+  async function choosePicture(event) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    const issue = pictureIssue(file);
+    if (issue) { pictureError = issue; return; }
+    try {
+      app.editor.fields.picture = await readPicture(file);
+      pictureError = '';
+      app.editor.error = '';
+    } catch {
+      pictureError = 'That picture could not be read. Choose another.';
+    }
+  }
   let closed = false;
   // A sheet sliding away shows nothing, so Info or the editor asked for meanwhile waits for the fresh popup.
   let closing = $state(false);
@@ -134,6 +153,23 @@
           <!-- The form's default button: Save is a bar link, so this one gives Enter in a field implicit submission, and
                while it is disabled Enter submits nothing. Hidden from the Tab order and assistive technology. -->
           <button type="submit" class="ag-visually-hidden" tabindex="-1" aria-hidden="true" disabled={blocked}>Save</button>
+          <!-- The picture: shown on the agent's tile and as its identity in the list. PNG, JPEG or WebP, cropped square. -->
+          <div class="ag-picture">
+            <span class="ag-tile ag-picture-tile" data-testid="agents-picture-preview">
+              {#if app.editor.fields.picture}<img class="ag-tile-image" src={app.editor.fields.picture} alt="" />{:else}<Icon f7="globe" aria-hidden="true" />{/if}
+            </span>
+            <div class="ag-picture-actions">
+              <Button type="button" small tonal data-testid="agents-picture-choose" {@attach nativeDisabled(app.editor.pending)}
+                onclick={() => pictureInput.click()}>Choose Picture…</Button>
+              {#if app.editor.fields.picture}
+                <Button type="button" small tonal data-testid="agents-picture-remove"
+                  onclick={() => { app.editor.fields.picture = ''; pictureError = ''; }}>Remove Picture</Button>
+              {/if}
+            </div>
+            <input bind:this={pictureInput} type="file" accept="image/png,image/jpeg,image/webp" class="ag-visually-hidden" tabindex="-1"
+              aria-hidden="true" data-testid="agents-picture-input" onchange={choosePicture} />
+          </div>
+          <BlockFooter class="ag-sheet-note ag-error" role="alert" data-testid="agents-picture-error">{pictureError}</BlockFooter>
           <List strong inset dividers class="ag-fields">
             {#each fields as [name, title, attributes] (name)}
               <ListInput label={title} type="text" {name} value={app.editor.fields[name]} readonly={app.editor.pending}
@@ -144,7 +180,7 @@
               </ListInput>
             {/each}
           </List>
-          <BlockFooter class="ag-sheet-note">Agent tokens and pictures are unavailable on this node.</BlockFooter>
+          <BlockFooter class="ag-sheet-note">Agent tokens are unavailable on this node.</BlockFooter>
           <BlockFooter class="ag-sheet-note ag-error" role="alert" data-testid="agents-form-error">{app.editor.error}</BlockFooter>
           {#if app.editor.id}
             <Block>

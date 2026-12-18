@@ -279,7 +279,8 @@ export function chooseType(origin) {
 }
 
 export function editAgent(agent, origin) {
-  const fields = agent ? { name: agent.name, endpoint: agent.endpoint, folder: agent.folder } : { name: '', endpoint: '', folder: '/' };
+  const fields = agent ? { name: agent.name, endpoint: agent.endpoint, folder: agent.folder, picture: agent.picture || '' }
+    : { name: '', endpoint: '', folder: '/', picture: '' };
   app.editor = {
     step: 'form', id: agent?.id, origin: origin ?? app.editor?.origin, fields: { ...fields }, initial: fields,
     error: '', pending: false,

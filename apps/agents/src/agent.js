@@ -100,3 +100,23 @@ export function validate({ name, endpoint, folder }, initialEndpoint) {
 }
 
 export const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.id - b.id;
+
+// ---- Pictures (story 002) ----
+
+/** What a picture may be. SVG is refused: it can carry script, and the registry only stores raster images. */
+export const PICTURE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+export const pictureIssue = file => (PICTURE_TYPES.includes(file.type) ? '' : 'Choose a PNG, JPEG or WebP picture.');
+
+/** The chosen file as the registry stores it: cropped to a centred square and scaled to 128 px, as a small PNG data URL. */
+export async function readPicture(file) {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const side = Math.min(bitmap.width, bitmap.height), size = 128;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    canvas.getContext('2d').drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size);
+    return canvas.toDataURL('image/png');
+  } finally {
+    bitmap.close();
+  }
+}

@@ -37,3 +37,10 @@ test('the container cube marks the agent kind in both appearances, in the system
     await expect(tile).toHaveCSS('color', color);
   }
 });
+
+test('an agent with a picture shows it on its tile instead of the kind glyph', async ({ page }) => {
+  await openStory(page, 'atoms-agenttile--picture');
+  const image = page.getByTestId('agent-tile-11').locator('img');
+  await expect(image).toBeVisible();
+  expect(await image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+});

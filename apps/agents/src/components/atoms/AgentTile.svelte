@@ -8,5 +8,9 @@
 
 <span class="ag-tile" class:ag-tile-small={small} data-tone={kind.tone} data-glyph={small ? undefined : kind.symbol}
   data-testid={small ? 'agent-author-tile' : 'agent-tile-' + agent.id}>
-  <Icon f7={kind.symbol} aria-hidden="true" />
+  {#if agent.picture}
+    <img class="ag-tile-image" src={agent.picture} alt="" />
+  {:else}
+    <Icon f7={kind.symbol} aria-hidden="true" />
+  {/if}
 </span>

@@ -28,6 +28,7 @@ local function setup()
             endpoint text NOT NULL,
             folder text NOT NULL
         );
+        ALTER TABLE agents ADD COLUMN IF NOT EXISTS picture text;
         CREATE OR REPLACE FUNCTION register_agent(agent_name text, agent_endpoint text, agent_folder text)
             RETURNS integer LANGUAGE plpgsql AS $$
         DECLARE new_id integer;
@@ -50,7 +51,7 @@ end
 local function board()
     local row = sql.query([[SELECT json_build_object(
         'agents', coalesce(json_agg(json_build_object(
-            'id', id, 'name', name, 'kind', 'remote', 'endpoint', endpoint, 'folder', folder)
+            'id', id, 'name', name, 'kind', 'remote', 'endpoint', endpoint, 'folder', folder, 'picture', picture)
             ORDER BY lower(name), id), '[]'::json),
         'providers', $1::jsonb) AS doc FROM agents]], { providers }):get(1)
     return Request.json(200, row:get("doc"))
@@ -59,7 +60,8 @@ end
 local function save(req, id)
     -- Older registrations may have expanded during percent encoding. A PUT can
     -- carry that stored address only so the operator can keep it during an edit.
-    local body, failure = Request.body(req, id and 65536 or 16384)
+    -- The body can carry a picture: a small image as a base64 data URL.
+    local body, failure = Request.body(req, 131072)
     if not body then return failure end
     if body:get("kind") ~= "remote" then
         return Request.failure(422, "Only a remote registration is available on this node.")
@@ -89,6 +91,18 @@ local function save(req, id)
         return Request.failure(422, "Use an absolute work folder, such as /.")
     end
 
+    -- A picture is a PNG, JPEG or WebP data URL, never SVG: it is drawn in an <img>, and an empty one removes it.
+    local picture = body:get("picture")
+    if picture == nil or picture == "" then
+        picture = ""
+    else
+        local kind = type(picture) == "string" and #picture <= 100000
+            and picture:match("^data:image/(%a+);base64,[A-Za-z0-9+/]+=?=?$")
+        if kind ~= "png" and kind ~= "jpeg" and kind ~= "webp" then
+            return Request.failure(422, "Choose a PNG, JPEG or WebP picture that is small enough to store.")
+        end
+    end
+
     local address_fits = unicode.grapheme_count(endpoint) <= 2000
         and unicode.grapheme_count(info.href) <= 2000
     local address_limit = "Use a WebSocket address of at most 2,000 characters after normalisation."
@@ -98,9 +112,9 @@ local function save(req, id)
 
     local saved_id = id
     if id then
-        local updated = sql.exec([[UPDATE agents SET name = $1, endpoint = $2, folder = $3
-            WHERE id = $4 AND ($5::boolean OR endpoint = $2)]],
-            { name, info.href, folder, id, address_fits })
+        local updated = sql.exec([[UPDATE agents SET name = $1, endpoint = $2, folder = $3,
+            picture = NULLIF($6::text, '') WHERE id = $4 AND ($5::boolean OR endpoint = $2)]],
+            { name, info.href, folder, id, address_fits, picture })
         if updated == 0 then
             if not address_fits then return Request.failure(422, address_limit) end
             return Request.failure(404, "There is no such agent.")
@@ -110,9 +124,11 @@ local function save(req, id)
             { name, info.href, folder }):get(1)
         saved_id = result:get("id")
         if not saved_id then return Request.failure(409, "Remove an agent before registering more than 200.") end
+        if picture ~= "" then sql.exec("UPDATE agents SET picture = $1 WHERE id = $2", { picture, saved_id }) end
     end
     return Request.json(id and 200 or 201, {
         id = saved_id, name = name, kind = "remote", endpoint = info.href, folder = folder,
+        picture = picture ~= "" and picture or nil,
     })
 end
 

@@ -101,6 +101,8 @@
   border-radius: calc(var(--ag-tile-size, 34px) * 0.24); color: var(--ag-secondary); background: var(--ag-neutral);
 }
 .ag-tile .icon { font-size: calc(var(--ag-tile-size, 34px) * 0.53); }
+.ag-tile { overflow: hidden; }
+.ag-tile-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ag-tile-small { --ag-tile-size: 24px; }
 
 /* Sidebar: rows 14 in on 34 pt tiles, two lines with a body-sized name and the address in Caption;
@@ -309,3 +311,9 @@
     --f7-list-item-subtitle-text-color: var(--nc-caption);
   }
 }
+
+/* The form's picture row: the tile as it will look, and the actions beside it */
+.ag-picture { display: flex; align-items: center; gap: 16px; margin: 16px 16px 4px; padding: 12px 16px; border-radius: 12px; background: var(--f7-list-strong-bg-color, var(--ag-plain)); }
+.ag-picture-tile { --ag-tile-size: 56px; flex: none; }
+.ag-picture-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ag-picture-actions .button { width: auto; --f7-button-tonal-bg-color: var(--ag-neutral); --f7-button-tonal-text-color: var(--f7-text-color); }
