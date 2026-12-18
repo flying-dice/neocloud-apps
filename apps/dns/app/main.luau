@@ -146,14 +146,14 @@ local function board(agent)
     local current = server()
     local row = first([[SELECT jsonb_build_object(
         'server', json_build_object('supported', $3::boolean, 'enabled', $3::boolean, 'state', $4::text,
-            'port', $5::integer, 'current', true, 'capabilities', '[]'::json, 'problem', $1::text),
+            'port', $5::integer, 'current', true, 'capabilities', '[]'::json, 'problem', NULLIF($1::text, '')),
         'upstream', CASE WHEN upstream = '' THEN '[]'::json ELSE to_json(string_to_array(upstream, ', ')) END,
         'records', (SELECT coalesce(json_agg(json_build_object(
             'name', name, 'address', host(address), 'subdomains', subdomains)
             ORDER BY natural_name(name), name, address), '[]'::json) FROM records)
     ) || CASE WHEN $2::boolean THEN '{}'::jsonb ELSE jsonb_build_object(
         'settings', jsonb_build_object('port', $5::integer, 'upstream', upstream, 'log_every', log_every)
-    ) END AS doc FROM settings WHERE singleton]], { problem, agent == true, current.supported, current.state, PORT })
+    ) END AS doc FROM settings WHERE singleton]], { problem or "", agent == true, current.supported, current.state, PORT })
     return Request.json(200, row:get("doc"))
 end
 
