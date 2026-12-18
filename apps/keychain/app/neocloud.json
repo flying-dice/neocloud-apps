@@ -2,8 +2,11 @@
   "app": "keychain",
   "name": "Keychain",
   "version": "0.1.0-preview.1",
-  "description": "Host credential interface. A credential adapter and owner authorization are required.",
+  "description": "Store and reveal credentials for the apps and agents on this machine.",
   "entry": "main.luau",
-  "apis": ["neocloud:http"],
-  "resource_allowlist": ["kv://apps/registry"]
+  "apis": ["neocloud:http", "neocloud:sql"],
+  "resource_allowlist": ["kv://apps/registry"],
+  "exports": {
+    "secrets_get": { "share": ["agents"] }
+  }
 }
