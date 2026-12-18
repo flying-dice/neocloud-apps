@@ -13,7 +13,7 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 | `templates/app/` | The starter for a new app. Copy it to `apps/<name>`. |
 | `.claude/skills/neocloud-apps-skill/` | The skill for making an app here. See [Skill](#skill). |
 
-Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `calculator`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `telemetry`, `terminal` and `todos`.
+Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `calculator`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `terminal` and `todos`.
 
 ## Commands
 

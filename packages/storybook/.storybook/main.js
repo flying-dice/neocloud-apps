@@ -4,7 +4,7 @@
 const apps = {
   agents: 'Agents', calculator: 'Calculator', containers: 'Containers', desktop: 'Launcher', dns: 'DNS', keychain: 'Keychain',
   notebooks: 'Notebooks', notes: 'Notes', pages: 'Pages', processes: 'Processes', projects: 'Projects',
-  services: 'Services', skills: 'Skills', telemetry: 'Telemetry', terminal: 'Terminal', todos: 'Todos',
+  services: 'Services', skills: 'Skills', terminal: 'Terminal', todos: 'Todos',
 };
 
 export default {

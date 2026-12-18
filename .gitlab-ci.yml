@@ -37,7 +37,7 @@ ui:
   needs: [build]
   parallel:
     matrix:
-      - APP: &apps [agents, calculator, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, telemetry, terminal, todos]
+      - APP: &apps [agents, calculator, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
   rules:
     - if: '$DEV_APPS'
       when: never
