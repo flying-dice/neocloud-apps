@@ -39,7 +39,7 @@ const MODULES = {
   portable_pty: ['neoc-vnd-portable-pty', '0.2.0', 'a633bd8796d6291a406f57e97d0abd5ada9e1e587bd51f4b6db5a2564b8c57f7'],
   service_manager: ['neoc-vnd-service-manager', '0.1.1', '648f5d95aae0a8defdac6e30cb7d3ace13ed05417797acfa5392849e41fdf0cd'],
   sysinfo: ['neoc-vnd-sysinfo', '0.1.0', 'e5636f70cd27591a874a9dce04958e752c4a4a0d8ebb90257147dd07ef52b55c'],
-  dns: ['neoc-vnd-dns', '0.1.0', '7204e45e5173df1b6ef997b1ed1df686a2d51cd7347e92ed2060fc038c7092b7'],
+  dns: ['neoc-vnd-dns', '0.2.0', '0d353dccbc436eb9516da705289804b52c3c030907af822bec9dabeb29961a8a'],
   bollard: ['neoc-vnd-bollard', '0.1.0', '58a2d79139f8e0cdd6f78f31bd10aa690e3c30e39f2e44f296a9e469c0d47edf'],
 };
 const MODULE_ABI = 'neoc-module/1 luau/740 mlua/0.12.2';

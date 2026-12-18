@@ -133,12 +133,12 @@ end
 local function publish()
     serve()
     local rows = sql.query("SELECT name, host(address) AS address, subdomains FROM records")
-    local records = {}
+    local lines = {}
     for i = 1, rows:len() do
         local row = rows:get(i)
-        records[i] = { name = row:get("name"), address = row:get("address"), subdomains = row:get("subdomains") }
+        lines[i] = row:get("name") .. " " .. row:get("address") .. (row:get("subdomains") and " subdomains" or "")
     end
-    local _, err = dns.set_records(records)
+    local _, err = dns.set_zone(table.concat(lines, "\n"))
     if err then problem, served = err.message, false end
 end
 
