@@ -1,10 +1,10 @@
--- Terminal: one human, one window, one session on the operator-selected terminal command, through the operator's
--- loopback provider. There is no route that takes a command, a program or a path: opening a session takes no options, and
--- what runs is the provider's configuration. The provider scopes each session to the originating window (`x-window`).
-local Reply = require("reply")
-local Provider = require("provider")
-local Relay = require("relay")
+-- Terminal: one human, one window, one shell on this machine, through the portable_pty module. There is no route that
+-- takes a command, a program or a path: opening a session takes no options, and what runs is fixed here.
+--
+-- The app is served from several VMs and a request may land on any of them, so a session is not held in a VM: the
+-- module keeps it in the process, under an id, and every request finds it again with `portable_pty.session(id)`.
 local http = require("neocloud:http")
+local portable_pty = require("@portable_pty")
 
 -- Show up on the NeoCloud desktop (flying-dice/neocloud-apps owns the shared `registry` namespace and this app
 -- allowlists its URI in neocloud.json). The entry updates whenever the app loads.
@@ -15,21 +15,60 @@ pcall(function()
 	})
 end)
 
-local CODE = "pty-provider-unavailable"
+local SHELL = "/bin/bash"
+local DIRECTORY = "/var/lib/neocloud" -- the neocloud user's shell is nologin, so the shell is named here
 local MAX_INPUT_BASE64 = 2732 -- base64 of a 2 KiB write
+local headers = { ["cache-control"] = "no-store" }
 
--- Keep the provider window scope independent of browser access and NeoCloud control credentials.
-local function window_of(req)
-	local id = req:header("x-window")
-	if type(id) ~= "string" or #id ~= 32 or not id:match("^[0-9a-f]+$") then
-		return nil
-	end
-	return "terminal:" .. id
+local function reply(status, payload) return http.response(status, payload, headers) end
+local function failure(status, message, code) return reply(status, { error = message, code = code }) end
+
+-- ---- base64 (the frontend sends input and reads output as base64) ----
+
+local ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local ENCODE: { string } = {}
+local DECODE: { [number]: number } = {}
+for i = 1, 64 do
+	ENCODE[i - 1] = ALPHABET:sub(i, i)
+	DECODE[ALPHABET:byte(i)] = i - 1
 end
 
-local function through(method: string, path: string, window: string, body: string?)
-	local status, doc = Provider.call(method, path, { window = window, body = body })
-	return Relay.answer(CODE, status, doc)
+local function encode(data: string): string
+	local out = {}
+	for i = 1, #data, 3 do
+		local a, b, c = data:byte(i, i + 2)
+		local n = a * 65536 + (b or 0) * 256 + (c or 0)
+		out[#out + 1] = ENCODE[bit32.rshift(n, 18)] .. ENCODE[bit32.band(bit32.rshift(n, 12), 63)]
+			.. (b and ENCODE[bit32.band(bit32.rshift(n, 6), 63)] or "=") .. (c and ENCODE[bit32.band(n, 63)] or "=")
+	end
+	return table.concat(out)
+end
+
+local function decode(text: string): string
+	local out = {}
+	for i = 1, #text, 4 do
+		local a, b, c, d = text:byte(i, i + 3)
+		local n = DECODE[a] * 262144 + DECODE[b] * 4096 + (c ~= 61 and DECODE[c] * 64 or 0) + (d ~= 61 and DECODE[d] or 0)
+		local piece = string.char(bit32.rshift(n, 16), bit32.band(bit32.rshift(n, 8), 255), bit32.band(n, 255))
+		out[#out + 1] = d ~= 61 and piece or (c ~= 61 and piece:sub(1, 2) or piece:sub(1, 1))
+	end
+	return table.concat(out)
+end
+
+-- The request's JSON object, or `nil` and the response to send. Small bodies only.
+local function json_body(req)
+	if req:length() > 4096 then
+		return nil, failure(413, "The request is too large.", "too-large")
+	end
+	local ok, payload = pcall(req.json, req)
+	if not ok or type(payload) ~= "userdata" then
+		return nil, failure(400, "Use a JSON object.", "bad-body")
+	end
+	return payload
+end
+
+local function found(id)
+	return portable_pty.session(id)
 end
 
 http.on_request(function(req)
@@ -42,71 +81,93 @@ http.on_request(function(req)
 	-- Window-scoped routes require a custom header, so a cross-origin browser cannot call them without a CORS preflight.
 	local site = req:header("sec-fetch-site")
 	if site and site ~= "same-origin" then
-		return Reply.failure(403, "Open Terminal directly to use a session.", "wrong-origin")
+		return failure(403, "Open Terminal directly to use a session.", "wrong-origin")
 	end
-	-- availability: asks the provider, so a missing one is a 503 and never an empty success
 	if req.method == "GET" and req.path == "/api/session" then
-		local status, doc = Provider.call("GET", "/v1/machine")
-		if status == 200 then
-			return Reply.json(200, { available = true })
-		end
-		return Relay.answer(CODE, status, doc)
+		return reply(200, { available = true })
 	end
-	local window = window_of(req)
-	if not window then
-		return Reply.failure(400, "The request needs a Terminal window identifier.", "bad-window")
+	local window = req:header("x-window")
+	if type(window) ~= "string" or #window ~= 32 or not window:match("^[0-9a-f]+$") then
+		return failure(400, "The request needs a Terminal window identifier.", "bad-window")
 	end
 	if req.method == "POST" and req.path == "/api/session" then
 		if req:length() > 2 then
-			return Reply.failure(422, "Opening a session takes no options.", "no-options")
+			return failure(422, "Opening a session takes no options.", "no-options")
 		end
 		local text = req:text()
 		if text ~= "" and text ~= "{}" then
-			return Reply.failure(422, "Opening a session takes no options.", "no-options")
+			return failure(422, "Opening a session takes no options.", "no-options")
 		end
-		return through("POST", "/v1/sessions", window, "{}")
+		local id, err = portable_pty.open({
+			program = SHELL, cwd = DIRECTORY, rows = 24, cols = 80, env = { TERM = "xterm-256color" },
+		})
+		if not id then
+			return reply(503, { status = "unavailable", code = "pty-unavailable", error = "The shell could not be started: " .. tostring(err) })
+		end
+		return reply(201, { id = id, scope = { shell = SHELL, directory = DIRECTORY } })
 	end
 	local id, op = req.path:match("^/api/session/([%w_%-]+)/(%a+)$")
 	if not id then
 		id = req.path:match("^/api/session/([%w_%-]+)$")
 	end
-	if id and #id > 64 then
-		return Reply.failure(404, "No such session.", "no-such-session")
+	if not id or #id > 64 then
+		return http.response(404, { error = "Not found." })
 	end
-	if id and req.method == "GET" and op == "output" then
+	local pty = found(id)
+	if not pty then
+		return failure(404, "No such session.", "no-such-session")
+	end
+	if req.method == "GET" and op == "output" then
 		local cursor = req:param("after") or "0"
 		local after = #cursor <= 15 and cursor:match("^%d+$") and tonumber(cursor)
-		if not after or after < 0 or after ~= math.floor(after) then
-			return Reply.failure(422, "after is a byte offset.", "bad-offset")
+		if not after then
+			return failure(422, "after is a byte offset.", "bad-offset")
 		end
-		return through("GET", "/v1/sessions/" .. id .. "/output?after=" .. string.format("%d", after), window)
+		local out, err = pty:output(after)
+		if not out then
+			return failure(500, "The session could not be read: " .. tostring(err), "read-failed")
+		end
+		return reply(200, {
+			data = encode(out.data), next = out.next, truncated = out.truncated,
+			state = out.exited and "exited" or "running", exit = out.exit_code,
+		})
 	end
-	if id and req.method == "POST" and op == "input" then
-		local body, failure = Reply.body(req)
+	if req.method == "POST" and op == "input" then
+		local body, bad = json_body(req)
 		if not body then
-			return failure
+			return bad
 		end
 		local data = body:get("data")
 		if type(data) ~= "string" or #data > MAX_INPUT_BASE64 or #data % 4 ~= 0 or not data:match("^[A-Za-z0-9+/]*=?=?$")
 			or (#data == MAX_INPUT_BASE64 and data:sub(-1) ~= "=") then
-			return Reply.failure(422, "data is base64.", "bad-input")
+			return failure(422, "data is base64.", "bad-input")
 		end
-		return through("POST", "/v1/sessions/" .. id .. "/input", window, '{"data":"' .. data .. '"}')
+		local bytes = decode(data)
+		local _, err = pty:write(bytes)
+		if err then
+			return failure(409, "The shell is not taking input.", "not-running")
+		end
+		return reply(200, { accepted = #bytes })
 	end
-	if id and req.method == "POST" and op == "resize" then
-		local body, failure = Reply.body(req)
+	if req.method == "POST" and op == "resize" then
+		local body, bad = json_body(req)
 		if not body then
-			return failure
+			return bad
 		end
 		local rows, cols = body:get("rows"), body:get("cols")
 		if type(rows) ~= "number" or type(cols) ~= "number" or rows ~= math.floor(rows) or cols ~= math.floor(cols)
 			or rows < 2 or rows > 200 or cols < 2 or cols > 500 then
-			return Reply.failure(422, "Terminal size must be 2–500 columns by 2–200 rows.", "bad-size")
+			return failure(422, "Terminal size must be 2–500 columns by 2–200 rows.", "bad-size")
 		end
-		return through("POST", "/v1/sessions/" .. id .. "/resize", window, string.format('{"rows":%d,"cols":%d}', rows, cols))
+		local _, err = pty:resize(rows, cols)
+		if err then
+			return failure(409, "The shell is not running.", "not-running")
+		end
+		return reply(200, { rows = rows, cols = cols })
 	end
-	if id and req.method == "DELETE" and op == nil then
-		return through("DELETE", "/v1/sessions/" .. id, window)
+	if req.method == "DELETE" and op == nil then
+		pty:close()
+		return reply(200, { closed = true })
 	end
 	return http.response(404, { error = "Not found." })
 end)
