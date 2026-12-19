@@ -56,8 +56,12 @@ button, input { font: inherit; }
   font-display: block;
   src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
 }
-/* Only the page scrolls, and only down: never sideways. */
-:root { overflow-x: clip; }
+/* Only the page scrolls, and only down: never sideways, and never past its ends (STYLE-GUIDE rule 15). With an app in
+   front (covered) the page behind it doesn't scroll at all, so a scroll that reaches the end inside the app's frame
+   can't carry on into it (the Home Screen scaled up as it hides would otherwise leave a little to scroll). */
+:root { overflow-x: clip; overscroll-behavior: none; }
+:root body { overscroll-behavior: none; }
+:root.covered, :root.covered body { overflow: hidden; }
 /* The wallpaper is a fixed layer (App.svelte); the page's own colour is its darkest, for the bounce past either end. */
 :root body { background: #2a1f5c; }
 /* No zoom, as a native home screen: pinch and double-tap zoom are off; the viewport tag stops zoom on a focused field. */
