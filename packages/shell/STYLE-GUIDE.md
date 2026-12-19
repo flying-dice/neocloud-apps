@@ -94,13 +94,16 @@ items, which keep the app's tint (iOS 18 Reminders).
 
 ## iPad
 
-19. **Three columns, as iPadOS Notes.** Places (folders, filters), the list, and the open item. At rest the places
-    column is hidden and the list sits beside the item. The sidebar button at the leading edge of the list's bar shows
+19. **Three columns, as iPadOS Notes.** Places (folders, filters), the list, and the open item. The places column is
+    white rows in rounded groups on the grey ground, as on the phone (rule 10), with the open place highlighted; not the
+    sidebar list style. At rest the places column is hidden and the list sits beside the item. The sidebar button at the leading edge of the list's bar shows
     and hides the places column. The expand button (two diagonal arrows) at the leading edge of the item's bar hides
     the list, so the item fills the window; it then shows the collapse arrows, which bring the list back. Where the
     window is too narrow for two columns (an iPhone, a narrow iPad window), there is one column: places behind the
     list's back button, and neither button shows.
     *Why:* the list is what you move through; the item is what you read. One tap gives the item the whole window.
+    *Shell:* the kit's `nc-split-view-controller` (`split-style="tripleColumn"`), an `nc-stack` in each column and the
+    phone's in `compact` (Patterns/iPad split view).
 20. **Compose sits top right of the rightmost panel.** On iPad the primary action (compose, add) is the outermost item
     of the item's bar, whether an item is open or the panel is empty ("No Chat Open"); the list's bar keeps its ⋯. On
     iPhone it's in the list's bar (rule 4).
@@ -109,6 +112,5 @@ items, which keep the app's tint (iOS 18 Reminders).
 
 - A text editor's toolbar (Notes' checklist, attachments, markup) against rule 4: not settled, because iOS 18 Notes isn't
   on the simulator to check.
-- The iPad layout (rules 19 and 20) is in the Chats prototype; the shell doesn't do it yet.
 - Chats and Assistants still use the older Svelte patterns, with the search field tucked under the bar as their
   prototypes have it; moving them onto the shell brings them under this guide.

@@ -10,20 +10,28 @@ import { screen, screenStory, appearanceOf } from '../frames.js';
  * The shell has no split view of its own yet (the style guide's open question), but its stacks work as the columns of
  * the kit's `<nc-split-view-controller>`: give each column an `<nc-stack>` in its slot (`primary`, `supplementary`,
  * `secondary`), and the phone its own stack in `compact`, which is the one shown at compact width. Inside, everything is
- * the shell's: `nc-screen`, `nc-list appearance="sidebar"` for the sidebar, and `current` on the open place's row, so it
- * stays highlighted beside its content.
+ * the shell's: `nc-screen`, an `nc-list` for the places (white rows in rounded groups on the grey ground, the default
+ * `insetGrouped`, as on the phone: style guide rule 19, not the sidebar style), and `current` on the open place's row, so
+ * it stays highlighted beside its content.
  *
  * | SwiftUI | NeoCloud |
  * | --- | --- |
  * | `NavigationSplitView { sidebar } detail: { … }` | `<nc-split-view-controller>` with `slot="primary"` and `slot="secondary"` stacks |
  * | `NavigationSplitView { sidebar } content: { … } detail: { … }` | `split-style="tripleColumn"`, with a `slot="supplementary"` stack |
- * | `List(selection: $mailbox)` in the sidebar, `.listStyle(.sidebar)` | `nc-list appearance="sidebar"`, `current` on the selected row |
+ * | `List(selection: $mailbox)` in the sidebar, `.listStyle(.sidebar)` | `nc-list` (insetGrouped: the house places column), `current` on the selected row |
  * | `columnVisibility`, `.navigationSplitViewStyle(.balanced)` | `preferred-display-mode`, `preferred-split-behavior` |
  * | collapsing to a stack in compact width | the `compact` slot's `nc-stack` |
  *
+ * Three columns follow iPadOS Notes (style guide rule 19): at rest the places are hidden and the list sits beside the
+ * item; the sidebar button the split view puts at the leading edge of the list's bar shows them. The item's bar has the
+ * expand button (`arrow.up.left.and.arrow.down.right`, "Full Screen") at its leading edge, which gives the item the
+ * whole window (`displayMode = 'secondaryOnly'`, back to `'oneBesideSecondary'` with the collapse arrows), and the
+ * primary action, compose, outermost at its trailing edge, whether an item is open or not (rule 20).
+ *
  * ```svelte
  * <nc-app>
- *   <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="twoBesideSecondary">
+ *   <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="oneBesideSecondary"
+ *     displayMode={expanded ? 'secondaryOnly' : 'oneBesideSecondary'}>
  *     <nc-stack slot="primary"><nc-screen title="Mailboxes">…sidebar…</nc-screen></nc-stack>
  *     <nc-stack slot="supplementary"><nc-screen title={mailbox.title} ground="plain">…messages…</nc-screen></nc-stack>
  *     <nc-stack slot="secondary"><nc-screen title="" ground="plain">…the message…</nc-screen></nc-stack>
@@ -32,8 +40,7 @@ import { screen, screenStory, appearanceOf } from '../frames.js';
  * </nc-app>
  * ```
  *
- * The house look holds in every column: solid bars with small titles, the primary action outermost in its column's
- * bar (compose over the messages), search on the ground of the list it filters.
+ * The house look holds in every column: solid bars with small titles, search on the ground of the list it filters.
  */
 export default {
   title: 'Patterns/iPad split view',
@@ -48,7 +55,7 @@ const padScreen = (content, context) => screen(content, { appearance: appearance
 const sidebar = html`
   <nc-stack slot="primary">
     <nc-screen title="Mailboxes">
-      <nc-list appearance="sidebar">
+      <nc-list>
         <nc-section header="iCloud">
           ${mailboxes.map((box) => html`<nc-row text=${box.title} symbol=${box.symbol} value=${box.count ? String(box.count) : ''} ?current=${box.id === 'inbox'}></nc-row>`)}
         </nc-section>
@@ -59,6 +66,8 @@ const sidebar = html`
 const message = html`
   <nc-stack slot="secondary">
     <nc-screen title="" ground="plain">
+      <nc-bar-item placement="leading" image="arrow.up.left.and.arrow.down.right" aria-label="Full Screen"></nc-bar-item>
+      <nc-bar-item system-item="compose" aria-label="New Message"></nc-bar-item>
       <nc-bar-item image="arrowshape.turn.up.left" aria-label="Reply"></nc-bar-item>
       <nc-bar-item system-item="trash" aria-label="Trash"></nc-bar-item>
       <nc-content>
@@ -70,22 +79,24 @@ const message = html`
     </nc-screen>
   </nc-stack>`;
 
-/** Mail on an iPad: the mailboxes sidebar, the Inbox's messages and the open message, side by side. */
-export const ThreeColumns = {
-  ...ipad,
-  render: (args, context) => padScreen(html`
-    <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="twoBesideSecondary">
-      ${sidebar}
-      <nc-stack slot="supplementary">
-        <nc-screen title="Inbox" ground="plain">
-          <nc-bar-item system-item="compose" aria-label="New Message"></nc-bar-item>
-          <nc-search placeholder="Search"></nc-search>
-          <nc-collection-view list-appearance="plain" scrolls="false" ${inboxRef()}></nc-collection-view>
-        </nc-screen>
-      </nc-stack>
-      ${message}
-    </nc-split-view-controller>`, context),
-};
+const inbox = () => html`
+  <nc-stack slot="supplementary">
+    <nc-screen title="Inbox" ground="plain">
+      <nc-search placeholder="Search"></nc-search>
+      <nc-collection-view list-appearance="plain" scrolls="false" ${inboxRef()}></nc-collection-view>
+    </nc-screen>
+  </nc-stack>`;
+
+const mail = (displayMode) => (args, context) => padScreen(html`
+  <nc-split-view-controller split-style="tripleColumn" preferred-display-mode=${displayMode}>
+    ${sidebar}${inbox()}${message}
+  </nc-split-view-controller>`, context);
+
+/** Mail on an iPad at rest: the Inbox beside the open message, the mailboxes hidden behind the sidebar button. */
+export const AtRest = { ...ipad, render: mail('oneBesideSecondary') };
+
+/** After the sidebar button: the mailboxes, the Inbox's messages and the open message, side by side. */
+export const ThreeColumns = { ...ipad, render: mail('twoBesideSecondary') };
 
 /** Settings on an iPad: the list of pages beside the open page, the open page's row highlighted. */
 export const TwoColumns = {
