@@ -4,6 +4,6 @@
   "version": "0.1.0-fleet.1",
   "description": "DNS names and settings, answered by the dns native module.",
   "entry": "main.luau",
-  "apis": ["neocloud:http", "neocloud:sql"],
+  "apis": ["neocloud:http", "neocloud:sql", "neocloud:env"],
   "resource_allowlist": ["kv://apps/registry"]
 }

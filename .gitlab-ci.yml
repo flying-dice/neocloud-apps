@@ -126,3 +126,16 @@ deploy-dev-manual:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
       when: manual
+
+# The same deploy to the main namespace (bare app ids, listener 8443). Manual, from a web or API pipeline with DEV_APPS set.
+deploy-main:
+  extends: .neocloud-dev
+  needs: []
+  variables:
+    DEPLOY_NAMESPACE: main
+  environment:
+    name: main
+    url: https://$VOS_DEV_HOST:8443/apps/apps
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
+      when: manual

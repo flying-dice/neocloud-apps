@@ -8,10 +8,13 @@ local json = require("@neoc/json")
 local tracing = require("@neoc/tracing")
 local bollard = require("@bollard")
 
--- This node's dev Pages: the owner label, the folders it publishes, its ports, the pinned nginx and its network.
-local OWNER = "nc-pages-dev"
-local ROOT = "/srv/neocloud/dev"
-local FIRST_PORT, LAST_PORT = 18910, 18919
+-- This node's Pages: the owner label, the folders it publishes and its ports differ by namespace, and the deploy sets
+-- the NAMESPACE variable ("main", else dev). The pinned nginx and the network are shared.
+local main = require("@neocloud/env").get("NAMESPACE") == "main"
+local OWNER = main and "nc-pages-main" or "nc-pages-dev"
+local ROOT = main and "/srv/neocloud/main" or "/srv/neocloud/dev"
+local FIRST_PORT, LAST_PORT = 18900, 18909
+if not main then FIRST_PORT, LAST_PORT = 18910, 18919 end
 local IMAGE = "nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
 local NETWORK = "nc-pages"
 local DOCKER = { host = "unix:///run/neocloud-docker/docker.sock", timeout = 60 }

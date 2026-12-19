@@ -39,6 +39,7 @@
   "scripts": {
     "build": "bun run --filter \"./apps/*\" build",
     "deploy:dev": "bun scripts/deploy.mjs",
+    "deploy:main": "DEPLOY_NAMESPACE=main bun scripts/deploy.mjs",
     "deploy:dev:all": "bun scripts/deploy.mjs --all",
     "test:spec": "bun run --filter \"./apps/*\" test:spec",
     "docs": "bun run --filter @neocloud/docs storybook"

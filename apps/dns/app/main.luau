@@ -4,8 +4,9 @@ local dns = require("@dns")
 local Request = require("request")
 
 -- The resolver is the dns module's: it answers A and AAAA from the records below, on these addresses. An app cannot
--- read its own namespace, so the port is the dev namespace's constant (prod is 18831); the tailnet address is vos-dev's.
-local PORT = 18841
+-- read its own namespace, so the deploy sets the NAMESPACE variable: main answers on 18831, dev on 18841. The tailnet
+-- address is vos-dev's.
+local PORT = require("neocloud:env").get("NAMESPACE") == "main" and 18831 or 18841
 local ADDRESSES = { "127.0.0.1", "100.112.107.70" }
 local served, problem = false, nil
 
@@ -132,12 +133,12 @@ end
 local function publish()
     serve()
     local rows = sql.query("SELECT name, host(address) AS address, subdomains FROM records")
-    local records = {}
+    local lines = {}
     for i = 1, rows:len() do
         local row = rows:get(i)
-        records[i] = { name = row:get("name"), address = row:get("address"), subdomains = row:get("subdomains") }
+        lines[i] = row:get("name") .. " " .. row:get("address") .. (row:get("subdomains") and " subdomains" or "")
     end
-    local _, err = dns.set_records(records)
+    local _, err = dns.set_zone(table.concat(lines, "\n"))
     if err then problem, served = err.message, false end
 end
 
