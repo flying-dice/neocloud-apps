@@ -89,8 +89,6 @@ export default defineConfig({
     rolldownOptions: { output: { codeSplitting: false } },
   },
   server: {
-    // Vite 8.4.0's defaults (a set deny list replaces them), plus the retired kit bundle, which is never served.
-    fs: { deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/app/public/uikit*'] },
     ...(process.env.APPS_API_ORIGIN && {
       proxy: { '/api': { target: process.env.APPS_API_ORIGIN, changeOrigin: true, rewrite: path => '/apps/apps' + path } },
     }),

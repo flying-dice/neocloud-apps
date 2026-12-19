@@ -65,8 +65,5 @@ The [!6](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/merg
 ## The retired kit bundle
 
 The Svelte port left the generated kit bundle `app/public/uikit.js` (3,141,443 bytes) and `uikit-notices.txt` unused at
-their Git paths, with the Home Screen PNGs and manifest. The Framework7 change removes the kit from the working app:
-its dependency, build hooks, imports, elements and styles. These two historical files stay. Barricade reviews each
-file's diff with `git diff --no-renames`. Deleting or moving the bundle gives one patch too large to review, and moving
-the PNGs gives binary patches. Packaging ships only the clean Vite build in `build/public/` (README: The retired kit
-bundle). Removing the files needs its own agreed review path.
+their Git paths. They were kept to spare a review tool one large patch, but the deploy copies `app/` whole, so every
+launcher package carried them. They were deleted on 19 December 2026, with the dev server's deny-list entry for them.
