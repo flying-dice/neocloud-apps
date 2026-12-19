@@ -314,18 +314,25 @@ export class NCWindow extends NCView {
     const standalone = window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
     // Only Safari on a phone or tablet puts its bars over the edges, and so over the strips; a desktop browser or an app
     // embedded in the launcher's window would show them.
-    const tintsBars = !standalone && window.top === window && !!window.matchMedia?.('(pointer: coarse)').matches;
+    const coarse = !!window.matchMedia?.('(pointer: coarse)').matches;
+    const tintsBars = !standalone && window.top === window && coarse;
+    // An installed app on a phone or tablet (not inside the launcher's window): iOS paints the strip above the page from
+    // the fixed element covering the top edge, which is this window, so the strip would take the window's background,
+    // not the bar's (apps/pwadebug's README). A strip in the bar's colour over the edge, one point of it on screen, gives
+    // iOS the bar's colour; it reads it live, so the same strip takes each new colour.
+    const tintsStatusBar = standalone && window.top === window && coarse;
     const strips: Record<'top' | 'bottom', HTMLElement | null> = { top: null, bottom: null };
-    const paintStrip = (edge: 'top' | 'bottom', colour: string) => {
+    const paintStrip = (edge: 'top' | 'bottom', colour: string, onScreen = edge === 'top' ? 5 : 4) => {
       const old = strips[edge];
       if (old?.isConnected && old.dataset.colour === colour) return;
       // A new element, not a new colour on the old one: Safari reads the edges again only when a fixed element comes
-      // or goes. 12 px tall (Safari pixel-samples anything under 10 px), all but 4-5 px of it off screen, under its bars.
+      // or goes. 12 px tall (Safari pixel-samples anything under 10 px), all but 4-5 px of it off screen, under its bars
+      // (an installed app's: all but 1, under the status bar strip it colours).
       const strip = document.createElement('div');
       strip.setAttribute('aria-hidden', 'true');
       strip.setAttribute('data-nc-window-edge', edge);
       strip.dataset.colour = colour;
-      strip.style.cssText = `position: fixed; left: 0; width: 100%; height: 12px; ${edge}: ${edge === 'top' ? -7 : -8}px; background: ${colour}; pointer-events: none; z-index: 2147483647;`;
+      strip.style.cssText = `position: fixed; left: 0; width: 100%; height: 12px; ${edge}: ${onScreen - 12}px; background: ${colour}; pointer-events: none; z-index: 2147483647;`;
       if (old?.isConnected) old.replaceWith(strip); else document.body.append(strip);
       strips[edge] = strip;
     };
@@ -346,6 +353,8 @@ export class NCWindow extends NCView {
         if (tintsBars) {
           paintStrip('top', top);
           paintStrip('bottom', this.#colourAt('bottom') ?? top);
+        } else if (tintsStatusBar) {
+          paintStrip('top', top, 1);
         }
       }); });
     };

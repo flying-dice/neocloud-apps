@@ -89,7 +89,7 @@
 <style>
   /* The page: the Home Screen in its flow, scrolling as a page does; the wallpaper a fixed layer behind it, from the top
      of the screen to the bottom (under the status bar too). The windows and Home bar sit over it, fixed. */
-  #app { position: relative; min-height: 100dvh; }
+  #app { position: relative; min-height: 100%; }
   #app::before { content: ""; position: fixed; inset: 0; z-index: 0; background: var(--wallpaper); pointer-events: none; }
   /* 14 px tall, centred in the 36 px bottom band; the ::before is a taller, invisible place to press */
   .home-bar {

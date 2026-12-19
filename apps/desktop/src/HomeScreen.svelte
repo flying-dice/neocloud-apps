@@ -1,10 +1,11 @@
 <script>
   import { matching, registry } from './registry.svelte.js';
-  import { keyboardShowing } from './keyboard.js';
+  import { fullHeight, keyboardShowing } from './keyboard.js';
   import { clearSearch, focusSearch, leaveSearch, queryOf, search } from './home.svelte.js';
   import { front, open } from './desktop.svelte.js';
   import AppGrid from './components/organisms/AppGrid.svelte';
   import Glyph from './components/atoms/Glyph.svelte';
+  import { phone } from './viewport.svelte.js';
 
   /** Show Search with the icons, once the registry has answered. */
   let { ready = false } = $props();
@@ -15,18 +16,52 @@
 
   let entry;
   let results;
-  /** How much of the bottom of the screen the keyboard covers while Search has focus, in layout pixels. */
-  let keyboard = $state(0);
+  /** How much of the bottom of the screen the keyboard covers while Search has focus, in layout pixels; null with no
+   *  keyboard. (An installed app shrinks the window for the keyboard, so it can show and cover nothing of it.) */
+  let keyboard = $state(null);
+  /** The page's height with no keyboard: the tallest the window has been at this width. An installed app reports a
+   *  shorter window while it loads (812 of 874) and settles without a resize event, so look again once it has. */
+  let pageHeight = $state(fullHeight());
+  /** How far down iOS has pushed the page: an installed iOS 27 app starts scrolled to -62, its top safe area, so the
+   *  page already sits below the status bar (apps/pwadebug's README). The Home Screen's own top gives that back. */
+  let pushed = $state(0);
+  $effect(() => {
+    const measure = () => {
+      pageHeight = fullHeight();
+      pushed = Math.max(0, -(window.visualViewport?.pageTop ?? window.scrollY));
+    };
+    const later = [setTimeout(measure, 300), setTimeout(measure, 1500)];
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    window.visualViewport?.addEventListener('resize', measure);
+    return () => {
+      later.forEach(clearTimeout);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('load', measure);
+      window.visualViewport?.removeEventListener('resize', measure);
+    };
+  });
   /** The grid's height when a search began, so the field stays put while the results shrink. */
   let resultsHeight = $state(null);
   function edit(text) {
-    if (queryOf(text) && !query) resultsHeight = results.offsetHeight;
+    // A wide screen holds the grid's height, so the field stays put while the results shrink. A phone lets the page
+    // shrink and goes back to its top, so the matches show above the keyboard.
+    if (queryOf(text) && !query && !phone.current) resultsHeight = results.offsetHeight;
     search.text = text;
   }
 
   $effect(() => {
     if (!query) resultsHeight = null;
   });
+
+  // A phone filtering: back to the top of the page, where the matches are. iOS scrolls to the caret as each letter goes
+  // in, so this runs after it has; Search, stuck above the keyboard, stays in view.
+  let toTop;
+  function showMatches() {
+    if (!phone.current || !queryOf(search.text)) return;
+    cancelAnimationFrame(toTop);
+    toTop = requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, 0)));
+  }
 
   // Keep the keyboard and the result in place through mouse-down. On iOS the
   // synthesized click otherwise lands on a grid that has already moved.
@@ -64,7 +99,7 @@
   function position() {
     const viewport = window.visualViewport;
     if (!entry.matches(':focus-within') || !keyboardShowing(viewport)) {
-      keyboard = 0;
+      keyboard = null;
       return;
     }
     keyboard = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
@@ -73,10 +108,12 @@
   $effect(() => {
     const viewport = window.visualViewport;
     viewport?.addEventListener('resize', position);
+    viewport?.addEventListener('resize', showMatches);
     viewport?.addEventListener('scroll', position);
     window.addEventListener('scroll', position);
     return () => {
       viewport?.removeEventListener('resize', position);
+      viewport?.removeEventListener('resize', showMatches);
       viewport?.removeEventListener('scroll', position);
       window.removeEventListener('scroll', position);
     };
@@ -86,7 +123,7 @@
 <!-- Escape clears a search from the field or a result. -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <main class="home" class:ready class:hidden={covered} inert={covered} data-testid="home-screen" onkeydown={escape}
-  style:--keyboard="{keyboard}px">
+  style:--keyboard={keyboard === null ? null : `${keyboard}px`} style:--page-height="{pageHeight}px" style:--pushed="{pushed}px">
   <div class="home-results" data-testid="home-results" bind:this={results}
     style:min-height={query && resultsHeight !== null ? `${resultsHeight}px` : null}>
     <p class="home-empty" role="status">{#if registry.loaded && !registry.apps.length}No apps yet. An app appears here when it binds this desktop's
@@ -102,7 +139,7 @@
       <span class="search-icon"><Glyph name="search" size={17} /></span>
       <input type="search" class="home-search" data-testid="home-search" placeholder="Search apps" aria-label="Search apps"
         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
-        value={search.text} oninput={(event) => edit(event.currentTarget.value)} />
+        value={search.text} oninput={(event) => { edit(event.currentTarget.value); showMatches(); }} />
     </div>
     {#if search.text}
       <button type="button" class="search-clear" data-testid="search-clear" aria-label="Clear search" tabindex="0"
@@ -115,11 +152,13 @@
 
 <style>
   /* The Home Screen is the page: it scrolls as a page does, under the status bar and iOS's own fade at the top, with no
-     scroller or clip of its own. It starts below the fade (--fade-top) and Search sticks to the bottom of the screen. */
+     scroller or clip of its own. It starts below the fade (--fade-top) and Search sticks to the bottom of the screen. It
+     is as tall as the window with no keyboard (an installed app keeps the page that tall when the keyboard shrinks the
+     window, and reports 100% short of it), so Search can stick anywhere down to the keyboard. */
   .home {
-    position: relative; z-index: 1; box-sizing: border-box; min-height: 100dvh;
+    position: relative; z-index: 1; box-sizing: border-box; min-height: var(--page-height, 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 20px;
-    padding: calc(var(--fade-top) + 24px) max(24px, var(--safe-right)) calc(var(--safe-bottom) + 24px) max(24px, var(--safe-left));
+    padding: calc(var(--fade-top) + 24px - var(--pushed, 0px)) max(24px, var(--safe-right)) calc(var(--safe-bottom) + 24px) max(24px, var(--safe-left));
     transition: opacity 0.2s, transform 0.2s;
   }
   .home.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
@@ -138,7 +177,8 @@
      and the text 31 in, on the kit's flat material so it reads on any wallpaper. */
   .home:not(.ready) .search-entry { visibility: hidden; }
   .search-entry {
-    position: sticky; bottom: calc(max(var(--safe-bottom), var(--keyboard, 0px)) + 12px); z-index: 2;
+    /* 12 above the home indicator's safe area, or above the keyboard, which covers it */
+    position: sticky; bottom: calc(var(--keyboard, var(--safe-bottom)) + 12px); z-index: 2;
     flex: none; width: min(360px, 100%);
   }
   .search-field { position: relative; z-index: 0; }
