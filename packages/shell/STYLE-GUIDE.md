@@ -63,13 +63,18 @@ otherwise, the design wins for that app; note it in the app's README.
 14. **Going back is instant to start.** The back button and the edge swipe both work, and the screen underneath is
     already drawn (its rows, icons and scroll position) as it slides in.
     *Shell:* `nc-stack` keeps covered screens laid out.
+15. **No overscroll.** Content stops at its ends: nothing rubber-bands past the top or bottom of a screen.
+    *Why:* a bounce shows whatever is behind the screen (a black gap under the bar), and the page around a web app's
+    screens would bounce as well. Don't paint over the gap; prevent it.
+    *Shell:* the kit's window sets `overscroll-behavior: none` on the page, and its scrollers (screens, collection
+    views, scroll views) use it too.
 
 ## Editing
 
-15. **New things open ready to use.** A new note opens with its text focused and the keyboard up. Its first line is its
+16. **New things open ready to use.** A new note opens with its text focused and the keyboard up. Its first line is its
     title.
     *Shell:* an `[autofocus]` field in an `nc-screen` is focused as the screen comes on top.
-16. **The keyboard never hides the bar.** The bars stay on screen above the keyboard.
+17. **The keyboard never hides the bar.** The bars stay on screen above the keyboard.
     *Shell:* `nc-app`.
 
 ## Open questions

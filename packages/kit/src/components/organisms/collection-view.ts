@@ -514,7 +514,7 @@ export class NCCollectionView extends NCView {
   private listProvider = new ContextProvider(this, { context: listContext, initialValue: defaultListEnvironment });
 
   static override styles = [NCView.baseStyles, css`
-    :host { display: block; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    :host { display: block; overflow: auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch; }
     :host([scrolls=false]) { overflow: visible; }
     .content { padding-bottom: var(--_bottom, 0); padding-top: var(--_top, 0); }
     /* backgroundView: behind the cells, filling the collection view; taps outside the cells reach it. */

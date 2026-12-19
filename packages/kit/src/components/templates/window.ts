@@ -267,6 +267,10 @@ export class NCWindow extends NCView {
       // An app's screen doesn't zoom: no pinch or double-tap zoom (touch-action), and Safari's pinch gestures, which a
       // browser tab can still start despite the viewport's user-scalable=no, are cancelled.
       document.documentElement.style.setProperty('touch-action', 'pan-x pan-y');
+      // Nor does it overscroll: a pull past the end of a screen's content would chain up and bounce the whole page,
+      // showing what is behind the window (black) between the bar and the content.
+      document.documentElement.style.setProperty('overscroll-behavior', 'none');
+      document.body.style.setProperty('overscroll-behavior', 'none');
       document.addEventListener('gesturestart', NCWindow.#noZoom, { passive: false });
       document.addEventListener('gesturechange', NCWindow.#noZoom, { passive: false });
     }

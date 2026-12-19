@@ -50,11 +50,10 @@
   .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin-top: 10px; }
   .actions nc-button { width: 100%; }
 
-  /* Contacts' card: a grey gradient behind the picture, name and actions, drawn up under the (transparent) bar; light
-     grey in light mode, dark grey in dark mode, where the tiles lighten it rather than darken it. */
-  .backdrop { gap: 14px; padding: calc(var(--nc-m-navigation-bar-top, 0px) + var(--nc-m-navigation-bar-height, 44px) + 8px) 16px 16px;
-    margin-top: calc(-1 * (var(--nc-m-navigation-bar-top, 0px) + var(--nc-m-navigation-bar-height, 44px)));
-    background: linear-gradient(rgb(189, 189, 189), rgb(163, 163, 163)); }
+  /* Contacts' card: a grey gradient behind the picture, name and actions, starting below the solid bar (so it is the
+     same height wherever the bar sits); light grey in light mode, dark grey in dark mode, where the tiles lighten it
+     rather than darken it. */
+  .backdrop { gap: 14px; padding: 8px 16px 16px; background: linear-gradient(rgb(189, 189, 189), rgb(163, 163, 163)); }
   .backdrop h1 { font: var(--nc-font-large-title); font-size: 36px; font-weight: 400; line-height: 1.15; color: #fff; overflow-wrap: anywhere; }
   .backdrop .caption { color: rgba(255, 255, 255, 0.8); }
   .backdrop .actions { margin-top: 4px; }

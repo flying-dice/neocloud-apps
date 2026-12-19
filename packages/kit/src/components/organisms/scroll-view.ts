@@ -56,7 +56,7 @@ export class NCScrollView extends NCView {
   #endTimer: ReturnType<typeof setTimeout> | undefined;
 
   static override styles = [NCView.baseStyles, css`
-    :host { display: block; position: relative; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    :host { display: block; position: relative; overflow: auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch; }
     :host([scroll-enabled=false]) { overflow: hidden; }
     :host([directional-lock-enabled]) { touch-action: pan-x pan-y; }
     :host { scrollbar-width: none; }

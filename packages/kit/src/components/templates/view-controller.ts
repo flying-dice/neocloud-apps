@@ -145,7 +145,8 @@ export class NCViewController extends NCView {
     :host([data-sliding]) .scroller { background: var(--_vc-bg); }
     /* A view controller that becomes first responder (for key commands and undo) shows no focus ring. */
     :host(:focus) { outline: none; }
-    .scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    /* No overscroll: the content stops at its ends instead of rubber-banding past them (which shows whatever is behind). */
+    .scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: none; -webkit-overflow-scrolling: touch; }
     :host([scrolls=false]) .scroller { overflow: hidden; }
     /* A non-scrolling controller gives its content a definite height (a full-screen board or editor sizes to it). */
     :host([scrolls=false]) .inset { height: 100%; }
@@ -162,7 +163,7 @@ export class NCViewController extends NCView {
     ::slotted(:not([slot])) { flex: none; }
     /* The content scroll view (a collection view added to view) fills the content area, as UIKit's fills the view. */
     /* It grows with its content inside .scroller, which scrolls; a finger (or wheel) that starts on it must reach
-       .scroller, so its own overscroll-behavior: contain (right for a collection view that scrolls itself) is lifted. */
+       .scroller, so its own overscroll-behavior (right for a collection view that scrolls itself) is lifted. */
     ::slotted(nc-collection-view:not([slot])) { flex: 1 0 auto; overscroll-behavior: auto; }
     /* probe: the bar's origin is navigationBarTop (56.33 on iPhone 16 Pro — not the 62 pt safe-area inset); its background extends up behind the status bar */
     /* A bar that starts above the page (a phone's installed web app: see nc-window) is moved up, not padded less. */
