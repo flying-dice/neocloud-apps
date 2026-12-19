@@ -56,8 +56,11 @@ export class NCStack extends NCNavigationController {
     if (changed.has('bar')) {
       const large = this.bar === 'large';
       this.prefersLargeTitles = large;
-      this.standardAppearance = 'default';
-      this.scrollEdgeAppearance = large ? null : 'default';
+      // The solid bar: one fixed colour, no material (STYLE-GUIDE.md, rule 1). The large-title bar keeps iOS's material.
+      this.standardAppearance = large ? 'default' : 'opaque';
+      this.scrollEdgeAppearance = large ? null : 'opaque';
+      if (large) this.style.removeProperty('--nc-bar-background');
+      else this.style.setProperty('--nc-bar-background', 'light-dark(#f9f9f9, #1c1c1e)');
     }
     if (changed.has('toolbar')) this.isToolbarHidden = !this.toolbar;
     super.willUpdate(changed);

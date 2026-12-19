@@ -1,4 +1,6 @@
 <script>
+  /** The solid bar's fixed colour, no material (packages/shell/STYLE-GUIDE.md, rule 1). */
+  const SOLID_BAR = 'light-dark(#f9f9f9, #1c1c1e)';
   import { attrs } from './attrs.js';
 
   /**
@@ -20,8 +22,8 @@
 </script>
 
 <nc-navigation-controller prefers-large-titles={(largeTitles && !solid) || undefined} toolbar-hidden={toolbar ? 'false' : 'true'}
-  standard-appearance={solid ? 'default' : undefined} scroll-edge-appearance={solid ? 'default' : undefined}
-  style={solid ? '--nc-search-lift: 0px; --nc-search-after: -1px' : undefined}
+  standard-appearance={solid ? 'opaque' : undefined} scroll-edge-appearance={solid ? 'opaque' : undefined}
+  style={solid ? `--nc-search-lift: 0px; --nc-search-after: -1px; --nc-bar-background: ${SOLID_BAR}` : undefined}
   {@attach follow} {@attach attrs({ slot: column })} {...rest}>
   {@render children?.()}
 </nc-navigation-controller>

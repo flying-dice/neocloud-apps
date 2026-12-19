@@ -150,7 +150,8 @@ export class NCNavigationBar extends NCView {
   private backgroundFor(kind: NCBarAppearanceBackground): { bg: string; shadow: string } {
     if (kind === 'transparent') return { bg: 'background: transparent;', shadow: 'transparent' };
     if (kind === 'opaque' || !this.isTranslucent) {
-      return { bg: `background: ${this.barTintColor ?? 'var(--nc-color-system-background)'};`, shadow: 'rgba(0,0,0,0.3)' };
+      // --nc-bar-background: an app's fixed bar colour (the shell's solid bar), else the system background as UIKit's.
+      return { bg: `background: ${this.barTintColor ?? 'var(--nc-bar-background, var(--nc-color-system-background))'};`, shadow: 'rgba(0,0,0,0.3)' };
     }
     const m = materialCSS('systemChromeMaterial', this.traitCollection.isDark);
     const tint = this.barTintColor ? `linear-gradient(${this.barTintColor}, ${this.barTintColor}), ` : '';

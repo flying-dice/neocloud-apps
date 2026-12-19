@@ -41,7 +41,7 @@
     label={heading} onselect={() => showHeader(chat)} data-testid="conversation-header" />
 {/snippet}
 
-<Screen title={chat.title} ground="plain" fill titleView={header} barHeight={88} barAppearance="default" back-button-display-mode="minimal"
+<Screen title={chat.title} ground="plain" fill titleView={header} barHeight={88} barAppearance="opaque" back-button-display-mode="minimal"
   data-screen="conversation" data-testid="conversation">
   {#if !live}
     <EmptyState symbol="info.circle" title="Chat Unavailable" message={reasonFor(chat.agent)} />

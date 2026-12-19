@@ -7,16 +7,18 @@ otherwise, the design wins for that app; note it in the app's README.
 
 ## The bar
 
-1. **One bar style: iOS 12's.** A translucent bar with a small, centred title and the screen's actions in it, the same at
-   the top of the content as when the content scrolls under it. No large titles.
+1. **One bar style: a solid bar.** A bar of one fixed colour (`#F9F9F9` light, `#1C1C1E` dark), not a translucent
+   material or glass, with a small, centred title and the screen's actions in it, the same at the top of the content as
+   when the content scrolls under it. No large titles.
    *Why:* calm and predictable on every screen, and nothing about the bar changes as you scroll.
-   *Shell:* `nc-stack` (bar="solid", the default). `bar="large"` exists for an app whose design asks for it.
+   *Shell:* `nc-stack` (bar="solid", the default: the kit's `opaque` bar in `--nc-bar-background`). `bar="large"`
+   exists for an app whose design asks for it.
 2. **The bar ends cleanly.** At the top of the content there is no hairline, border or divider between the bar and the
    page: the bar finishes and the page's ground begins.
    *Shell:* the bar's hairline only shows once content scrolls under it.
 3. **The search field is not part of the bar.** It sits on the page's ground below the bar, with space between them
-   (10 pt), and the list's first header close under it (20 pt to the header text). Don't put it inside the bar's
-   material, and don't tuck it up against the bar's edge.
+   (10 pt), and the list's first header close under it (20 pt to the header text). Don't put it inside the bar, and
+   don't tuck it up against the bar's edge.
    *Shell:* `nc-search` in an `nc-screen` (`--nc-search-lift: 0px`, `--nc-search-after: -10px`).
 4. **Actions live in the bar, not a bottom toolbar.** The screen's primary action (compose, add) is the outermost item
    at the trailing edge (top right), as iOS places it; secondary actions sit to its left, with ⋯ menus holding the rest

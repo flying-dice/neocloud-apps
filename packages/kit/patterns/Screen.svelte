@@ -17,8 +17,8 @@
    * `ground`: grouped (Settings, forms) or plain (lists of people, a transcript).
    * `fill`: the content is at least as tall as the screen below its bar, so a Composer or footer sits at its foot
    *   (a conversation).
-   * `barAppearance`: the bar's look at the top of the content; 'default' keeps the bar's material and hairline there
-   *   (Messages' conversation), where it would otherwise be transparent.
+   * `barAppearance`: the bar's look at the top of the content; 'opaque' keeps the stack's solid bar and its hairline
+   *   there (a conversation), 'default' the material.
    * `titleView`: a snippet drawn in place of the bar's title, such as Messages' avatar over the name; `barHeight` (points)
    *   makes the bar tall enough for it (Messages: 88).
    */

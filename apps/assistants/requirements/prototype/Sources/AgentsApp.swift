@@ -4,17 +4,23 @@ import SwiftUI
 struct AgentsApp: App {
     @State private var store = Store()
 
-    // Every screen's bar is the house bar (packages/shell/STYLE-GUIDE.md): the bar material, the same at the top of the
+    // Every screen's bar is the house bar (packages/shell/STYLE-GUIDE.md): one fixed colour, the same at the top of the
     // content as when it scrolls under, with the small title (the list views set .inline) and the screen's actions in it.
     // Its hairline shows only once content scrolls under it; at the top the bar ends cleanly. No large titles. Search
     // sits on the page under the bar (PageSearchBar), not in the bar's drawer.
     init() {
+        // One fixed colour, no material: #F9F9F9 in light, #1C1C1E in dark.
+        let solid = UIColor { $0.userInterfaceStyle == .dark
+            ? UIColor(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255, alpha: 1)
+            : UIColor(red: 0xF9 / 255, green: 0xF9 / 255, blue: 0xF9 / 255, alpha: 1) }
         let bar = UINavigationBarAppearance()
-        bar.configureWithDefaultBackground()
+        bar.configureWithOpaqueBackground()
+        bar.backgroundColor = solid
         // At the top of the content the bar ends cleanly: its material, but no hairline (the line shows once content
         // scrolls under it).
         let edge = UINavigationBarAppearance()
-        edge.configureWithDefaultBackground()
+        edge.configureWithOpaqueBackground()
+        edge.backgroundColor = solid
         edge.shadowColor = .clear
         UINavigationBar.appearance().standardAppearance = bar
         UINavigationBar.appearance().scrollEdgeAppearance = edge

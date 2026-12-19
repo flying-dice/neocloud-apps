@@ -318,21 +318,25 @@ export class NCWindow extends NCView {
     const tintsBars = !standalone && window.top === window && coarse;
     // An installed app on a phone or tablet (not inside the launcher's window): iOS paints the strip above the page from
     // the fixed element covering the top edge, which is this window, so the strip would take the window's background,
-    // not the bar's (apps/pwadebug's README). A strip in the bar's colour over the edge, one point of it on screen, gives
-    // iOS the bar's colour; it reads it live, so the same strip takes each new colour.
+    // not the bar's (apps/pwadebug's README). A strip in the bar's colour over the edge gives iOS the bar's colour. iOS
+    // 27.2 ignores one with a single point on screen, so 10 of it are on screen, over the bar's top; its colour is
+    // unpainted there (clipped to an empty box), so it never covers the bar.
     const tintsStatusBar = standalone && window.top === window && coarse;
     const strips: Record<'top' | 'bottom', HTMLElement | null> = { top: null, bottom: null };
-    const paintStrip = (edge: 'top' | 'bottom', colour: string, onScreen = edge === 'top' ? 5 : 4) => {
+    const paintStrip = (edge: 'top' | 'bottom', colour: string, onScreen = edge === 'top' ? 5 : 4, unpainted = false) => {
       const old = strips[edge];
       if (old?.isConnected && old.dataset.colour === colour) return;
       // A new element, not a new colour on the old one: Safari reads the edges again only when a fixed element comes
       // or goes. 12 px tall (Safari pixel-samples anything under 10 px), all but 4-5 px of it off screen, under its bars
-      // (an installed app's: all but 1, under the status bar strip it colours).
+      // (an installed app's: 10 on screen, over the top of the bar, unpainted).
       const strip = document.createElement('div');
       strip.setAttribute('aria-hidden', 'true');
       strip.setAttribute('data-nc-window-edge', edge);
       strip.dataset.colour = colour;
-      strip.style.cssText = `position: fixed; left: 0; width: 100%; height: 12px; ${edge}: ${onScreen - 12}px; background: ${colour}; pointer-events: none; z-index: 2147483647;`;
+      // Unpainted: the colour is the element's (what iOS reads), but clipped to an empty content box, so nothing of it
+      // covers the bar it sits over.
+      const paint = unpainted ? `background-color: ${colour}; background-clip: content-box; padding-top: 12px; box-sizing: border-box;` : `background: ${colour};`;
+      strip.style.cssText = `position: fixed; left: 0; width: 100%; height: 12px; ${edge}: ${onScreen - 12}px; ${paint} pointer-events: none; z-index: 2147483647;`;
       if (old?.isConnected) old.replaceWith(strip); else document.body.append(strip);
       strips[edge] = strip;
     };
@@ -354,7 +358,7 @@ export class NCWindow extends NCView {
           paintStrip('top', top);
           paintStrip('bottom', this.#colourAt('bottom') ?? top);
         } else if (tintsStatusBar) {
-          paintStrip('top', top, 1);
+          paintStrip('top', top, 10, true);
         }
       }); });
     };
