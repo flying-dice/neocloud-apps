@@ -1,0 +1,594 @@
+{
+ "screen": "select",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797719722707,
+ "screenshot": "select.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Chats"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Chats",
+   "frame": [
+    164.5,
+    35,
+    46.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    309,
+    31,
+    50,
+    28.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Fix the failing login test",
+   "frame": [
+    108,
+    141,
+    183.5,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "4 min",
+   "frame": [
+    320.5,
+    142.5,
+    38.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Run npm test?",
+   "frame": [
+    108,
+    163.5,
+    98.5,
+    38
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    15,
+    158,
+    26,
+    26
+   ],
+   "identifier": "circle",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    216.5,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Why is the nightly build red?",
+   "frame": [
+    108,
+    231.5,
+    185,
+    20.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "15 min",
+   "frame": [
+    314,
+    233,
+    45,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "The lint step fails on one unused import in build/cache.ts.",
+   "frame": [
+    108,
+    254,
+    226,
+    38
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    15,
+    248.5,
+    26,
+    26
+   ],
+   "identifier": "circle",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    307,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Release 0.4.0 readiness",
+   "frame": [
+    108,
+    322,
+    176,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "30 min",
+   "frame": [
+    311.5,
+    323.5,
+    47.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Claude Code: Notes are in. Tagging v0.4.0 now.",
+   "frame": [
+    108,
+    344.5,
+    245.5,
+    38
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    15,
+    339,
+    26,
+    26
+   ],
+   "identifier": "circle",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    397.5,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Summarise this week’s pull requests",
+   "frame": [
+    108,
+    412.5,
+    188.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "21:35",
+   "frame": [
+    321,
+    414,
+    38,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Reading the 14 merged pull requests now. I’ll group them by area and flag anything that changes behaviour.",
+   "frame": [
+    108,
+    435,
+    251,
+    38
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    15,
+    429.5,
+    26,
+    26
+   ],
+   "identifier": "circle",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    488,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "How do we cut a release?",
+   "frame": [
+    108,
+    503,
+    188.5,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "20:35",
+   "frame": [
+    318.5,
+    504.5,
+    40.5,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Cutting a release Releases come from main and carry one version for every app. It takes about ten minutes. 1. Make sure CI is green on main. 2. Bump the version in the root package.json. 3. Tag the commit and push the tag. git tag v0.4.0 git push origin v0.4.0 The pipeline then: builds every app, seals each into its package, publishes the release. See the release guide for rollbacks.",
+   "frame": [
+    108,
+    525.5,
+    250,
+    38
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    15,
+    520,
+    26,
+    26
+   ],
+   "identifier": "circle",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    578.5,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Rename the settings module",
+   "frame": [
+    108,
+    593.5,
+    178,
+    20.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "17:35",
+   "frame": [
+    321.5,
+    595,
+    37.5,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Done. I renamed settings/ to preferences/, updated 23 imports and the tests pass.",
+   "frame": [
+    108,
+    616,
+    241,
+    38
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    15,
+    610.5,
+    26,
+    26
+   ],
+   "identifier": "circle",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 38,
+   "role": "toolbar",
+   "name": "Toolbar",
+   "frame": [
+    0,
+    1030,
+    375,
+    50
+   ],
+   "identifier": "Toolbar"
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "Read",
+   "frame": [
+    16,
+    1041,
+    55,
+    28.5
+   ],
+   "disabled": true,
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "Archive",
+   "frame": [
+    151,
+    1041,
+    73,
+    28.5
+   ],
+   "disabled": true,
+   "within": 38
+  },
+  {
+   "id": 41,
+   "role": "button",
+   "name": "Delete",
+   "frame": [
+    293.5,
+    1041,
+    65.5,
+    28.5
+   ],
+   "disabled": true,
+   "within": 38
+  },
+  {
+   "id": 42,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 43,
+   "role": "button",
+   "name": "New Chat",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "within": 42
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "Conversation",
+   "frame": [
+    559,
+    507,
+    67.5,
+    54
+   ],
+   "identifier": "bubble.left.and.bubble.right",
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "No Chat Open",
+   "frame": [
+    521,
+    507,
+    143,
+    98.75
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "Choose an assistant from the list.",
+   "frame": [
+    478.5,
+    608.75,
+    228,
+    18
+   ]
+  }
+ ]
+}

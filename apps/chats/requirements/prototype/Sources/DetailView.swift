@@ -4,6 +4,7 @@ import SwiftUI
 
 struct DetailView: View {
     @Environment(Store.self) private var store
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Binding var sheet: SheetRoute?
 
     var body: some View {
@@ -11,6 +12,14 @@ struct DetailView: View {
         case .none:
             ContentUnavailableView("No Chat Open", systemImage: "bubble.left.and.bubble.right",
                                    description: Text(store.agents.isEmpty ? "Add a remote assistant to get started." : "Choose an assistant from the list."))
+                // iPad: compose top right of the rightmost panel, with or without a chat open (STYLE-GUIDE rule 20).
+                .toolbar {
+                    if sizeClass == .regular {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button { sheet = .compose(nil) } label: { Label("New Chat", systemImage: "square.and.pencil") }
+                        }
+                    }
+                }
         case .agent(let id):
             if let agent = store.agent(id) {
                 ConversationView(selection: .agent(id), agent: agent, chat: nil, sheet: $sheet)
@@ -88,7 +97,7 @@ struct ConversationView: View {
         // header is drawn on the bar material, with the back chevron alone on iPhone.
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .top, spacing: 0) {
-            if let agent { ConversationHeader(agent: agent, chat: chat) }
+            if let agent { ConversationHeader(agent: agent, chat: chat, compose: { sheet = .compose(nil) }) }
         }
     }
 }
@@ -98,8 +107,11 @@ struct ConversationView: View {
 struct ConversationHeader: View {
     @Environment(Store.self) private var store
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.expansion) private var expansion
     let agent: Agent
     var chat: Chat? = nil
+    /// New Chat, top right of the conversation's panel on iPad (STYLE-GUIDE rule 20).
+    var compose: (() -> Void)? = nil
     @State private var showingDetails = false
 
     var body: some View {
@@ -129,11 +141,26 @@ struct ConversationHeader: View {
                     Spacer()
                 }
                 .padding(.horizontal, 12)
+            } else if let toggle = expansion.toggle {
+                // As iPadOS Notes: expand to fill the window (hiding the Chats list), and collapse back.
+                HStack {
+                    Button(action: toggle) {
+                        Image(systemName: expansion.expanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                            .font(.system(size: 19, weight: .medium))
+                    }
+                    .accessibilityLabel(expansion.expanded ? "Exit Full Screen" : "Full Screen")
+                    Spacer()
+                    if let compose {
+                        Button(action: compose) { Image(systemName: "square.and.pencil").font(.system(size: 20, weight: .medium)) }
+                            .accessibilityLabel("New Chat")
+                    }
+                }
+                .padding(.horizontal, 16)
             }
         }
         .padding(.top, 4).padding(.bottom, 6)
         .frame(maxWidth: .infinity)
-        .background(.bar)
+        .background(Color(uiColor: .solidBar))
         .overlay(alignment: .bottom) { Divider() }
         // As Messages: a group's header opens its details (who is in it, and adding someone); a one-to-one chat's opens
         // the other party's card.
@@ -245,6 +272,12 @@ struct Card<Content: View>: View {
 /// Messages' composer: + (what goes with the message and how the agent works), the capsule field, and Send, Stop or
 /// the mic inside it. Attachments wait as chips above it; a failed send is explained in red beneath.
 struct ComposerView: View {
+    /// The gap under the composer: 6 above a home indicator (its safe area adds the rest), else 12, as at its sides
+    /// (a home-button iPad, where nothing lies below it).
+    private var bottomGap: CGFloat {
+        let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first?.keyWindow
+        return (window?.safeAreaInsets.bottom ?? 0) > 0 ? 6 : 12
+    }
     @Environment(Store.self) private var store
     let selection: Selection
     let agent: Agent?
@@ -344,7 +377,7 @@ struct ComposerView: View {
                 Text(error).font(.footnote).foregroundStyle(.red).padding(.leading, 56)
             }
         }
-        .padding(.horizontal, 12).padding(.vertical, 6)
+        .padding(.horizontal, 12).padding(.top, 6).padding(.bottom, bottomGap)
         .background(Color(.systemBackground))
         .sheet(isPresented: $showingCommands) {
             CommandsView(agents: chat?.agents ?? (agent.map { [$0.id] } ?? [])) { command in

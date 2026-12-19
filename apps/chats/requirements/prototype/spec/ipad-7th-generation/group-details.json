@@ -1,0 +1,225 @@
+{
+ "screen": "group-details",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797719795848,
+ "screenshot": "group-details.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    70,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    220,
+    580,
+    56
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    625,
+    234,
+    50,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    199.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Release 0.4.0 readiness",
+   "frame": [
+    248.5,
+    442,
+    313,
+    33.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Change Name and Photo",
+   "frame": [
+    319.5,
+    481.5,
+    171,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    545.5,
+    548,
+    62
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "2 Assistants, Docs Writer, Claude Code",
+   "frame": [
+    131,
+    545.5,
+    548,
+    62
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "2 Assistants",
+   "frame": [
+    213,
+    556.75,
+    92.5,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Docs Writer, Claude Code",
+   "frame": [
+    213,
+    578.25,
+    176.5,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Go Right",
+   "frame": [
+    641.5,
+    566.5,
+    20,
+    20
+   ],
+   "identifier": "chevron.right.circle",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    642.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "switch",
+   "name": "Hide Alerts",
+   "frame": [
+    131,
+    642.5,
+    548,
+    44
+   ],
+   "value": "0",
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Hide Alerts",
+   "frame": [
+    147,
+    654.25,
+    84.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    614,
+    649,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    721.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Delete this Conversation",
+   "frame": [
+    131,
+    721.5,
+    548,
+    44
+   ],
+   "within": 15
+  }
+ ]
+}

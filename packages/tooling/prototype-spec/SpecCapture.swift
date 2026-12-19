@@ -56,6 +56,7 @@ final class PrototypeSpecCapture: XCTestCase {
     }
 
     /// One step: { tap | longPress | swipeLeft | swipeRight: label, type?, index? }, { swipe: up|down|left|right },
+    /// A tap may name alternatives, [label, …]: it taps the first that's there (iPhone's back button, iPad's sidebar).
     /// { typeText: text, into?: label }, { wait: seconds } alone. Returns a problem, or nil.
     private func perform(_ step: [String: Any], in app: XCUIApplication) -> String? {
         func find(_ label: String) -> XCUIElement? {
@@ -73,8 +74,8 @@ final class PrototypeSpecCapture: XCTestCase {
             }
             return nil
         }
-        if let label = step["tap"] as? String {
-            guard let element = find(label) else { return "no \"\(label)\" to tap" }
+        if let labels = (step["tap"] as? [String]) ?? (step["tap"] as? String).map({ [$0] }) {
+            guard let element = labels.lazy.compactMap(find).first else { return "no \"\(labels.joined(separator: "\" or \""))\" to tap" }
             element.tap()
         } else if let label = step["longPress"] as? String {
             guard let element = find(label) else { return "no \"\(label)\" to press" }

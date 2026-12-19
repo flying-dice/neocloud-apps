@@ -1,0 +1,798 @@
+{
+ "screen": "chat",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797719749762,
+ "screenshot": "chat.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Chats"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Chats",
+   "frame": [
+    164.5,
+    35,
+    46.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    117
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Fix the failing login test",
+   "frame": [
+    0,
+    126,
+    375,
+    117
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    243,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Why is the nightly build red?",
+   "frame": [
+    68,
+    258,
+    200,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "15 min",
+   "frame": [
+    297.5,
+    259.5,
+    45,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    351,
+    263.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "The lint step fails on one unused import in build/cache.ts.",
+   "frame": [
+    68,
+    280.5,
+    290.5,
+    38
+   ],
+   "within": 6
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    333.5,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Release 0.4.0 readiness",
+   "frame": [
+    68,
+    348.5,
+    188.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "30 min",
+   "frame": [
+    295,
+    350,
+    47.5,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    351,
+    354,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Claude Code: Notes are in. Tagging v0.4.0 now.",
+   "frame": [
+    68,
+    371,
+    245.5,
+    38
+   ],
+   "within": 11
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    424,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Summarise this week’s pull requests",
+   "frame": [
+    68,
+    439,
+    211.5,
+    20.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "21:35",
+   "frame": [
+    304.5,
+    440.5,
+    38,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    351,
+    444.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Reading the 14 merged pull requests now. I’ll group them by area and flag anything that changes behaviour.",
+   "frame": [
+    68,
+    461.5,
+    290,
+    38
+   ],
+   "within": 16
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    514.5,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "How do we cut a release?",
+   "frame": [
+    68,
+    529.5,
+    201,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "20:35",
+   "frame": [
+    302,
+    531,
+    40.5,
+    18
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    351,
+    535,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Cutting a release Releases come from main and carry one version for every app. It takes about ten minutes. 1. Make sure CI is green on main. 2. Bump the version in the root package.json. 3. Tag the commit and push the tag. git tag v0.4.0 git push origin v0.4.0 The pipeline then: builds every app, seals each into its package, publishes the release. See the release guide for rollbacks.",
+   "frame": [
+    68,
+    552,
+    291,
+    38
+   ],
+   "within": 21
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    605,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Rename the settings module",
+   "frame": [
+    68,
+    620,
+    207,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "17:35",
+   "frame": [
+    305,
+    621.5,
+    37.5,
+    18
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    351,
+    625.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Done. I renamed settings/ to preferences/, updated 23 imports and the tests pass.",
+   "frame": [
+    68,
+    642.5,
+    291,
+    38
+   ],
+   "within": 26
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Yesterday 20:35",
+   "frame": [
+    544.75,
+    454,
+    95.5,
+    14.5
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "The login test fails on CI but passes locally. Can you find out why?",
+   "frame": [
+    420.5,
+    484.5,
+    364.5,
+    42.5
+   ]
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    403,
+    562.5,
+    15.5,
+    11.5
+   ],
+   "identifier": "list.bullet",
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Plan",
+   "frame": [
+    403,
+    559,
+    56.5,
+    18
+   ]
+  },
+  {
+   "id": 39,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    402.5,
+    586.5,
+    15,
+    15
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Read the test and the helper it uses",
+   "frame": [
+    402.5,
+    585,
+    267.5,
+    18
+   ]
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    402.5,
+    612.5,
+    15,
+    15
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "Reproduce with TZ=UTC",
+   "frame": [
+    402.5,
+    611,
+    194,
+    18
+   ]
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "circle.inset.filled",
+   "frame": [
+    402.5,
+    638.5,
+    15,
+    15
+   ],
+   "identifier": "circle.inset.filled",
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Fix the expiry maths",
+   "frame": [
+    402.5,
+    637,
+    168.5,
+    18
+   ]
+  },
+  {
+   "id": 45,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    402.5,
+    664.5,
+    15,
+    15
+   ],
+   "identifier": "circle",
+   "optional": true
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "Run the suite",
+   "frame": [
+    402.5,
+    663,
+    114.5,
+    18
+   ]
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "Today 22:29",
+   "frame": [
+    556.5,
+    715,
+    72,
+    14.5
+   ]
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "wrench.and.screwdriver",
+   "frame": [
+    394.5,
+    738.5,
+    16,
+    16
+   ],
+   "identifier": "wrench.and.screwdriver",
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "3 tools: Read tests/login.test.ts and 2 more",
+   "frame": [
+    394.5,
+    738.5,
+    285,
+    16.08
+   ]
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "The token’s expiry is computed with local midnight. Under UTC it is already in the past, so the test fails. Fix: compute expiry from Date.now() and keep the one-hour window. I am applying that now.",
+   "frame": [
+    393,
+    765.5,
+    393,
+    86.5
+   ]
+  },
+  {
+   "id": 51,
+   "role": "img",
+   "name": "Block",
+   "frame": [
+    404.5,
+    881.5,
+    12.5,
+    16.5
+   ],
+   "identifier": "hand.raised.fill",
+   "optional": true
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "Permission Request",
+   "frame": [
+    404.5,
+    881.03,
+    165,
+    18
+   ]
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "Run npm test?",
+   "frame": [
+    401,
+    907.5,
+    109.5,
+    20.5
+   ]
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "npm test",
+   "frame": [
+    401,
+    936,
+    64.5,
+    16
+   ]
+  },
+  {
+   "id": 55,
+   "role": "button",
+   "name": "Allow Once",
+   "frame": [
+    401,
+    960,
+    100.5,
+    28
+   ]
+  },
+  {
+   "id": 56,
+   "role": "button",
+   "name": "Always Allow",
+   "frame": [
+    509.5,
+    960,
+    108.5,
+    28
+   ]
+  },
+  {
+   "id": 57,
+   "role": "button",
+   "name": "Refuse",
+   "frame": [
+    626,
+    960,
+    67.5,
+    28
+   ]
+  },
+  {
+   "id": 58,
+   "role": "button",
+   "name": "Add and options",
+   "frame": [
+    387,
+    1032,
+    36,
+    36
+   ]
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    387,
+    1032,
+    36,
+    36
+   ],
+   "identifier": "plus",
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    445,
+    1039,
+    317,
+    22
+   ],
+   "placeholder": "Message Claude Code"
+  },
+  {
+   "id": 61,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    774,
+    1041,
+    12,
+    18
+   ],
+   "identifier": "mic.fill"
+  },
+  {
+   "id": 62,
+   "role": "button",
+   "name": "Claude Code",
+   "frame": [
+    556,
+    24,
+    73,
+    68.5
+   ]
+  },
+  {
+   "id": 63,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    391,
+    48,
+    23,
+    21
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right"
+  },
+  {
+   "id": 64,
+   "role": "button",
+   "name": "New Chat",
+   "frame": [
+    769,
+    46,
+    25,
+    24.5
+   ],
+   "identifier": "square.and.pencil"
+  }
+ ]
+}

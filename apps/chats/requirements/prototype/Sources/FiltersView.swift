@@ -18,6 +18,9 @@ struct FiltersView: View {
                 }
             }
         }
+        // A list of places: white rows in rounded groups on the grey ground, with a line between rows, on iPhone and in
+        // the iPad sidebar alike (STYLE-GUIDE rule 10).
+        .listStyle(.insetGrouped)
         .navigationTitle("Filters")
         .navigationBarTitleDisplayMode(.inline)
     }

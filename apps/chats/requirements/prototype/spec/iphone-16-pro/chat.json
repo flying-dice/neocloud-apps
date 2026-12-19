@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797705415027,
+ "launchedAt": 1797719449706,
  "screenshot": "chat.png",
  "problems": [],
  "keyboard": null,
@@ -20,11 +20,11 @@
   {
    "id": 0,
    "role": "text",
-   "name": "Yesterday 16:36",
+   "name": "Yesterday 20:30",
    "frame": [
-    154,
+    153.17,
     200,
-    94,
+    95.67,
     14.33
    ]
   },
@@ -164,11 +164,11 @@
   {
    "id": 12,
    "role": "text",
-   "name": "Today 18:30",
+   "name": "Today 22:24",
    "frame": [
-    165.67,
+    165.17,
     460.67,
-    70.67,
+    71.67,
     14.33
    ]
   },

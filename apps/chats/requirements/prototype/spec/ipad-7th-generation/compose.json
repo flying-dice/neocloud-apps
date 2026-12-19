@@ -1,0 +1,420 @@
+{
+ "screen": "compose",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797719804168,
+ "screenshot": "compose.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    42.5,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    192.5,
+    580,
+    56
+   ],
+   "identifier": "New Chat"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    206.5,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Chat",
+   "frame": [
+    366.5,
+    210.5,
+    77.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "To:",
+   "frame": [
+    131,
+    260.25,
+    23,
+    20.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "To",
+   "frame": [
+    160,
+    259.5,
+    519,
+    22
+   ],
+   "focused": true
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    115,
+    293,
+    580,
+    61.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Build Bot, Only a container assistant can chat on this node.",
+   "frame": [
+    115,
+    293,
+    580,
+    61.5
+   ],
+   "disabled": true,
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    139,
+    315.5,
+    16.5,
+    16.5
+   ],
+   "identifier": "globe",
+   "disabled": true,
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Build Bot",
+   "frame": [
+    175,
+    304,
+    68.5,
+    20.5
+   ],
+   "disabled": true,
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Only a container assistant can chat on this node.",
+   "frame": [
+    175,
+    325.5,
+    332.5,
+    18
+   ],
+   "disabled": true,
+   "within": 6
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    115,
+    354.5,
+    580,
+    61.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Claude Code, Container",
+   "frame": [
+    115,
+    354.5,
+    580,
+    61.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Box",
+   "frame": [
+    139,
+    376.5,
+    16,
+    17.5
+   ],
+   "identifier": "shippingbox",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Claude Code",
+   "frame": [
+    175,
+    365.5,
+    98.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Container",
+   "frame": [
+    175,
+    387,
+    67,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    115,
+    416,
+    580,
+    61.5
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Docs Writer, Container",
+   "frame": [
+    115,
+    416,
+    580,
+    61.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Box",
+   "frame": [
+    139,
+    438,
+    16,
+    17.5
+   ],
+   "identifier": "shippingbox",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Docs Writer",
+   "frame": [
+    175,
+    427,
+    90,
+    20.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Container",
+   "frame": [
+    175,
+    448.5,
+    67,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    115,
+    477.5,
+    580,
+    61.5
+   ]
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Local Helper, This node has no restricted program runner for assistants.",
+   "frame": [
+    115,
+    477.5,
+    580,
+    61.5
+   ],
+   "disabled": true,
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "apple.terminal",
+   "frame": [
+    138,
+    501,
+    18.5,
+    15
+   ],
+   "identifier": "apple.terminal",
+   "disabled": true,
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Local Helper",
+   "frame": [
+    175,
+    488.5,
+    95.5,
+    20.5
+   ],
+   "disabled": true,
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "This node has no restricted program runner for assistants.",
+   "frame": [
+    175,
+    510,
+    397.5,
+    18
+   ],
+   "disabled": true,
+   "within": 21
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Add and options",
+   "frame": [
+    127,
+    784.5,
+    36,
+    36
+   ],
+   "disabled": true
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    127,
+    784.5,
+    36,
+    36
+   ],
+   "identifier": "plus",
+   "disabled": true,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    185,
+    791.5,
+    462,
+    22
+   ],
+   "placeholder": "Message",
+   "disabled": true
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    659,
+    793.5,
+    12,
+    18
+   ],
+   "identifier": "mic.fill",
+   "disabled": true
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Keyboard",
+   "frame": [
+    171.5,
+    1022.5,
+    36,
+    55
+   ],
+   "identifier": "Keyboard"
+  },
+  {
+   "id": 31,
+   "role": "button",
+   "name": "Dictation",
+   "frame": [
+    602.5,
+    1022.5,
+    36,
+    55
+   ],
+   "identifier": "assistantDictation"
+  }
+ ]
+}

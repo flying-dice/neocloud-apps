@@ -7,7 +7,7 @@
   "ignore": ["/^(\\d+\\.|•)$/"],
   "screens": [
     { "id": "list", "launch": [], "web": { "steps": [] } },
-    { "id": "filters", "launch": [], "steps": [{ "tap": "Filters", "type": "button" }],
+    { "id": "filters", "launch": [], "steps": [{ "tap": ["Filters", "Show Sidebar"], "type": "button" }],
       "web": { "steps": [{ "click": { "role": "button", "name": "Filters" } }] } },
     { "id": "more-menu", "launch": [], "steps": [{ "tap": "More" }],
       "web": { "steps": [{ "click": { "testid": "more" } }] } },

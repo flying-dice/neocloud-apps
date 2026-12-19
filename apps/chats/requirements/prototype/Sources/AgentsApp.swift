@@ -19,9 +19,7 @@ struct AgentsApp: App {
     // sits on the page under the bar (PageSearchBar), not in the bar's drawer.
     init() {
         // One fixed colour, no material: #F9F9F9 in light, #1C1C1E in dark.
-        let solid = UIColor { $0.userInterfaceStyle == .dark
-            ? UIColor(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255, alpha: 1)
-            : UIColor(red: 0xF9 / 255, green: 0xF9 / 255, blue: 0xF9 / 255, alpha: 1) }
+        let solid = UIColor.solidBar
         let bar = UINavigationBarAppearance()
         bar.configureWithOpaqueBackground()
         bar.backgroundColor = solid
@@ -69,9 +67,12 @@ enum SheetRoute: Identifiable, Hashable {
 
 struct RootView: View {
     @Environment(Store.self) private var store
+    @Environment(\.horizontalSizeClass) private var windowSize
     @Binding var sheet: SheetRoute?
-    // The list stays beside the detail on iPad in either orientation, as Chats does.
-    @State private var columns = NavigationSplitViewVisibility.all
+    // iPad, as iPadOS Notes: three columns (Filters, the Chats list, the conversation). At rest Filters is hidden and
+    // the list sits beside the conversation; the list's sidebar button shows Filters, and the conversation's expand
+    // button hides the list so the conversation fills the window (stories/001-hide-the-chat-list.md).
+    @State private var columns = NavigationSplitViewVisibility.doubleColumn
     // On iPhone the split view is one stack: choosing a row (or a launch argument) shows the detail column.
     @State private var compactColumn = NavigationSplitViewColumn.content
 
@@ -80,11 +81,13 @@ struct RootView: View {
         NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
             FiltersView()
         } content: {
-            SidebarView(sheet: $sheet)
+            SidebarView(sheet: $sheet, wide: windowSize == .regular)
         } detail: {
             NavigationStack {
                 DetailView(sheet: $sheet)
             }
+            .environment(\.expansion, Expansion(expanded: columns == .detailOnly,
+                toggle: { withAnimation { columns = columns == .detailOnly ? .doubleColumn : .detailOnly } }))
         }
         .navigationSplitViewStyle(.balanced)
         .onChange(of: store.selection) { _, selection in compactColumn = selection == nil ? .content : .detail }
@@ -93,4 +96,25 @@ struct RootView: View {
             if case .compose(let agent) = route { NewChatView(recipient: agent, sheet: $sheet) }
         }
     }
+}
+
+/// The conversation's expand button (iPad): whether the conversation fills the window, and how to toggle it.
+struct Expansion {
+    var expanded = false
+    var toggle: (() -> Void)? = nil
+}
+private struct ExpansionKey: EnvironmentKey { static let defaultValue = Expansion() }
+extension EnvironmentValues {
+    var expansion: Expansion {
+        get { self[ExpansionKey.self] }
+        set { self[ExpansionKey.self] = newValue }
+    }
+}
+
+extension UIColor {
+    /// The house bar's one fixed colour, no material: #F9F9F9 in light, #1C1C1E in dark (STYLE-GUIDE rule 1). Every bar
+    /// uses it, the system's and the conversation's own header alike.
+    static let solidBar = UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255, alpha: 1)
+        : UIColor(red: 0xF9 / 255, green: 0xF9 / 255, blue: 0xF9 / 255, alpha: 1) }
 }

@@ -28,6 +28,8 @@ const project = readFileSync(join(prototypeDir, 'project.yml'), 'utf8').match(/^
 const SAFE_AREAS = {
   'iPhone 16 Pro': { top: 62, bottom: 34 }, 'iPhone 17 Pro': { top: 62, bottom: 34 }, 'iPhone 16': { top: 59, bottom: 34 },
   'iPad Pro 13-inch (M4)': { top: 24, bottom: 20 }, 'iPad Pro 11-inch (M4)': { top: 24, bottom: 20 },
+  // a home-button iPad: the 20 pt status bar, no home indicator
+  'iPad (7th generation)': { top: 20, bottom: 0 },
 };
 
 const run = (command, argv, options = {}) => execFileSync(command, argv, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...options });

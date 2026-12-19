@@ -1,0 +1,838 @@
+{
+ "screen": "filters",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797719701526,
+ "screenshot": "filters.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Filters"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Filters",
+   "frame": [
+    135.5,
+    35,
+    49.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Conversation",
+   "frame": [
+    31,
+    115,
+    30,
+    24
+   ],
+   "value": "6",
+   "identifier": "bubble.left.and.bubble.right",
+   "selected": true,
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "All Chats",
+   "frame": [
+    16,
+    105,
+    288,
+    44
+   ],
+   "value": "6",
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "6",
+   "frame": [
+    277.5,
+    116.75,
+    10.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    149,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Syncing",
+   "frame": [
+    33,
+    160,
+    26.5,
+    22
+   ],
+   "value": "1",
+   "identifier": "arrow.triangle.2.circlepath",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Working",
+   "frame": [
+    16,
+    149,
+    288,
+    44
+   ],
+   "value": "1",
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    280.5,
+    160.75,
+    7.5,
+    20.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    193,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Block",
+   "frame": [
+    38,
+    203.5,
+    17.5,
+    23
+   ],
+   "value": "1",
+   "identifier": "hand.raised",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Waiting for You",
+   "frame": [
+    16,
+    193,
+    288,
+    44
+   ],
+   "value": "1",
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    280.5,
+    204.75,
+    7.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    237,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Mark As Unread",
+   "frame": [
+    34,
+    247.5,
+    25.5,
+    23.5
+   ],
+   "value": "1",
+   "identifier": "message.badge",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Unread",
+   "frame": [
+    16,
+    237,
+    288,
+    44
+   ],
+   "value": "1",
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    280.5,
+    248.75,
+    7.5,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    316,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    35.5,
+    328,
+    21.5,
+    20
+   ],
+   "value": "1",
+   "identifier": "archivebox",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Archived",
+   "frame": [
+    16,
+    316,
+    288,
+    44
+   ],
+   "value": "1",
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    280.5,
+    327.75,
+    7.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    395,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Bin",
+   "frame": [
+    35.5,
+    405,
+    21,
+    24
+   ],
+   "value": "1",
+   "identifier": "trash",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Recently Deleted",
+   "frame": [
+    16,
+    395,
+    288,
+    44
+   ],
+   "value": "1",
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    280.5,
+    406.75,
+    7.5,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Chats"
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Chats",
+   "frame": [
+    485,
+    35,
+    46.5,
+    20.5
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    642.5,
+    23,
+    45,
+    44
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    126,
+    375,
+    117
+   ]
+  },
+  {
+   "id": 31,
+   "role": "button",
+   "name": "Fix the failing login test",
+   "frame": [
+    320.5,
+    126,
+    375,
+    117
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    243,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Why is the nightly build red?",
+   "frame": [
+    388.5,
+    258,
+    200,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "15 min",
+   "frame": [
+    618,
+    259.5,
+    45,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    671.5,
+    263.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "The lint step fails on one unused import in build/cache.ts.",
+   "frame": [
+    388.5,
+    280.5,
+    290.5,
+    38
+   ],
+   "within": 32
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    333.5,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Release 0.4.0 readiness",
+   "frame": [
+    388.5,
+    348.5,
+    188.5,
+    20.5
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "30 min",
+   "frame": [
+    615.5,
+    350,
+    47.5,
+    18
+   ],
+   "within": 37
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    671.5,
+    354,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 37,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Claude Code: Notes are in. Tagging v0.4.0 now.",
+   "frame": [
+    388.5,
+    371,
+    245.5,
+    38
+   ],
+   "within": 37
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    424,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Summarise this week’s pull requests",
+   "frame": [
+    388.5,
+    439,
+    211.5,
+    20.5
+   ],
+   "within": 42
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "21:35",
+   "frame": [
+    625,
+    440.5,
+    38,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 45,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    671.5,
+    444.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "Reading the 14 merged pull requests now. I’ll group them by area and flag anything that changes behaviour.",
+   "frame": [
+    388.5,
+    461.5,
+    290,
+    38
+   ],
+   "within": 42
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    514.5,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "How do we cut a release?",
+   "frame": [
+    388.5,
+    529.5,
+    201,
+    20.5
+   ],
+   "within": 47
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "20:35",
+   "frame": [
+    622.5,
+    531,
+    40.5,
+    18
+   ],
+   "within": 47
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    671.5,
+    535,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 47,
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "Cutting a release Releases come from main and carry one version for every app. It takes about ten minutes. 1. Make sure CI is green on main. 2. Bump the version in the root package.json. 3. Tag the commit and push the tag. git tag v0.4.0 git push origin v0.4.0 The pipeline then: builds every app, seals each into its package, publishes the release. See the release guide for rollbacks.",
+   "frame": [
+    388.5,
+    552,
+    291,
+    38
+   ],
+   "within": 47
+  },
+  {
+   "id": 52,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    605,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "Rename the settings module",
+   "frame": [
+    388.5,
+    620,
+    207,
+    20.5
+   ],
+   "within": 52
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "17:35",
+   "frame": [
+    625.5,
+    621.5,
+    37.5,
+    18
+   ],
+   "within": 52
+  },
+  {
+   "id": 55,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    671.5,
+    625.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 52,
+   "optional": true
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "Done. I renamed settings/ to preferences/, updated 23 imports and the tests pass.",
+   "frame": [
+    388.5,
+    642.5,
+    291,
+    38
+   ],
+   "within": 52
+  },
+  {
+   "id": 57,
+   "role": "img",
+   "name": "",
+   "frame": [
+    328.5,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 58,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    336.5,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    342.5,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    654.5,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 61,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    695.5,
+    20,
+    114.5,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 62,
+   "role": "button",
+   "name": "New Chat",
+   "frame": [
+    756,
+    23,
+    46,
+    44
+   ],
+   "within": 61
+  },
+  {
+   "id": 63,
+   "role": "img",
+   "name": "Conversation",
+   "frame": [
+    719,
+    449,
+    67.5,
+    54
+   ],
+   "identifier": "bubble.left.and.bubble.right",
+   "optional": true
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "No Chat Open",
+   "frame": [
+    719,
+    449,
+    67.5,
+    154.75
+   ]
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "Choose an assistant from the list.",
+   "frame": [
+    714.25,
+    606.75,
+    77,
+    78
+   ]
+  }
+ ]
+}

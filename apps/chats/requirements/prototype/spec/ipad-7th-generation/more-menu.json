@@ -1,0 +1,110 @@
+{
+ "screen": "more-menu",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797719714920,
+ "screenshot": "more-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -25,
+    -82.5,
+    550,
+    387.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    67.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Select Chats",
+   "frame": [
+    125,
+    67.5,
+    250,
+    43.5
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    337,
+    80,
+    20,
+    19
+   ],
+   "identifier": "checkmark.circle",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    111.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Edit Pins",
+   "frame": [
+    125,
+    111.5,
+    250,
+    43.5
+   ],
+   "identifier": "pin",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "pin",
+   "frame": [
+    337,
+    123,
+    20,
+    21.5
+   ],
+   "identifier": "pin",
+   "within": 4,
+   "optional": true
+  }
+ ]
+}

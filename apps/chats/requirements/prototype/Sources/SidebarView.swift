@@ -7,6 +7,9 @@ struct SidebarView: View {
     @Environment(Store.self) private var store
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Binding var sheet: SheetRoute?
+    /// The window shows the conversation beside the list (an iPad): compose then sits top right of the conversation's
+    /// panel, not here (STYLE-GUIDE rule 20). The list's own column reports a compact width there, so RootView says.
+    var wide = false
     @State private var query = ""
     /// Select Chats: the chats ticked while choosing several (nil when not choosing).
     @State private var picked: Set<Int>? = nil
@@ -72,7 +75,9 @@ struct SidebarView: View {
                         Button { picked = [] } label: { Label("Select Chats", systemImage: "checkmark.circle") }
                         Button { editingPins = true } label: { Label("Edit Pins", systemImage: "pin") }
                     } label: { Label("More", systemImage: "ellipsis.circle") }
-                    Button { sheet = .compose(nil) } label: { Label("New Chat", systemImage: "square.and.pencil") }
+                    if !wide {
+                        Button { sheet = .compose(nil) } label: { Label("New Chat", systemImage: "square.and.pencil") }
+                    }
                 }
             }
             if let picked {

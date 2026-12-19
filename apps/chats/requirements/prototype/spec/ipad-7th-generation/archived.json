@@ -1,0 +1,238 @@
+{
+ "screen": "archived",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797719745276,
+ "screenshot": "archived.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Archived"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Archived",
+   "frame": [
+    152,
+    35,
+    71,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    90.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Cache the dependency install",
+   "frame": [
+    68,
+    141,
+    169.5,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "16/12/2026",
+   "frame": [
+    266,
+    142.5,
+    76.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    351,
+    146.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Yes: keying the cache on the lockfile cuts the install from 3 minutes to 20 seconds. I’ve opened a merge request.",
+   "frame": [
+    68,
+    163.5,
+    287,
+    38
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 13,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "New Chat",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Conversation",
+   "frame": [
+    559,
+    507,
+    67.5,
+    54
+   ],
+   "identifier": "bubble.left.and.bubble.right",
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "No Chat Open",
+   "frame": [
+    521,
+    507,
+    143,
+    98.75
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Choose an assistant from the list.",
+   "frame": [
+    478.5,
+    608.75,
+    228,
+    18
+   ]
+  }
+ ]
+}
