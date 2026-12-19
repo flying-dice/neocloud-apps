@@ -113,12 +113,12 @@ NavigationStack {
 | `Button("Add Folder")` in a list | `<nc-row text="Add Folder" action>`; `destructive` for red |
 | Mail's message row | `<nc-message-row name subject subtitle time lines="2" unread chevron>` |
 | `List(selection:)` | `current` on the open row; your state owns it |
-| `.swipeActions` | An `nc-collection-view` with a diffable data source and swipe-action providers (Patterns/Swipe actions and context menus) |
+| `.swipeActions` | `<nc-action swipe="trailing">` (or `"leading"`) children of an `nc-row`, each firing `select` (Shell/List) |
 | `.contextMenu` | An `NCContextMenuInteraction` on the row |
 | `EditButton()`, `List(selection:)` in edit mode | `<nc-list editing>`, `accessories="multiselect"` on the rows, `current` on the chosen ones (Patterns/Edit mode and selection) |
 | `.onDelete`, a ⊕ row | `accessory="delete"` and `accessory="insert"` in an `editing` list |
 | `.onMove` | Not yet on shell rows |
-| `.listSectionIndexVisibility` (iOS 26) | Not yet; iOS 18's SwiftUI has none either |
+| `.listSectionIndexVisibility` (iOS 26) | `<nc-section-index>` around the `nc-list`, as iOS 18 Contacts (Shell/List) |
 
 ## Forms and controls
 
@@ -178,6 +178,6 @@ you are copying:
 ## What isn't there yet
 
 Some things you'd reach for have no element yet; the patterns build them from the kit where they can and say so:
-swipe actions on the shell's `nc-list` (use `nc-collection-view`), a section index, a profile header, a
+a profile header, a
 label-over-value row, a one-line `subtitle` on `nc-row`, the smart lists' grid of tiles, pull to refresh on a screen,
 reordering rows by dragging, and some symbols (flag, paperplane, video, location).

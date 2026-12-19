@@ -1,4 +1,4 @@
-import { NCCollectionView, NCListSection, NCCollectionViewListCell, parseAccessories } from '@neocloud/kit';
+import { NCCollectionView, NCListSection, NCCollectionViewListCell, NCContextualAction, NCSwipeActionsConfiguration, parseAccessories } from '@neocloud/kit';
 import type { PropertyValues } from 'lit';
 import { iconTile, monogram } from '@neocloud/kit/patterns/icon-tile.js';
 import { define } from './define.js';
@@ -21,14 +21,37 @@ export class NCList extends NCCollectionView {
 
 /**
  * <nc-section>: a group of rows, with an optional `header` and `footer`. Its last row draws no separator, whatever
- * the framework adds or takes away.
+ * the framework adds or takes away. Its rows' swipe actions (<nc-action swipe> children of an <nc-row>) are handed to
+ * the kit here.
  */
 export class NCSection extends NCListSection {
-  #rows = new MutationObserver(() => this.#separators());
+  #rows = new MutationObserver(() => { this.#separators(); this.#swipes(); });
   override connectedCallback() {
     super.connectedCallback();
-    this.#rows.observe(this, { childList: true });
+    this.#rows.observe(this, { childList: true, subtree: true });
     this.#separators();
+    this.#swipes();
+  }
+  /** The swipe actions of the row being swiped, read when the swipe starts (so they follow the app's markup). */
+  #swipes() {
+    const rows = () => [...this.children].filter((child) => child instanceof NCCollectionViewListCell) as HTMLElement[];
+    const hasSwipes = rows().some((row) => row.querySelector(':scope > nc-action[swipe]'));
+    if (!hasSwipes) { if (this.listConfiguration) this.listConfiguration = null; return; }
+    if (this.listConfiguration) return;
+    const provide = (side: 'leading' | 'trailing') => (indexPath: { item: number }) => {
+      const actions = [...(rows()[indexPath.item]?.querySelectorAll(`:scope > nc-action[swipe="${side}"]`) ?? [])] as HTMLElement[];
+      if (!actions.length) return null;
+      return new NCSwipeActionsConfiguration(actions.map((item) => {
+        const contextual = new NCContextualAction(item.hasAttribute('destructive') ? 'destructive' : 'normal', item.getAttribute('title'),
+          (_action, _view, done) => { item.dispatchEvent(new CustomEvent('select', { bubbles: true, composed: true })); done(true); });
+        if (item.getAttribute('symbol')) contextual.image = item.getAttribute('symbol');
+        if (item.getAttribute('color')) contextual.backgroundColor = item.getAttribute('color');
+        return contextual;
+      }));
+    };
+    const list = this.closest('nc-list') as NCList | null;
+    this.listConfiguration = { appearance: list?.appearance ?? 'insetGrouped', showsSeparators: true,
+      leadingSwipeActionsConfigurationProvider: provide('leading'), trailingSwipeActionsConfigurationProvider: provide('trailing') } as never;
   }
   override disconnectedCallback() { super.disconnectedCallback(); this.#rows.disconnect(); }
   #separators() {
@@ -74,7 +97,8 @@ class ChoosableRow extends NCCollectionViewListCell {
  * `symbol` (an SF Symbol in the tint, as Mail's mailboxes) or `symbol` with `tile` (a colour: Settings' white-on-colour
  * icon), or `image` (a URL); `accessory`: chevron, checkmark, detail, switch (with `on`; fires `change` { on }) or none;
  * `action` (the title in the tint: a button row), `destructive` (red), `disabled`, `current` (the open row).
- * A tap fires `select`.
+ * A tap fires `select`. Swipe actions: <nc-action swipe="trailing"> (or "leading") children, each with `title`, `symbol`,
+ * `destructive` or `color`, firing `select`; a full swipe performs the first (outermost) one, as iOS does.
  */
 export class NCRow extends ChoosableRow {
   static override properties = {
@@ -121,6 +145,61 @@ export class NCRow extends ChoosableRow {
     this.#switch.disabled = this.disabled;
     this.#switch.setAttribute('aria-label', this.text ?? '');
   }
+}
+
+/**
+ * <nc-section-index>: the A–Z index down the trailing edge of a lettered list, as iOS 18 Contacts: tap or drag along it
+ * to jump to that letter's section (the <nc-section> whose `header` is the letter, or the next one after it). Wrap the
+ * <nc-list> in it. `letters` (default A–Z and #, as one string or space-separated), `hide-index` (while searching).
+ * The letters are a pointer shortcut: the list's own section headers are what assistive technology reads.
+ */
+export class NCSectionIndex extends HTMLElement {
+  static observedAttributes = ['letters', 'hide-index'];
+  #index: HTMLElement | null = null;
+  connectedCallback() {
+    if (!this.shadowRoot) {
+      const root = this.attachShadow({ mode: 'open' });
+      // Contacts' index: 11 pt semibold letters in the tint, 15 pt apart, centred down the trailing edge and staying in
+      // view (50% + 54 pt, less half its 413 pt: centred between the list's top and the home indicator).
+      root.innerHTML = `<style>
+        :host { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 0; }
+        .index { position: sticky; top: calc(50% - 152.5px); align-self: start; justify-self: end; display: grid; width: 18px; padding: 4px 0;
+          touch-action: none; user-select: none; -webkit-user-select: none; cursor: default; }
+        .index[hidden] { display: none; }
+        span { display: block; height: 15px; font: 600 11px/15px var(--nc-font-family, system-ui); text-align: center; color: var(--nc-tint); }
+      </style><slot></slot><div class="index" aria-hidden="true"></div>`;
+      this.#index = root.querySelector('.index');
+      this.#index!.addEventListener('pointerdown', this.#track);
+      this.#index!.addEventListener('pointermove', this.#track);
+    }
+    this.#render();
+  }
+  attributeChangedCallback() { this.#render(); }
+  get letters(): string[] {
+    const given = this.getAttribute('letters');
+    return given ? (given.includes(' ') ? given.split(/\s+/).filter(Boolean) : [...given]) : [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'];
+  }
+  #render() {
+    if (!this.#index) return;
+    this.#index.hidden = this.hasAttribute('hide-index');
+    this.#index.replaceChildren(...this.letters.map((letter) => Object.assign(document.createElement('span'), { textContent: letter })));
+  }
+  /** Jump to a letter's section: dispatches `jump` ({ letter }), which an app can cancel to scroll itself. */
+  jump(letter: string) {
+    if (!this.dispatchEvent(new CustomEvent('jump', { cancelable: true, detail: { letter } }))) return;
+    const sections = [...this.querySelectorAll('nc-section[header]')] as HTMLElement[];
+    const at = sections.find((section) => (section.getAttribute('header') ?? '') >= letter) ?? sections.at(-1);
+    at?.scrollIntoView({ block: 'start' });
+  }
+  #track = (event: PointerEvent) => {
+    const index = event.currentTarget as HTMLElement;
+    if (event.type === 'pointerdown') index.setPointerCapture(event.pointerId);
+    else if (!index.hasPointerCapture(event.pointerId)) return;
+    const box = index.getBoundingClientRect();
+    const letters = this.letters;
+    const letter = letters[Math.floor(((event.clientY - box.top) / box.height) * letters.length)];
+    if (letter) this.jump(letter);
+  };
 }
 
 /**
@@ -192,3 +271,4 @@ define('nc-section', NCSection);
 define('nc-row', NCRow);
 define('nc-message-row', NCMessageRow);
 define('nc-content', NCContent);
+define('nc-section-index', NCSectionIndex);

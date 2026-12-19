@@ -9,20 +9,20 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  * | Screen | iOS 18 Contacts | NeoCloud |
  * | --- | --- | --- |
  * | **Lists** | the account's lists on grey: All iPhone, then each list, with a count and a chevron | `nc-list` of `nc-row symbol value accessory="chevron"` |
- * | **A list of people** | My Card first, then the names under letters, edge to edge on white, with an A–Z index down the trailing edge | `nc-list appearance="plain"`: one `nc-section header="A"` per letter, `nc-row`s of names (no index yet) |
+ * | **A list of people** | My Card first, then the names under letters, edge to edge on white, with an A–Z index down the trailing edge | `nc-list appearance="plain"`: one `nc-section header="A"` per letter, `nc-row`s of names, the list in an `nc-section-index` |
  * | **A card** | the picture or initials, the name, Message, Call, Video and Mail buttons, then each field as its label over its value | `nc-stack-view` of an image, `nc-label`s and `nc-button`s; fields as rows of two `nc-label`s |
  * | **New Contact, Edit** | Cancel and Done, Add Photo, the name fields, then ⊖ on each phone and ⊕ add phone | a sheet (or a screen) of `nc-text-field` rows in an `editing` list, `accessory="delete"` and `"insert"` |
  *
  * **In SwiftUI** you'd write a `List` of `Section(letter)`s with `.listStyle(.plain)` and `.searchable`; a card as a
  * `VStack` header over a `List`; New Contact as a `.sheet` holding a `Form` of `TextField`s with `.onDelete` on the
- * phone numbers. SwiftUI has no section index before iOS 26 (`.listSectionIndexVisibility`), and neither does
- * NeoCloud yet: a long list of people relies on search.
+ * phone numbers. SwiftUI has no section index before iOS 26 (`.listSectionIndexVisibility`); here it's
+ * `<nc-section-index>` around the list.
  *
  * Long-press a person for their context menu (Call, Message, Share, Delete Contact; see Patterns/Swipe actions and
  * context menus for the code).
  *
  * **Not yet in the shell or kit** (written here from kit atoms): a profile header (picture, name, quick actions), a
- * label-over-value row, the section index, and the surname in bold within a name. The symbols for Video and a person's
+ * label-over-value row, and the surname in bold within a name. The symbols for Video and a person's
  * location aren't bundled.
  */
 export default {
@@ -59,14 +59,16 @@ export const People = {
     <nc-screen title="All iPhone" ground="plain" data-screen="people">
       <nc-bar-item system-item="add" aria-label="New Contact"></nc-bar-item>
       <nc-search placeholder="Search"></nc-search>
-      <nc-list appearance="plain">
-        <nc-section>
-          <nc-row text="Optimus Prime" subtitle="My Card" image=${monogram('Optimus Prime', 60)}></nc-row>
-        </nc-section>
-        ${byLetter.map(([letter, names]) => html`<nc-section header=${letter}>
-          ${names.map((name) => html`<nc-row text=${name}></nc-row>`)}
-        </nc-section>`)}
-      </nc-list>
+      <nc-section-index>
+        <nc-list appearance="plain">
+          <nc-section>
+            <nc-row text="Optimus Prime" subtitle="My Card" image=${monogram('Optimus Prime', 60)}></nc-row>
+          </nc-section>
+          ${byLetter.map(([letter, names]) => html`<nc-section header=${letter}>
+            ${names.map((name) => html`<nc-row text=${name}></nc-row>`)}
+          </nc-section>`)}
+        </nc-list>
+      </nc-section-index>
     </nc-screen>
   </nc-stack>`, { appearance: appearanceOf(context) }),
 };

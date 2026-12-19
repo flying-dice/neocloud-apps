@@ -16,4 +16,4 @@
 import '@neocloud/kit';
 export { NCApp, NCStack } from './app.js';
 export { NCScreen, NCBarItem, NCAction, NCSearch } from './screen.js';
-export { NCList, NCSection, NCRow, NCMessageRow, NCContent } from './list.js';
+export { NCList, NCSection, NCSectionIndex, NCRow, NCMessageRow, NCContent } from './list.js';

@@ -12,7 +12,7 @@
 import type { NCImage } from '../../foundation/image.js';
 import { html, css, nothing, type PropertyValues } from 'lit';
 import { ContextConsumer } from '@lit/context';
-import { NCView, define } from '../../foundation/view.js';
+import { NCView, define, closestKind } from '../../foundation/view.js';
 import { cssColor, type NCColor } from '../../foundation/color.js';
 import { listContext, defaultListEnvironment, cellBackgroundColor, type ListEnvironment } from './list-context.js';
 import { parseAccessories, renderAccessory, isAccessoryVisible, accessoryDefaults, type NCCellAccessory } from './cell-accessory.js';
@@ -203,7 +203,7 @@ export class NCCollectionViewListCell extends NCView {
     // Accessories with their own action (an outline chevron, a detail button) don't select the row.
     if (path.some((el) => el instanceof HTMLElement && el.hasAttribute?.('data-action'))) return;
     if (path.some((el) => el instanceof HTMLElement && (el.tagName === 'NC-SWITCH' || el.tagName === 'NC-BUTTON' || el.tagName === 'INPUT'))) return;
-    const list = this.closest('nc-collection-view') as (HTMLElement & { canBeginDrag?(c: HTMLElement): boolean; beginDrag?(c: HTMLElement, e: PointerEvent): boolean; shouldHighlightCell?(c: HTMLElement): boolean }) | null;
+    const list = closestKind(this, 'collectionView') as (HTMLElement & { canBeginDrag?(c: HTMLElement): boolean; beginDrag?(c: HTMLElement, e: PointerEvent): boolean; shouldHighlightCell?(c: HTMLElement): boolean }) | null;
     const selectable = this.isSelectable && !this.swipeOffset;
     // collectionView(_:shouldHighlightItemAt:): a row that does nothing on tap gives no feedback when touched.
     let pressed = selectable && list?.shouldHighlightCell?.(this) !== false;
@@ -284,7 +284,7 @@ export class NCCollectionViewListCell extends NCView {
   /** Asks the containing collection view to show this cell's context menu. */
   private requestContextMenu(point: { x: number; y: number }): boolean {
     if (this.editing) return false;
-    const list = this.closest('nc-collection-view') as (HTMLElement & { presentContextMenu?(c: HTMLElement, p: { x: number; y: number }): boolean }) | null;
+    const list = closestKind(this, 'collectionView') as (HTMLElement & { presentContextMenu?(c: HTMLElement, p: { x: number; y: number }): boolean }) | null;
     return list?.presentContextMenu?.(this, point) ?? false;
   }
 
@@ -295,12 +295,12 @@ export class NCCollectionViewListCell extends NCView {
   /** Asks the list for the configuration on the side being revealed. Returns false when there is none. */
   private beginSwipe(offset: number): boolean {
     if (this.editing) return false;
-    const list = this.closest('nc-collection-view') as (HTMLElement & {
+    const list = closestKind(this, 'collectionView') as (HTMLElement & {
       indexPathForCell(c: HTMLElement): unknown;
       collectionViewLayout: { listConfiguration: SwipeProviders | null } | null;
     }) | null;
     // The section's own configuration (from a section provider), else the list layout's.
-    const sectionConfig = (this.closest('nc-list-section') as (HTMLElement & { listConfiguration?: SwipeProviders | null }) | null)?.listConfiguration;
+    const sectionConfig = (closestKind(this, 'listSection') as (HTMLElement & { listConfiguration?: SwipeProviders | null }) | null)?.listConfiguration;
     const cfg = sectionConfig ?? list?.collectionViewLayout?.listConfiguration;
     const indexPath = list?.indexPathForCell(this);
     if (!cfg || !indexPath) return false;

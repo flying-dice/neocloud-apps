@@ -14,7 +14,7 @@
  */
 import { html, css, nothing, type PropertyValues } from 'lit';
 import type { NCTraitCollection } from '../../foundation/trait-collection.js';
-import { NCView, define } from '../../foundation/view.js';
+import { NCView, define, closestKind } from '../../foundation/view.js';
 import { cssColor, type NCColor } from '../../foundation/color.js';
 import '../../foundation/shape.js';
 
@@ -177,7 +177,7 @@ export class NCCollectionViewCell extends NCCollectionReusableView {
 
   private onDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
-    const list = this.closest('nc-collection-view') as (HTMLElement & { canBeginDrag?(c: HTMLElement): boolean; beginDrag?(c: HTMLElement, e: PointerEvent): boolean; shouldHighlightCell?(c: HTMLElement): boolean }) | null;
+    const list = closestKind(this, 'collectionView') as (HTMLElement & { canBeginDrag?(c: HTMLElement): boolean; beginDrag?(c: HTMLElement, e: PointerEvent): boolean; shouldHighlightCell?(c: HTMLElement): boolean }) | null;
     if (list?.shouldHighlightCell?.(this) === false) return;
     this.isHighlighted = true;
     const draggable = !!list?.canBeginDrag?.(this);
@@ -218,7 +218,7 @@ export class NCCollectionViewCell extends NCCollectionReusableView {
   }
 
   private requestContextMenu(point: { x: number; y: number } | null): boolean {
-    const list = this.closest('nc-collection-view') as (HTMLElement & { presentContextMenu?(c: HTMLElement, p: { x: number; y: number } | null): boolean }) | null;
+    const list = closestKind(this, 'collectionView') as (HTMLElement & { presentContextMenu?(c: HTMLElement, p: { x: number; y: number } | null): boolean }) | null;
     return list?.presentContextMenu?.(this, point) ?? false;
   }
 

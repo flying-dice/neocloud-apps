@@ -15,7 +15,7 @@
  */
 import { html, css, nothing, type PropertyValues } from 'lit';
 import { ContextConsumer, ContextProvider } from '@lit/context';
-import { NCView, define, closestComposed, closestKind } from '../../foundation/view.js';
+import { NCView, define, closestComposed, closestKind, isKind, ncKitKind, type NCKitKind } from '../../foundation/view.js';
 import { cssColor, type NCColor } from '../../foundation/color.js';
 import { ContinuousCorners } from '../../foundation/continuous-corners.js';
 import { CGRectMake, CGRectContainsPoint, CGRectGetMidX, CGRectGetMidY, type CGPoint, type CGRect, type CGSize } from '../../foundation/geometry.js';
@@ -119,6 +119,8 @@ export class NCCollectionViewLayoutAttributes {
 }
 
 export class NCCollectionView extends NCView {
+  /** Found by kind, not tag, so a subclass with its own tag (the shell's nc-list) is a list too. */
+  static [ncKitKind]: NCKitKind = 'collectionView';
   static override properties = {
     ...NCView.properties,
     listAppearance: { attribute: 'list-appearance' },
@@ -270,8 +272,19 @@ export class NCCollectionView extends NCView {
   }
   /** -[NCCollectionView indexPathForCell:] */
   indexPathForCell(cell: HTMLElement): IndexPath | null {
-    const id = this.dataSource?.itemForCell(cell);
-    return id === undefined || id === null ? null : this.dataSource!.indexPath(id);
+    if (!this.dataSource) return this.#markupIndexPath(cell);
+    const id = this.dataSource.itemForCell(cell);
+    return id === undefined || id === null ? null : this.dataSource.indexPath(id);
+  }
+  /** A list written as markup (no data source): the cell's place in the page, its section among this list's sections
+   *  and its row among that section's cells, so swipe actions and the like work without one. */
+  #markupIndexPath(cell: HTMLElement): IndexPath | null {
+    const section = closestKind<HTMLElement>(cell, 'listSection');
+    if (!section || closestKind(section, 'collectionView') !== this) return null;
+    const sections = [...this.children].filter((child) => isKind(child, 'listSection'));
+    const rows = [...section.children].filter((child) => child instanceof NCCollectionViewListCell);
+    const s = sections.indexOf(section), item = rows.indexOf(cell as NCCollectionViewListCell);
+    return s < 0 || item < 0 ? null : ({ section: s, item } as IndexPath);
   }
   /** cellForItem(at:) — the visible cell for an item, or null. */
   cellForItem(indexPath: IndexPath): HTMLElement | null { return this.cellForItemAt(indexPath); }
@@ -318,7 +331,7 @@ export class NCCollectionView extends NCView {
   /** Cells that belong to this collection view (not to one nested inside it). */
   get cells(): NCCollectionViewListCell[] {
     // instanceof, not the tag: a NCCollectionViewListCell subclass has its own tag name.
-    return [...this.querySelectorAll('*')].filter((c): c is NCCollectionViewListCell => c instanceof NCCollectionViewListCell && c.closest('nc-collection-view') === this);
+    return [...this.querySelectorAll('*')].filter((c): c is NCCollectionViewListCell => c instanceof NCCollectionViewListCell && closestKind(c, 'collectionView') === this);
   }
   /** NCCollectionView.indexPathsForSelectedItems, as cells. */
   get selectedCells(): NCCollectionViewListCell[] { return this.cells.filter((c) => c.isSelected); }
@@ -444,7 +457,7 @@ export class NCCollectionView extends NCView {
 
   private onSelect = (e: Event) => {
     const cell = (e as CustomEvent<{ cell?: NCCollectionViewListCell }>).detail?.cell;
-    if (!cell || cell.closest('nc-collection-view') !== this) return;
+    if (!cell || closestKind(cell, 'collectionView') !== this) return;
     const indexPath = this.indexPathForCell(cell);
     const selects = this.isEditing ? (this.allowsSelectionDuringEditing || this.allowsMultipleSelectionDuringEditing) : this.allowsSelection;
     if (!selects || (indexPath && this.delegate?.shouldSelectItemAt && !this.delegate.shouldSelectItemAt(this, indexPath))) {
@@ -506,7 +519,7 @@ export class NCCollectionView extends NCView {
 
   private onDeselect = (e: Event) => {
     const cell = (e as CustomEvent<{ cell?: NCCollectionViewListCell }>).detail?.cell;
-    if (!cell || cell.closest('nc-collection-view') !== this) return;
+    if (!cell || closestKind(cell, 'collectionView') !== this) return;
     const indexPath = this.indexPathForCell(cell);
     if (indexPath) this.delegate?.didDeselectItemAt?.(this, indexPath);
   };
@@ -607,6 +620,7 @@ define('nc-collection-view', NCCollectionView);
 export type ListHeaderStyle = 'automatic' | 'prominent' | 'extraProminent';
 
 export class NCListSection extends NCView {
+  static [ncKitKind]: NCKitKind = 'listSection';
   static override properties = {
     ...NCView.properties,
     header: {},

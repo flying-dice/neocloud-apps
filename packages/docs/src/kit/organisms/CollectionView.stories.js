@@ -10,9 +10,9 @@ import { panel, appearanceOf } from '../../frames.js';
  *
  * **In an app, use the shell:** `<nc-list>` is this element, flowing with its `<nc-screen>` (which scrolls), and
  * `<nc-section>` / `<nc-row>` are its sections and cells in the house look. Reach for `nc-collection-view` itself when a
- * screen needs what the shell doesn't give: a diffable data source for long or changing lists, swipe actions, a
- * compositional layout. Swipe actions need the data source: a cell written as markup has no index path to ask the
- * layout's providers with (Patterns/Swipe actions and context menus). Its cells can still be the shell's rows: give
+ * screen needs what the shell doesn't give: a diffable data source for long or changing lists, or a compositional
+ * layout. Swipe actions work either way: a cell written as markup takes its index path from its place in the page.
+ * Its cells can still be the shell's rows: give
  * the cell registration `'nc-row'` or `'nc-message-row'`. Multiple selection in editing works in `<nc-list editing>` too,
  * with your state marking the chosen rows `current` (Patterns/Edit mode and selection). Write it either way:
  *

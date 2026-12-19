@@ -87,6 +87,11 @@ items, which keep the app's tint (iOS 18 Reminders).
 17. **The keyboard never hides the bar.** The bars stay on screen above the keyboard.
     *Shell:* `nc-app`.
 
+## Feedback
+
+18. **No toasts.** iOS 18 has none: show the result where it happened (the row changes, goes, or says so), and use an
+    alert when the person must know or decide something. Don't add a passing banner for "Copied" or "Deleted".
+
 ## Open questions
 
 - A text editor's toolbar (Notes' checklist, attachments, markup) against rule 4: not settled, because iOS 18 Notes isn't

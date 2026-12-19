@@ -59,7 +59,8 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  * Unread, systemOrange for Flag, systemGray, the default, for More) and keep its title a word or two. An action with an
  * `image` shows only the symbol.
  *
- * The shell's own `<nc-list>` doesn't swipe yet: its rows find no list to ask for actions (see the report of gaps).
+ * In the shell, write the actions as markup instead: `<nc-action swipe="trailing" title="Delete" symbol="trash" destructive>`
+ * children of an `nc-row` or `nc-message-row` in an `<nc-list>`, each firing `select` (Shell/List, Swipe actions).
  *
  * **Context menus.** In SwiftUI, `.contextMenu { … }` (and `.contextMenu(menuItems:preview:)`). Here an
  * `NCContextMenuInteraction` on the row: a long press (or a right-click) blurs the screen, lifts the row and shows its

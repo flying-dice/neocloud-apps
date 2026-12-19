@@ -17,8 +17,8 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  *
  * **In SwiftUI** you'd write `List(selection:)` of a custom row inside a `NavigationStack`, `.searchable(text:scopes:)`
  * for the search, `.swipeActions` for the swipes and a `ToolbarItem(placement: .bottomBar)` for compose. Here a mailbox
- * is a `nc-collection-view` of `nc-message-row`s: the kit's list with a diffable data source, which is what gives its
- * rows swipe actions (the shell's `nc-list` doesn't yet; see the swipe actions pattern for the code).
+ * is a `nc-collection-view` of `nc-message-row`s: the kit's list with a diffable data source, for a long, changing
+ * mailbox. In an `nc-list` the rows swipe too: give each `<nc-action swipe="trailing">` children (Shell/List).
  *
  * ```svelte
  * <nc-screen title="Inbox" ground="plain" data-screen="mailbox">

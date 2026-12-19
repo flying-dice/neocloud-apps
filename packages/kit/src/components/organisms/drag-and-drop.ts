@@ -163,7 +163,7 @@ const isCell = (el: Element) => el.localName === 'nc-collection-view-list-cell' 
 
 /** Can this cell start a drag? (Its collection view has a drag delegate, or reordering handlers.) */
 export function dragHostFor(cell: HTMLElement): DragHost | null {
-  const cv = cell.closest('nc-collection-view') as DragHost | null;
+  const cv = closestKind(cell, 'collectionView') as DragHost | null;
   if (!cv) return null;
   const reorder = (cv.dataSource as { reorderingHandlers?: NCCollectionViewDiffableDataSourceReorderingHandlers } | null)?.reorderingHandlers;
   if ((cv.dragDelegate && cv.dragInteractionEnabled) || reorder?.canReorderItem) return cv;
@@ -243,7 +243,7 @@ class DragController {
     if (e.pointerId === this.pointerId) return;
     const path = e.composedPath() as Element[];
     const cell = path.find((el) => el instanceof HTMLElement && isCell(el)) as HTMLElement | undefined;
-    const cv = cell ? (cell.closest('nc-collection-view') as DragHost | null) : null;
+    const cv = cell ? (closestKind(cell, 'collectionView') as DragHost | null) : null;
     const indexPath = cv && cell ? cv.indexPathForCell(cell) : null;
     if (!cv || !cell || !indexPath || cell === this.cell || this.added.some((a) => a.cell === cell)) return;
     const more = cv.dragDelegate?.itemsForAddingTo?.(cv, this.session, indexPath, { x: e.clientX, y: e.clientY }) ?? [];

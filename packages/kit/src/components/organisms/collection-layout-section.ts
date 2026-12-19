@@ -8,7 +8,7 @@
  * contentInsets inset each item inside its slot, and fractionalHeight groups take the collection view's height.
  */
 import { html, css, nothing, type PropertyValues } from 'lit';
-import { NCView, define } from '../../foundation/view.js';
+import { NCView, define, closestKind } from '../../foundation/view.js';
 import { contentInsetsReferenceCSS, type NSCollectionLayoutSection, type NSCollectionLayoutDimension, type NSCollectionLayoutItem, type NSCollectionLayoutVisibleItem, type NSCollectionLayoutEnvironment } from './compositional-layout.js';
 import type { NCTraitCollection } from '../../foundation/trait-collection.js';
 import '../../foundation/shape.js';
@@ -73,7 +73,7 @@ export class NCCollectionLayoutSectionView extends NCView {
   #decorationViews = new Map<string, HTMLElement>();
   /** The registered decoration view for a kind (one instance per section), or null when the kind isn't registered. */
   private decorationView(kind: string): HTMLElement | null {
-    const layout = (this.closest('nc-collection-view') as (HTMLElement & { collectionViewLayout?: { decorationViewClasses?: Map<string, new () => HTMLElement> } | null }) | null)?.collectionViewLayout;
+    const layout = (closestKind(this, 'collectionView') as (HTMLElement & { collectionViewLayout?: { decorationViewClasses?: Map<string, new () => HTMLElement> } | null }) | null)?.collectionViewLayout;
     const cls = layout?.decorationViewClasses?.get(kind);
     if (!cls) return null;
     let view = this.#decorationViews.get(kind);
@@ -88,7 +88,7 @@ export class NCCollectionLayoutSectionView extends NCView {
     const s = this.layoutSection;
     const handler = s?.visibleItemsInvalidationHandler;
     const row = this.renderRoot.querySelector('.items') as HTMLElement | null;
-    const cv = this.closest('nc-collection-view') as (HTMLElement & { traitCollection: NCTraitCollection }) | null;
+    const cv = closestKind(this, 'collectionView') as (HTMLElement & { traitCollection: NCTraitCollection }) | null;
     if (!s || !handler || !row || !cv) return;
     const sectionIndex = [...cv.children].filter((c) => c.localName === 'nc-list-section' || c.localName === 'nc-collection-layout-section').indexOf(this);
     const cells = [...this.children].filter((c) => !c.hasAttribute('slot')) as HTMLElement[];
