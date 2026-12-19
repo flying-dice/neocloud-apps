@@ -4,11 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite --host 127.0.0.1",
-    "storybook": "storybook dev -p 6006 --host 127.0.0.1 --no-open",
-    "build-storybook": "storybook build -o build/storybook --quiet",
-    "test:ui": "bun run build-storybook && playwright test",
-    "test:ui:built": "playwright test"
+    "dev": "vite --host 127.0.0.1"
   },
   "dependencies": {
     "framework7": "catalog:",
@@ -18,11 +14,7 @@
     "@neocloud/ui": "workspace:*"
   },
   "devDependencies": {
-    "@playwright/test": "catalog:",
-    "@storybook/svelte-vite": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
-    "storybook": "catalog:",
-    "vite": "catalog:",
-    "@neocloud/tooling": "workspace:*"
+    "vite": "catalog:"
   }
 }

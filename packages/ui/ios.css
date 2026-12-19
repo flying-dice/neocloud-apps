@@ -20,6 +20,9 @@
   --f7-ios-primary-shade: #1786ff;
   --f7-ios-primary-tint: #69b2ff;
 }
+/* No zoom anywhere, as a native app: pinch and double-tap zoom are off (the page still scrolls both ways). With the
+   viewport's maximum-scale=1 and user-scalable=no in every app's index.html, focusing a field doesn't zoom either. */
+html { touch-action: pan-x pan-y; }
 :root.ios[data-nc-frame] { --f7-safe-area-top: 0px; }
 :root.ios[data-nc-frame="window"] {
   --f7-safe-area-left: 0px;

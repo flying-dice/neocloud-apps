@@ -2,13 +2,15 @@
   "name": "@neocloud/tooling",
   "private": true,
   "type": "module",
-  "description": "Shared Storybook and Playwright configuration for the NeoCloud apps.",
+  "description": "The prototype spec tools (prototype-spec/: extract a SwiftUI prototype's screens, check the web app against them) and their Playwright config. The install configuration is @neocloud/pwa; the developer docs are packages/docs.",
   "exports": {
     "./playwright": "./playwright.js",
-    "./storybook-main": "./storybook-main.js",
-    "./prototype-panel": "./prototype-panel.js"
+    "./prototype-spec": "./prototype-spec/check.js"
   },
   "peerDependencies": {
     "@playwright/test": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:"
   }
 }

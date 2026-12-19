@@ -1,24 +1,21 @@
 import { defineConfig } from '@playwright/test';
 
-// The Storybook UI test config every NeoCloud app shares. Each app's playwright.config.js calls this from its own
-// folder, so testDir and the .storybook/vite.config.js path resolve against that app.
-export function playwrightConfig(overrides = {}) {
-  // Each checkout can run independently. Never attach to a different app's server.
-  const port = Number(process.env.STORY_PORT || 6106);
+/**
+ * The prototype spec check (prototype-spec/check.js): the app's own build, served by `vite preview`, checked screen by
+ * screen against its SwiftUI prototype's spec in tests/spec. The API is answered by the app's fixtures, so no node is
+ * needed. Chromium, for its safe-area override; the viewport comes from each screen's spec.
+ */
+export function prototypeSpecConfig(overrides = {}) {
+  const port = Number(process.env.SPEC_PORT || 6206);
   const baseURL = 'http://127.0.0.1:' + port;
   return defineConfig({
-    testDir: './tests/ui',
+    testDir: './tests/spec',
     workers: 1,
     forbidOnly: true,
-    use: { baseURL, trace: 'retain-on-failure' },
-    projects: [
-      { name: 'chromium', use: { browserName: 'chromium', viewport: { width: 1280, height: 900 } } },
-      { name: 'webkit', use: { browserName: 'webkit', viewport: { width: 402, height: 874 }, isMobile: true, hasTouch: true, colorScheme: 'dark' } },
-    ],
-    webServer: {
-      command: 'vite preview --config .storybook/vite.config.js --outDir build/storybook --host 127.0.0.1 --strictPort --port ' + port,
-      url: baseURL + '/index.json',
-    },
+    reporter: [['list'], ['html', { open: 'never', outputFolder: 'build/spec-report' }]],
+    outputDir: 'build/spec-results',
+    use: { baseURL, browserName: 'chromium', deviceScaleFactor: 3, locale: 'en-GB', trace: 'retain-on-failure' },
+    webServer: { command: 'vite preview --outDir build/public --host 127.0.0.1 --strictPort --port ' + port, url: baseURL },
     ...overrides,
   });
 }

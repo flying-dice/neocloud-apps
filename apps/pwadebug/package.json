@@ -1,0 +1,22 @@
+{
+  "name": "@neocloud/pwadebug",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "deploy:dev": "cd ../.. && bun scripts/deploy.mjs pwadebug",
+    "icons": "bun ../../packages/pwa/app-icon.mjs ant_fill"
+  },
+  "dependencies": {
+    "svelte": "catalog:",
+    "@neocloud/uikit": "workspace:*"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "vite": "catalog:",
+    "@neocloud/tooling": "workspace:*",
+    "@neocloud/pwa": "workspace:*"
+  }
+}

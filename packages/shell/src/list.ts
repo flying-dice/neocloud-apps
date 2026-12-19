@@ -1,0 +1,194 @@
+import { UICollectionView, UIListSection, UICollectionViewListCell, parseAccessories } from '@neocloud/uikit';
+import type { PropertyValues } from 'lit';
+import { iconTile, monogram } from '@neocloud/uikit/patterns/icon-tile.js';
+import { define } from './define.js';
+import { adoptGlobalStyles } from './styles.js';
+
+/**
+ * <nc-list>: a list of <nc-section>s. `appearance`: insetGrouped (rounded groups on the grey ground: Settings, Mail's
+ * mailboxes; the default), grouped, plain (edge to edge on white: Mail's messages) or sidebar. It flows with its
+ * screen, which scrolls.
+ */
+export class NCList extends UICollectionView {
+  static override properties = { ...UICollectionView.properties, appearance: {} };
+  appearance: 'insetGrouped' | 'grouped' | 'plain' | 'sidebar' = 'insetGrouped';
+  constructor() { super(); this.scrolls = false; }
+  protected override willUpdate(changed: PropertyValues) {
+    if (changed.has('appearance')) this.listAppearance = this.appearance;
+    super.willUpdate(changed);
+  }
+}
+
+/**
+ * <nc-section>: a group of rows, with an optional `header` and `footer`. Its last row draws no separator, whatever
+ * the framework adds or takes away.
+ */
+export class NCSection extends UIListSection {
+  #rows = new MutationObserver(() => this.#separators());
+  override connectedCallback() {
+    super.connectedCallback();
+    this.#rows.observe(this, { childList: true });
+    this.#separators();
+  }
+  override disconnectedCallback() { super.disconnectedCallback(); this.#rows.disconnect(); }
+  #separators() {
+    const rows = [...this.children].filter((child) => child instanceof UICollectionViewListCell) as UICollectionViewListCell[];
+    rows.forEach((row, index) => { row.separatorHidden = index === rows.length - 1; });
+  }
+}
+
+/** What a row's `accessory` names, as the kit's accessories. */
+const ACCESSORIES: Record<string, string> = { chevron: 'disclosureIndicator', checkmark: 'checkmark', detail: 'detail', delete: 'delete', insert: 'insert' };
+
+/**
+ * A row the person can choose. The kit selects a tapped row, as UIKit does; the shell gives it back the selection the
+ * app says it has (`current`) a frame later, and fires `select` for the app to act on.
+ */
+class ChoosableRow extends UICollectionViewListCell {
+  static override properties = { ...UICollectionViewListCell.properties, current: { type: Boolean } };
+  current = false;
+  override connectedCallback() {
+    super.connectedCallback();
+    this.addEventListener('didSelectItem', this.#chosen);
+    this.addEventListener('didDeselectItem', this.#chosen);
+  }
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.removeEventListener('didSelectItem', this.#chosen);
+    this.removeEventListener('didDeselectItem', this.#chosen);
+  }
+  #chosen = (event: Event) => {
+    if (event.target !== this) return;
+    event.stopPropagation();
+    requestAnimationFrame(() => { this.isSelected = this.current; });
+    this.dispatchEvent(new CustomEvent('select', { bubbles: true, composed: true }));
+  };
+  protected override willUpdate(changed: PropertyValues) {
+    if (changed.has('current')) this.isSelected = this.current;
+    super.willUpdate(changed);
+  }
+}
+
+/**
+ * <nc-row>: a list row. `text`; then as needed `subtitle` (a second line) or `value` (trailing grey text: a count),
+ * `symbol` (an SF Symbol in the tint, as Mail's mailboxes) or `symbol` with `tile` (a colour: Settings' white-on-colour
+ * icon), or `image` (a URL); `accessory`: chevron, checkmark, detail, switch (with `on`; fires `change` { on }) or none;
+ * `action` (the title in the tint: a button row), `destructive` (red), `disabled`, `current` (the open row).
+ * A tap fires `select`.
+ */
+export class NCRow extends ChoosableRow {
+  static override properties = {
+    ...ChoosableRow.properties, subtitle: {}, value: {}, symbol: {}, tile: {}, accessory: {}, on: { type: Boolean },
+    action: { type: Boolean }, destructive: { type: Boolean }, disabled: { type: Boolean },
+  };
+  subtitle: string | null = null;
+  value: string | null = null;
+  symbol: string | null = null;
+  tile: string | null = null;
+  accessory: string | null = null;
+  on = false;
+  action = false;
+  destructive = false;
+  disabled = false;
+  #switch: HTMLElement & { isOn?: boolean; disabled?: boolean } | null = null;
+
+  protected override willUpdate(changed: PropertyValues) {
+    this.configuration = this.subtitle ? 'subtitleCell' : this.value != null ? 'valueCell' : 'cell';
+    this.secondaryText = this.subtitle ?? (this.value != null ? String(this.value) : null);
+    if (this.symbol) this.image = this.tile ? iconTile(this.symbol, this.tile) : this.symbol;
+    this.imageTintColor = this.symbol && !this.tile ? 'tintColor' : null;
+    this.secondaryTextColor = this.subtitle ? 'secondaryLabel' : null;
+    this.textColor = this.destructive ? 'systemRed' : this.disabled ? 'tertiaryLabel' : this.action ? 'tintColor' : null;
+    if (changed.has('accessory')) this.accessories = parseAccessories(ACCESSORIES[this.accessory ?? ''] ?? null);
+    this.isSelectable = !this.disabled && this.accessory !== 'switch';
+    this.#syncSwitch();
+    super.willUpdate(changed);
+  }
+  /** A switch row's switch, in the row's own light DOM (a framework gives the row no children). */
+  #syncSwitch() {
+    if (this.accessory !== 'switch') { this.#switch?.remove(); this.#switch = null; return; }
+    if (!this.#switch) {
+      this.#switch = document.createElement('ui-switch');
+      this.#switch.slot = 'accessory';
+      this.#switch.addEventListener('valueChanged', (event) => {
+        event.stopPropagation();
+        const on = (event as CustomEvent).detail?.isOn ?? this.#switch?.isOn ?? false;
+        this.dispatchEvent(new CustomEvent('change', { bubbles: true, composed: true, detail: { on } }));
+      });
+      this.append(this.#switch);
+    }
+    this.#switch.isOn = this.on;
+    this.#switch.disabled = this.disabled;
+    this.#switch.setAttribute('aria-label', this.text ?? '');
+  }
+}
+
+/**
+ * <nc-message-row>: a message in a mailbox, as Mail lists it (or a conversation, as Messages does): the sender's
+ * picture, their name in bold with the `time` on its line, and the `subtitle` beneath. `name` (the sender),
+ * `subject` (a bold second line, Mail's), `subtitle` (the preview), `time`, `avatar` (a URL, or a name whose
+ * initials are drawn), `lines` (2: the preview always takes two lines, as Mail's), `unread` (the blue dot), `chevron`,
+ * `current`. A tap fires `select`.
+ */
+export class NCMessageRow extends ChoosableRow {
+  static override properties = {
+    ...ChoosableRow.properties, name: {}, subject: {}, subtitle: {}, time: {}, avatar: {}, lines: { type: Number }, unread: { type: Boolean }, chevron: { type: Boolean },
+  };
+  /** The sender (not the cell's `text`, which the kit would draw as a label of its own). */
+  name: string | null = null;
+  subject: string | null = null;
+  subtitle: string | null = null;
+  time: string | null = null;
+  avatar: string | null = null;
+  lines = 1;
+  unread = false;
+  chevron = false;
+  #body: HTMLElement | null = null;
+
+  override connectedCallback() {
+    adoptGlobalStyles();
+    super.connectedCallback();
+  }
+  protected override updated(changed: PropertyValues) {
+    super.updated(changed);
+    // The row's content in its own light DOM (a framework gives the row no children), styled by the shell's sheet.
+    if (!this.#body) {
+      this.#body = document.createElement('span');
+      this.#body.className = 'nc-message';
+      this.#body.innerHTML = '<span class="nc-dot" aria-label="Unread"></span><img class="nc-avatar" alt="" width="40" height="40">'
+        + '<span class="nc-from"></span><span class="nc-time"><span></span><ui-image-view image="chevron.forward" tint-color="tertiaryLabel" aria-hidden="true"></ui-image-view></span>'
+        + '<span class="nc-subject"></span><span class="nc-preview"></span>';
+      this.append(this.#body);
+    }
+    const body = this.#body;
+    const pick = (selector: string) => body.querySelector(selector) as HTMLElement;
+    body.classList.toggle('two', this.lines === 2);
+    body.classList.toggle('has-subject', !!this.subject);
+    pick('.nc-dot').hidden = !this.unread;
+    const picture = this.avatar ?? this.name ?? '';
+    (pick('.nc-avatar') as HTMLImageElement).src = /^(data:|https?:|\/|\.)/.test(picture) ? picture : monogram(picture, 40);
+    pick('.nc-from').textContent = this.name ?? '';
+    pick('.nc-time span').textContent = this.time ?? '';
+    pick('.nc-time ui-image-view').hidden = !this.chevron;
+    pick('.nc-subject').textContent = this.subject ?? '';
+    pick('.nc-subject').hidden = !this.subject;
+    pick('.nc-preview').textContent = this.subtitle ?? '';
+    this.setAttribute('aria-label', [this.unread ? 'Unread' : '', this.name, this.subject, this.time].filter(Boolean).join(', '));
+  }
+}
+
+/**
+ * <nc-content>: a page of text on its screen (a message, an article, a note): the system's body type and colours,
+ * inset from the screen's edges and kept to a readable width. Style the children with plain HTML: h1, h2, p, ul,
+ * a, hr, `.nc-meta` for a line of secondary text (a date, who it's to; `.nc-meta.center` for Notes' date over a
+ * note), and a textarea for text the person edits (a note), which takes the page's type and grows as they type.
+ */
+export class NCContent extends HTMLElement {
+  connectedCallback() { adoptGlobalStyles(); }
+}
+
+define('nc-list', NCList);
+define('nc-section', NCSection);
+define('nc-row', NCRow);
+define('nc-message-row', NCMessageRow);
+define('nc-content', NCContent);

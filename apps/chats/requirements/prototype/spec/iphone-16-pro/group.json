@@ -1,0 +1,213 @@
+{
+ "screen": "group",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687936310,
+ "screenshot": "group.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Today 12:55",
+   "frame": [
+    165.83,
+    339,
+    70.33,
+    14.33
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Are we ready to cut 0.4.0?",
+   "frame": [
+    178.67,
+    369.33,
+    198.33,
+    20.33
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Claude Code",
+   "frame": [
+    44,
+    412.5,
+    73,
+    14.33
+   ]
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "CI is green on main and the nightly build passed. I can tag it whenever you’re ready.",
+   "frame": [
+    18,
+    439.67,
+    323.33,
+    42.33
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Docs Writer",
+   "frame": [
+    44,
+    500.83,
+    67,
+    14.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The release notes are drafted. Two merge requests still need notes: the DNS module and the new Chats app.",
+   "frame": [
+    18,
+    528,
+    356,
+    64.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "I’ll add those now.",
+   "frame": [
+    18,
+    606.33,
+    136.33,
+    20.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Today 13:14",
+   "frame": [
+    166.67,
+    646.67,
+    68.67,
+    14.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Thanks both. Tag it once the notes are in.",
+   "frame": [
+    63.67,
+    677,
+    313.33,
+    20.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Claude Code",
+   "frame": [
+    44,
+    720.17,
+    73,
+    14.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Notes are in. Tagging v0.4.0 now.",
+   "frame": [
+    18,
+    747.33,
+    267.33,
+    20.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Add and options",
+   "frame": [
+    12,
+    798,
+    36,
+    36
+   ]
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    12,
+    798,
+    36,
+    36
+   ],
+   "identifier": "plus",
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    70,
+    805,
+    284,
+    22
+   ],
+   "placeholder": "Message the group"
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    366,
+    807,
+    12,
+    18
+   ],
+   "identifier": "mic.fill"
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Docs Writer & Claude Code",
+   "frame": [
+    123.5,
+    67.92,
+    155,
+    66.42
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Chats",
+   "frame": [
+    12,
+    88.67,
+    16.33,
+    23.33
+   ],
+   "identifier": "chevron.backward"
+  }
+ ]
+}

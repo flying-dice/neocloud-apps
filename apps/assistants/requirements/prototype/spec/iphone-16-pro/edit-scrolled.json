@@ -1,0 +1,505 @@
+{
+ "screen": "edit-scrolled",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797688013394,
+ "screenshot": "edit-scrolled.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    21.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    34.33,
+    68,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    54.33,
+    322,
+    22
+   ],
+   "value": "sysadmin-acp",
+   "placeholder": "assistant-acp",
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    89.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "work folder",
+   "frame": [
+    40,
+    102.33,
+    77,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    122.33,
+    322,
+    22
+   ],
+   "value": "/srv",
+   "placeholder": "/workspace",
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    192.67,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Remove github · deploy-token",
+   "frame": [
+    40,
+    212.67,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "secret",
+   "frame": [
+    75.33,
+    203.67,
+    43,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "github · deploy-token",
+   "frame": [
+    75.33,
+    223.67,
+    162.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    255,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "add secret",
+   "frame": [
+    20,
+    255,
+    362,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "",
+   "frame": [
+    40,
+    265.67,
+    116.33,
+    22.67
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    267,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    334.33,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Remove flying-dice-infra",
+   "frame": [
+    40,
+    354.33,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "skill",
+   "frame": [
+    75.33,
+    345.33,
+    26.33,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "flying-dice-infra",
+   "frame": [
+    75.33,
+    365.33,
+    123,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    396.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "add skill",
+   "frame": [
+    20,
+    396.67,
+    362,
+    44
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "",
+   "frame": [
+    40,
+    407.33,
+    97.67,
+    22.67
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    408.67,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    458.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "VARIABLES",
+   "frame": [
+    20,
+    458.33,
+    362,
+    38.67
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    497,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "Remove variable",
+   "frame": [
+    40,
+    507.67,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    75.33,
+    508,
+    286.67,
+    22
+   ],
+   "value": "GITLAB_HOST=gitlab.example.com",
+   "placeholder": "NAME=value",
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    541,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 31,
+   "role": "button",
+   "name": "add variable",
+   "frame": [
+    20,
+    541,
+    362,
+    44
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    553,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    585,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Plain values the assistant gets as environment variables. Keep secrets in Keychain.",
+   "frame": [
+    20,
+    585,
+    362,
+    49.67
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    652.33,
+    362,
+    88.33
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    40,
+    665.36,
+    40.67,
+    18
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    685.33,
+    322,
+    42.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    776,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "Delete Assistant",
+   "frame": [
+    20,
+    776,
+    362,
+    44
+   ],
+   "within": 38
+  }
+ ]
+}

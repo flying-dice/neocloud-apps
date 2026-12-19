@@ -1,5 +1,5 @@
-# NeoCloud apps monorepo: one install, then build and UI checks for every app in apps/*, a Pages site of the Storybooks, and
-# dev previews on vos-dev.
+# NeoCloud apps monorepo: one install, then the build of every app in apps/*, the UI spec checks (each app with a SwiftUI
+# prototype spec, checked against it), the developer docs on Pages (packages/docs), and dev previews on vos-dev.
 
 workflow:
   rules:
@@ -32,50 +32,38 @@ build:
       when: never
     - when: on_success
 
-ui:
+# The UI spec: each app with a prototype spec (requirements/prototype/spec) is built and checked screen by screen
+# against its SwiftUI prototype (packages/tooling/prototype-spec). This is the check that the product matches the design.
+spec:
   stage: test
   needs: [build]
   parallel:
     matrix:
-      - APP: &apps [agents, calculator, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
+      - APP: [assistants, chats]
   rules:
     - if: '$DEV_APPS'
       when: never
     - when: on_success
   script:
     - cd apps/$APP
-    - bunx playwright install --with-deps --only-shell chromium webkit
-    - bun run test:ui
-  # The built Storybook feeds the Pages site; the test results are kept when a suite fails.
+    - bunx playwright install --with-deps --only-shell chromium
+    - bun run test:spec
   artifacts:
     when: always
     expire_in: 3 days
     paths:
-      - apps/$APP/build/storybook/
-      - apps/$APP/test-results/
+      - apps/$APP/build/spec/
+      - apps/$APP/build/spec-report/
 
-# One Pages site: the hub Storybook at the root and each app's own Storybook under /<app>/, built separately, so no app
-# shares styles or Framework7 setup with another at run time.
+# The developer docs (packages/docs): how to build an app with the shell and the UI kit, every component, the patterns
+# and the style guide, as one Storybook on the Pages site.
 pages:
   stage: deploy
-  needs:
-    - job: ui
-      artifacts: true
-      parallel:
-        matrix:
-          - APP: *apps
+  needs: []
   script:
-    - bun run --filter @neocloud/storybook build-storybook
+    - bun run --filter @neocloud/docs build-storybook
     - mkdir public
-    - cp -R packages/storybook/build/storybook/. public/
-    - |
-      for dir in apps/*/; do
-        app=$(basename "$dir")
-        mkdir -p "public/$app"
-        cp -R "$dir/build/storybook/." "public/$app/"
-        # The hub's manager is the only UI: an app's own manager is 6 MB of duplicate files, and Pages caps the site at 100 MB.
-        rm -rf "public/$app/sb-manager" "public/$app/sb-addons" "public/$app/index.html"
-      done
+    - cp -R packages/docs/build/storybook/. public/
   artifacts:
     paths:
       - public

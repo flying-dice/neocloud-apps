@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here/Welcome" />
+
+# Building NeoCloud apps
+
+A NeoCloud app is a web page that installs on a phone or iPad and looks and behaves like the system's own apps. Three
+packages make one, and they work with any framework (Svelte, React, Vue, or none):
+
+| Package | What it gives you |
+| --- | --- |
+| `@neocloud/shell` | The app shell: `nc-app`, `nc-stack`, `nc-screen`, `nc-bar-item`, `nc-search`, `nc-list`, `nc-row` and the rest. Opinionated: one way to lay out an app, in the house look. Start here. |
+| `@neocloud/uikit` | UIKit's components as web components (`ui-*`): buttons, switches, sliders, sheets, alerts, menus, pickers and the controllers behind them. The shell is built on it; reach for it when the shell has no element for what you need. |
+| `@neocloud/pwa` | What makes the app installable: the manifest, icons and page head, as one Vite plugin. |
+
+## How these docs are organised
+
+- **Start here**: getting started (a new app from nothing to deployed) and how each framework talks to the elements.
+- **Guidelines**: the style guide (the rules, and why), the anatomy of a screen (where everything goes), and how to
+  compose lists.
+- **Shell**: every `nc-*` element, with what it does and the attributes it takes.
+- **Patterns**: whole screens and flows built from the shell: lists of places, lists of items, a detail page, settings,
+  menus, search, empty states, and the Notes app the four demos build.
+- **UI Kit**: every `ui-*` component, from atoms (a switch, a label) to templates (the controllers a screen is made of).
+
+Use the toolbar's **Appearance** to see any example in light or dark. Every example's **Show code** is the markup an
+app writes, whatever its framework.
+
+Each whole-screen example is the app as it runs: it fills a phone-sized viewport, with no device frame, because on a
+phone the app sits under the system's own status bar.

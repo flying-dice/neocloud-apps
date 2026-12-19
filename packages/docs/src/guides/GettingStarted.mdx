@@ -1,0 +1,140 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here/Getting started" />
+
+# Getting started
+
+A new app, from nothing to running on the dev node. The four Notes demos (`apps/shell-vanilla`, `shell-svelte`,
+`shell-react`, `shell-vue`) are this, finished: copy the one in your framework when in doubt.
+
+## 1. The folder
+
+Folder names are app ids: lowercase letters, digits and hyphens. Make `apps/<id>/` with:
+
+```text
+apps/notes-pro/
+  app/neocloud.json      the app's manifest: id, name, entry, the platform APIs it uses
+  app/main.luau          its backend (answers everything that isn't the page)
+  app-icon/              its icons (step 4)
+  index.html             a title and a script
+  vite.config.js         one call (step 2)
+  package.json
+  src/                   the app
+```
+
+`app/neocloud.json`:
+
+```json
+{
+  "app": "notes-pro",
+  "name": "Notes Pro",
+  "version": "0.0.0-dev",
+  "description": "What it is, in one line.",
+  "entry": "main.luau",
+  "apis": ["neocloud:http"]
+}
+```
+
+`app/main.luau` for a page with no backend yet:
+
+```lua
+local http = require("neocloud:http")
+
+http.on_request(function(request)
+	if request.method == "GET" and request.path == "/api/health" then
+		return { status = "ok" }
+	end
+	return http.response(404, { error = "Not found" })
+end)
+```
+
+## 2. Vite
+
+`neocloudApp()` is the whole config: your framework's plugin, then the install configuration, and the build every app
+shares (one bundle in `build/public/`, which the deploy packages).
+
+```js
+// vite.config.js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react'; // or svelte(), vue(), or nothing
+import { neocloudApp } from '@neocloud/pwa/vite';
+
+export default defineConfig(neocloudApp({
+  name: 'Notes Pro', shortName: 'Notes Pro',
+  icons: new URL('./app-icon/', import.meta.url),
+  plugins: [react()],
+}));
+```
+
+`package.json` takes its versions from the root catalog, never its own:
+
+```json
+{
+  "name": "@neocloud/notes-pro",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "icons": "bun ../../packages/pwa/app-icon.mjs square_pencil" },
+  "dependencies": { "@neocloud/shell": "workspace:*", "react": "catalog:", "react-dom": "catalog:" },
+  "devDependencies": { "@neocloud/pwa": "workspace:*", "@vitejs/plugin-react": "catalog:", "vite": "catalog:" }
+}
+```
+
+## 3. The page
+
+The plugin writes the head (viewport, colour scheme, install tags), so `index.html` is only this:
+
+```html
+<!doctype html>
+<html lang="en">
+<head><title>Notes Pro</title></head>
+<body><script type="module" src="/src/main.jsx"></script></body>
+</html>
+```
+
+Import the shell once, then render `nc-app` (the window) with an `nc-stack` of `nc-screen`s:
+
+```js
+import '@neocloud/shell';
+```
+
+```html
+<nc-app>
+  <nc-stack>
+    <nc-screen title="Folders">
+      <nc-bar-item system-item="compose" aria-label="New Note"></nc-bar-item>
+      <nc-list>
+        <nc-section header="iCloud">
+          <nc-row text="Notes" symbol="folder" value="3" accessory="chevron"></nc-row>
+        </nc-section>
+      </nc-list>
+    </nc-screen>
+  </nc-stack>
+</nc-app>
+```
+
+See **Start here/Frameworks** for the same in each framework, and **Patterns** for whole screens.
+
+## 4. Icons
+
+The home-screen icon is your glyph (a Framework7 Icons name) on the launcher's wallpaper:
+
+```sh
+bun run icons    # writes app-icon/icon-180.png, icon-192.png, icon-512.png
+```
+
+## 5. Run, build, deploy
+
+```sh
+bun install                  # once, at the root
+bun run dev                  # in the app's folder
+bun run build
+bun run deploy:dev -- notes-pro   # at the root: seals the app and installs it on the dev node
+```
+
+It is then at `https://vos-dev.beluga-sirius.ts.net:8444/apps/notes-pro/`. On a phone, open it in Safari and use Add to
+Home Screen.
+
+## 6. Before you design a screen
+
+Read **Guidelines/Style guide** and **Guidelines/Screen anatomy**. The shell already follows them; the guidelines are
+for what you put inside it.

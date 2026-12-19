@@ -6,14 +6,18 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 
 | Path | What it is |
 | --- | --- |
-| `apps/<name>/` | One app: `app/` (manifest `neocloud.json` and Luau entry), `src/` (Svelte), `stories/` (Storybook), `tests/ui/` (Playwright), `requirements/stories/` and `requirements/prototype/`. |
+| `apps/<name>/` | One app: `app/` (manifest `neocloud.json` and Luau entry), `src/` (the UI), `requirements/stories/` and `requirements/prototype/`. |
 | `apps/desktop/` | The launcher, app id `apps`: the Home Screen that opens every registered app in a window. |
 | `packages/ui/` | `@neocloud/ui`: the shared iOS frame styles (`@neocloud/ui/ios.css`). Change it here once, for every app. |
-| `packages/tooling/` | `@neocloud/tooling`: the shared Storybook main and Playwright config. Apps re-export them. |
+| `packages/ui-kit/` | `@neocloud/uikit`: UIKit's components as Lit web components (`ui-*`), and the Svelte patterns Chats and Assistants use. |
+| `packages/shell/` | `@neocloud/shell`: the app shell as framework-neutral custom elements (`nc-app`, `nc-stack`, `nc-screen`, `nc-list`, …) on the kit, and the Notes blueprint its demos share. Its `STYLE-GUIDE.md` is the house look: read it before designing or reviewing any screen. |
+| `packages/pwa/` | `@neocloud/pwa`: what makes an app installable (manifest, icons, page head) as a Vite plugin, `neocloudApp()` (an app's whole Vite config), and the icon generator. |
+| `packages/tooling/` | `@neocloud/tooling`: the prototype spec tools (`prototype-spec/`) and their Playwright config. |
+| `packages/docs/` | `@neocloud/docs`: the developer docs, one Storybook: getting started, the guidelines, every shell element and UI kit component, and the patterns. Not used to align designs with the product: the UI spec does that. |
 | `templates/app/` | The starter for a new app. Copy it to `apps/<name>`. |
 | `.claude/skills/neocloud-apps-skill/` | The skill for making an app here. See [Skill](#skill). |
 
-Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `calculator`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `terminal` and `todos`.
+Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `assistants`, `calculator`, `chats`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `pwadebug`, `services`, `skills`, `terminal` and `todos`. `pwadebug` holds the reference install configuration and the tools for debugging installed web apps (see its README). `shell-vanilla`, `shell-svelte`, `shell-react` and `shell-vue` are the same Notes demo built on `@neocloud/shell` in each framework (see packages/shell's README).
 
 ## Commands
 
@@ -21,7 +25,8 @@ Run `bun install` once at the root. Then, from the root or an app folder:
 
 - `bun run build` (root builds every app; in an app folder, only that app).
 - `bun run dev` in an app folder for its dev server.
-- `bun run test:ui` in an app folder builds its Storybook and runs its Playwright suite (`tests/ui`). `bun run test:ui:built` reruns against an existing build.
+- `bun run docs` at the root serves the developer docs (`packages/docs`) on port 6006; `bun run --filter @neocloud/docs check` there checks every story renders, in light and dark, against a served build.
+- `bun run spec:extract` in an app folder with a prototype spec (`requirements/prototype/spec/screens.json`) opens each listed screen of the SwiftUI prototype in the Simulator and writes its controls and texts, with their frames, to `requirements/prototype/spec/<device>/` (`packages/tooling/prototype-spec`). `bun run test:spec` builds the web app and checks each screen against that spec in Playwright, with the API answered by `tests/spec/fixtures.js` (the prototype's sample data); reports go to `build/spec/`. When the implementation needs a control the prototype lacks, add it to the prototype and extract again.
 - `bun run deploy:dev` deploys the apps changed since `origin/main` to the dev namespace on vos-dev, as the pipeline does. `bun run deploy:dev -- agents dns` deploys named apps, `bun run deploy:dev:all` every app, and `--dry-run` or `--seal-only` stop before the upload. It reads `VOS_DEV_HOST` and `NEOCLOUD_API_TOKEN` from `.env` (copy `.env.example`; `.env` is gitignored).
 
 
@@ -50,14 +55,16 @@ Svelte and Vite on [Framework7 Svelte](https://framework7.io/svelte/introduction
 
 ## CI and releases
 
-`.gitlab-ci.yml` installs once, builds every app, runs the unit tests and runs each app's Storybook UI suite on merge requests and on `main`. A new app is added to its matrix.
+`.gitlab-ci.yml` installs once, builds every app, and runs the UI spec of each app that has one (its build checked screen by screen against its SwiftUI prototype) on merge requests and on `main`. An app that gets a prototype spec is added to the `spec` matrix.
 
-On `main`, a `pages` job publishes one GitLab Pages site: the hub Storybook (`packages/storybook`) at the root and each app's own Storybook under `/<app>/`. Every app's Storybook is built on its own, so apps share the pinned versions and the shared packages but no styles or Framework7 setup at run time. Run the hub locally with `bun run --filter @neocloud/storybook storybook`, and an app's with `bun run storybook` in its folder.
+On `main`, a `pages` job publishes the developer docs (`packages/docs`) as the GitLab Pages site: http://pages.beluga-sirius.net/neocloud-apps-3ec072.
 
 The whole repo carries one version, and a release covers every app. Release publishing runs from this repo's pipeline, not from a project per app.
 
 **Dev previews.** A merge request, or a push to `main`, deploys the apps it changed to the shared `dev~<app>` namespace on vos-dev (every app when `packages/`, the lockfile or the CI file changed). Each app is sealed into one package (`.app.ntar`) by the pinned `neoc` CLI, from its `app/` folder and its build, and that package is uploaded; the job then waits until the dev listener serves the new revision. An app with no `loom.config.luau` gets a default one, and an app whose loom config allows a native module (`bollard`, `keyring`, `agent_client_protocol`, `hyper` and the others pinned in `scripts/deploy.mjs`) gets that module's library inside its package. Only the Keychain app holds the `keyring` grant: other apps ask it for a secret through its `secrets_get` export. The jobs run `scripts/deploy.mjs`, the same script as `bun run deploy:dev`. To deploy by hand from CI, run a pipeline on a branch from the web UI with `DEV_APPS` set (app folders, or `all`) and play `deploy-dev-manual`. An app's last deploy replaces its previous one, and `NEOCLOUD_API_TOKEN` and `VOS_DEV_HOST` are group variables.
 
-## Skill
+## Skills
+
+For the look of any screen built on `@neocloud/shell` or `@neocloud/uikit`, use `.claude/skills/neocloud-design-guide/`: how to use the developer docs (`packages/docs`) and the style guide, and how to change them. When something has no pattern, propose one to the user and wait for their decision: never add or change the guidance on your own accord.
 
 For making, changing or reviewing an app, use `.claude/skills/neocloud-apps-skill/`: stories, SwiftUI prototype, Framework7 build and comparing with the real Apple app. Read it before writing or reviewing any UI.

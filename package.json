@@ -10,27 +10,37 @@
       "templates/*"
     ],
     "catalog": {
+      "@lit/context": "1.1.6",
       "@playwright/test": "1.65.2",
-      "@storybook/svelte-vite": "10.6.3",
+      "@storybook/addon-docs": "10.6.3",
+      "@storybook/web-components-vite": "10.6.3",
       "@sveltejs/vite-plugin-svelte": "7.3.2",
+      "@vitejs/plugin-react": "6.3.1",
+      "@vitejs/plugin-vue": "6.1.2",
       "@xterm/addon-fit": "0.11.0",
       "@xterm/xterm": "6.0.0",
       "framework7": "9.4.0",
       "framework7-icons": "5.0.5",
       "framework7-svelte": "9.4.0",
+      "kiwi.js": "1.1.3",
+      "lit": "3.3.3",
       "markdown-it": "15.0.3",
       "postcss": "8.5.34",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "remark-gfm": "4.0.1",
       "storybook": "10.6.3",
       "svelte": "5.59.2",
       "typescript": "7.0.2",
-      "vite": "8.4.0"
+      "vite": "8.4.0",
+      "vue": "3.5.48"
     }
   },
   "scripts": {
     "build": "bun run --filter \"./apps/*\" build",
-    "build-storybook": "bun run --filter \"./apps/*\" build-storybook",
-    "test:ui": "bun run --filter \"./apps/*\" test:ui",
     "deploy:dev": "bun scripts/deploy.mjs",
-    "deploy:dev:all": "bun scripts/deploy.mjs --all"
+    "deploy:dev:all": "bun scripts/deploy.mjs --all",
+    "test:spec": "bun run --filter \"./apps/*\" test:spec",
+    "docs": "bun run --filter @neocloud/docs storybook"
   }
 }

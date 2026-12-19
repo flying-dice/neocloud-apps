@@ -1,0 +1,155 @@
+{
+ "screen": "failed",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797688031421,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    96
+   ],
+   "identifier": "All Assistants"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Lists",
+   "frame": [
+    0,
+    56.33,
+    66,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Assistants",
+   "frame": [
+    147.33,
+    68,
+    107.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Assistant",
+   "frame": [
+    354.67,
+    63.33,
+    31.33,
+    30
+   ],
+   "identifier": "plus",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    101.33,
+    370,
+    36
+   ],
+   "placeholder": "Search",
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    109.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "within": 0,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    108.33,
+    17.33,
+    22
+   ],
+   "within": 0
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    408.67,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Assistants Didn’t Load",
+   "frame": [
+    86,
+    408.67,
+    230,
+    89.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    33.83,
+    501,
+    334.33,
+    38
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    159,
+    559,
+    84,
+    28
+   ]
+  }
+ ]
+}

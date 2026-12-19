@@ -15,3 +15,6 @@ import App from './App.svelte';
 Framework7.use([Popover, Searchbar]);
 Framework7.use(Framework7Svelte);
 mount(App, { target: document.body });
+
+// Safari can still start a pinch in a browser tab despite user-scalable=no: cancel it, so nothing zooms.
+for (const type of ['gesturestart', 'gesturechange']) document.addEventListener(type, event => event.preventDefault(), { passive: false });

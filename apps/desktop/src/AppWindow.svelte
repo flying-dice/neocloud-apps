@@ -1,5 +1,6 @@
 <script>
   import { untrack } from 'svelte';
+  import { keyboardShowing } from './keyboard.js';
   import { appOf } from './registry.svelte.js';
   import { desktop, focus, front, openMenu, save, setMode, settle, views, watchApp } from './desktop.svelte.js';
   import { frameOf, isSplit, snapBox, zoneAt } from './layout.js';
@@ -29,6 +30,8 @@
   });
 
   let appRoot = $state.raw(null);
+  /** The app's document whenever the launcher can see into it (same origin), contract or not: the keyboard needs it. */
+  let appDoc = $state.raw(null);
 
   // The phone menu stays tappable after the hint fades. Restart the hint when
   // the app loads, comes back from Home, or the installed launcher resumes.
@@ -54,6 +57,7 @@
     if (phone.current && isFront) reveal();
     const child = event.currentTarget;
     const root = child.contentDocument?.documentElement;
+    appDoc = child.contentDocument ?? null;
     appRoot = root && getComputedStyle(root).getPropertyValue('--nc-frame-version').trim() === '1' ? root : null;
     if (appRoot) {
       // The iframe already sits inside the phone's horizontal safe area. In
@@ -85,23 +89,27 @@
   let pan = $state(0);
   $effect(() => {
     const viewport = window.visualViewport;
-    if (!appRoot || !isFront || !viewport) {
+    if (!appDoc || !isFront || !viewport) {
       keyboardInset = pan = 0;
       return;
     }
     const { y, h } = frame;
-    const doc = appRoot.ownerDocument;
+    const doc = appDoc;
     const update = () => {
       // An installed iPhone can pan the top of a focused iframe under the
       // status bar. Keep the toolbar in view as well as the text insertion point.
-      const top = element.parentElement.offsetTop + y;
-      const visibleTop = viewport.offsetTop;
       // After a turn WebKit can report the old keyboard height even after a
       // search field unmounts. A heading receiving focus needs the full frame.
-      const active = doc.activeElement;
+      // The focused field may sit inside custom elements' shadow roots (the UI kit's text fields): look through them.
+      let active = doc.activeElement;
+      while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
       const editing = active?.isContentEditable || active?.matches('input, textarea, select, iframe');
-      const keyboard = editing && viewport.scale === 1 &&
-        viewport.height < document.getElementById('app').clientHeight - 1;
+      const keyboard = editing && keyboardShowing(viewport);
+      // An installed iPhone web app shrinks the page and then scrolls it to reveal the field, carrying the window's top
+      // (its bar and the app's own bar) off the screen. The window shrinks instead, so the page stays where it is.
+      if (keyboard && (window.scrollY || window.scrollX)) window.scrollTo(0, 0);
+      const top = element.parentElement.offsetTop + y;
+      const visibleTop = viewport.offsetTop;
       pan = keyboard ? Math.max(0, visibleTop - top) : 0;
       keyboardInset = keyboard ? Math.max(0, top + h - visibleTop - viewport.height) : 0;
     };

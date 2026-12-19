@@ -1,0 +1,24 @@
+{
+  "app": "chats",
+  "name": "Chats",
+  "version": "0.0.0-dev",
+  "description": "Chat with assistants, one to one or in groups, as Messages does.",
+  "entry": "main.luau",
+  "apis": [
+    "neocloud:http",
+    "neocloud:kv",
+    "neocloud:sql",
+    "@neoc/url",
+    "@neoc/unicode",
+    "@neoc/task",
+    "@neoc/json",
+    "neocloud:queue"
+  ],
+  "resource_allowlist": [
+    "kv://apps/registry",
+    "ipc://keychain/secrets_get",
+    "ipc://keychain/secrets_list",
+    "ipc://skills/skills_list",
+    "ipc://skills/skill_files"
+  ]
+}

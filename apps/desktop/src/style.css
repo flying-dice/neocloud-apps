@@ -36,6 +36,8 @@
 :root, :root body { overflow: clip; }
 /* Framework7 paints the body white, or black in dark appearance: the launcher's page is the wallpaper. */
 :root body { background: var(--wallpaper); background-attachment: fixed; }
+/* No zoom, as a native home screen: pinch and double-tap zoom are off; the viewport tag stops zoom on a focused field. */
+html { touch-action: pan-x pan-y; }
 /* With an app in front on a phone the page's own background is the app's colour, which iOS paints the status bar in. */
 :root.app-front, :root.app-front body { background: var(--status-surface); }
 

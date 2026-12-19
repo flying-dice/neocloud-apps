@@ -1,0 +1,368 @@
+{
+ "screen": "edit",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797688008343,
+ "screenshot": "edit.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    184
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Add Photo",
+   "frame": [
+    20,
+    163,
+    362,
+    184
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    382.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    382.33,
+    362,
+    44
+   ],
+   "value": "Infra Sysadmin",
+   "placeholder": "Name",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    461.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Kind",
+   "frame": [
+    40,
+    473.5,
+    34.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Kind, Container",
+   "frame": [
+    20,
+    461.67,
+    362,
+    44
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Container",
+   "frame": [
+    271.33,
+    473.33,
+    74.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    505.67,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Runs the assistant in a container on this node.",
+   "frame": [
+    20,
+    505.67,
+    362,
+    33.67
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    557,
+    362,
+    80.67
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    40,
+    570.17,
+    41.67,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Image, sysadmin:latest",
+   "frame": [
+    40,
+    590,
+    146.67,
+    34.67
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "sysadmin:latest",
+   "frame": [
+    52,
+    597,
+    118.33,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    637.67,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    650.67,
+    68,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    670.67,
+    322,
+    22
+   ],
+   "value": "sysadmin-acp",
+   "placeholder": "assistant-acp",
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    705.67,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "work folder",
+   "frame": [
+    40,
+    718.67,
+    77,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    738.67,
+    322,
+    22
+   ],
+   "value": "/srv",
+   "placeholder": "/workspace",
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    809,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Remove github · deploy-token",
+   "frame": [
+    40,
+    829,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "secret",
+   "frame": [
+    75.33,
+    820,
+    43,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "github · deploy-token",
+   "frame": [
+    75.33,
+    840,
+    162.67,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    871.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "add secret",
+   "frame": [
+    20,
+    871.33,
+    362,
+    44
+   ],
+   "within": 27
+  }
+ ]
+}

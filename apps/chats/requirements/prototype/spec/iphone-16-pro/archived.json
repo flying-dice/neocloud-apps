@@ -1,0 +1,181 @@
+{
+ "screen": "archived",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687909409,
+ "screenshot": "archived.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    96
+   ],
+   "identifier": "Archived"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Filters",
+   "frame": [
+    0,
+    56.33,
+    76.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Archived",
+   "frame": [
+    165.67,
+    68,
+    70.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Chat",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    101.33,
+    370,
+    36
+   ],
+   "placeholder": "Search",
+   "within": 0
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    109.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "within": 0,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    108.33,
+    17.33,
+    22
+   ],
+   "within": 0
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    152.33,
+    402,
+    90.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Cache the dependency install",
+   "frame": [
+    72,
+    167.33,
+    188.67,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "16/12/2026",
+   "frame": [
+    289.67,
+    169.33,
+    76.67,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    173,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Yes: keying the cache on the lockfile cuts the install from 3 minutes to 20 seconds. I’ve opened a merge request.",
+   "frame": [
+    72,
+    189.67,
+    310,
+    38
+   ],
+   "within": 8
+  }
+ ]
+}

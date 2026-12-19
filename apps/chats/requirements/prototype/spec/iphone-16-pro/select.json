@@ -1,0 +1,525 @@
+{
+ "screen": "select",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687890408,
+ "screenshot": "select.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    96
+   ],
+   "identifier": "Chats"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Filters",
+   "frame": [
+    0,
+    56.33,
+    76.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Chats",
+   "frame": [
+    177.67,
+    68,
+    46.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    64.33,
+    49.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    101.33,
+    370,
+    36
+   ],
+   "placeholder": "Search",
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    109.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "within": 0,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    108.33,
+    17.33,
+    22
+   ],
+   "within": 0
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    152.33,
+    402,
+    90.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Fix the failing login test",
+   "frame": [
+    112,
+    167.33,
+    183.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "4 min",
+   "frame": [
+    343.67,
+    169.33,
+    38.33,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Run npm test?",
+   "frame": [
+    112,
+    189.67,
+    98.67,
+    38
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    19.17,
+    184.33,
+    25.67,
+    25.67
+   ],
+   "identifier": "circle",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    242.67,
+    402,
+    90.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Why is the nightly build red?",
+   "frame": [
+    112,
+    257.67,
+    200,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "15 min",
+   "frame": [
+    337.33,
+    259.67,
+    44.67,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "The lint step fails on one unused import in build/cache.ts.",
+   "frame": [
+    112,
+    280,
+    225.67,
+    38
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    19.17,
+    274.67,
+    25.67,
+    25.67
+   ],
+   "identifier": "circle",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    333,
+    402,
+    90.33
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Release 0.4.0 readiness",
+   "frame": [
+    112,
+    348,
+    188.67,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "30 min",
+   "frame": [
+    334.67,
+    350,
+    47.33,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Claude Code: Notes are in. Tagging v0.4.0 now.",
+   "frame": [
+    112,
+    370.33,
+    245.67,
+    38
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    19.17,
+    365,
+    25.67,
+    25.67
+   ],
+   "identifier": "circle",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    423.33,
+    402,
+    90.33
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Summarise this week’s pull requests",
+   "frame": [
+    112,
+    438.33,
+    197,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "12:44",
+   "frame": [
+    343.33,
+    440.33,
+    38.67,
+    18
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Reading the 14 merged pull requests now. I’ll group them by area and flag anything that changes behaviour.",
+   "frame": [
+    112,
+    460.67,
+    259,
+    38
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    19.17,
+    455.33,
+    25.67,
+    25.67
+   ],
+   "identifier": "circle",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    513.67,
+    402,
+    90.33
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "How do we cut a release?",
+   "frame": [
+    112,
+    528.67,
+    201,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "11:44",
+   "frame": [
+    345.33,
+    530.67,
+    36.67,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Cutting a release Releases come from main and carry one version for every app. It takes about ten minutes. 1. Make sure CI is green on main. 2. Bump the version in the root package.json. 3. Tag the commit and push the tag. git tag v0.4.0 git push origin v0.4.0 The pipeline then: builds every app, seals each into its package, publishes the release. See the release guide for rollbacks.",
+   "frame": [
+    112,
+    551,
+    263,
+    38
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    19.17,
+    545.67,
+    25.67,
+    25.67
+   ],
+   "identifier": "circle",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    604,
+    402,
+    90.33
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Rename the settings module",
+   "frame": [
+    112,
+    619,
+    207,
+    20.33
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "8:44",
+   "frame": [
+    349.33,
+    621,
+    32.67,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Done. I renamed settings/ to preferences/, updated 23 imports and the tests pass.",
+   "frame": [
+    112,
+    641.33,
+    261.33,
+    38
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    19.17,
+    636,
+    25.67,
+    25.67
+   ],
+   "identifier": "circle",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "toolbar",
+   "name": "Toolbar",
+   "frame": [
+    0,
+    791,
+    402,
+    49
+   ],
+   "identifier": "Toolbar"
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Read",
+   "frame": [
+    16,
+    804,
+    54.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "Archive",
+   "frame": [
+    164.67,
+    804,
+    73,
+    28.33
+   ],
+   "disabled": true,
+   "within": 37
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "Delete",
+   "frame": [
+    320.67,
+    804,
+    65.33,
+    28.33
+   ],
+   "disabled": true,
+   "within": 37
+  }
+ ]
+}

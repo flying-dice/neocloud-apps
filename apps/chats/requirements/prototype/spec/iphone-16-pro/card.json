@@ -1,0 +1,294 @@
+{
+ "screen": "card",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687948594,
+ "screenshot": "card.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    190.67
+   ]
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "CONTAINER",
+   "frame": [
+    164.17,
+    278.17,
+    73.67,
+    15.67
+   ],
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Claude Code",
+   "frame": [
+    105.83,
+    301.83,
+    190.33,
+    40.67
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    389,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    40,
+    402,
+    41.67,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "ghcr.io/example/coder:1.4",
+   "frame": [
+    40,
+    422,
+    195.33,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    455.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    468.33,
+    68,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "claude-code-acp",
+   "frame": [
+    40,
+    488.33,
+    132,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    521.67,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "work folder",
+   "frame": [
+    40,
+    534.67,
+    77,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "/workspace",
+   "frame": [
+    40,
+    554.67,
+    87,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    623.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Chats",
+   "frame": [
+    40,
+    635.17,
+    44.33,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Chats, 4",
+   "frame": [
+    20,
+    623.33,
+    362,
+    44
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    702.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Add Assistant to Chat",
+   "frame": [
+    20,
+    702.67,
+    362,
+    44
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "person.badge.plus",
+   "frame": [
+    44.67,
+    712.33,
+    25.33,
+    24.67
+   ],
+   "identifier": "person.badge.plus",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    746.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Open in Assistants",
+   "frame": [
+    20,
+    746.67,
+    362,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "arrow.up.forward.app",
+   "frame": [
+    44.33,
+    758.67,
+    19.67,
+    19.67
+   ],
+   "identifier": "arrow.up.forward.app",
+   "within": 20,
+   "optional": true
+  }
+ ]
+}

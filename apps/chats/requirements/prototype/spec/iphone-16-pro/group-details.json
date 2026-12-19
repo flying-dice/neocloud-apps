@@ -1,0 +1,213 @@
+{
+ "screen": "group-details",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687955855,
+ "screenshot": "group-details.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    199.67
+   ]
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Release 0.4.0 readiness",
+   "frame": [
+    44.5,
+    294,
+    313,
+    33.67
+   ],
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Change Name and Photo",
+   "frame": [
+    115.67,
+    333.67,
+    171,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    398,
+    362,
+    62
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "2 Assistants, Docs Writer, Claude Code",
+   "frame": [
+    20,
+    398,
+    362,
+    62
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "2 Assistants",
+   "frame": [
+    106,
+    409.33,
+    92.33,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Docs Writer, Claude Code",
+   "frame": [
+    106,
+    430.67,
+    176.67,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Go Right",
+   "frame": [
+    340.67,
+    419.33,
+    19.67,
+    19.67
+   ],
+   "identifier": "chevron.right.circle",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    495.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "switch",
+   "name": "Hide Alerts",
+   "frame": [
+    20,
+    495.33,
+    362,
+    44
+   ],
+   "value": "0",
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Hide Alerts",
+   "frame": [
+    40,
+    507.17,
+    84.33,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    502,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    574.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Delete this Conversation",
+   "frame": [
+    20,
+    574.67,
+    362,
+    44
+   ],
+   "within": 14
+  }
+ ]
+}

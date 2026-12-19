@@ -1,5 +1,6 @@
 <script>
   import { matching, registry } from './registry.svelte.js';
+  import { keyboardShowing } from './keyboard.js';
   import { clearSearch, focusSearch, leaveSearch, queryOf, search } from './home.svelte.js';
   import { front, open } from './desktop.svelte.js';
   import AppGrid from './components/organisms/AppGrid.svelte';
@@ -68,7 +69,7 @@
   function position() {
     const viewport = window.visualViewport;
     const height = document.getElementById('app').clientHeight;
-    if (!entry.matches(':focus-within') || viewport?.scale !== 1 || viewport.height >= height - 1) {
+    if (!entry.matches(':focus-within') || !keyboardShowing(viewport)) {
       visual = null;
       return;
     }

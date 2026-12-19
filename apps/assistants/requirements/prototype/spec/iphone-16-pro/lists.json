@@ -1,0 +1,297 @@
+{
+ "screen": "lists",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687990612,
+ "screenshot": "lists.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Lists"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Lists",
+   "frame": [
+    182,
+    68,
+    38,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "person.3",
+   "frame": [
+    41,
+    149,
+    32,
+    16.67
+   ],
+   "identifier": "person.3",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "All Assistants",
+   "frame": [
+    86,
+    147.17,
+    101.33,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "6",
+   "frame": [
+    329.67,
+    147.17,
+    10.67,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    151.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    48.33,
+    193,
+    17,
+    17
+   ],
+   "identifier": "globe",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Remote",
+   "frame": [
+    86,
+    191.17,
+    58.67,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330.33,
+    191.17,
+    10,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    195.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Box",
+   "frame": [
+    48.67,
+    236.33,
+    17,
+    18.33
+   ],
+   "identifier": "shippingbox",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Container",
+   "frame": [
+    86,
+    235.17,
+    74.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    330,
+    235.17,
+    10.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    239.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "apple.terminal",
+   "frame": [
+    47,
+    281.67,
+    19.67,
+    15.33
+   ],
+   "identifier": "apple.terminal",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Program",
+   "frame": [
+    86,
+    279.17,
+    65.33,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    332.67,
+    279.17,
+    7.67,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    283.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 17,
+   "optional": true
+  }
+ ]
+}

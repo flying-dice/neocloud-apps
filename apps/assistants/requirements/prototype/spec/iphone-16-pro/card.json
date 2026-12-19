@@ -1,0 +1,329 @@
+{
+ "screen": "card",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687998293,
+ "screenshot": "card.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Assistants",
+   "frame": [
+    0,
+    56.33,
+    131.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Infra Sysadmin",
+   "frame": [
+    86.83,
+    222.33,
+    228.33,
+    43
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "message",
+   "frame": [
+    16,
+    283.33,
+    86.67,
+    58
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Message",
+   "frame": [
+    48,
+    293,
+    22.33,
+    20.67
+   ],
+   "identifier": "message.fill",
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "check",
+   "frame": [
+    110.67,
+    283.33,
+    86.33,
+    58
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Stethoscope",
+   "frame": [
+    141,
+    292.67,
+    26.33,
+    21.33
+   ],
+   "identifier": "stethoscope",
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "logs",
+   "frame": [
+    205,
+    283.33,
+    86.67,
+    58
+   ]
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    240,
+    292.67,
+    16.67,
+    21
+   ],
+   "identifier": "doc.text.fill",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "share",
+   "frame": [
+    299.67,
+    283.33,
+    86.33,
+    58
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Share",
+   "frame": [
+    334,
+    292.33,
+    17.67,
+    22
+   ],
+   "identifier": "square.and.arrow.up.fill",
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "kind",
+   "frame": [
+    36,
+    387.33,
+    29,
+    18
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Container",
+   "frame": [
+    36,
+    407.33,
+    74.33,
+    20.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Runs the assistant in a container on this node.",
+   "frame": [
+    36,
+    431.67,
+    278.67,
+    15.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    36,
+    487.33,
+    41.67,
+    18
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "sysadmin:latest",
+   "frame": [
+    36,
+    507.33,
+    118.33,
+    20.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    36,
+    548,
+    68,
+    18
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "sysadmin-acp",
+   "frame": [
+    36,
+    568,
+    126.33,
+    20.33
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "work folder",
+   "frame": [
+    36,
+    608.67,
+    77,
+    18
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "/srv",
+   "frame": [
+    36,
+    628.67,
+    42.33,
+    20.33
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "secret",
+   "frame": [
+    36,
+    689,
+    43,
+    18
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "github · deploy-token",
+   "frame": [
+    36,
+    709,
+    162.67,
+    20.33
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "GITLAB_HOST",
+   "frame": [
+    36,
+    769.33,
+    101.33,
+    18
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "gitlab.example.com",
+   "frame": [
+    36,
+    789.33,
+    189.33,
+    20.33
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "skill",
+   "frame": [
+    36,
+    849.67,
+    26.33,
+    18
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "flying-dice-infra",
+   "frame": [
+    36,
+    869.67,
+    123,
+    20.33
+   ]
+  }
+ ]
+}

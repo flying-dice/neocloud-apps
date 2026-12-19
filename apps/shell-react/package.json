@@ -1,0 +1,22 @@
+{
+  "name": "@neocloud/shell-react",
+  "private": true,
+  "type": "module",
+  "description": "The shell demo in React: Mailboxes \u203a a mailbox \u203a a message, on @neocloud/shell, installable through @neocloud/pwa.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "icons": "bun ../../packages/pwa/app-icon.mjs pencil_ellipsis_rectangle"
+  },
+  "dependencies": {
+    "@neocloud/shell": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@neocloud/pwa": "workspace:*",
+    "vite": "catalog:",
+    "@vitejs/plugin-react": "catalog:"
+  }
+}

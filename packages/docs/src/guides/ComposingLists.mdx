@@ -1,0 +1,72 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Lists from '../patterns/Lists.stories.js';
+import * as Rows from '../shell/Row.stories.js';
+import * as Search from '../patterns/Search.stories.js';
+import * as MessageRows from '../shell/MessageRow.stories.js';
+
+<Meta title="Guidelines/Composing lists" />
+
+# Composing lists
+
+Most screens are a list. Pick the list for what it holds, then the row for what each thing needs to say.
+
+## A list of places
+
+Folders, mailboxes, lists of lists: things you go into. On the grey ground, in rounded groups under short headers. Each
+row is the place's symbol, its name, a count in grey and a chevron (it opens something).
+
+<Canvas of={Lists.ListOfPlaces} />
+
+```html
+<nc-list>
+  <nc-section header="iCloud">
+    <nc-row text="Notes" symbol="folder" value="3" accessory="chevron"></nc-row>
+  </nc-section>
+</nc-list>
+```
+
+## A list of items
+
+Notes, assistants, tasks: things you open. Search under the bar; pinned items first, in their own section; each row the
+item's title over a grey line saying when, then the start of its text. No chevron: the whole row opens the item.
+
+<Canvas of={Lists.ListOfItems} />
+
+Messages and conversations take `nc-message-row`s, edge to edge on white (`<nc-list appearance="plain">`): the sender's
+picture, their name in bold, the time, the preview, the unread dot.
+
+<Canvas of={MessageRows.Default} />
+
+## Settings
+
+Switches act at once; a value with a chevron opens its choices, where the chosen one has a checkmark. Explain a group in
+its footer, not in the rows. A destructive action goes last, in its own section, in red.
+
+<Canvas of={Lists.Settings} />
+
+## Rows
+
+Give a row what it needs and no more.
+
+| The row is | Use |
+| --- | --- |
+| a place | `symbol` + `text` + `value` (count) + `accessory="chevron"` |
+| an item | `text` + `subtitle` |
+| a setting | `text` + `accessory="switch"`, or `value` + `accessory="chevron"` |
+| a choice | `text` + `accessory="checkmark"` on the chosen one |
+| an action | `action` (in the tint) or `destructive` (in red), nothing else |
+
+<Canvas of={Rows.Settings} />
+
+## Empty and no results
+
+Say what the place would hold and how to add the first thing; for a search with no results, say so and what to try.
+
+<Canvas of={Search.NoResults} />
+
+## Don'ts
+
+- Don't mix places and items in one list.
+- Don't put chevrons on items that open in place, or on switches.
+- Don't explain rows inside them: a footer explains a group.
+- Don't use a separate empty state for a list that is only filtered: say "No results".

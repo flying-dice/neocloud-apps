@@ -1,0 +1,121 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here/Frameworks" />
+
+# Frameworks
+
+The shell is custom elements, so every framework renders it the same way: put the elements in your markup, set their
+properties, listen for their events. Your state decides which screens exist; the stack animates the difference.
+
+## The one rule: screens follow your state
+
+Render a screen while your state says it is open. The stack slides it in when it appears and out when it goes. The back
+button and the edge swipe slide the top screen out by themselves and fire `pop` with the screen now on top: set your
+state to match, and the framework's own removal of the popped screen is then a no-op.
+
+```js
+// whatever your framework: on pop, the screen now on top tells you where the person went back to
+stack.addEventListener('pop', (event) => {
+  const shown = event.detail.screen?.dataset.screen; // give each screen a data-screen
+  if (shown === 'folders') state.folder = null;
+  if (shown === 'notes') state.note = null;
+});
+```
+
+## Events
+
+| Element | Event | Detail |
+| --- | --- | --- |
+| `nc-stack` | `pop` | `{ screen }` |
+| `nc-row`, `nc-message-row` | `select` | |
+| `nc-row` (switch) | `change` | `{ on }` |
+| `nc-action` | `select` | |
+| `nc-search` | `search` | `{ text }` |
+| `nc-bar-item` | `click` | |
+
+## Svelte 5
+
+```svelte
+<script>
+  import '@neocloud/shell';
+  let state = $state({ folder: null });
+</script>
+
+<nc-app>
+  <nc-stack onpop={(e) => { if (e.detail.screen?.dataset.screen === 'folders') state.folder = null; }}>
+    <nc-screen title="Folders" data-screen="folders">
+      <nc-list><nc-section>
+        <nc-row text="Work" symbol="folder" accessory="chevron" onselect={() => (state.folder = 'work')}></nc-row>
+      </nc-section></nc-list>
+    </nc-screen>
+    {#if state.folder}<nc-screen title="Work" data-screen="notes">…</nc-screen>{/if}
+  </nc-stack>
+</nc-app>
+```
+
+Svelte sets an attribute to the string `"false"`, and the shell reads presence: write `checked={cond || undefined}`.
+
+## React 19
+
+```jsx
+import '@neocloud/shell';
+
+function App() {
+  const [folder, setFolder] = useState(null);
+  return (
+    <nc-app>
+      <nc-stack onpop={(e) => e.detail.screen?.dataset.screen === 'folders' && setFolder(null)}>
+        <nc-screen title="Folders" data-screen="folders">
+          <nc-list><nc-section>
+            <nc-row text="Work" symbol="folder" accessory="chevron" onselect={() => setFolder('work')} />
+          </nc-section></nc-list>
+        </nc-screen>
+        {folder && <nc-screen title="Work" data-screen="notes">…</nc-screen>}
+      </nc-stack>
+    </nc-app>
+  );
+}
+```
+
+React 19 passes properties and listens for custom events written in lower case: `onselect` listens for `select`.
+Mount into a div of your own (`createRoot(document.body.appendChild(document.createElement('div')))`): `nc-app` fills
+the page wherever it is. `autoFocus` focuses on mount and sets no attribute, so for a field the screen should focus as it
+appears, set `element.autofocus` from a ref.
+
+## Vue 3
+
+```js
+// vite.config.js: tell Vue the shell's and the kit's tags are custom elements
+vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('nc-') || tag.startsWith('ui-') } } })
+```
+
+```vue
+<nc-app>
+  <nc-stack @pop="if ($event.detail.screen?.dataset.screen === 'folders') folder = null">
+    <nc-screen title="Folders" data-screen="folders">
+      <nc-list><nc-section>
+        <nc-row text="Work" symbol="folder" accessory="chevron" @select="folder = 'work'"></nc-row>
+      </nc-section></nc-list>
+    </nc-screen>
+    <nc-screen v-if="folder" title="Work" data-screen="notes">…</nc-screen>
+  </nc-stack>
+</nc-app>
+```
+
+Bind booleans the shell reads by presence as `:checked="cond || undefined"`.
+
+## No framework
+
+Make the elements with the DOM, keep each screen while it is on the stack (append it to push, remove it to pop), and
+update its contents from your state. `apps/shell-vanilla/src/main.js` is a complete app this way.
+
+```js
+import '@neocloud/shell';
+const app = document.createElement('nc-app');
+const stack = document.createElement('nc-stack');
+const folders = Object.assign(document.createElement('nc-screen'), { title: 'Folders' });
+stack.append(folders);            // the first screen
+app.append(stack);
+document.body.append(app);
+// later: stack.append(notesScreen) pushes it; notesScreen.remove() pops it
+```

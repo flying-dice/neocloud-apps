@@ -1,0 +1,81 @@
+{
+ "screen": "logs",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797688026475,
+ "screenshot": "logs.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "Infra Sysadmin Logs"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Reload",
+   "frame": [
+    16,
+    82.33,
+    31,
+    35.33
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Infra Sysadmin Logs",
+   "frame": [
+    120.67,
+    89.67,
+    161,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "[01:02:11] starting sysadmin-acp\n[01:02:12] listening on stdio (ACP 1)\n[01:02:15] session 7f3a opened in /srv\n[01:02:19] tool: Read README.md\n[01:02:24] tool: Bash git status\n[01:02:31] turn ended (stop: end_turn)",
+   "frame": [
+    16,
+    140,
+    282,
+    86
+   ]
+  }
+ ]
+}

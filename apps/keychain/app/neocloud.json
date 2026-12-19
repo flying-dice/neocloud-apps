@@ -14,12 +14,14 @@
   "exports": {
     "secrets_get": {
       "share": [
-        "agents"
+        "agents",
+        "chats"
       ]
     },
     "secrets_list": {
       "share": [
-        "agents"
+        "agents",
+        "chats"
       ]
     }
   }

@@ -1,0 +1,682 @@
+{
+ "screen": "list",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687985408,
+ "screenshot": "list.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    96
+   ],
+   "identifier": "All Assistants"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Lists",
+   "frame": [
+    0,
+    56.33,
+    66,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Assistants",
+   "frame": [
+    147.33,
+    68,
+    107.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Assistant",
+   "frame": [
+    354.67,
+    63.33,
+    31.33,
+    30
+   ],
+   "identifier": "plus",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    101.33,
+    370,
+    36
+   ],
+   "placeholder": "Search",
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    109.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "within": 0,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    108.33,
+    17.33,
+    22
+   ],
+   "within": 0
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    174.33,
+    402,
+    26
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "B",
+   "frame": [
+    0,
+    174.33,
+    402,
+    26
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    200.33,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Build Bot",
+   "frame": [
+    0,
+    200.33,
+    402,
+    44
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    266.33,
+    402,
+    26
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "C",
+   "frame": [
+    0,
+    266.33,
+    402,
+    26
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    292.33,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Claude Code",
+   "frame": [
+    0,
+    292.33,
+    402,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    358.33,
+    402,
+    26
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "D",
+   "frame": [
+    0,
+    358.33,
+    402,
+    26
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    384.33,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Docs Writer",
+   "frame": [
+    0,
+    384.33,
+    402,
+    44
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    450.33,
+    402,
+    26
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "I",
+   "frame": [
+    0,
+    450.33,
+    402,
+    26
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    476.33,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Infra Sysadmin",
+   "frame": [
+    0,
+    476.33,
+    402,
+    44
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    542.33,
+    402,
+    26
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "L",
+   "frame": [
+    0,
+    542.33,
+    402,
+    26
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    568.33,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Local Helper",
+   "frame": [
+    0,
+    568.33,
+    402,
+    44
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    634.33,
+    402,
+    26
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "R",
+   "frame": [
+    0,
+    634.33,
+    402,
+    26
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    660.33,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Review Assistant",
+   "frame": [
+    0,
+    660.33,
+    402,
+    44
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "A",
+   "frame": [
+    388,
+    294.5,
+    8,
+    13.33
+   ]
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "B",
+   "frame": [
+    388.17,
+    309.5,
+    7.67,
+    13.33
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "C",
+   "frame": [
+    387.83,
+    324.5,
+    8.33,
+    13.33
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "D",
+   "frame": [
+    387.83,
+    339.5,
+    8.33,
+    13.33
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "E",
+   "frame": [
+    388.5,
+    354.5,
+    7,
+    13.33
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "F",
+   "frame": [
+    388.67,
+    369.5,
+    6.67,
+    13.33
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "G",
+   "frame": [
+    387.67,
+    384.5,
+    8.67,
+    13.33
+   ]
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "H",
+   "frame": [
+    387.67,
+    399.5,
+    8.67,
+    13.33
+   ]
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "I",
+   "frame": [
+    390.17,
+    414.5,
+    3.67,
+    13.33
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "J",
+   "frame": [
+    388.67,
+    429.5,
+    6.67,
+    13.33
+   ]
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "K",
+   "frame": [
+    388.17,
+    444.5,
+    7.67,
+    13.33
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "L",
+   "frame": [
+    388.67,
+    459.5,
+    6.67,
+    13.33
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "M",
+   "frame": [
+    387,
+    474.5,
+    10,
+    13.33
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "N",
+   "frame": [
+    387.67,
+    489.5,
+    8.67,
+    13.33
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "O",
+   "frame": [
+    387.67,
+    504.5,
+    8.67,
+    13.33
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "P",
+   "frame": [
+    388.33,
+    519.5,
+    7.33,
+    13.33
+   ]
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "Q",
+   "frame": [
+    387.67,
+    534.5,
+    8.67,
+    13.33
+   ]
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "R",
+   "frame": [
+    388.17,
+    549.5,
+    7.67,
+    13.33
+   ]
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "S",
+   "frame": [
+    388.17,
+    564.5,
+    7.67,
+    13.33
+   ]
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "T",
+   "frame": [
+    388.33,
+    579.5,
+    7.33,
+    13.33
+   ]
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "U",
+   "frame": [
+    387.67,
+    594.5,
+    8.67,
+    13.33
+   ]
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "V",
+   "frame": [
+    388,
+    609.5,
+    8,
+    13.33
+   ]
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "W",
+   "frame": [
+    386.5,
+    624.5,
+    11,
+    13.33
+   ]
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "X",
+   "frame": [
+    388,
+    639.5,
+    8,
+    13.33
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Y",
+   "frame": [
+    388.17,
+    654.5,
+    7.67,
+    13.33
+   ]
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "Z",
+   "frame": [
+    388.17,
+    669.5,
+    7.67,
+    13.33
+   ]
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "#",
+   "frame": [
+    388.33,
+    684.5,
+    7.33,
+    13.33
+   ]
+  }
+ ]
+}

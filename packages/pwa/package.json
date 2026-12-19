@@ -1,0 +1,19 @@
+{
+  "name": "@neocloud/pwa",
+  "private": true,
+  "type": "module",
+  "description": "What makes a NeoCloud app installable, for any framework: the web app manifest, icons, home-screen tags and page boilerplate, as a Vite plugin (./vite) and as builders (.). app-icon.mjs makes an app's icons.",
+  "exports": {
+    ".": "./index.js",
+    "./vite": "./vite.js"
+  },
+  "dependencies": {
+    "framework7-icons": "catalog:"
+  },
+  "peerDependencies": {
+    "@playwright/test": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:"
+  }
+}

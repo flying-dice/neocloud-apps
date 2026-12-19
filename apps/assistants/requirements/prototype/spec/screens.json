@@ -1,0 +1,20 @@
+{
+  "$comment": "The screens the web UI is checked against (packages/tooling/prototype-spec). Each: the prototype's launch arguments and steps (labels it taps), and the web's path and steps to reach the same state. `ignore`: token names (or /regex/) not compared.",
+  "bundle": "dev.neocloud.assistants.prototype",
+  "device": "iPhone 16 Pro",
+  "appearance": "dark",
+  "settle": 1.5,
+  "ignore": [],
+  "screens": [
+    { "id": "list", "launch": [], "web": { "steps": [] } },
+    { "id": "lists", "launch": [], "steps": [{ "tap": "Lists", "type": "button" }], "web": { "steps": [{ "click": { "role": "button", "name": "Lists" } }] } },
+    { "id": "card", "launch": ["-agent", "5"], "web": { "steps": [{ "click": { "testid": "assistant-5" } }] } },
+    { "id": "card-remote", "launch": ["-agent", "2"], "web": { "steps": [{ "click": { "testid": "assistant-2" } }] } },
+    { "id": "edit", "launch": ["-agent", "5", "-edit"], "web": { "steps": [{ "click": { "testid": "assistant-5" } }, { "click": { "testid": "edit" } }] } },
+    { "id": "edit-scrolled", "launch": ["-agent", "5", "-edit"], "steps": [{ "swipe": "up" }],
+      "web": { "steps": [{ "click": { "testid": "assistant-5" } }, { "click": { "testid": "edit" } }, { "scrollTo": { "text": "work folder", "top": 102 } }] } },
+    { "id": "new", "launch": ["-new"], "web": { "steps": [{ "click": { "testid": "new-assistant" } }] } },
+    { "id": "logs", "launch": ["-agent", "5", "-logs"], "web": { "steps": [{ "click": { "testid": "assistant-5" } }, { "click": { "role": "button", "name": "logs" } }] } },
+    { "id": "failed", "launch": ["-failed"], "web": { "api": "fail", "steps": [] } }
+  ]
+}

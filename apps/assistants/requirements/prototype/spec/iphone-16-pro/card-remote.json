@@ -1,0 +1,301 @@
+{
+ "screen": "card-remote",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797688003343,
+ "screenshot": "card-remote.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Assistants",
+   "frame": [
+    0,
+    56.33,
+    131.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Build Bot",
+   "frame": [
+    132,
+    222.33,
+    138,
+    43
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "message",
+   "frame": [
+    16,
+    283.33,
+    86.67,
+    58
+   ],
+   "disabled": true
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Message",
+   "frame": [
+    48,
+    293,
+    22.33,
+    20.67
+   ],
+   "identifier": "message.fill",
+   "disabled": true,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "check",
+   "frame": [
+    110.67,
+    283.33,
+    86.33,
+    58
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Stethoscope",
+   "frame": [
+    141,
+    292.67,
+    26.33,
+    21.33
+   ],
+   "identifier": "stethoscope",
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "logs",
+   "frame": [
+    205,
+    283.33,
+    86.67,
+    58
+   ],
+   "disabled": true
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    240,
+    292.67,
+    16.67,
+    21
+   ],
+   "identifier": "doc.text.fill",
+   "disabled": true,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "share",
+   "frame": [
+    299.67,
+    283.33,
+    86.33,
+    58
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Share",
+   "frame": [
+    334,
+    292.33,
+    17.67,
+    22
+   ],
+   "identifier": "square.and.arrow.up.fill",
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Only a container assistant can chat on this node.",
+   "frame": [
+    37.33,
+    387.33,
+    289.67,
+    38
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "kind",
+   "frame": [
+    36,
+    465.33,
+    29,
+    18
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Remote",
+   "frame": [
+    36,
+    485.33,
+    58.67,
+    20.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Connects to an assistant already running elsewhere.",
+   "frame": [
+    36,
+    509.67,
+    316,
+    15.67
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "address",
+   "frame": [
+    36,
+    565.33,
+    55,
+    18
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "ws://build.example.com:5424/acp",
+   "frame": [
+    36,
+    585.33,
+    256,
+    20.33
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "work folder",
+   "frame": [
+    36,
+    626,
+    77,
+    18
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "/",
+   "frame": [
+    36,
+    646,
+    10.67,
+    20.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    36,
+    706.33,
+    40.67,
+    18
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Runs on the build server. Ask it about CI and nightlies.",
+   "frame": [
+    36,
+    728.33,
+    306.67,
+    42.33
+   ]
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Start Chat",
+   "frame": [
+    36,
+    802.33,
+    350,
+    44
+   ],
+   "disabled": true
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Share Assistant",
+   "frame": [
+    36,
+    846.67,
+    350,
+    44
+   ]
+  }
+ ]
+}

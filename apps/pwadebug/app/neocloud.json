@@ -1,0 +1,15 @@
+{
+  "app": "pwadebug",
+  "name": "PWA Debug",
+  "version": "0.0.0-dev",
+  "description": "The reference install configuration for NeoCloud web apps, with tools for debugging how they install and lay out.",
+  "entry": "main.luau",
+  "apis": [
+    "neocloud:http",
+    "neocloud:sql",
+    "@neoc/json"
+  ],
+  "resource_allowlist": [
+    "kv://apps/registry"
+  ]
+}

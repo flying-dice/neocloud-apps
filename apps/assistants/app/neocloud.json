@@ -1,0 +1,14 @@
+{
+  "app": "assistants",
+  "name": "Assistants",
+  "version": "0.0.0-dev",
+  "description": "Add and register assistants, remote or in a container, as Contacts keeps people.",
+  "entry": "main.luau",
+  "apis": [
+    "neocloud:http",
+    "@neoc/json"
+  ],
+  "resource_allowlist": [
+    "kv://apps/registry"
+  ]
+}

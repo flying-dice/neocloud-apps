@@ -1,0 +1,355 @@
+{
+ "screen": "new",
+ "app": "AssistantsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797688021404,
+ "screenshot": "new.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Assistant"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Assistant",
+   "frame": [
+    144.33,
+    89.67,
+    113.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    184
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Add Photo",
+   "frame": [
+    20,
+    163,
+    362,
+    184
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    382.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    382.33,
+    362,
+    44
+   ],
+   "placeholder": "Name",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    461.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Kind",
+   "frame": [
+    40,
+    473.5,
+    34.33,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Kind, Container",
+   "frame": [
+    20,
+    461.67,
+    362,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Container",
+   "frame": [
+    271.33,
+    473.33,
+    74.33,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    505.67,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Runs the assistant in a container on this node.",
+   "frame": [
+    20,
+    505.67,
+    362,
+    33.67
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    557,
+    362,
+    80.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    40,
+    570.17,
+    41.67,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Image, Choose…",
+   "frame": [
+    40,
+    590,
+    100,
+    34.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Choose…",
+   "frame": [
+    52,
+    597,
+    71.67,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    637.67,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    650.67,
+    68,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    670.67,
+    322,
+    22
+   ],
+   "placeholder": "assistant-acp",
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    705.67,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "work folder",
+   "frame": [
+    40,
+    718.67,
+    77,
+    18
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    738.67,
+    322,
+    22
+   ],
+   "placeholder": "/workspace",
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    809,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "add secret",
+   "frame": [
+    20,
+    809,
+    362,
+    44
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "",
+   "frame": [
+    40,
+    819.67,
+    116.33,
+    22.67
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    821,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 24,
+   "optional": true
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "screen": "chat-typing",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797688229974,
+ "screenshot": "chat-typing.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    28,
+    6.23,
+    15.67,
+    11.33
+   ],
+   "identifier": "list.bullet",
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Plan",
+   "frame": [
+    28,
+    2.9,
+    56.67,
+    18
+   ]
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    27.33,
+    30.57,
+    15,
+    15
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Read the test and the helper it uses",
+   "frame": [
+    27.33,
+    28.9,
+    267,
+    18
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    27.33,
+    56.57,
+    15,
+    15
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Reproduce with TZ=UTC",
+   "frame": [
+    27.33,
+    54.9,
+    194,
+    18
+   ]
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "circle.inset.filled",
+   "frame": [
+    27.33,
+    82.57,
+    15,
+    15
+   ],
+   "identifier": "circle.inset.filled",
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Fix the expiry maths",
+   "frame": [
+    27.33,
+    80.9,
+    168.33,
+    18
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    27.33,
+    108.57,
+    15,
+    15
+   ],
+   "identifier": "circle",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Run the suite",
+   "frame": [
+    27.33,
+    106.9,
+    114.33,
+    18
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Today 13:44",
+   "frame": [
+    165.5,
+    158.9,
+    71,
+    14.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "wrench.and.screwdriver",
+   "frame": [
+    19.33,
+    182.23,
+    15.67,
+    15.67
+   ],
+   "identifier": "wrench.and.screwdriver",
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "3 tools: Read tests/login.test.ts and 2 more",
+   "frame": [
+    19.33,
+    182.23,
+    284.33,
+    15.75
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "The token’s expiry is computed with local midnight. Under UTC it is already in the past, so the test fails. Fix: compute expiry from Date.now() and keep the one-hour window. I am applying that now.",
+   "frame": [
+    18,
+    208.9,
+    366,
+    108.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Block",
+   "frame": [
+    29.33,
+    346.57,
+    12.33,
+    16.33
+   ],
+   "identifier": "hand.raised.fill",
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Permission Request",
+   "frame": [
+    29.33,
+    345.85,
+    164.33,
+    18
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Run npm test?",
+   "frame": [
+    26,
+    372.23,
+    109.67,
+    20.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "npm test",
+   "frame": [
+    26,
+    400.57,
+    64.33,
+    15.67
+   ]
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Allow Once",
+   "frame": [
+    26,
+    424.23,
+    100.33,
+    28
+   ]
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Always Allow",
+   "frame": [
+    134.33,
+    424.23,
+    108.67,
+    28
+   ]
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Refuse",
+   "frame": [
+    251,
+    424.23,
+    67.67,
+    28
+   ]
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Add and options",
+   "frame": [
+    12,
+    496,
+    36,
+    36
+   ]
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    12,
+    496,
+    36,
+    36
+   ],
+   "identifier": "plus",
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    70,
+    503,
+    284,
+    22
+   ],
+   "placeholder": "Message Claude Code"
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    366,
+    505,
+    12,
+    18
+   ],
+   "identifier": "mic.fill"
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Claude Code",
+   "frame": [
+    164.5,
+    66,
+    73,
+    68.33
+   ]
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Chats",
+   "frame": [
+    12,
+    88.67,
+    16.33,
+    23.33
+   ],
+   "identifier": "chevron.backward"
+  }
+ ]
+}

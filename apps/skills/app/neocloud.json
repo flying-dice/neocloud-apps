@@ -16,12 +16,14 @@
   "exports": {
     "skills_list": {
       "share": [
-        "agents"
+        "agents",
+        "chats"
       ]
     },
     "skill_files": {
       "share": [
-        "agents"
+        "agents",
+        "chats"
       ]
     }
   }

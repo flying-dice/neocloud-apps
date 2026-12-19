@@ -1,0 +1,45 @@
+# Assistants prototype (Contacts-style): a SwiftUI app for iOS and iPadOS 18.6, where assistants (agents) are added and registered.
+# Chats (apps/chats) talks to them; this app keeps them. Modelled on Contacts: Lists, an A–Z list, a card, Edit.
+# Generate and build:  xcodegen && xcodebuild -scheme AssistantsPrototype -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' -derivedDataPath build build
+name: AssistantsPrototype
+options:
+  bundleIdPrefix: dev.neocloud
+  deploymentTarget:
+    iOS: "18.6"
+targets:
+  AssistantsPrototype:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.assistants.prototype
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Assistants
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGNING_ALLOWED: NO
+  # The prototype as data for the web UI's checks: packages/tooling/prototype-spec (bun run spec:extract).
+  AssistantsPrototypeSpec:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+    dependencies:
+      - target: AssistantsPrototype
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: AssistantsPrototype
+schemes:
+  AssistantsPrototype:
+    build:
+      targets:
+        AssistantsPrototype: all
+    test:
+      targets: [AssistantsPrototypeSpec]

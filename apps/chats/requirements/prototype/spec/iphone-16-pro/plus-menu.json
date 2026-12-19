@@ -1,0 +1,251 @@
+{
+ "screen": "plus-menu",
+ "app": "ChatsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797687941377,
+ "screenshot": "plus-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -142,
+    376.33,
+    550,
+    567.33
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    8,
+    526.33,
+    250,
+    63.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Permission Mode, Auto",
+   "frame": [
+    8,
+    526.33,
+    250,
+    63.67
+   ],
+   "identifier": "lock.shield",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    21.67,
+    551.33,
+    10.33,
+    14
+   ],
+   "identifier": "chevron.forward",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "lock.shield",
+   "frame": [
+    221,
+    549,
+    18,
+    19
+   ],
+   "identifier": "lock.shield",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    8,
+    590.33,
+    250,
+    63.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Effort, Medium",
+   "frame": [
+    8,
+    590.33,
+    250,
+    63.67
+   ],
+   "identifier": "gauge.with.dots.needle.50percent",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    21.67,
+    615.33,
+    10.33,
+    14
+   ],
+   "identifier": "chevron.forward",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "gauge.with.dots.needle.50percent",
+   "frame": [
+    220.33,
+    612.67,
+    19.67,
+    19
+   ],
+   "identifier": "gauge.with.dots.needle.50percent",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    8,
+    662,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Slash Commands",
+   "frame": [
+    8,
+    662,
+    250,
+    43.67
+   ],
+   "identifier": "slash.circle",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "slash.circle",
+   "frame": [
+    220.33,
+    674.33,
+    19.67,
+    19
+   ],
+   "identifier": "slash.circle",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    8,
+    706,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Add Folder",
+   "frame": [
+    8,
+    706,
+    250,
+    43.67
+   ],
+   "identifier": "folder",
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "move",
+   "frame": [
+    218.67,
+    719.33,
+    23,
+    17.33
+   ],
+   "identifier": "folder",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    8,
+    750,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Add Files or Photos",
+   "frame": [
+    8,
+    750,
+    250,
+    43.67
+   ],
+   "identifier": "paperclip",
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "attachements",
+   "frame": [
+    220,
+    761.67,
+    20,
+    21
+   ],
+   "identifier": "paperclip",
+   "within": 15,
+   "optional": true
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Lists from '../patterns/Lists.stories.js';
+import * as Detail from '../patterns/Detail.stories.js';
+import * as BarItems from '../shell/BarItem.stories.js';
+
+<Meta title="Guidelines/Screen anatomy" />
+
+# Screen anatomy
+
+Every screen is the same four parts, top to bottom. Knowing where a thing goes is most of designing a screen.
+
+<Canvas of={Lists.ListOfItems} />
+
+## 1. The bar
+
+The bar ends cleanly: no line between it and the page at the top of the content.
+
+| Where | What goes there |
+| --- | --- |
+| Leading (left) | The back button, which the stack adds: it names the screen you came from. Cancel, in a sheet or editor. Nothing else. |
+| Centre | The screen's title: short, the name of the place or list (Folders, Work). Empty on a page for one thing (a note): the back button already says where it is. |
+| Trailing (right) | The screen's actions. The primary action (compose, add) is outermost, at the right edge; a ⋯ menu for everything else sits to its left. At most two or three. |
+
+Don't put a primary action in a bottom toolbar. A toolbar is only for a screen with several actions on a selection
+(select messages, then archive, move, delete).
+
+<Canvas of={BarItems.PrimaryAndMenu} />
+
+## 2. Search
+
+Under the bar, on the page's ground, 10 pt below the bar's edge, never inside the bar. It belongs to the list below it:
+only a screen that lists things has one. It filters as the person types.
+
+## 3. Content
+
+| Screen | Ground | Content |
+| --- | --- | --- |
+| A list of places, settings | grey (`ground="grouped"`) | rounded groups (`nc-list`, insetGrouped) |
+| A list of items | grey, or white for messages | groups, or `nc-message-row`s edge to edge (`appearance="plain"`) |
+| A page for one thing | white (`ground="plain"`) | `nc-content` |
+
+<Canvas of={Detail.Note} />
+
+## 4. Nothing at the foot
+
+No bottom toolbar for one or two actions, no floating buttons. The home indicator's area is the content's. (A tab bar is
+for an app with a handful of equal top-level sections; most NeoCloud apps are one stack.)
+
+## Where secondary actions go
+
+Actions on the screen's thing (pin, delete, share) and choices about the view (sort, filter) go in the ⋯ menu, grouped:
+choices as a submenu with the current one checked, destructive actions last, in red, in their own group.
+
+<Canvas of={BarItems.Menu} />

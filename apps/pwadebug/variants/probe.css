@@ -1,0 +1,65 @@
+/* An install variant's page: plain, without the kit, so what the configuration alone does shows. It sets no page
+   background of its own (the browser's default for the color scheme shows), and its markers stay off the middle of the
+   edges, so they don't take part in Safari's edge colour sampling. */
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-right, 0px) + 16px)
+    calc(env(safe-area-inset-bottom, 0px) + 24px) calc(env(safe-area-inset-left, 0px) + 16px);
+  font: 15px/1.35 -apple-system, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+h1 { font-size: 28px; margin: 4px 0 2px; }
+p { margin: 4px 0 12px; color: GrayText; }
+a { color: #007aff; }
+/* Where the page starts and the layout viewport ends: short magenta bars at the left of each edge. */
+.marker { position: absolute; left: 0; top: 0; width: 30%; height: 4px; background: #ff2d92; }
+.marker.bottom { position: fixed; top: auto; bottom: 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 8px 0 16px; font: 12px/1.3 ui-monospace, Menlo, monospace; }
+dt { color: GrayText; }
+dd { margin: 0; overflow-wrap: anywhere; }
+fieldset { border: 0; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+legend { font-weight: 600; margin-bottom: 4px; }
+button { font: inherit; padding: 7px 11px; border-radius: 9px; border: 1px solid #c7c7cc; background: #f2f2f7; color: #000; }
+button[aria-pressed="true"] { outline: 3px solid #007aff; }
+.log { font: 11px/1.3 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: GrayText; margin-top: 12px; }
+@media (prefers-color-scheme: dark) { button { background: #2c2c2e; color: #fff; border-color: #48484a; } }
+
+/* Layout variants (body[data-layout]): an app's frame around the same panel. The bar is 44 pt below the top safe area,
+   so it runs up behind the status bar. */
+body:not([data-layout=""]) { padding: 0; }
+[data-layout] .content { padding: 16px calc(env(safe-area-inset-right, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 24px) calc(env(safe-area-inset-left, 0px) + 16px); }
+[data-layout] .bar { box-sizing: content-box; height: 44px; padding: env(safe-area-inset-top, 0px) 16px 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 17px; }
+[data-layout] .row { padding: 12px 0; border-bottom: 0.5px solid rgba(60, 60, 67, 0.29); }
+[data-layout] h2 { font-size: 20px; margin: 20px 0 6px; }
+[data-layout] input { font: 17px -apple-system, system-ui, sans-serif; width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; border: 1px solid #c7c7cc; }
+
+/* Inner scroll: a fixed frame filling the page, the content scrolling in a box inside it. */
+[data-layout="inner"] .frame { position: fixed; inset: 0; display: flex; flex-direction: column; background: Canvas; }
+[data-layout="inner"] .bar { flex: none; border-bottom: 0.5px solid rgba(60, 60, 67, 0.29); background: Canvas; }
+[data-layout="inner"] .scroller { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+
+/* Glass bar (and tabs): the page scrolls under a translucent bar that sticks to the top. */
+[data-layout="glass"] .bar, [data-layout="tabs"] .bar {
+  position: sticky; top: 0; z-index: 10; border-bottom: 0.5px solid rgba(60, 60, 67, 0.29);
+  background: rgba(249, 249, 249, 0.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* App bar: the page scrolls under a solid fixed header with a shadow, as Home Assistant's. Its colour is the reference
+   theme-color (white, black in dark), which iOS paints the status bar strip with when the status bar style is default. */
+[data-layout="appbar"] .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; justify-content: flex-start; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
+[data-layout="appbar"] .content { padding-top: calc(env(safe-area-inset-top, 0px) + 44px + 16px); }
+
+/* Tab bar: fixed to the bottom, above the home indicator. */
+[data-layout="tabs"] .tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: space-around;
+  padding: 6px 0 calc(env(safe-area-inset-bottom, 0px) + 6px); border-top: 0.5px solid rgba(60, 60, 67, 0.29);
+  background: rgba(249, 249, 249, 0.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+[data-layout="tabs"] .tabbar button { border: 0; background: none; color: #007aff; }
+[data-layout="tabs"] .content { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); }
+
+@media (prefers-color-scheme: dark) {
+  [data-layout] input { background: #1c1c1e; color: #fff; border-color: #48484a; }
+  [data-layout="glass"] .bar, [data-layout="tabs"] .bar, [data-layout="tabs"] .tabbar { background: rgba(29, 29, 31, 0.78); }
+  [data-layout="appbar"] .bar { background: #000; box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.15); }
+}
