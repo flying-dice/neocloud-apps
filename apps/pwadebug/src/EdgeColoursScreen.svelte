@@ -1,16 +1,16 @@
 <script>
   import { onDestroy } from 'svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
   import { COLOURS, setThemeColor, setPageBackground, showBands, replaceBands, removeBands, resetEdges } from '../shared/edges.js';
   import { app, log, remeasure } from './store.svelte.js';
 
   // Change one thing iOS may take its bars' colour from at a time, and watch which the bars follow. While the kit
   // follows the screen it rewrites theme-color and the page background on every change, so the switch hands the bars
-  // over (ui-window's system-bars="manual"). Leaving the screen undoes everything and hands them back.
+  // over (nc-window's system-bars="manual"). Leaving the screen undoes everything and hands them back.
   let colour = $state(COLOURS[0].value);
   let kitFollows = $state(true);
-  const win = () => document.querySelector('ui-window');
+  const win = () => document.querySelector('nc-window');
 
   function handOver(follow) {
     kitFollows = follow;

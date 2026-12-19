@@ -2,11 +2,11 @@ import { html } from 'lit';
 import { panel, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-floating-tab-bar>`: the floating tab bar iPadOS 18 shows at the top of a tab bar controller in regular width
+ * `<nc-floating-tab-bar>`: the floating tab bar iPadOS 18 shows at the top of a tab bar controller in regular width
  * (UIKit's private _UIFloatingTabBar): a capsule of tab titles, the selected one on a raised pill. It is the iPad's
- * form of the tab bar; on an iPhone the same tabs are a `<ui-tab-bar>` at the foot of the screen.
+ * form of the tab bar; on an iPhone the same tabs are a `<nc-tab-bar>` at the foot of the screen.
  *
- * An app doesn't place it: `<ui-tab-bar-controller>` shows it, from its `<ui-tab>`s, when the window is wide. Use it
+ * An app doesn't place it: `<nc-tab-bar-controller>` shows it, from its `<nc-tab>`s, when the window is wide. Use it
  * directly only for a layout of your own.
  *
  * | Attribute or property | |
@@ -18,9 +18,9 @@ import { panel, appearanceOf } from '../../frames.js';
  * Events: `didSelectTab` ({ identifier }) when the person taps a tab; `sidebarButtonTapped` from the sidebar button.
  */
 export default {
-  title: 'UI Kit/Organisms/FloatingTabBar',
+  title: 'NC Kit/Organisms/FloatingTabBar',
   tags: ['autodocs'],
-  render: (args, context) => panel(html`<ui-floating-tab-bar .tabs=${tabs} selected-identifier=${args.selected} ?shows-sidebar-button=${args.sidebar}></ui-floating-tab-bar>`,
+  render: (args, context) => panel(html`<nc-floating-tab-bar .tabs=${tabs} selected-identifier=${args.selected} ?shows-sidebar-button=${args.sidebar}></nc-floating-tab-bar>`,
     { appearance: appearanceOf(context), align: 'center', width: 600 }),
   args: { selected: 'servers', sidebar: false },
   argTypes: { selected: { control: 'inline-radio', options: ['servers', 'activity', 'alerts', 'search'] } },

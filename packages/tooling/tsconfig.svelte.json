@@ -1,0 +1,26 @@
+{
+  // The strict TypeScript base for a Svelte app (Chats, Assistants): extend it from the app's tsconfig.json and add the
+  // app's `include` and its content mapper. svelte-check (`bun run check`) uses TypeScript 7's native compiler, which
+  // checks .svelte files through @sveltejs/ts-content-mapper. Vite builds without it: Svelte and Vite strip the types.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["svelte"],
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    // The kit's Svelte patterns are JavaScript (and import its TypeScript source): typed from their code, not checked.
+    "allowJs": true,
+    "checkJs": false,
+    "allowImportingTsExtensions": true,
+    // The kit's patterns as components with untyped props (svelte/kit-pattern.d.ts), until the apps move off them.
+    "paths": { "@neocloud/kit/patterns/*.svelte": ["./svelte/kit-pattern.d.ts"] }
+  },
+  // The kit's nc-* elements, as the apps' markup uses them.
+  "files": ["./svelte/nc-elements.d.ts"]
+}

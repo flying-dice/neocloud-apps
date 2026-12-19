@@ -1,10 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
-  import Segmented from 'framework7-svelte/components/segmented.svelte';
-  import Button from 'framework7-svelte/components/button.svelte';
-  import List from 'framework7-svelte/components/list.svelte';
-  import ListItem from 'framework7-svelte/components/list-item.svelte';
-  import Icon from 'framework7-svelte/components/icon.svelte';
+  import Glyph from '../atoms/Glyph.svelte';
 
   let { isPhone, current, title, dismissed = false, choose, content = $bindable() } = $props();
 
@@ -22,37 +17,24 @@
     { action: 'close', label: 'Close', glyph: 'xmark', destructive: true },
   ]);
 
-  onMount(() => {
-    // Framework7's List draws each action as a link in a list item. Make the links the menu's items, focusable by the
-    // arrow keys, each marked with its action for the click and key handlers.
-    for (const node of content.querySelectorAll('ul, li')) node.setAttribute('role', 'none');
-    for (const li of content.querySelectorAll('li[data-menu-action]')) {
-      const link = li.querySelector('a');
-      link.setAttribute('role', 'menuitem');
-      // Exclude the generated chevron from the spoken name.
-      link.setAttribute('aria-label', li.dataset.menuLabel);
-      link.dataset.action = li.dataset.menuAction;
-      link.dataset.testid = 'window-action-' + li.dataset.menuAction;
-      link.removeAttribute('href');
-      link.tabIndex = -1;
-    }
-  });
-
-  // One listener for both controls: a List item's handler would also run for its link.
+  // One listener for both rows of choices.
   function click(event) {
     const choice = event.target.closest('[data-action]');
     if (choice && !dismissed) choose(choice.dataset.action);
   }
 </script>
 
+<!-- The arrow keys move between the choices (WindowMenu); each is out of the Tab order, as in a native menu. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus -->
 <div class="desk-menu" class:phone={isPhone} data-testid="window-actions" role="menu" aria-label="{title} multitasking" bind:this={content} inert={dismissed}
   onclick={click}
   aria-hidden={dismissed ? 'true' : undefined}>
   {#if !isPhone}
-    <Segmented strong class="layouts" role="group" aria-label="Layout">
+    <!-- The layouts as the kit's segmented control (nc-segmented-control): a grey track, the current one on a raised thumb,
+         hairline dividers between the others; then the kit's group gap. -->
+    <div class="layouts" role="group" aria-label="Layout">
       {#each LAYOUTS as layout (layout.mode)}
-        <Button type="button" role="menuitemradio" class="layout" active={current === layout.mode}
+        <button type="button" role="menuitemradio" class="layout" class:active={current === layout.mode}
           aria-checked={current === layout.mode ? 'true' : 'false'} data-action={layout.mode} tabindex="-1"
           data-testid="window-layout-{layout.mode}" aria-label={layout.label} title={layout.label}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -61,43 +43,69 @@
               <rect class="pane" class:dim={pane.dim} x={pane.x} y={pane.y} width={pane.w} height={pane.h} rx="1" />
             {/each}
           </svg>
-        </Button>
+        </button>
       {/each}
-    </Segmented>
+    </div>
+    <div class="gap" aria-hidden="true"></div>
   {/if}
-  <List menuList dividers class="actions">
+  <div class="actions">
     {#each ACTIONS as item (item.action)}
-      <ListItem link title={item.label} data-menu-action={item.action} data-menu-label={item.label} class={item.destructive ? 'destructive' : ''}>
-        {#snippet media()}<Icon f7={item.glyph} size={20} aria-hidden="true" />{/snippet}
-      </ListItem>
+      <button type="button" role="menuitem" class="action" class:destructive={item.destructive} data-action={item.action}
+        data-testid="window-action-{item.action}" tabindex="-1">
+        <span class="action-title">{item.label}</span>
+        <Glyph name={item.glyph} size={20} />
+      </button>
     {/each}
-  </List>
+  </div>
 </div>
 
 <style>
-  /* Layout choices occupy one row above the window actions. */
-  .desk-menu :global(.layouts) { margin: 8px; }
-  .desk-menu :global(.layout) { height: 40px; }
-  .desk-menu :global(.layout svg) { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  /* The NC kit's look (packages/kit: nc-segmented-control and nc-menu), flat, no glass. */
+  .layouts {
+    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 12px 16px;
+    height: 32px; padding: 2px; box-sizing: border-box; border-radius: 9px; background: var(--track-fill); isolation: isolate;
+  }
+  .layout {
+    all: unset; position: relative; display: grid; place-items: center; border-radius: 7px; cursor: pointer; color: var(--ink);
+  }
+  /* the hairline between two segments, hidden beside the thumb */
+  .layout + .layout::before {
+    content: ''; position: absolute; left: -0.5px; top: 50%; width: 1px; height: 16px; translate: 0 -50%;
+    background: var(--opaque-separator);
+  }
+  .layout.active + .layout::before, .layout:has(+ .layout.active)::after { opacity: 0; }
+  .layout.active + .layout::before { opacity: 0; }
+  .layout:has(+ .layout.active) + .layout.active::before { opacity: 0; }
+  .layout.active::before { opacity: 0; }
+  .layout.active {
+    z-index: -1; background: #fff;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.11), 0 2px 0.5px rgb(0 0 0 / 0.04);
+  }
+  .layout svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
   .pane { fill: currentColor; stroke: none; }
   .pane.dim { opacity: 0.35; }
-  .desk-menu :global(.actions) {
-    margin: 0;
-    --f7-menu-list-font-size: var(--f7-font-size);
-    --f7-menu-list-item-title-font-size: var(--f7-font-size);
-    --f7-menu-list-item-title-font-weight: 400;
-    --f7-list-item-title-line-height: var(--f7-line-height);
+  .layout:active:not(.active) svg { opacity: 0.2; }
+  /* the kit's group gap: 8 points that darken the platter */
+  .gap { height: 8px; background: var(--menu-gap); }
+  /* The actions: the kit's menu rows, 44 tall, the title 16 in and the symbol trailing, a hairline between rows. */
+  .actions { display: flex; flex-direction: column; }
+  .action {
+    all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 8px; min-height: 43.67px;
+    padding: 0 16px; cursor: default; color: color-mix(in srgb, var(--ink) 96%, transparent); font: 17px/22px var(--font);
   }
-  .desk-menu :global(.actions .item-link) { cursor: pointer; }
-  .desk-menu :global(.item-media) { color: inherit; }
-  .desk-menu.phone :global(.actions) {
-    --f7-menu-list-item-min-height: 44px;
-    --f7-list-item-min-height: 44px;
-    --f7-list-item-media-margin: 12px;
+  .action + .action::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; transform: scaleY(0.33); transform-origin: 0 0;
+    background: var(--menu-separator);
   }
-  .desk-menu.phone :global(.actions li:not(.list-group-title)) { padding-block: 0; }
-  .desk-menu :global(.destructive .item-title), .desk-menu :global(.destructive .item-media) { color: var(--f7-color-red); }
-  .desk-menu :global(.layout:focus-visible), .desk-menu :global([role="menuitem"]:focus-visible) {
-    outline: 3px solid var(--f7-theme-color); outline-offset: -3px;
+  @media (hover: hover) { .action:hover { background: var(--pressed-fill); } }
+  .action:active { background: var(--pressed-fill); }
+  .action.destructive { color: var(--destructive); }
+  .action-title { flex: 1; min-width: 0; }
+  /* the trailing symbol, centred 28 from the platter's edge as the kit's */
+  .action :global(.glyph) { width: 24px; margin-inline-end: -2px; }
+  .layout:focus-visible, .action:focus-visible { outline: 3px solid var(--tint); outline-offset: -3px; }
+  @media (prefers-color-scheme: dark) {
+    /* the kit's dark thumb: systemGray2 at 90%, with no shadow */
+    .layout.active { background: rgb(99 99 102 / 0.9); box-shadow: none; }
   }
 </style>

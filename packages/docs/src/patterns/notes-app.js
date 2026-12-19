@@ -42,9 +42,9 @@ export function notesApp(state, set = () => {}) {
                       @select=${() => set(notes.open(state, item.id))}></nc-row>`)}
                 </nc-section>`)}
             </nc-list>` : html`
-            <ui-content-unavailable-view image=${state.query ? 'magnifyingglass' : 'note.text'}
-              text=${state.query ? `No results for “${state.query}”` : 'No Notes'}
-              secondary-text=${state.query ? 'Check the spelling or try a new search.' : 'Tap the compose button to write one.'}></ui-content-unavailable-view>`}
+            <nc-content-unavailable-view image=${state.query ? 'magnifyingglass' : 'note.text'}
+              text=${state.query ? `No Results for “${state.query}”` : 'No Notes'}
+              secondary-text=${state.query ? 'Check the spelling or try a new search.' : 'Tap the compose button to write one.'}></nc-content-unavailable-view>`}
         </nc-screen>` : nothing}
 
       ${note ? html`

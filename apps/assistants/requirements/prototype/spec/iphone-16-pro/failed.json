@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797688031421,
+ "launchedAt": 1797705527861,
  "screenshot": "failed.png",
  "problems": [],
  "keyboard": null,
@@ -25,7 +25,7 @@
     0,
     56.33,
     402,
-    96
+    44
    ],
    "identifier": "All Assistants"
   },
@@ -68,50 +68,11 @@
   },
   {
    "id": 4,
-   "role": "searchbox",
-   "name": "Search",
-   "frame": [
-    16,
-    101.33,
-    370,
-    36
-   ],
-   "placeholder": "Search",
-   "within": 0
-  },
-  {
-   "id": 5,
-   "role": "img",
-   "name": "Search",
-   "frame": [
-    22,
-    109.67,
-    20.33,
-    18.67
-   ],
-   "identifier": "magnifyingglass",
-   "within": 0,
-   "optional": true
-  },
-  {
-   "id": 6,
-   "role": "button",
-   "name": "Dictate",
-   "frame": [
-    360.67,
-    108.33,
-    17.33,
-    22
-   ],
-   "within": 0
-  },
-  {
-   "id": 7,
    "role": "img",
    "name": "Warning",
    "frame": [
     176.33,
-    408.67,
+    410.67,
     49.33,
     44.67
    ],
@@ -119,36 +80,84 @@
    "optional": true
   },
   {
-   "id": 8,
+   "id": 5,
    "role": "text",
    "name": "Assistants Didn’t Load",
    "frame": [
     86,
-    408.67,
+    410.67,
     230,
     89.33
    ]
   },
   {
-   "id": 9,
+   "id": 6,
    "role": "text",
    "name": "The node didn’t answer. Check your connection, then try again.",
    "frame": [
     33.83,
-    501,
+    503,
     334.33,
     38
    ]
   },
   {
-   "id": 10,
+   "id": 7,
    "role": "button",
    "name": "Try Again",
    "frame": [
     159,
-    559,
+    561,
     84,
     28
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
    ]
   }
  ]

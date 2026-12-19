@@ -1,18 +1,19 @@
-<script>
-  import NavigationStack from '@neocloud/uikit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import RecipientField from '@neocloud/uikit/patterns/RecipientField.svelte';
-  import { monogram } from '@neocloud/uikit/patterns/icon-tile.js';
-  import { KINDS, members } from './model.js';
-  import { addMembers, app, assistantById, canChatWith, chatById, closeSheet, reasonFor } from './store.svelte.js';
+<script lang="ts">
+  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import RecipientField from '@neocloud/kit/patterns/RecipientField.svelte';
+  import { monogram } from '@neocloud/kit/patterns/icon-tile.js';
+  import { KINDS, members } from './model.ts';
+  import { addMembers, app, assistantById, canChatWith, chatById, closeSheet, reasonFor } from './store.svelte.ts';
+  import type { SheetOf } from './types.ts';
 
-  let { sheet } = $props();
+  let { sheet }: { sheet: SheetOf<'add'> } = $props();
 
   // Messages' Add Contact (only assistants that can chat here can join): the chat's name, an Add: line taking one or more assistants, ⊕ for all of them, matches as
   // you type, and Done to add them. Adding to a one-to-one chat makes it a group.
   const chat = $derived(chatById(sheet.chat));
-  let chosen = $state([]);
+  let chosen: number[] = $state([]);
   let query = $state('');
   let browsing = $state(false);
   const left = $derived(chat ? app.assistants.filter(a => !members(chat).includes(a.id) && !chosen.includes(a.id)) : []);
@@ -24,7 +25,7 @@
   })) }] : []);
 
   async function done() {
-    await addMembers(chat.id, chosen);
+    if (chat) await addMembers(chat.id, chosen);
     closeSheet('add');
     if (sheet.closes) closeSheet(sheet.closes);
   }
@@ -36,7 +37,7 @@
     trailing: [{ systemItem: 'done', prominent: true, disabled: !chosen.length, testid: 'add-done', onselect: done }],
   }}>
     <RecipientField label="Add:" chips={chosen.map(id => ({ id, title: assistantById(id)?.name ?? '' }))} value={query} autofocus
-      oninput={text => { query = text; if (text) browsing = false; }} onremove={chip => (chosen = chosen.filter(id => id !== chip.id))}
+      oninput={(text: string) => { query = text; if (text) browsing = false; }} onremove={(chip: { id: number }) => (chosen = chosen.filter(id => id !== chip.id))}
       onadd={() => { browsing = !browsing; query = ''; }} testids={{ field: 'add-field', add: 'add-browse' }} />
     {#if sections.length}
       <GroupedList appearance="plain" {sections} />
@@ -47,5 +48,5 @@
 </NavigationStack>
 
 <style>
-  .none { margin: 24px 16px; text-align: center; font: var(--ui-font-body); color: var(--ui-color-secondary-label); }
+  .none { margin: 24px 16px; text-align: center; font: var(--nc-font-body); color: var(--nc-color-secondary-label); }
 </style>

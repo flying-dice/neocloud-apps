@@ -1,19 +1,20 @@
-<script>
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import EmptyState from '@neocloud/uikit/patterns/EmptyState.svelte';
-  import PinnedGrid from '@neocloud/uikit/patterns/PinnedGrid.svelte';
-  import { groupMonogram, monogram } from '@neocloud/uikit/patterns/icon-tile.js';
-  import { filterById, joinNames, listTime, members, preview } from './model.js';
-  import { app, assistantById, chatsIn, deleteChats, deleteForever, load, nameOf, openChat, openSheet, update } from './store.svelte.js';
+<script lang="ts">
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
+  import PinnedGrid from '@neocloud/kit/patterns/PinnedGrid.svelte';
+  import { groupMonogram, monogram } from '@neocloud/kit/patterns/icon-tile.js';
+  import { filterById, joinNames, listTime, members, preview } from './model.ts';
+  import { app, assistantById, chatsIn, deleteChats, load, nameOf, openChat, openSheet, update } from './store.svelte.ts';
+  import type { Chat } from './types.ts';
 
   // Mail's list for chats: the title, search, pinned chats as Messages' grid, then each chat with its picture, bold
   // title, time and chevron over a two-line preview. Swipe to pin, archive or delete; ⋯ to select several or edit pins.
   let query = $state('');
   const filter = $derived(filterById(app.filter ?? 'all'));
-  const picture = (chat, size) => members(chat).length > 1 ? groupMonogram(members(chat).map(nameOf), size)
+  const picture = (chat: Chat, size: number): string => members(chat).length > 1 ? groupMonogram(members(chat).map(nameOf), size)
     : assistantById(chat.agent)?.picture || monogram(nameOf(chat.agent), size);
-  const matches = chat => !query.trim() || [chat.title, preview(chat, nameOf), ...members(chat).map(nameOf)]
+  const matches = (chat: Chat) => !query.trim() || [chat.title, preview(chat, nameOf), ...members(chat).map(nameOf)]
     .some(text => text.toLowerCase().includes(query.trim().toLowerCase()));
 
   const all = $derived(chatsIn(filter.id).filter(matches));
@@ -26,7 +27,7 @@
   const restoring = $derived(filter.id === 'archived' || deleted);
   // The prototype's swipes: Pin or Unpin from the leading edge (orange); Delete (a full swipe) and Archive (indigo)
   // from the trailing edge. Archived and deleted chats swipe to Restore (and, deleted, Delete Now).
-  const swipe = chat => restoring
+  const swipe = (chat: Chat) => restoring
     ? { trailing: [
         ...(deleted ? [{ title: 'Delete Now', symbol: 'trash', destructive: true, onselect: () => (app.alert = { kind: 'delete-forever', chats: [chat.id] }) }] : []),
         { title: 'Restore', symbol: 'arrow.uturn.backward', color: 'systemBlue', onselect: () => update([chat.id], { archived: false, deleted: false }) },
@@ -39,8 +40,8 @@
       ],
     };
 
-  const togglePick = id => { app.picking = app.picking.includes(id) ? app.picking.filter(p => p !== id) : [...app.picking, id]; };
-  const name = chat => joinNames(members(chat).map(nameOf));
+  const togglePick = (id: number) => { const picking = app.picking ?? []; app.picking = picking.includes(id) ? picking.filter(p => p !== id) : [...picking, id]; };
+  const name = (chat: Chat) => joinNames(members(chat).map(nameOf));
   const sections = $derived([{ id: 'chats', rows: listed.map(chat => ({
     id: 'chat-' + chat.id, message: true, lines: 2, title: chat.title, time: listTime(chat.updated), subtitle: preview(chat, nameOf),
     avatar: picture(chat, 40), unread: chat.unread,
@@ -49,7 +50,7 @@
     // Selecting: the edit-mode circles. Editing pins: an orange pin to pin, a grey struck pin to unpin.
     check: app.picking ? app.picking.includes(chat.id) : undefined,
     lead: app.editingPins ? { label: chat.pinned ? `Unpin ${chat.title}` : `Pin ${chat.title}`,
-      color: chat.pinned ? 'var(--ui-color-system-gray, #8e8e93)' : 'var(--ui-color-system-orange, #ff9500)', symbol: chat.pinned ? 'pin.slash.fill' : 'pin.fill',
+      color: chat.pinned ? 'var(--nc-color-system-gray, #8e8e93)' : 'var(--nc-color-system-orange, #ff9500)', symbol: chat.pinned ? 'pin.slash.fill' : 'pin.fill',
       onselect: () => update([chat.id], { pinned: !chat.pinned }) } : undefined,
     selected: !app.picking && !app.editingPins && !app.compact && app.selected === chat.id,
     label: `${chat.title}, ${name(chat)}, ${listTime(chat.updated)}${chat.unread ? ', unread' : ''}`,
@@ -88,7 +89,7 @@
   ]);
 </script>
 
-<Screen title={filter.id === 'all' ? 'Chats' : filter.title} ground="plain" search="Search" onsearch={text => (query = text)}
+<Screen title={filter.id === 'all' ? 'Chats' : filter.title} ground="plain" search="Search" onsearch={(text: string) => (query = text)}
   data-screen="chats" data-testid="chats-list" {items} {toolbarItems}>
   {#if app.failed}
     <EmptyState centered symbol="exclamationmark.triangle" title="Chats Didn’t Load" message="The node didn’t answer. Check your connection, then try again." action="Try Again" actionStyle="gray" onaction={load} />

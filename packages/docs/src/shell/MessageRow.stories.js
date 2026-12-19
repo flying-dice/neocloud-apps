@@ -17,7 +17,8 @@ import { panel, appearanceOf } from '../frames.js';
  * | `chevron` | a chevron after the time |
  * | `current` | the open row |
  *
- * A tap fires `select`.
+ * A tap fires `select`. In edit mode (`<nc-list editing>`), `accessories="multiselect"` gives it the selection circle,
+ * filled while it is `current` (Patterns/Edit mode and selection).
  */
 export default {
   title: 'Shell/Message row',

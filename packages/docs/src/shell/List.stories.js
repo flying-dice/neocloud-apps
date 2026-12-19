@@ -7,6 +7,7 @@ import { panel, appearanceOf } from '../frames.js';
  * | `nc-list` attribute | |
  * | --- | --- |
  * | `appearance` | `insetGrouped` (rounded groups on the grey ground, the default), `grouped`, `plain` (edge to edge on white), `sidebar` |
+ * | `editing` | edit mode: rows show their editing accessories (⊖, ⊕, the selection circle of `accessories="multiselect"`) |
  *
  * | `nc-section` attribute | |
  * | --- | --- |
@@ -14,6 +15,9 @@ import { panel, appearanceOf } from '../frames.js';
  * | `footer` | a sentence under the group saying what its settings do |
  *
  * A section's last row draws no separator, whatever rows your framework adds or takes away.
+ *
+ * Swipe actions need the kit's `nc-collection-view` for now (Patterns/Swipe actions and context menus): rows in an
+ * `nc-list` find no list to ask for them. Context menus work on its rows.
  */
 export default {
   title: 'Shell/List',

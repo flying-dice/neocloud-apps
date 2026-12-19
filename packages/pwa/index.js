@@ -5,7 +5,7 @@
 //
 // No apple-mobile-web-app-status-bar-style (the default): the page starts below the status bar and iOS paints the strip
 // above it in the colour of the app's bar, which the shell's window keeps theme-color, the page background and its edge
-// strips in step with (@neocloud/uikit's ui-window). With black-translucent the page runs up under the status bar, but
+// strips in step with (@neocloud/kit's nc-window). With black-translucent the page runs up under the status bar, but
 // iOS 27 lays its own fade over the top of it, blurring the page's bar buttons, which a web app can't put above it.
 // Measured with apps/pwadebug (its README's Findings). iOS keeps the value a page had when it was added to the Home
 // Screen, so an installed app picks a change up only when it is added again.

@@ -59,8 +59,10 @@ struct AgentListView: View {
                             titleVisibility: .visible) {
             Button("Delete Assistant", role: .destructive) { if let id = deleting?.id { store.remove(id) }; deleting = nil }
         } message: { Text("This removes the assistant and its chats.") }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
-        .background(SearchMic())
+        // The house search: on the page under the bar (PageSearchBar), not in the bar's drawer.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            PageSearchBar(text: $query).padding(.horizontal, 8).background(Color(.systemBackground))
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { creating = true } label: { Image(systemName: "plus") }.accessibilityLabel("New Assistant")
@@ -113,28 +115,43 @@ struct LetterIndex: View {
     }
 }
 
-/// The search field's mic is read as "Dictate", as Chats' is.
-func nameMic(in view: UIView) {
-    for sub in view.subviews {
-        if let button = sub as? UIButton, button.frame.width < 40 { button.accessibilityLabel = "Dictate" }
-        nameMic(in: sub)
-    }
-}
 
-/// Shows the search field's dictation mic, as Contacts' search does (the Chats prototype's hack, again).
-struct SearchMic: UIViewRepresentable {
-    func makeUIView(context: Context) -> UIView { UIView(frame: .zero) }
-    func updateUIView(_ view: UIView, context: Context) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            guard let window = view.window else { return }
-            for bar in searchBars(in: window) {
-                bar.showsBookmarkButton = true
-                bar.setImage(UIImage(systemName: "mic.fill"), for: .bookmark, state: .normal)
-                nameMic(in: bar)
-            }
+
+/// The house search field (packages/shell/STYLE-GUIDE.md): on the page's ground under the bar, its field 10 pt below the
+/// bar's edge, not in the bar's drawer where `.searchable` puts it. A UIKit search bar, so the spec extractor records a
+/// search field, as the web's is; its trailing button is the dictation mic, as Settings' and Contacts' search shows it.
+struct PageSearchBar: UIViewRepresentable {
+    @Binding var text: String
+
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+
+    func makeUIView(context: Context) -> UISearchBar {
+        let bar = UISearchBar()
+        bar.searchBarStyle = .minimal
+        bar.placeholder = "Search"
+        bar.delegate = context.coordinator
+        bar.setImage(UIImage(systemName: "mic.fill")?.withTintColor(.systemGray, renderingMode: .alwaysOriginal), for: .bookmark, state: .normal)
+        bar.showsBookmarkButton = true
+        DispatchQueue.main.async { Self.nameDictation(in: bar) }
+        return bar
+    }
+
+    func updateUIView(_ bar: UISearchBar, context: Context) {
+        if bar.text != text { bar.text = text }
+    }
+
+    /// The mic button's name, for VoiceOver and the spec ("Dictate", as the web's).
+    private static func nameDictation(in view: UIView) {
+        for sub in view.subviews {
+            if let button = sub as? UIButton, button.frame.width < 40 { button.accessibilityLabel = "Dictate" }
+            nameDictation(in: sub)
         }
     }
-    private func searchBars(in view: UIView) -> [UISearchBar] {
-        (view as? UISearchBar).map { [$0] } ?? view.subviews.flatMap(searchBars)
+
+    final class Coordinator: NSObject, UISearchBarDelegate {
+        @Binding var text: String
+        init(text: Binding<String>) { _text = text }
+        func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) { text = searchText }
+        func searchBarSearchButtonClicked(_ searchBar: UISearchBar) { searchBar.resignFirstResponder() }
     }
 }

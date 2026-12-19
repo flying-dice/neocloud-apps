@@ -1,0 +1,10 @@
+{
+  "app": "notes-vue",
+  "name": "Notes (Vue)",
+  "version": "0.0.0-dev",
+  "description": "The NeoCloud shell demo, a Notes app, built with Vue.",
+  "entry": "main.luau",
+  "apis": [
+    "neocloud:http"
+  ]
+}

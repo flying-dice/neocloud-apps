@@ -1,6 +1,6 @@
-import { UICollectionView, UIListSection, UICollectionViewListCell, parseAccessories } from '@neocloud/uikit';
+import { NCCollectionView, NCListSection, NCCollectionViewListCell, parseAccessories } from '@neocloud/kit';
 import type { PropertyValues } from 'lit';
-import { iconTile, monogram } from '@neocloud/uikit/patterns/icon-tile.js';
+import { iconTile, monogram } from '@neocloud/kit/patterns/icon-tile.js';
 import { define } from './define.js';
 import { adoptGlobalStyles } from './styles.js';
 
@@ -9,8 +9,8 @@ import { adoptGlobalStyles } from './styles.js';
  * mailboxes; the default), grouped, plain (edge to edge on white: Mail's messages) or sidebar. It flows with its
  * screen, which scrolls.
  */
-export class NCList extends UICollectionView {
-  static override properties = { ...UICollectionView.properties, appearance: {} };
+export class NCList extends NCCollectionView {
+  static override properties = { ...NCCollectionView.properties, appearance: {} };
   appearance: 'insetGrouped' | 'grouped' | 'plain' | 'sidebar' = 'insetGrouped';
   constructor() { super(); this.scrolls = false; }
   protected override willUpdate(changed: PropertyValues) {
@@ -23,7 +23,7 @@ export class NCList extends UICollectionView {
  * <nc-section>: a group of rows, with an optional `header` and `footer`. Its last row draws no separator, whatever
  * the framework adds or takes away.
  */
-export class NCSection extends UIListSection {
+export class NCSection extends NCListSection {
   #rows = new MutationObserver(() => this.#separators());
   override connectedCallback() {
     super.connectedCallback();
@@ -32,7 +32,7 @@ export class NCSection extends UIListSection {
   }
   override disconnectedCallback() { super.disconnectedCallback(); this.#rows.disconnect(); }
   #separators() {
-    const rows = [...this.children].filter((child) => child instanceof UICollectionViewListCell) as UICollectionViewListCell[];
+    const rows = [...this.children].filter((child) => child instanceof NCCollectionViewListCell) as NCCollectionViewListCell[];
     rows.forEach((row, index) => { row.separatorHidden = index === rows.length - 1; });
   }
 }
@@ -44,8 +44,8 @@ const ACCESSORIES: Record<string, string> = { chevron: 'disclosureIndicator', ch
  * A row the person can choose. The kit selects a tapped row, as UIKit does; the shell gives it back the selection the
  * app says it has (`current`) a frame later, and fires `select` for the app to act on.
  */
-class ChoosableRow extends UICollectionViewListCell {
-  static override properties = { ...UICollectionViewListCell.properties, current: { type: Boolean } };
+class ChoosableRow extends NCCollectionViewListCell {
+  static override properties = { ...NCCollectionViewListCell.properties, current: { type: Boolean } };
   current = false;
   override connectedCallback() {
     super.connectedCallback();
@@ -108,7 +108,7 @@ export class NCRow extends ChoosableRow {
   #syncSwitch() {
     if (this.accessory !== 'switch') { this.#switch?.remove(); this.#switch = null; return; }
     if (!this.#switch) {
-      this.#switch = document.createElement('ui-switch');
+      this.#switch = document.createElement('nc-switch');
       this.#switch.slot = 'accessory';
       this.#switch.addEventListener('valueChanged', (event) => {
         event.stopPropagation();
@@ -156,7 +156,7 @@ export class NCMessageRow extends ChoosableRow {
       this.#body = document.createElement('span');
       this.#body.className = 'nc-message';
       this.#body.innerHTML = '<span class="nc-dot" aria-label="Unread"></span><img class="nc-avatar" alt="" width="40" height="40">'
-        + '<span class="nc-from"></span><span class="nc-time"><span></span><ui-image-view image="chevron.forward" tint-color="tertiaryLabel" aria-hidden="true"></ui-image-view></span>'
+        + '<span class="nc-from"></span><span class="nc-time"><span></span><nc-image-view image="chevron.forward" tint-color="tertiaryLabel" aria-hidden="true"></nc-image-view></span>'
         + '<span class="nc-subject"></span><span class="nc-preview"></span>';
       this.append(this.#body);
     }
@@ -169,7 +169,7 @@ export class NCMessageRow extends ChoosableRow {
     (pick('.nc-avatar') as HTMLImageElement).src = /^(data:|https?:|\/|\.)/.test(picture) ? picture : monogram(picture, 40);
     pick('.nc-from').textContent = this.name ?? '';
     pick('.nc-time span').textContent = this.time ?? '';
-    pick('.nc-time ui-image-view').hidden = !this.chevron;
+    pick('.nc-time nc-image-view').hidden = !this.chevron;
     pick('.nc-subject').textContent = this.subject ?? '';
     pick('.nc-subject').hidden = !this.subject;
     pick('.nc-preview').textContent = this.subtitle ?? '';

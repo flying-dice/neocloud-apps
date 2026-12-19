@@ -1,13 +1,13 @@
-<script>
-  import { deviceIdiom } from '@neocloud/uikit/patterns/idiom.js';
+<script lang="ts">
+  import { deviceIdiom } from '@neocloud/kit/patterns/idiom.js';
   import { onMount } from 'svelte';
-  import SplitView from '@neocloud/uikit/patterns/SplitView.svelte';
-  import NavigationStack from '@neocloud/uikit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import EmptyState from '@neocloud/uikit/patterns/EmptyState.svelte';
-  import ConfirmAlert from '@neocloud/uikit/patterns/ConfirmAlert.svelte';
-  import NoticeAlert from '@neocloud/uikit/patterns/NoticeAlert.svelte';
-  import { app, chatById, closeAllSheets, deleteChats, deleteForever, load, openSheet } from './store.svelte.js';
+  import SplitView from '@neocloud/kit/patterns/SplitView.svelte';
+  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
+  import ConfirmAlert from '@neocloud/kit/patterns/ConfirmAlert.svelte';
+  import NoticeAlert from '@neocloud/kit/patterns/NoticeAlert.svelte';
+  import { app, chatById, closeAllSheets, deleteChats, deleteForever, load, openSheet } from './store.svelte.ts';
   import FiltersScreen from './FiltersScreen.svelte';
   import ChatsScreen from './ChatsScreen.svelte';
   import ConversationScreen from './ConversationScreen.svelte';
@@ -15,7 +15,7 @@
 
   // Messages' layout. On iPad: Filters with the chat list pushed on it, beside the conversation. On a phone: one
   // stack, Filters › Chats › the conversation. Going back clears what was open.
-  const popped = screen => {
+  const popped = (screen?: HTMLElement) => {
     const shown = screen?.dataset.screen;
     if (shown === 'filters') { app.filter = null; app.selected = null; app.picking = null; }
     if (shown === 'chats') app.selected = null;
@@ -30,8 +30,8 @@
   });
 </script>
 
-<ui-window user-interface-idiom={deviceIdiom()} tint-color="systemBlue" data-testid="chats">
-  <SplitView oncollapse={collapsed => (app.compact = collapsed)} sidebarWidth={380}>
+<nc-window user-interface-idiom={deviceIdiom()} tint-color="systemBlue" data-testid="chats">
+  <SplitView oncollapse={(collapsed: boolean) => (app.compact = collapsed)} sidebarWidth={380}>
     {#snippet primary()}
       <NavigationStack bar="solid" column="primary" onpop={popped} toolbar={!!app.picking}>
         <FiltersScreen />
@@ -61,17 +61,19 @@
   <Sheets />
 
   {#if app.alert?.kind === 'delete-chat'}
+    {@const { chat } = app.alert}
     <ConfirmAlert title="Delete this conversation?" message="It moves to Recently Deleted." confirmTitle="Delete Conversation"
-      onconfirm={() => { deleteChats([app.alert.chat]); app.alert = null; closeAllSheets(); }}
+      onconfirm={() => { deleteChats([chat]); app.alert = null; closeAllSheets(); }}
       oncancel={() => (app.alert = null)} />
   {:else if app.alert?.kind === 'delete-forever'}
-    <ConfirmAlert title={app.alert.chats.length === 1 ? 'Delete this chat for good?' : `Delete ${app.alert.chats.length} chats for good?`}
+    {@const { chats } = app.alert}
+    <ConfirmAlert title={chats.length === 1 ? 'Delete this chat for good?' : `Delete ${chats.length} chats for good?`}
       message="This can't be undone: the messages and the assistant's workspace for it are removed." confirmTitle="Delete"
-      onconfirm={() => { deleteForever(app.alert.chats); app.alert = null; }} oncancel={() => (app.alert = null)} />
+      onconfirm={() => { deleteForever(chats); app.alert = null; }} oncancel={() => (app.alert = null)} />
   {:else if app.alert?.kind === 'notice'}
     <NoticeAlert title={app.alert.title} message={app.alert.message} ondismiss={() => (app.alert = null)} />
   {/if}
-</ui-window>
+</nc-window>
 
 <style>
   :global(body) { margin: 0; }

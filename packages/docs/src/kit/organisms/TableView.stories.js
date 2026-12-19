@@ -1,18 +1,18 @@
-import { UITableView, UITableViewCell } from '@neocloud/uikit';
+import { NCTableView, NCTableViewCell } from '@neocloud/kit';
 import { panel, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-table-view>` and `<ui-table-view-cell>`: UITableView and UITableViewCell, a list driven by UIKit's data
+ * `<nc-table-view>` and `<nc-table-view-cell>`: NCTableView and NCTableViewCell, a list driven by UIKit's data
  * source and delegate: the table asks for the number of sections and rows and for each row's cell, and tells the
  * delegate what the person selects. It draws the same rows, separators and groups as the kit's lists.
  *
  * **For a new app, use `<nc-list>`, `<nc-section>` and `<nc-row>`: the house way.** The app's framework renders the
  * rows from its state, as with any other markup, and the shell gives them the house look. Reach for the table view
- * only to port UIKit code that is written against UITableView's data source.
+ * only to port UIKit code that is written against NCTableView's data source.
  *
  * ```js
- * const table = new UITableView({ style: 'insetGrouped' });
- * table.register(UITableViewCell, 'cell');
+ * const table = new NCTableView({ style: 'insetGrouped' });
+ * table.register(NCTableViewCell, 'cell');
  * table.dataSource = {
  *   numberOfSections: () => 1,
  *   numberOfRowsInSection: () => servers.length,
@@ -28,9 +28,9 @@ import { panel, appearanceOf } from '../../frames.js';
  * table.delegate = { didSelectRowAt: (table, indexPath) => open(servers[indexPath.row]) };
  * ```
  *
- * | `<ui-table-view>` | |
+ * | `<nc-table-view>` | |
  * | --- | --- |
- * | `style-type` | `plain` (the default), `grouped` or `insetGrouped` (`new UITableView({ style })` sets it) |
+ * | `style-type` | `plain` (the default), `grouped` or `insetGrouped` (`new NCTableView({ style })` sets it) |
  * | `separator-style` | `singleLine` (the default) or `none` |
  * | `editing` | edit mode |
  * | `allows-selection="false"` | rows can't be selected |
@@ -43,12 +43,12 @@ import { panel, appearanceOf } from '../../frames.js';
  * `selectRow`, `deselectRow`, `scrollToRow`; `indexPathForSelectedRow` and `indexPathsForSelectedRows` read the
  * selection.
  *
- * A `<ui-table-view-cell>` is a list cell with UITableViewCell's `accessoryType` (`none`, `disclosureIndicator`,
+ * A `<nc-table-view-cell>` is a list cell with NCTableViewCell's `accessoryType` (`none`, `disclosureIndicator`,
  * `checkmark`, `detailButton` or `detailDisclosureButton`), `cellStyle` (`default`, `subtitle`, `value1` or `value2`:
  * the content `defaultContentConfiguration()` returns), `contentConfiguration` and `prepareForReuse()`.
  */
 export default {
-  title: 'UI Kit/Organisms/TableView',
+  title: 'NC Kit/Organisms/TableView',
   tags: ['autodocs'],
 };
 
@@ -60,16 +60,16 @@ const servers = [
 ];
 const regions = ['eu-west', 'us-east'];
 
-/** A cell class that sets its style once, as UITableViewCell(style:reuseIdentifier:) does. */
-class ValueCell extends UITableViewCell { cellStyle = 'value1'; }
+/** A cell class that sets its style once, as NCTableViewCell(style:reuseIdentifier:) does. */
+class ValueCell extends NCTableViewCell { cellStyle = 'value1'; }
 if (!customElements.get('docs-value-cell')) customElements.define('docs-value-cell', ValueCell);
-class SubtitleCell extends UITableViewCell { cellStyle = 'subtitle'; }
+class SubtitleCell extends NCTableViewCell { cellStyle = 'subtitle'; }
 if (!customElements.get('docs-subtitle-cell')) customElements.define('docs-subtitle-cell', SubtitleCell);
 
 /** Servers grouped by region in rounded groups, each with its status and a chevron. */
 export const InsetGrouped = {
   render: (args, context) => {
-    const table = new UITableView({ style: 'insetGrouped' });
+    const table = new NCTableView({ style: 'insetGrouped' });
     table.scrolls = false;
     table.register(ValueCell, 'server');
     const inRegion = (section) => servers.filter((s) => s.region === regions[section]);
@@ -97,7 +97,7 @@ export const InsetGrouped = {
 /** Edge to edge on white, each row a title over a subtitle. */
 export const Plain = {
   render: (args, context) => {
-    const table = new UITableView({ style: 'plain' });
+    const table = new NCTableView({ style: 'plain' });
     table.scrolls = false;
     table.register(SubtitleCell, 'server');
     table.dataSource = {
@@ -121,9 +121,9 @@ export const Checkmark = {
   render: (args, context) => {
     const sizes = ['1 vCPU, 2 GB', '2 vCPU, 4 GB', '4 vCPU, 8 GB'];
     let chosen = 1;
-    const table = new UITableView({ style: 'insetGrouped' });
+    const table = new NCTableView({ style: 'insetGrouped' });
     table.scrolls = false;
-    table.register(UITableViewCell, 'size');
+    table.register(NCTableViewCell, 'size');
     table.dataSource = {
       numberOfRowsInSection: () => sizes.length,
       titleForHeaderInSection: () => 'Size',

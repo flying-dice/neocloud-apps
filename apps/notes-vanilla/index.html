@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- The rest of the head (viewport, colour scheme, install tags) is written by @neocloud/pwa's Vite plugin. -->
+  <title>Notes (Vanilla)</title>
+</head>
+<body>
+  <!-- The app is plain HTML: the shell's elements are written here, as markup. The first screen is on the page; the
+       screens and rows that come and go are <template>s that src/main.js clones. What each element does is in its
+       data- attributes, so the script only keeps the state and fills things in. -->
+  <nc-app>
+    <nc-stack id="stack">
+      <nc-screen title="Folders" data-screen="folders">
+        <nc-bar-item system-item="compose" aria-label="New Note" data-action="compose"></nc-bar-item>
+        <nc-list id="folders"></nc-list>
+      </nc-screen>
+    </nc-stack>
+  </nc-app>
+
+  <!-- A folder's notes: pushed when a folder is opened. -->
+  <template id="notes-screen">
+    <nc-screen data-screen="notes">
+      <nc-bar-item system-item="compose" aria-label="New Note" data-action="compose"></nc-bar-item>
+      <nc-bar-item image="ellipsis.circle" aria-label="More">
+        <nc-action title="Sort By" symbol="line.3.horizontal.decrease" single data-menu="sort">
+          <nc-action title="Date Edited" data-sort="edited"></nc-action>
+          <nc-action title="Title" data-sort="title"></nc-action>
+        </nc-action>
+      </nc-bar-item>
+      <nc-search placeholder="Search"></nc-search>
+      <nc-list></nc-list>
+    </nc-screen>
+  </template>
+
+  <!-- A note: pushed when a note is opened, or a new one composed. -->
+  <template id="note-screen">
+    <nc-screen title="" ground="plain" data-screen="note">
+      <nc-bar-item system-item="compose" aria-label="New Note" data-action="compose"></nc-bar-item>
+      <nc-bar-item image="ellipsis.circle" aria-label="More">
+        <nc-action symbol="pin" data-action="pin"></nc-action>
+        <nc-action inline>
+          <nc-action title="Delete" symbol="trash" destructive data-action="delete"></nc-action>
+        </nc-action>
+      </nc-bar-item>
+      <nc-content>
+        <p class="nc-meta center"></p>
+        <textarea aria-label="Note" placeholder="Start typing"></textarea>
+      </nc-content>
+    </nc-screen>
+  </template>
+
+  <!-- The parts of a list. -->
+  <template id="section"><nc-section></nc-section></template>
+  <template id="folder-row"><nc-row accessory="chevron"></nc-row></template>
+  <template id="note-row"><nc-row></nc-row></template>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

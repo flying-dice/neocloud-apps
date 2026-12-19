@@ -54,10 +54,10 @@ export default defineConfig({
         },
       },
       async generateBundle(_, bundle) {
-        // The notices name every package whose code the bundle carries, with its licence text. Framework7's CSS and the
-        // Framework7 Icons font are always in it. A module belongs to the package directory after its last node_modules/,
+        // The notices name every package whose code the bundle carries, with its licence text. The Framework7 Icons font
+        // is always in it. A module belongs to the package directory after its last node_modules/,
         // so a nested copy (dom7's own ssr-window) is a package of its own, with its own version and licence.
-        const packages = new Set(['framework7', 'framework7-icons']
+        const packages = new Set(['framework7-icons']
           .map(name => fileURLToPath(new URL('./node_modules/' + name, import.meta.url))));
         for (const chunk of Object.values(bundle)) {
           if (chunk.type !== 'chunk') continue;

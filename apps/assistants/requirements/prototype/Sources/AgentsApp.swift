@@ -4,17 +4,22 @@ import SwiftUI
 struct AgentsApp: App {
     @State private var store = Store()
 
-    // Every screen's bar is iOS 12's: the bar material (translucent, blurring what scrolls under it) with its hairline,
-    // the same at the top of the content as when it scrolls under, with the small title in it (the list views set
-    // .inline). An installed
-    // web app can't put its own bar above iOS 27's fade, so the design keeps clear of it (apps/pwadebug's Findings).
+    // Every screen's bar is the house bar (packages/shell/STYLE-GUIDE.md): the bar material, the same at the top of the
+    // content as when it scrolls under, with the small title (the list views set .inline) and the screen's actions in it.
+    // Its hairline shows only once content scrolls under it; at the top the bar ends cleanly. No large titles. Search
+    // sits on the page under the bar (PageSearchBar), not in the bar's drawer.
     init() {
         let bar = UINavigationBarAppearance()
         bar.configureWithDefaultBackground()
+        // At the top of the content the bar ends cleanly: its material, but no hairline (the line shows once content
+        // scrolls under it).
+        let edge = UINavigationBarAppearance()
+        edge.configureWithDefaultBackground()
+        edge.shadowColor = .clear
         UINavigationBar.appearance().standardAppearance = bar
-        UINavigationBar.appearance().scrollEdgeAppearance = bar
+        UINavigationBar.appearance().scrollEdgeAppearance = edge
         UINavigationBar.appearance().compactAppearance = bar
-        UINavigationBar.appearance().compactScrollEdgeAppearance = bar
+        UINavigationBar.appearance().compactScrollEdgeAppearance = edge
     }
     var body: some Scene {
         WindowGroup { RootView().environment(store) }

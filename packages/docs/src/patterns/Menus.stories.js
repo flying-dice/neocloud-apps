@@ -1,4 +1,4 @@
-import { presentMenu } from '@neocloud/uikit';
+import { presentMenu } from '@neocloud/kit';
 import { notesApp, notes, stateAfter } from './notes-app.js';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
 

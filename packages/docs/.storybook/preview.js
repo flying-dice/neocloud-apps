@@ -13,7 +13,7 @@ export default {
   parameters: {
     layout: 'centered',
     viewport: { options: { mobile: MOBILE } },
-    options: { storySort: { order: ['Start here', ['Welcome', 'Getting started', 'Frameworks'], 'Guidelines', 'Shell', 'Patterns', 'UI Kit', ['Atoms', 'Molecules', 'Organisms', 'Templates']] } },
+    options: { storySort: { order: ['Start here', ['Welcome', 'Getting started', 'Frameworks'], 'Guidelines', 'Shell', 'Patterns', 'NC Kit', ['Atoms', 'Molecules', 'Organisms', 'Templates']] } },
     docs: { codePanel: true },
   },
 };

@@ -1,4 +1,4 @@
-// The developer docs Storybook: web components (the kit's ui-* and the shell's nc-* elements) rendered with lit-html,
+// The developer docs Storybook: web components (the kit's nc-* and the shell's nc-* elements) rendered with lit-html,
 // so every example's source is the markup an app writes, whatever its framework.
 import remarkGfm from 'remark-gfm';
 

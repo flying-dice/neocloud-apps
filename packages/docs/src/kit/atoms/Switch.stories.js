@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { panel, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-switch>`: UISwitch, an on/off control for a setting that takes effect at once. In a list, put it in a row
+ * `<nc-switch>`: NCSwitch, an on/off control for a setting that takes effect at once. In a list, put it in a row
  * (`<nc-row accessory="switch">`, which fires `change` { on }) rather than placing a raw switch beside a label yourself.
  *
  * | Attribute | |
@@ -16,9 +16,9 @@ import { panel, appearanceOf } from '../../frames.js';
  * from code fires nothing, as `setOn(_:animated:)` doesn't in UIKit.
  */
 export default {
-  title: 'UI Kit/Atoms/Switch',
+  title: 'NC Kit/Atoms/Switch',
   tags: ['autodocs'],
-  render: (args, context) => panel(html`<ui-switch ?on=${args.on} ?disabled=${args.disabled} on-tint-color=${args.onTintColor || ''} aria-label="Sync notes"></ui-switch>`, { appearance: appearanceOf(context) }),
+  render: (args, context) => panel(html`<nc-switch ?on=${args.on} ?disabled=${args.disabled} on-tint-color=${args.onTintColor || ''} aria-label="Sync notes"></nc-switch>`, { appearance: appearanceOf(context) }),
   args: { on: true, disabled: false, onTintColor: '' },
   argTypes: { onTintColor: { control: 'select', options: ['', 'systemBlue', 'systemOrange', 'systemPink', 'systemIndigo'] } },
 };

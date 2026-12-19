@@ -8,8 +8,8 @@ Move the staging database to the new rack, then rotate its keys in Keychain.
 Backups run nightly at 02:00 and are kept for thirty days.`;
 
 /**
- * `<ui-text-view>`: UITextView, several lines of text, editable (a note, a message, a description) or read-only. For a
- * single line use `<ui-text-field>`. A whole page of text the person reads or edits is `<nc-content>` (with a textarea
+ * `<nc-text-view>`: NCTextView, several lines of text, editable (a note, a message, a description) or read-only. For a
+ * single line use `<nc-text-field>`. A whole page of text the person reads or edits is `<nc-content>` (with a textarea
  * for editing), which keeps the page's margins and readable width.
  *
  * | Attribute or property | |
@@ -30,26 +30,26 @@ Backups run nightly at 02:00 and are kept for thirty days.`;
  * `textViewDidEndEditing` (each given the text view), and `primaryActionFor` to handle a tapped link.
  */
 export default {
-  title: 'UI Kit/Atoms/TextView',
+  title: 'NC Kit/Atoms/TextView',
   tags: ['autodocs'],
 };
 
 export const Editable = {
-  render: (args, context) => frame(html`<ui-text-view text=${NOTE} style="height:180px" aria-label="Note"></ui-text-view>`, context),
+  render: (args, context) => frame(html`<nc-text-view text=${NOTE} style="height:180px" aria-label="Note"></nc-text-view>`, context),
 };
 
 export const ReadOnly = {
-  render: (args, context) => frame(html`<ui-text-view editable="false" text=${NOTE}></ui-text-view>`, context),
+  render: (args, context) => frame(html`<nc-text-view editable="false" text=${NOTE}></nc-text-view>`, context),
 };
 
 /** Grows with its text, in a form: it never scrolls on its own. */
 export const GrowsWithText = {
-  render: (args, context) => frame(html`<div style="background:var(--ui-color-secondary-system-grouped-background);border-radius:10px">
-    <ui-text-view scroll-enabled="false" text="Summarise new papers on retrieval each morning and file them under Research." aria-label="Instructions"></ui-text-view></div>`, context, 'grouped'),
+  render: (args, context) => frame(html`<div style="background:var(--nc-color-secondary-system-grouped-background);border-radius:10px">
+    <nc-text-view scroll-enabled="false" text="Summarise new papers on retrieval each morning and file them under Research." aria-label="Instructions"></nc-text-view></div>`, context, 'grouped'),
 };
 
 /** A secondary, smaller text: a caption under a chart, read-only. */
 export const Styled = {
-  render: (args, context) => frame(html`<ui-text-view editable="false" font="footnote" text-color="secondaryLabel" text-alignment="center"
-    text="Usage is measured every five minutes. Figures for today are estimates until midnight."></ui-text-view>`, context),
+  render: (args, context) => frame(html`<nc-text-view editable="false" font="footnote" text-color="secondaryLabel" text-alignment="center"
+    text="Usage is measured every five minutes. Figures for today are estimates until midnight."></nc-text-view>`, context),
 };

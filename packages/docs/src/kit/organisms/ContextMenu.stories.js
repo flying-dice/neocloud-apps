@@ -1,10 +1,10 @@
 import { html } from 'lit';
 import { ref } from 'lit/directives/ref.js';
-import { UIContextMenuInteraction, UIContextMenuConfiguration, menu, action } from '@neocloud/uikit';
+import { NCContextMenuInteraction, NCContextMenuConfiguration, menu, action } from '@neocloud/kit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-context-menu>`: what a long press (or a right-click) on an item shows, as UIContextMenuInteraction presents it:
+ * `<nc-context-menu>`: what a long press (or a right-click) on an item shows, as NCContextMenuInteraction presents it:
  * the screen blurs and dims, the item lifts out of it (or a larger preview of it appears), and the item's commands hang
  * below it. A tap outside closes it; a tap on a preview opens the item.
  *
@@ -12,14 +12,14 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * row itself stays a single tap to open. Put the same commands somewhere visible too (swipe actions, the item's own
  * screen): a context menu is a shortcut, not the only way.
  *
- * An app doesn't write this element. Attach a `UIContextMenuInteraction` to the row (or any kit view) with
- * `addInteraction`; its delegate returns a `UIContextMenuConfiguration` for the place pressed, and the interaction
+ * An app doesn't write this element. Attach a `NCContextMenuInteraction` to the row (or any kit view) with
+ * `addInteraction`; its delegate returns a `NCContextMenuConfiguration` for the place pressed, and the interaction
  * presents this element. In a list with a diffable data source, the collection view's delegate
  * (`contextMenuConfigurationForItemsAt`) does the same for every row.
  *
  * ```js
- * row.addInteraction(new UIContextMenuInteraction({
- *   configurationForMenuAtLocation: () => new UIContextMenuConfiguration({
+ * row.addInteraction(new NCContextMenuInteraction({
+ *   configurationForMenuAtLocation: () => new NCContextMenuConfiguration({
  *     actionProvider: () => menu({ children: [
  *       action({ title: 'Share Note', image: 'square.and.arrow.up', handler: share }),
  *       action({ title: 'Delete', image: 'trash', attributes: ['destructive'], handler: remove }),
@@ -28,15 +28,15 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * }));
  * ```
  *
- * | UIContextMenuConfiguration | |
+ * | NCContextMenuConfiguration | |
  * | --- | --- |
- * | `actionProvider` | returns the UIMenu shown (groups, submenus and destructive actions as in a pull-down) |
+ * | `actionProvider` | returns the NCMenu shown (groups, submenus and destructive actions as in a pull-down) |
  * | `previewProvider` | returns an element shown above the menu, larger than the row (its `preferredContentSize` sizes it); without one the row itself lifts |
  * | `identifier` | which item the menu is for |
  *
- * | `<ui-context-menu>` | |
+ * | `<nc-context-menu>` | |
  * | --- | --- |
- * | `configuration` (property) | the UIContextMenuConfiguration |
+ * | `configuration` (property) | the NCContextMenuConfiguration |
  * | `source` (property) | the pressed element |
  * | `onCommit` (property) | called when the preview is tapped (the interaction's `willPerformPreviewActionForMenuWith`) |
  *
@@ -44,7 +44,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * The interaction's delegate also hears `willDisplayMenuFor` and `willEndFor`.
  */
 export default {
-  title: 'UI Kit/Organisms/Context Menu',
+  title: 'NC Kit/Organisms/Context Menu',
   tags: ['autodocs'],
 };
 
@@ -73,8 +73,8 @@ const attached = new WeakSet();
 const contextMenu = (preview) => ref((row) => {
   if (!row || attached.has(row)) return;
   attached.add(row);
-  const interaction = new UIContextMenuInteraction({
-    configurationForMenuAtLocation: () => new UIContextMenuConfiguration({
+  const interaction = new NCContextMenuInteraction({
+    configurationForMenuAtLocation: () => new NCContextMenuConfiguration({
       actionProvider: noteMenu,
       previewProvider: preview ? notePreview : null,
     }),
@@ -103,13 +103,13 @@ const pressOnceShown = ref((row) => {
   pressed.add(row);
   setTimeout(() => press(row), 200);
 });
-/** What the row's interaction does on a long press: asks for the configuration and presents `<ui-context-menu>`. */
+/** What the row's interaction does on a long press: asks for the configuration and presents `<nc-context-menu>`. */
 const press = async (row) => {
-  const app = row.closest('nc-app, ui-window');
+  const app = row.closest('nc-app, nc-window');
   const box = row.getBoundingClientRect();
   const configuration = app && row.contextMenuInteraction?.configuration({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
   if (!configuration) return;
-  const view = document.createElement('ui-context-menu');
+  const view = document.createElement('nc-context-menu');
   view.configuration = configuration;
   view.source = row;
   // In the window, as the interaction puts it.

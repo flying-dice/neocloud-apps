@@ -1,7 +1,7 @@
-<script>
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import { FILTERS, app, countIn, openFilter } from './store.svelte.js';
+<script lang="ts">
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import { FILTERS, app, countIn, openFilter } from './store.svelte.ts';
 
   // Messages' first column, for chats: the filters in three groups, each with its count.
   const sections = $derived([0, 1, 2].map(group => ({ id: 'group-' + group,

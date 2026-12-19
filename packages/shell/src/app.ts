@@ -1,15 +1,15 @@
-import { UIWindow, UINavigationController } from '@neocloud/uikit';
+import { NCWindow, NCNavigationController } from '@neocloud/kit';
 import type { PropertyValues } from 'lit';
-import { deviceIdiom } from '@neocloud/uikit/patterns/idiom.js';
+import { deviceIdiom } from '@neocloud/kit/patterns/idiom.js';
 import { define } from './define.js';
 
 /**
  * <nc-app>: the app's window, the one element every app starts from. It fills the page (wherever the framework
  * mounted it), takes the phone's or the iPad's metrics from the device, tints with systemBlue unless told otherwise,
  * and keeps the system's bars in the colours of the app's own bar (the status bar strip, Safari's tint), the keyboard
- * and the safe areas in hand. Attributes: `tint-color`, `user-interface-idiom` (phone or pad), as ui-window.
+ * and the safe areas in hand. Attributes: `tint-color`, `user-interface-idiom` (phone or pad), as nc-window.
  */
-export class NCApp extends UIWindow {
+export class NCApp extends NCWindow {
   override connectedCallback() {
     if (!this.hasAttribute('device')) this.toggleAttribute('page', true);
     if (!this.hasAttribute('user-interface-idiom')) this.setAttribute('user-interface-idiom', deviceIdiom());
@@ -28,8 +28,8 @@ export class NCApp extends UIWindow {
  * when it scrolls (iOS 12's bar). `bar="large"` gives the large-title look instead (a screen asks with `large-title`).
  * `toolbar` shows the screens' toolbar items (<nc-bar-item placement="toolbar">).
  */
-export class NCStack extends UINavigationController {
-  static override properties = { ...UINavigationController.properties, bar: {}, toolbar: { type: Boolean } };
+export class NCStack extends NCNavigationController {
+  static override properties = { ...NCNavigationController.properties, bar: {}, toolbar: { type: Boolean } };
   bar: 'solid' | 'large' = 'solid';
   toolbar = false;
   constructor() {

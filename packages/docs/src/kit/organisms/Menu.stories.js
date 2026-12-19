@@ -1,10 +1,10 @@
 import { html } from 'lit';
 import { ref } from 'lit/directives/ref.js';
-import { presentMenu } from '@neocloud/uikit';
+import { presentMenu } from '@neocloud/kit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-menu>`: a UIMenu presented as a pull-down, as a bar button or button with a `menu` shows it: a translucent
+ * `<nc-menu>`: a NCMenu presented as a pull-down, as a bar button or button with a `menu` shows it: a translucent
  * platter under its source, rows with a trailing symbol, gaps between groups, a leading checkmark on the chosen item of
  * a choice, destructive items in red, and submenus that open in place. A tap outside, or Esc, closes it.
  *
@@ -20,16 +20,16 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  *
  * Outside the shell, build the menu with the kit's `menu({ title, options, children })` and
  * `action({ title, image, state, attributes, handler })`, and present it with `presentMenu(menu, sourceElement)`, or give it to a
- * `<ui-bar-button-item>` or `<ui-button>` as `.menu`.
+ * `<nc-bar-button-item>` or `<nc-button>` as `.menu`.
  *
- * | `<ui-menu>` | |
+ * | `<nc-menu>` | |
  * | --- | --- |
- * | `menu` (property) | the UIMenu shown |
+ * | `menu` (property) | the NCMenu shown |
  * | `source` (property) | the element it opens from |
  * | `preferred-edge` | `top`, `bottom` or `auto` (below the source unless it's low on the screen) |
  * | `presented` | shown |
  *
- * | UIMenu option / UIAction | |
+ * | NCMenu option / NCMenuAction | |
  * | --- | --- |
  * | `options: ['displayInline']` | a group set into its parent menu, between gaps |
  * | `options: ['singleSelection']` | a choice of one: the chosen action has `state: 'on'` |
@@ -41,7 +41,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * `nc-action` fires `select`), `didDismiss` when it closes.
  */
 export default {
-  title: 'UI Kit/Organisms/Menu',
+  title: 'NC Kit/Organisms/Menu',
   tags: ['autodocs'],
 };
 
@@ -74,7 +74,7 @@ const opensMenu = (expand) => ref((item) => {
   setTimeout(() => openMenu(item, expand), 200);
 });
 const openMenu = async (item, expand) => {
-  const app = item.closest('nc-app, ui-window');
+  const app = item.closest('nc-app, nc-window');
   if (!app || !item.menu) return;
   const view = presentMenu(item.menu, item);
   if (!view) return;

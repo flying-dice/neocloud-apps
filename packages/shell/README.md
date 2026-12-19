@@ -1,7 +1,7 @@
 # @neocloud/shell
 
 The NeoCloud app shell: custom elements any framework renders (Svelte, React, Vue or none), on
-`@neocloud/uikit`'s UIKit elements. It is opinionated, as Framework7 is: one way to lay out an app, in the house look
+`@neocloud/kit`'s UIKit elements. It is opinionated, as Framework7 is: one way to lay out an app, in the house look
 (the iOS 12-style bar with small titles, grey inset groups, the system's light and dark). The rules, and why,
 are in [STYLE-GUIDE.md](STYLE-GUIDE.md).
 
@@ -52,10 +52,10 @@ each in its own framework, with the same elements and the same test:
 
 | App | Framework | State |
 | --- | --- | --- |
-| `apps/shell-vanilla` | none | a variable and one `render()` |
-| `apps/shell-svelte` | Svelte 5 | `$state`, `{#if}` screens |
-| `apps/shell-react` | React 19 | `useState`, conditional screens |
-| `apps/shell-vue` | Vue 3 | `ref`, `v-if` screens (`isCustomElement` for `nc-` and `ui-`) |
+| `apps/notes-vanilla` | none: plain HTML | the markup in `index.html`, screens and rows as `<template>`s, a script that keeps the state and fills them in |
+| `apps/notes-svelte` | Svelte 5 | `$state`, `{#if}` screens |
+| `apps/notes-react` | React 19 | `useState`, conditional screens |
+| `apps/notes-vue` | Vue 3 | `ref`, `v-if` screens (`isCustomElement` for `nc-` and `ui-`) |
 
 Framework notes: Svelte and Vue set an attribute to the string "false", where the shell reads presence, so write
 `checked={cond || undefined}`. React's `autoFocus` focuses on mount and sets no attribute, so set

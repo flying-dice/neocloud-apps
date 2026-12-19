@@ -9,15 +9,15 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 | `apps/<name>/` | One app: `app/` (manifest `neocloud.json` and Luau entry), `src/` (the UI), `requirements/stories/` and `requirements/prototype/`. |
 | `apps/desktop/` | The launcher, app id `apps`: the Home Screen that opens every registered app in a window. |
 | `packages/ui/` | `@neocloud/ui`: the shared iOS frame styles (`@neocloud/ui/ios.css`). Change it here once, for every app. |
-| `packages/ui-kit/` | `@neocloud/uikit`: UIKit's components as Lit web components (`ui-*`), and the Svelte patterns Chats and Assistants use. |
+| `packages/kit/` | `@neocloud/kit`: NeoCloud's component kit, Lit web components (`nc-*`) and their `NC*` classes, and the Svelte patterns Chats and Assistants use. |
 | `packages/shell/` | `@neocloud/shell`: the app shell as framework-neutral custom elements (`nc-app`, `nc-stack`, `nc-screen`, `nc-list`, …) on the kit, and the Notes blueprint its demos share. Its `STYLE-GUIDE.md` is the house look: read it before designing or reviewing any screen. |
 | `packages/pwa/` | `@neocloud/pwa`: what makes an app installable (manifest, icons, page head) as a Vite plugin, `neocloudApp()` (an app's whole Vite config), and the icon generator. |
 | `packages/tooling/` | `@neocloud/tooling`: the prototype spec tools (`prototype-spec/`) and their Playwright config. |
-| `packages/docs/` | `@neocloud/docs`: the developer docs, one Storybook: getting started, the guidelines, every shell element and UI kit component, and the patterns. Not used to align designs with the product: the UI spec does that. |
+| `packages/docs/` | `@neocloud/docs`: the developer docs, one Storybook: getting started, the guidelines, every shell element and NC kit component, and the patterns. Not used to align designs with the product: the UI spec does that. |
 | `templates/app/` | The starter for a new app. Copy it to `apps/<name>`. |
 | `.claude/skills/neocloud-apps-skill/` | The skill for making an app here. See [Skill](#skill). |
 
-Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `assistants`, `calculator`, `chats`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `pwadebug`, `services`, `skills`, `terminal` and `todos`. `pwadebug` holds the reference install configuration and the tools for debugging installed web apps (see its README). `shell-vanilla`, `shell-svelte`, `shell-react` and `shell-vue` are the same Notes demo built on `@neocloud/shell` in each framework (see packages/shell's README).
+Folder names are the app ids, except `desktop`, whose id is `apps`. The apps are `agents`, `assistants`, `chats`, `containers`, `desktop`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `pwadebug`, `services`, `skills`, `terminal` and `todos`. `pwadebug` holds the reference install configuration and the tools for debugging installed web apps (see its README). `notes-vanilla`, `notes-svelte`, `notes-react` and `notes-vue` are the same Notes demo built on `@neocloud/shell` in each framework (see packages/shell's README).
 
 ## Commands
 
@@ -57,7 +57,7 @@ Svelte and Vite on [Framework7 Svelte](https://framework7.io/svelte/introduction
 
 `.gitlab-ci.yml` installs once, builds every app, and runs the UI spec of each app that has one (its build checked screen by screen against its SwiftUI prototype) on merge requests and on `main`. An app that gets a prototype spec is added to the `spec` matrix.
 
-On `main`, a `pages` job publishes the developer docs (`packages/docs`) as the GitLab Pages site: http://pages.beluga-sirius.net/neocloud-apps-3ec072.
+On `main`, a `pages` job publishes the developer docs (`packages/docs`) as the GitLab Pages site: http://pages.beluga-sirius.net/flying-dice/nc/neocloud-apps.
 
 The whole repo carries one version, and a release covers every app. Release publishing runs from this repo's pipeline, not from a project per app.
 
@@ -65,6 +65,6 @@ The whole repo carries one version, and a release covers every app. Release publ
 
 ## Skills
 
-For the look of any screen built on `@neocloud/shell` or `@neocloud/uikit`, use `.claude/skills/neocloud-design-guide/`: how to use the developer docs (`packages/docs`) and the style guide, and how to change them. When something has no pattern, propose one to the user and wait for their decision: never add or change the guidance on your own accord.
+For the look of any screen built on `@neocloud/shell` or `@neocloud/kit`, use `.claude/skills/neocloud-design-guide/`: how to use the developer docs (`packages/docs`) and the style guide, and how to change them. When something has no pattern, propose one to the user and wait for their decision: never add or change the guidance on your own accord.
 
 For making, changing or reviewing an app, use `.claude/skills/neocloud-apps-skill/`: stories, SwiftUI prototype, Framework7 build and comparing with the real Apple app. Read it before writing or reviewing any UI.

@@ -24,7 +24,7 @@ const GLYPHS = {
   terminal: 'greaterthan_square',
 };
 
-/** The Framework7 Icons glyph for a registry icon name. */
+/** The Framework7 Icons glyph (the icon font) for a registry icon name. */
 export const appGlyph = (name) => (Object.hasOwn(GLYPHS, name) ? GLYPHS[name] : GLYPHS.app);
 
 /** Every glyph the launcher draws, for the checks. */

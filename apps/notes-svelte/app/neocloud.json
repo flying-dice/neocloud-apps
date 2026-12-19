@@ -1,0 +1,10 @@
+{
+  "app": "notes-svelte",
+  "name": "Notes (Svelte)",
+  "version": "0.0.0-dev",
+  "description": "The NeoCloud shell demo, a Notes app, built with Svelte.",
+  "entry": "main.luau",
+  "apis": [
+    "neocloud:http"
+  ]
+}

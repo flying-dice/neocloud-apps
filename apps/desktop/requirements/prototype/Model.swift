@@ -26,10 +26,9 @@ extension Color {
 }
 
 enum Fixtures {
-    /// The 15 apps of the shipping registry (neocloud-apps main, app/main.luau), title-sorted.
+    /// The apps of the shipping registry (neocloud-apps main, app/main.luau), title-sorted.
     static let registry: [AppEntry] = [
         .init(id: "agents", title: "Agents", detail: "Register remote agents. Chat requires an approved ACP provider.", symbol: "cube.box", hex: 0x5742ce),
-        .init(id: "calculator", title: "Calculator", detail: "Everyday arithmetic on a keypad, and a calculate operation for agents.", symbol: "plus.forwardslash.minus", hex: 0xb85000),
         .init(id: "containers", title: "Containers", detail: "Docker containers and image recipes.", symbol: "cube.box", hex: 0x0a6ea8),
         .init(id: "dns", title: "DNS", detail: "Manage names and settings. DNS service requires a host adapter.", symbol: "globe", hex: 0x007d80),
         .init(id: "keychain", title: "Keychain", detail: "Host credentials require an operator-installed adapter and owner authorization.", symbol: "lock.shield", hex: 0x5742ce),
@@ -61,58 +60,6 @@ enum Search {
         let q = query.trimmingCharacters(in: .whitespaces)
         guard !q.isEmpty else { return apps }
         return apps.filter { $0.title.localizedStandardContains(q) || $0.detail.localizedStandardContains(q) }
-    }
-}
-
-// MARK: - Calculator (bounded; never traps)
-
-enum Calc {
-    static let maxDigits = 15
-
-    static func press(_ key: String, on display: String) -> String {
-        switch key {
-        case "C": return "0"
-        case "=": return evaluate(display)
-        default:
-            if display == "Error" || display == "0", Int(key) != nil { return key }
-            if Int(key) == nil, display == "Error" { return display }
-            let operand = display.split(whereSeparator: { "+−×".contains($0) }).last.map(String.init) ?? ""
-            if Int(key) != nil, operand.count >= maxDigits, display.last.map({ $0.isNumber }) == true { return display }
-            if Int(key) == nil, let last = display.last, "+−×".contains(last) { return String(display.dropLast()) + key }
-            return display + key
-        }
-    }
-
-    /// Left to right over digits and + − ×; "Error" on overflow or bad input.
-    /// A leading "−" (or "-") is the first operand's sign, so a negative result can be calculated on.
-    /// A trailing operator is ignored: "7×" evaluates to 7, not 7 × 0. Results use "−" for negatives.
-    static func evaluate(_ entry: String) -> String {
-        var s = Substring(entry)
-        if let last = s.last, "+−×".contains(last) { s = s.dropLast() }
-        var negative = false
-        if let first = s.first, first == "−" || first == "-" { negative = true; s = s.dropFirst() }
-        guard !s.isEmpty else { return "0" }
-        var total = 0, current = 0, op: Character = "+"
-        for c in s + "=" {
-            if let d = c.wholeNumberValue {
-                let (m, o1) = current.multipliedReportingOverflow(by: 10)
-                let (a, o2) = m.addingReportingOverflow(d)
-                if o1 || o2 { return "Error" }
-                current = a
-                continue
-            }
-            if negative { current = -current; negative = false }   // current ≥ 0, so negating cannot overflow
-            let r: (Int, Bool)
-            switch op {
-            case "+": r = total.addingReportingOverflow(current)
-            case "−": r = total.subtractingReportingOverflow(current)
-            case "×": r = total.multipliedReportingOverflow(by: current)
-            default: return "Error"
-            }
-            if r.1 { return "Error" }
-            total = r.0; op = c; current = 0
-        }
-        return total < 0 ? "−" + String(total.magnitude) : String(total)
     }
 }
 
@@ -210,7 +157,6 @@ enum DotsTiming {
 
 struct FrameState: Codable, Equatable, Sendable {
     var draft = ""
-    var calculator = "0"
     var hasUnsavedWork: Bool { !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 }
 

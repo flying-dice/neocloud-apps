@@ -3,12 +3,12 @@ import { panel, appearanceOf } from '../../frames.js';
 
 const frame = (content, context) => panel(content, { appearance: appearanceOf(context), align: 'stretch' });
 /** A text field with no border sits on a row's white, as in a form. */
-const field = (content) => html`<div style="background:var(--ui-color-secondary-system-grouped-background);border-radius:10px;padding:11px 16px">${content}</div>`;
+const field = (content) => html`<div style="background:var(--nc-color-secondary-system-grouped-background);border-radius:10px;padding:11px 16px">${content}</div>`;
 
 /**
- * `<ui-text-field>`: UITextField, one line of text the person types (a name, a host, a password). In a form it has no
+ * `<nc-text-field>`: NCTextField, one line of text the person types (a name, a host, a password). In a form it has no
  * border and sits in a row; `border-style="roundedRect"` draws the field on its own, outside a list. For several lines
- * use `<ui-text-view>`; for search, `<nc-search>` in a screen or `<ui-search-text-field>`.
+ * use `<nc-text-view>`; for search, `<nc-search>` in a screen or `<nc-search-text-field>`.
  *
  * | Attribute | |
  * | --- | --- |
@@ -31,9 +31,9 @@ const field = (content) => html`<div style="background:var(--ui-color-secondary-
  * (`shouldChangeCharactersIn`) or handle Return (`textFieldShouldReturn`).
  */
 export default {
-  title: 'UI Kit/Atoms/TextField',
+  title: 'NC Kit/Atoms/TextField',
   tags: ['autodocs'],
-  render: (args, context) => frame(field(html`<ui-text-field placeholder=${args.placeholder} text=${args.text} ?disabled=${args.disabled} aria-label="Server name"></ui-text-field>`), context),
+  render: (args, context) => frame(field(html`<nc-text-field placeholder=${args.placeholder} text=${args.text} ?disabled=${args.disabled} aria-label="Server name"></nc-text-field>`), context),
   args: { placeholder: 'Server name', text: '', disabled: false },
 };
 
@@ -43,25 +43,25 @@ export const WithText = { args: { text: 'staging-eu-1' } };
 
 /** On its own, outside a list. */
 export const RoundedRect = {
-  render: (args, context) => frame(html`<ui-text-field border-style="roundedRect" placeholder="Folder name" aria-label="Folder name"></ui-text-field>`, context),
+  render: (args, context) => frame(html`<nc-text-field border-style="roundedRect" placeholder="Folder name" aria-label="Folder name"></nc-text-field>`, context),
 };
 
 /** The clear button empties the field with a tap. */
 export const WithClearButton = {
-  render: (args, context) => frame(field(html`<ui-text-field text="db-primary.internal" clear-button-mode="always" autocapitalization-type="none" autocorrection-type="no" aria-label="Host"></ui-text-field>`), context),
+  render: (args, context) => frame(field(html`<nc-text-field text="db-primary.internal" clear-button-mode="always" autocapitalization-type="none" autocorrection-type="no" aria-label="Host"></nc-text-field>`), context),
 };
 
 export const Password = {
-  render: (args, context) => frame(field(html`<ui-text-field is-secure-text-entry text="correct horse" placeholder="Password" return-key-type="go" aria-label="Password"></ui-text-field>`), context),
+  render: (args, context) => frame(field(html`<nc-text-field is-secure-text-entry text="correct horse" placeholder="Password" return-key-type="go" aria-label="Password"></nc-text-field>`), context),
 };
 
 /** An email address: the email keyboard, no capitals or corrections. */
 export const Email = {
-  render: (args, context) => frame(field(html`<ui-text-field keyboard-type="emailAddress" autocapitalization-type="none" autocorrection-type="no" placeholder="name@example.com" aria-label="Email"></ui-text-field>`), context),
+  render: (args, context) => frame(field(html`<nc-text-field keyboard-type="emailAddress" autocapitalization-type="none" autocorrection-type="no" placeholder="name@example.com" aria-label="Email"></nc-text-field>`), context),
 };
 
 /** A view in the `left-view` slot, shown when `left-view-mode` says. */
 export const WithLeftView = {
-  render: (args, context) => frame(html`<ui-text-field border-style="roundedRect" left-view-mode="always" placeholder="Tag" aria-label="Tag">
-    <ui-image-view slot="left-view" image="tag" point-size="15" tint-color="secondaryLabel" style="margin-inline-end:6px"></ui-image-view></ui-text-field>`, context),
+  render: (args, context) => frame(html`<nc-text-field border-style="roundedRect" left-view-mode="always" placeholder="Tag" aria-label="Tag">
+    <nc-image-view slot="left-view" image="tag" point-size="15" tint-color="secondaryLabel" style="margin-inline-end:6px"></nc-image-view></nc-text-field>`, context),
 };

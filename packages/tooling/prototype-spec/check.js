@@ -119,8 +119,8 @@ async function setSafeArea(page, { top = 0, bottom = 0 } = {}) {
     await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top, bottom, left: 0, right: 0 } });
   } catch {
     await page.evaluate(({ top, bottom }) => {
-      const window = document.querySelector('ui-window');
-      for (const [name, value] of [['--ui-safe-area-top', top], ['--ui-m-navigation-bar-top', top], ['--ui-safe-area-bottom', bottom]])
+      const window = document.querySelector('nc-window');
+      for (const [name, value] of [['--nc-safe-area-top', top], ['--nc-m-navigation-bar-top', top], ['--nc-safe-area-bottom', bottom]])
         window?.style.setProperty(name, value + 'px', 'important');
     }, { top, bottom });
   }
@@ -166,9 +166,9 @@ async function webStep(page, step, origin = 0) {
 
 /** Everything the page shows that a person could read or use, through shadow roots, with its frame in points. */
 function collect() {
-  const ROLES = { BUTTON: 'button', 'UI-BUTTON': 'button', 'UI-BAR-BUTTON-ITEM': 'button', A: 'link', INPUT: 'textbox', TEXTAREA: 'textbox',
-    'UI-TEXT-FIELD': 'textbox', 'UI-SEARCH-TEXT-FIELD': 'searchbox', 'UI-SWITCH': 'switch', 'UI-COLLECTION-VIEW-LIST-CELL': 'row',
-    'UI-NAVIGATION-BAR': 'navigation', 'UI-TOOLBAR': 'toolbar', IMG: 'img', 'UI-IMAGE-VIEW': 'img', 'UI-MENU-ITEM': 'menuitem' };
+  const ROLES = { BUTTON: 'button', 'NC-BUTTON': 'button', 'NC-BAR-BUTTON-ITEM': 'button', A: 'link', INPUT: 'textbox', TEXTAREA: 'textbox',
+    'NC-TEXT-FIELD': 'textbox', 'NC-SEARCH-TEXT-FIELD': 'searchbox', 'NC-SWITCH': 'switch', 'NC-COLLECTION-VIEW-LIST-CELL': 'row',
+    'NC-NAVIGATION-BAR': 'navigation', 'NC-TOOLBAR': 'toolbar', IMG: 'img', 'NC-IMAGE-VIEW': 'img', 'NC-MENU-ITEM': 'menuitem' };
   const out = [];
   const norm = text => text.replace(/\s+/g, ' ').trim();
   const INLINE = new Set(['B', 'STRONG', 'I', 'EM', 'CODE', 'A', 'SPAN', 'SMALL', 'MARK', 'SUB', 'SUP', 'BR', 'SLOT', 'WBR']);
@@ -182,7 +182,7 @@ function collect() {
     return parts.join(style.display.startsWith('inline') ? '' : ' ');
   };
   // The box a run of text's characters take (not its element's, which may be wider or padded).
-  const ICONS = new Set(['UI-IMAGE-VIEW', 'IMG', 'SVG', 'svg']);
+  const ICONS = new Set(['NC-IMAGE-VIEW', 'IMG', 'SVG', 'svg']);
   const union = rects => {
     const list = rects.filter(r => r && r.width > 0 && r.height > 0);
     if (!list.length) return null;

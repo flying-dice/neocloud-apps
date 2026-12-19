@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <!-- Let iOS extend the fixed launcher surface behind its own status bar. -->
+  <!-- Installed, the wallpaper runs from the top of the screen to the bottom: no status bar strip, the status bar's text
+       over the wallpaper (iOS picks its ink to suit what is under it). iOS 27 fades the top under the status bar, so the
+       Home Screen and a phone's front app start below that fade (style.css, --fade-top). -->
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#2a1f5c">
   <title>Apps</title>

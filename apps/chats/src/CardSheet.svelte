@@ -1,19 +1,20 @@
-<script>
-  import NavigationStack from '@neocloud/uikit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import ProfileHeader from '@neocloud/uikit/patterns/ProfileHeader.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import { KINDS, members } from './model.js';
-  import { app, assistantById, canChatWith, chatById, closeSheet, openSheet, reasonFor } from './store.svelte.js';
+<script lang="ts">
+  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import ProfileHeader from '@neocloud/kit/patterns/ProfileHeader.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import { KINDS, members } from './model.ts';
+  import { app, assistantById, canChatWith, chatById, closeSheet, openSheet, reasonFor } from './store.svelte.ts';
+  import type { SheetOf } from './types.ts';
 
-  let { sheet } = $props();
+  let { sheet }: { sheet: SheetOf<'card'> } = $props();
 
   // An assistant's card, as Messages opens a contact's from a one-to-one chat: read-only here (Assistants edits it).
   // Opened from a chat, Add Assistant to Chat turns that chat into a group.
   const assistant = $derived(assistantById(sheet.assistant));
   const chat = $derived(sheet.chat ? chatById(sheet.chat) : null);
   // A field as the prototype's List shows one: 13 pt above and below its label and value.
-  const field = (title, value) => ({ id: title, title, value: value || '—', stacked: true, pad: 13 });
+  const field = (title: string, value: string | null) => ({ id: title, title, value: value || '—', stacked: true, pad: 13 });
   const sections = $derived(assistant ? [
     { id: 'fields', rows: [
       ...(assistant.kind === 'remote' ? [field('address', assistant.endpoint)] : []),

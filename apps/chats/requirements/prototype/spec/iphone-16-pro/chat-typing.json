@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797688229974,
+ "launchedAt": 1797705419488,
  "screenshot": "chat-typing.png",
  "problems": [],
  "keyboard": [
@@ -28,7 +28,7 @@
    "name": "List",
    "frame": [
     28,
-    6.23,
+    9.84,
     15.67,
     11.33
    ],
@@ -41,7 +41,7 @@
    "name": "Plan",
    "frame": [
     28,
-    2.9,
+    6.51,
     56.67,
     18
    ]
@@ -52,7 +52,7 @@
    "name": "Selected",
    "frame": [
     27.33,
-    30.57,
+    34.18,
     15,
     15
    ],
@@ -66,7 +66,7 @@
    "name": "Read the test and the helper it uses",
    "frame": [
     27.33,
-    28.9,
+    32.51,
     267,
     18
    ]
@@ -77,7 +77,7 @@
    "name": "Selected",
    "frame": [
     27.33,
-    56.57,
+    60.18,
     15,
     15
    ],
@@ -91,7 +91,7 @@
    "name": "Reproduce with TZ=UTC",
    "frame": [
     27.33,
-    54.9,
+    58.51,
     194,
     18
    ]
@@ -102,7 +102,7 @@
    "name": "circle.inset.filled",
    "frame": [
     27.33,
-    82.57,
+    86.18,
     15,
     15
    ],
@@ -115,7 +115,7 @@
    "name": "Fix the expiry maths",
    "frame": [
     27.33,
-    80.9,
+    84.51,
     168.33,
     18
    ]
@@ -126,7 +126,7 @@
    "name": "circle",
    "frame": [
     27.33,
-    108.57,
+    112.18,
     15,
     15
    ],
@@ -139,7 +139,7 @@
    "name": "Run the suite",
    "frame": [
     27.33,
-    106.9,
+    110.51,
     114.33,
     18
    ]
@@ -147,11 +147,11 @@
   {
    "id": 10,
    "role": "text",
-   "name": "Today 13:44",
+   "name": "Today 18:30",
    "frame": [
-    165.5,
-    158.9,
-    71,
+    165.67,
+    162.51,
+    70.67,
     14.33
    ]
   },
@@ -161,7 +161,7 @@
    "name": "wrench.and.screwdriver",
    "frame": [
     19.33,
-    182.23,
+    185.84,
     15.67,
     15.67
    ],
@@ -174,7 +174,7 @@
    "name": "3 tools: Read tests/login.test.ts and 2 more",
    "frame": [
     19.33,
-    182.23,
+    185.84,
     284.33,
     15.75
    ]
@@ -185,7 +185,7 @@
    "name": "The token’s expiry is computed with local midnight. Under UTC it is already in the past, so the test fails. Fix: compute expiry from Date.now() and keep the one-hour window. I am applying that now.",
    "frame": [
     18,
-    208.9,
+    212.51,
     366,
     108.33
    ]
@@ -196,7 +196,7 @@
    "name": "Block",
    "frame": [
     29.33,
-    346.57,
+    350.18,
     12.33,
     16.33
    ],
@@ -209,7 +209,7 @@
    "name": "Permission Request",
    "frame": [
     29.33,
-    345.85,
+    349.46,
     164.33,
     18
    ]
@@ -220,7 +220,7 @@
    "name": "Run npm test?",
    "frame": [
     26,
-    372.23,
+    375.84,
     109.67,
     20.33
    ]
@@ -231,7 +231,7 @@
    "name": "npm test",
    "frame": [
     26,
-    400.57,
+    404.18,
     64.33,
     15.67
    ]
@@ -242,7 +242,7 @@
    "name": "Allow Once",
    "frame": [
     26,
-    424.23,
+    427.84,
     100.33,
     28
    ]
@@ -253,7 +253,7 @@
    "name": "Always Allow",
    "frame": [
     134.33,
-    424.23,
+    427.84,
     108.67,
     28
    ]
@@ -264,7 +264,7 @@
    "name": "Refuse",
    "frame": [
     251,
-    424.23,
+    427.84,
     67.67,
     28
    ]

@@ -2,8 +2,8 @@ import { html } from 'lit';
 import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-toolbar>`: UIToolbar, the bar of buttons along the foot of a screen, on the bar material with a hairline above.
- * Its children are `<ui-bar-button-item>`s; a `system-item="flexibleSpace"` between them pushes them apart and
+ * `<nc-toolbar>`: NCToolbar, the bar of buttons along the foot of a screen, on the bar material with a hairline above.
+ * Its children are `<nc-bar-button-item>`s; a `system-item="flexibleSpace"` between them pushes them apart and
  * `fixedSpace` (with `width`) keeps a set gap.
  *
  * **When a toolbar is right.** In the house style a screen's actions live in its bar at the top, the primary action
@@ -12,7 +12,7 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  * ticked. Don't use one for one or two actions on the whole screen.
  *
  * In an app the toolbar belongs to the stack: give `<nc-stack>` the `toolbar` attribute and each screen its toolbar
- * items as `<nc-bar-item placement="toolbar">` (see SelectionActions). Use `<ui-toolbar>` itself only in a layout of
+ * items as `<nc-bar-item placement="toolbar">` (see SelectionActions). Use `<nc-toolbar>` itself only in a layout of
  * your own.
  *
  * | Attribute | |
@@ -23,37 +23,37 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  * | `at-scroll-edge` | transparent, as when the content's end is above the bar |
  */
 export default {
-  title: 'UI Kit/Organisms/Toolbar',
+  title: 'NC Kit/Organisms/Toolbar',
   tags: ['autodocs'],
 };
 
 /** Move at the leading edge and Delete at the trailing edge, pushed apart by a flexible space. */
 export const Default = {
-  render: (args, context) => panel(html`<ui-toolbar style="width:402px">
-      <ui-bar-button-item title="Move"></ui-bar-button-item>
-      <ui-bar-button-item system-item="flexibleSpace"></ui-bar-button-item>
-      <ui-bar-button-item system-item="trash"></ui-bar-button-item>
-    </ui-toolbar>`, { appearance: appearanceOf(context), padding: 0, ground: 'plain' }),
+  render: (args, context) => panel(html`<nc-toolbar style="width:402px">
+      <nc-bar-button-item title="Move"></nc-bar-button-item>
+      <nc-bar-button-item system-item="flexibleSpace"></nc-bar-button-item>
+      <nc-bar-button-item system-item="trash"></nc-bar-button-item>
+    </nc-toolbar>`, { appearance: appearanceOf(context), padding: 0, ground: 'plain' }),
 };
 
 /** Three actions on a selection, spread evenly. */
 export const ThreeActions = {
-  render: (args, context) => panel(html`<ui-toolbar style="width:402px">
-      <ui-bar-button-item title="Move"></ui-bar-button-item>
-      <ui-bar-button-item system-item="flexibleSpace"></ui-bar-button-item>
-      <ui-bar-button-item title="Restart"></ui-bar-button-item>
-      <ui-bar-button-item system-item="flexibleSpace"></ui-bar-button-item>
-      <ui-bar-button-item system-item="trash"></ui-bar-button-item>
-    </ui-toolbar>`, { appearance: appearanceOf(context), padding: 0, ground: 'plain' }),
+  render: (args, context) => panel(html`<nc-toolbar style="width:402px">
+      <nc-bar-button-item title="Move"></nc-bar-button-item>
+      <nc-bar-button-item system-item="flexibleSpace"></nc-bar-button-item>
+      <nc-bar-button-item title="Restart"></nc-bar-button-item>
+      <nc-bar-button-item system-item="flexibleSpace"></nc-bar-button-item>
+      <nc-bar-button-item system-item="trash"></nc-bar-button-item>
+    </nc-toolbar>`, { appearance: appearanceOf(context), padding: 0, ground: 'plain' }),
 };
 
 /** Nothing selected yet: the actions are disabled until the person ticks a row. */
 export const Disabled = {
-  render: (args, context) => panel(html`<ui-toolbar style="width:402px">
-      <ui-bar-button-item title="Move" disabled></ui-bar-button-item>
-      <ui-bar-button-item system-item="flexibleSpace"></ui-bar-button-item>
-      <ui-bar-button-item system-item="trash" disabled></ui-bar-button-item>
-    </ui-toolbar>`, { appearance: appearanceOf(context), padding: 0, ground: 'plain' }),
+  render: (args, context) => panel(html`<nc-toolbar style="width:402px">
+      <nc-bar-button-item title="Move" disabled></nc-bar-button-item>
+      <nc-bar-button-item system-item="flexibleSpace"></nc-bar-button-item>
+      <nc-bar-button-item system-item="trash" disabled></nc-bar-button-item>
+    </nc-toolbar>`, { appearance: appearanceOf(context), padding: 0, ground: 'plain' }),
 };
 
 /**
@@ -72,10 +72,10 @@ export const SelectionActions = {
         <nc-bar-item placement="toolbar" system-item="trash"></nc-bar-item>
         <nc-list editing allows-multiple-selection-during-editing>
           <nc-section header="Runbooks">
-            <ui-collection-view-list-cell configuration="subtitleCell" text="Restarting web-01" secondary-text="Today · Drain the server first" accessories="multiselect" selected></ui-collection-view-list-cell>
-            <ui-collection-view-list-cell configuration="subtitleCell" text="Rotating certificates" secondary-text="Yesterday · Every 90 days" accessories="multiselect"></ui-collection-view-list-cell>
-            <ui-collection-view-list-cell configuration="subtitleCell" text="Restoring db-01" secondary-text="Monday · From the nightly backup" accessories="multiselect" selected></ui-collection-view-list-cell>
-            <ui-collection-view-list-cell configuration="subtitleCell" text="Scaling the build pool" secondary-text="12 Dec · Add two runners" accessories="multiselect"></ui-collection-view-list-cell>
+            <nc-collection-view-list-cell configuration="subtitleCell" text="Restarting web-01" secondary-text="Today · Drain the server first" accessories="multiselect" selected></nc-collection-view-list-cell>
+            <nc-collection-view-list-cell configuration="subtitleCell" text="Rotating certificates" secondary-text="Yesterday · Every 90 days" accessories="multiselect"></nc-collection-view-list-cell>
+            <nc-collection-view-list-cell configuration="subtitleCell" text="Restoring db-01" secondary-text="Monday · From the nightly backup" accessories="multiselect" selected></nc-collection-view-list-cell>
+            <nc-collection-view-list-cell configuration="subtitleCell" text="Scaling the build pool" secondary-text="12 Dec · Add two runners" accessories="multiselect"></nc-collection-view-list-cell>
           </nc-section>
         </nc-list>
       </nc-screen>

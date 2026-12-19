@@ -1,7 +1,7 @@
 // Opens every story of a served docs Storybook (dev or built) in light and dark, and reports any that logs an error or
 // a warning (a missing symbol, a failed import), renders nothing, or throws. Writes a screenshot of each to --shots.
 //
-//   bun scripts/check-stories.mjs --url http://127.0.0.1:6006 [--filter ui-kit-atoms] [--shots /tmp/shots]
+//   bun scripts/check-stories.mjs --url http://127.0.0.1:6006 [--filter nc-kit-atoms] [--shots /tmp/shots]
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
@@ -24,7 +24,7 @@ for (const story of stories) {
     await page.goto(`${url}/iframe.html?id=${story.id}&viewMode=story&globals=appearance:${appearance}`);
     await page.waitForTimeout(700);
     // The frame's window when there is one (a window keeps the size it is given, so an empty one is 0 tall), else the root.
-    const size = await page.evaluate(() => { const root = document.querySelector('#storybook-root ui-window, #storybook-root nc-app') ?? document.querySelector('#storybook-root'); const b = root?.getBoundingClientRect(); return b ? [Math.round(b.width), Math.round(b.height)] : [0, 0]; });
+    const size = await page.evaluate(() => { const root = document.querySelector('#storybook-root nc-window, #storybook-root nc-app') ?? document.querySelector('#storybook-root'); const b = root?.getBoundingClientRect(); return b ? [Math.round(b.width), Math.round(b.height)] : [0, 0]; });
     if (size[0] < 10 || size[1] < 10) problems.push(`renders nothing (${size.join('×')})`);
     if (shots && appearance === 'light' || shots && problems.length) await page.screenshot({ path: `${shots}/${story.id}-${appearance}.png`, fullPage: true });
     if (problems.length) { failures++; console.log(`FAIL ${story.id} (${appearance})\n  ${[...new Set(problems)].join('\n  ')}`); }

@@ -1,12 +1,10 @@
 <script>
   import { onMount, untrack } from 'svelte';
-  import F7App from 'framework7-svelte/components/app.svelte';
-  import { f7, f7ready } from 'framework7-svelte/shared/f7.js';
   import { loadApps } from './registry.svelte.js';
   import { desktop, front, restore, syncSurface } from './desktop.svelte.js';
   import { openSearch, returnHome } from './home.svelte.js';
   import { phone } from './viewport.svelte.js';
-  import { pinScroll } from './pin.js';
+  import { pinAt, pinScroll } from './pin.js';
   import HomeScreen from './HomeScreen.svelte';
   import Stage from './Stage.svelte';
   import WindowMenu from './WindowMenu.svelte';
@@ -25,7 +23,8 @@
   }
 
   onMount(() => {
-    const pinned = [document.documentElement, document.body, document.getElementById('app')];
+    // The page scrolls the Home Screen; while an app is in front nothing may scroll it behind the windows.
+    const pinned = [document.documentElement, document.body, window];
     for (const el of pinned) el.addEventListener('scroll', pinScroll);
     const appearance = matchMedia('(prefers-color-scheme: dark)');
     const repaint = () => setTimeout(syncSurface, 50);
@@ -33,9 +32,7 @@
     let timer;
     (async () => {
       await refresh();
-      // Show Search with the icons once Framework7 has set up its Searchbar: before the registry answers it would sit
-      // alone mid-screen.
-      await new Promise((resolve) => f7ready(resolve));
+      // Show Search with the icons: before the registry answers it would sit alone mid-screen.
       ready = true;
       restore();
       // new registrations show up without a reload
@@ -54,8 +51,15 @@
     untrack(() => {
       if (!desktop.restored) return;
       syncSurface();
-      f7?.popover.close('.window-popover.modal-in');
+      for (const menu of desktop.menus) menu.dismissed = true;
     });
+  });
+
+  // An app in front: the page behind keeps its place.
+  $effect(() => {
+    const root = document.documentElement;
+    if (covered) pinAt(document.scrollingElement.scrollTop);
+    root.classList.toggle('covered', covered);
   });
 
   function shortcut(event) {
@@ -68,31 +72,28 @@
 
 <svelte:document onkeydown={shortcut} />
 
-<!-- Framework7's iOS theme, following the device's appearance. The window menus are its direct children, where
-     Framework7 opens its popovers. -->
-<F7App theme="ios" darkMode="auto">
-  <div id="app">
-    <HomeScreen {ready} />
-    <Stage />
-    <!-- Back to the Home Screen with every window still loaded. A phone has Home in each window's menu instead. The
-         explicit tabindex keeps it, the window menus and Clear in Safari's Tab order, which skips plain buttons. -->
-    <button type="button" class="home-bar" class:hidden={!covered} aria-label="Home Screen" data-testid="home-bar" tabindex="0"
-      onclick={(event) => returnHome(event.detail === 0)}></button>
-  </div>
-  <!-- Framework7 reuses the root's popover backdrop: the launcher's own does not dim the windows behind a menu. -->
-  <div class="popover-backdrop menu-backdrop"></div>
-  {#each desktop.menus as menu (menu.key)}
-    <WindowMenu {menu} />
-  {/each}
-  {#if notice}<div class="notice" role="status">{notice}</div>{/if}
-</F7App>
+<!-- The launcher's own shell: the Home Screen and the windows in #app, the window menus beside it, over everything. -->
+<div id="app">
+  <HomeScreen {ready} />
+  <Stage />
+  <!-- Back to the Home Screen with every window still loaded. A phone has Home in each window's menu instead. The
+       explicit tabindex keeps it, the window menus and Clear in Safari's Tab order, which skips plain buttons. -->
+  <button type="button" class="home-bar" class:hidden={!covered} aria-label="Home Screen" data-testid="home-bar" tabindex="0"
+    onclick={(event) => returnHome(event.detail === 0)}></button>
+</div>
+{#each desktop.menus as menu (menu.key)}
+  <WindowMenu {menu} />
+{/each}
+{#if notice}<div class="notice" role="status">{notice}</div>{/if}
 
 <style>
-  /* clip, not hidden: a window reaching past the edge must never scroll the desktop to show its iframe */
-  #app { position: fixed; inset: 0; overflow: clip; background: var(--wallpaper); }
+  /* The page: the Home Screen in its flow, scrolling as a page does; the wallpaper a fixed layer behind it, from the top
+     of the screen to the bottom (under the status bar too). The windows and Home bar sit over it, fixed. */
+  #app { position: relative; min-height: 100dvh; }
+  #app::before { content: ""; position: fixed; inset: 0; z-index: 0; background: var(--wallpaper); pointer-events: none; }
   /* 14 px tall, centred in the 36 px bottom band; the ::before is a taller, invisible place to press */
   .home-bar {
-    position: absolute; inset: auto var(--safe-right) calc(var(--safe-bottom) + 11px) var(--safe-left);
+    position: fixed; inset: auto var(--safe-right) calc(var(--safe-bottom) + 11px) var(--safe-left);
     margin-inline: auto; width: 134px; height: 14px; border-radius: 7px;
     background: rgb(255 255 255 / 0.9); border: 0; padding: 0; z-index: 5500;
   }
@@ -104,15 +105,8 @@
     padding: 8px 14px; border-radius: 12px; background: rgb(0 0 0 / 0.55); color: #fff;
     font-size: var(--nc-footnote); line-height: var(--nc-footnote-line); z-index: 6000;
   }
-  .popover-backdrop.menu-backdrop { background: transparent; }
-  /* Give WebKit a solid fixed surface to extend into the status bar. */
-  :global(:root.app-front) #app { background: var(--status-surface); }
-  @media (display-mode: standalone) {
-    #app { min-height: var(--installed-height); background: light-dark(#f2f2f7, #000); }
-    :global(:root:not(.app-front)) #app::before {
-      content: ""; position: absolute; inset: 0; background: var(--wallpaper); pointer-events: none;
-    }
-  }
+  /* A phone's front app fills the screen: the layer behind takes its colour, under the status bar too. */
+  :global(:root.app-front) #app::before { background: var(--status-surface); }
   @media (width < 700px), (height < 500px) and (pointer: coarse) {
     .home-bar { display: none; }
   }

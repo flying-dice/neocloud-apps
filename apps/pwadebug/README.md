@@ -6,7 +6,7 @@ iPhone, iPad and desktop. App id `pwadebug`, served at `/apps/pwadebug/`.
 ## The known good configuration
 
 PWA Debug is built exactly as every kit app is (Chats, Assistants): the shared `webApp()` from
-`packages/tooling/web-app.js` (manifest, icons and install tags) and the kit's `ui-window` (safe areas, the keyboard,
+`packages/tooling/web-app.js` (manifest, icons and install tags) and the kit's `nc-window` (safe areas, the keyboard,
 the colour behind the status bar and Safari's bars). It adds nothing of its own, so installing it checks what apps
 ship. Change the configuration in those two places, never here.
 
@@ -15,7 +15,7 @@ ship. Change the configuration in those two places, never here.
 - **Diagnostics**: every value the browser reports (display mode, window, document, visual viewport, screen, safe areas,
   theme-color, backgrounds, the kit window), live.
 - **Edge Colours**: set theme-color, the page background, or fixed bands at the edges to a colour, and see what iOS
-  paints behind its bars. The switch hands the bars over from the kit (`ui-window system-bars="manual"`).
+  paints behind its bars. The switch hands the bars over from the kit (`nc-window system-bars="manual"`).
 - **Keyboard**: the kit's Composer at the foot of a screen, with the viewport readout above it.
 - **Install Variants**: the reference configuration with one change each (`variants/list.js`), built as plain pages
   without the kit (`variants/plugin.js`, `variants/probe.js`), each with its own manifest so it can be added to the

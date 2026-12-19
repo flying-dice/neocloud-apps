@@ -5,7 +5,7 @@
   import { desktop, focus, front, openMenu, save, setMode, settle, views, watchApp } from './desktop.svelte.js';
   import { frameOf, isSplit, snapBox, zoneAt } from './layout.js';
   import { phone } from './viewport.svelte.js';
-  import Icon from 'framework7-svelte/components/icon.svelte';
+  import Glyph from './components/atoms/Glyph.svelte';
 
   /** One open app: a bar to move it by with its ••• menu, the app's iframe, and a corner to resize it from. */
   let { win } = $props();
@@ -32,6 +32,38 @@
   let appRoot = $state.raw(null);
   /** The app's document whenever the launcher can see into it (same origin), contract or not: the keyboard needs it. */
   let appDoc = $state.raw(null);
+  let grabber;
+  /** The phone's top inset as the app should see it: the status bar and the fade above its bar (--app-top). */
+  let appTop = $state(0);
+  $effect(() => {
+    if (!grabber) return;
+    const measure = () => { appTop = phone.current ? grabber.offsetHeight : 0; };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(grabber);
+    return () => observer.disconnect();
+  });
+
+  // A phone runs the app full screen from the top of the screen, as an iPhone app. The app makes room for the status bar
+  // itself (WebKit hands a frame the screen's safe area), so tell it how much room: the status bar and iOS's fade. The
+  // kit's window and Framework7 both read their top inset from a variable, which this sets over their own.
+  $effect(() => {
+    const doc = appDoc;
+    if (!doc?.head) return;
+    let style = doc.getElementById('nc-launcher-insets');
+    if (!appTop) { style?.remove(); return; }
+    if (!style) {
+      style = doc.createElement('style');
+      style.id = 'nc-launcher-insets';
+      doc.head.append(style);
+    }
+    style.textContent = `
+      :root { --f7-safe-area-top: ${appTop}px !important; }
+      nc-window[screen], [nc-window][screen] {
+        --nc-safe-area-top: ${appTop}px !important;
+        --nc-m-navigation-bar-top: calc(${appTop}px - 5.67px) !important;
+      }`;
+  });
 
   // The phone menu stays tappable after the hint fades. Restart the hint when
   // the app loads, comes back from Home, or the installed launcher resumes.
@@ -220,11 +252,11 @@
   style:z-index={win.z} style:--app-surface={win.surface || null}>
   <!-- The bar moves the window by pointer; keyboard users choose a layout from its ••• menu. -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <header class="grabber" class:integrated={!!appRoot} ondblclick={toggleFullScreen} onpointerdown={drag('move')}>
+  <header class="grabber" class:integrated={!!appRoot} bind:this={grabber} ondblclick={toggleFullScreen} onpointerdown={drag('move')}>
     <button type="button" class="window-menu" class:hint aria-label="{title}: window menu" aria-haspopup="menu" tabindex="0"
       aria-expanded={menuOpen ? 'true' : 'false'} bind:this={menuButton}
       onclick={(event) => { event.stopPropagation(); openMenu(win.id, event.currentTarget); }}>
-      <Icon f7="ellipsis" size={20} aria-hidden="true" />
+      <Glyph name="ellipsis" size={20} />
     </button>
   </header>
   <iframe src={started ? url : undefined} {title} inert={win.minimized || (phone.current && !isFront)} allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="same-origin"
@@ -245,14 +277,14 @@
   .grabber {
     flex: none; height: 24px; display: flex; align-items: center; justify-content: center; padding: 0 10px;
     cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; background: #fff;
-    color: var(--f7-text-color);
+    color: var(--ink);
   }
   .window-menu {
     all: unset; cursor: pointer; padding: 2px 8px; border-radius: 9px; line-height: 1; color: currentColor;
   }
   .window-menu:hover, .window-menu:focus-visible { background: rgb(128 128 128 / 0.16); }
-  .window-menu:focus-visible { outline: 2px solid var(--f7-theme-color); outline-offset: 0; }
-  .window-menu :global(.icon) { display: block; }
+  .window-menu:focus-visible { outline: 2px solid var(--tint); outline-offset: 0; }
+  .window-menu :global(.glyph) { display: block; }
   iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }
   .window.dragging iframe, :global(.stage.busy) iframe { pointer-events: none; }
   /* the iPadOS corner grip: a short, bold arc that follows the window's corner, 4 px inside it */
@@ -271,26 +303,30 @@
     .window.animating { transition: none; }
   }
 
-  /* A phone, upright or on its side: one app at a time, edge to edge like an iPhone app. Its bar reaches up under the
-     status bar, the app runs to the bottom edge, and the window's frame takes the app's own surface (desktop.svelte.js). */
+  /* A phone, upright or on its side: one app at a time, full screen like an iPhone app, from the top of the screen to the
+     bottom. The app keeps the status bar and the fade clear itself (--app-top, handed to it above); the ••• floats in that
+     space, between the status bar and the app's bar, over the app's own colour. */
   @media (width < 700px), (height < 500px) and (pointer: coarse) {
     .window:not(.front) { display: none; }
     .window, .window.front { border-radius: 0; box-shadow: none; }
     .resize { display: none; }
-    .grabber { box-sizing: border-box; padding-top: var(--safe-top); height: calc(44px + var(--safe-top)); }
+    .window .grabber {
+      position: absolute; inset: 0 0 auto; z-index: 1; box-sizing: border-box; height: var(--app-top);
+      padding: var(--safe-top) 0 0; background: transparent; pointer-events: none; align-items: stretch;
+    }
     .window-menu {
-      display: grid; place-items: center; padding: 0; width: 56px; height: 44px;
-      color: var(--app-ink, var(--f7-text-color)); touch-action: manipulation;
+      display: grid; place-items: center; padding: 0; width: 56px; height: 100%; pointer-events: auto;
+      color: var(--app-ink, var(--ink)); touch-action: manipulation;
     }
     .window-menu, .window-menu:hover, .window-menu:focus-visible { background: transparent; }
     /* Installed iOS ignores taps on a fully transparent button. Fade only its glyph. */
-    .window-menu :global(.icon) {
+    .window-menu :global(.glyph) {
       pointer-events: none; opacity: 0; transition: opacity 320ms ease-out;
     }
-    .window-menu:is(.hint, :focus-visible, :active, [aria-expanded="true"]) :global(.icon) {
+    .window-menu:is(.hint, :focus-visible, :active, [aria-expanded="true"]) :global(.glyph) {
       opacity: 0.68; transition-duration: 0ms;
     }
-    .grabber.integrated { position: relative; z-index: 1; height: var(--safe-top); padding: 0; }
+    .window .grabber.integrated { position: relative; z-index: 1; height: var(--fade-top); padding: 0; background: var(--app-surface, #fff); }
     /* The iframe owns its entire toolbar, including the trailing edge. */
     .integrated + iframe {
       width: calc(100% - var(--safe-left) - var(--safe-right));
@@ -301,16 +337,16 @@
     }
     /* The dots clear the title. In landscape iOS takes taps at the very top of
        the display, so use the space just below the title in the same toolbar. */
-    .integrated .window-menu :global(.icon) { transform: translateY(-16px); }
+    .integrated .window-menu :global(.glyph) { transform: translateY(-16px); }
     @media (orientation: landscape) {
       .integrated .window-menu { height: 52px; }
-      .integrated .window-menu :global(.icon) { transform: translateY(12px); }
+      .integrated .window-menu :global(.glyph) { transform: translateY(12px); }
     }
     @media (hover: hover) {
-      .window-menu:hover :global(.icon) { opacity: 1; transition-duration: 0ms; }
+      .window-menu:hover :global(.glyph) { opacity: 1; transition-duration: 0ms; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .window-menu :global(.icon) { transition: none; }
+      .window-menu :global(.glyph) { transition: none; }
     }
     .window, .grabber, iframe { background: var(--app-surface, #fff); }
   }

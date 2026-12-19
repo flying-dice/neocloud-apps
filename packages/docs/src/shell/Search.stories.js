@@ -9,8 +9,11 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  * | --- | --- |
  * | `placeholder` | `Search`, or what is searched (`Search Notes`) |
  * | `text` (property) | the current text, when your state sets it |
+ * | `shows-cancel-button` | Cancel beside the field, while the person searches |
+ * | `scope-button-titles`, `shows-scope-bar` | a scope bar under the field (`All Mailboxes, Current Mailbox`) |
  *
- * Event: `search` ({ text }) as the text changes. Filter the list as the person types.
+ * Events: `search` ({ text }) as the text changes; `textDidBeginEditing` and `textDidEndEditing`;
+ * `cancelButtonClicked`; `selectedScopeButtonIndexDidChange` ({ selectedScope }). Filter the list as the person types.
  */
 export default { title: 'Shell/Search', tags: ['autodocs'], parameters: screenStory, globals: screenGlobals };
 

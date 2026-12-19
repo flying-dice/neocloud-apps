@@ -1,5 +1,5 @@
 import { mount } from 'svelte';
-import '@neocloud/uikit';
+import '@neocloud/kit';
 import App from './App.svelte';
 
 mount(App, { target: document.body });

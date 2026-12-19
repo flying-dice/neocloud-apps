@@ -4,8 +4,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Getting started
 
-A new app, from nothing to running on the dev node. The four Notes demos (`apps/shell-vanilla`, `shell-svelte`,
-`shell-react`, `shell-vue`) are this, finished: copy the one in your framework when in doubt.
+A new app, from nothing to running on the dev node. NeoCloud apps are written in Svelte: `apps/notes-svelte` is this,
+finished, and the place to start (copy it when in doubt). The same Notes app in `notes-vanilla`, `notes-react` and
+`notes-vue` shows the shell works anywhere. Coming from iOS? Read **Start here/Coming from SwiftUI** too.
 
 ## 1. The folder
 
@@ -56,13 +57,13 @@ shares (one bundle in `build/public/`, which the deploy packages).
 ```js
 // vite.config.js
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react'; // or svelte(), vue(), or nothing
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { neocloudApp } from '@neocloud/pwa/vite';
 
 export default defineConfig(neocloudApp({
   name: 'Notes Pro', shortName: 'Notes Pro',
   icons: new URL('./app-icon/', import.meta.url),
-  plugins: [react()],
+  plugins: [svelte()],
 }));
 ```
 
@@ -74,8 +75,8 @@ export default defineConfig(neocloudApp({
   "private": true,
   "type": "module",
   "scripts": { "dev": "vite", "build": "vite build", "icons": "bun ../../packages/pwa/app-icon.mjs square_pencil" },
-  "dependencies": { "@neocloud/shell": "workspace:*", "react": "catalog:", "react-dom": "catalog:" },
-  "devDependencies": { "@neocloud/pwa": "workspace:*", "@vitejs/plugin-react": "catalog:", "vite": "catalog:" }
+  "dependencies": { "@neocloud/shell": "workspace:*" },
+  "devDependencies": { "@neocloud/pwa": "workspace:*", "@sveltejs/vite-plugin-svelte": "catalog:", "svelte": "catalog:", "vite": "catalog:" }
 }
 ```
 
@@ -87,17 +88,23 @@ The plugin writes the head (viewport, colour scheme, install tags), so `index.ht
 <!doctype html>
 <html lang="en">
 <head><title>Notes Pro</title></head>
-<body><script type="module" src="/src/main.jsx"></script></body>
+<body><script type="module" src="/src/main.js"></script></body>
 </html>
 ```
 
-Import the shell once, then render `nc-app` (the window) with an `nc-stack` of `nc-screen`s:
+`src/main.js` imports the shell once and mounts the app:
 
 ```js
+import { mount } from 'svelte';
 import '@neocloud/shell';
+import App from './App.svelte';
+
+mount(App, { target: document.body });
 ```
 
-```html
+`src/App.svelte` renders `nc-app` (the window) with an `nc-stack` of `nc-screen`s:
+
+```svelte
 <nc-app>
   <nc-stack>
     <nc-screen title="Folders">
@@ -112,7 +119,8 @@ import '@neocloud/shell';
 </nc-app>
 ```
 
-See **Start here/Frameworks** for the same in each framework, and **Patterns** for whole screens.
+See **Start here/Frameworks** for how screens follow your state (and the same in React, Vue or plain HTML), and
+**Patterns** for whole screens and apps.
 
 ## 4. Icons
 

@@ -1,4 +1,4 @@
-// The Notes blueprint the framework demos build (apps/shell-svelte, shell-react, shell-vue), with its data and its
+// The Notes blueprint the framework demos build (apps/notes-svelte, notes-react, notes-vue), with its data and its
 // rules, so the demos differ only in how their framework renders the same three screens:
 //
 //   Folders (grey, inset groups: a folder symbol, a count, a chevron)

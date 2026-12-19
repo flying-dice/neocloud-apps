@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-sheet>`: a view controller presented with UISheetPresentationController. On a phone it rises from the bottom
+ * `<nc-sheet>`: a view controller presented with NCSheetPresentationController. On a phone it rises from the bottom
  * edge to a detent (`medium`, about half the screen, or `large`, nearly all of it, with the screen behind receding);
  * on an iPad it is a centred form sheet. Put it in the app's window (`<nc-app>`), next to the `<nc-stack>` it is
  * presented over, and give it its own `<nc-stack>` and `<nc-screen>` so it has a bar.
@@ -36,7 +36,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * whether to discard the changes).
  */
 export default {
-  title: 'UI Kit/Organisms/Sheet',
+  title: 'NC Kit/Organisms/Sheet',
   tags: ['autodocs'],
 };
 
@@ -64,14 +64,14 @@ const servers = html`<nc-stack>
 export const FormWithCancelAndDone = {
   ...onScreen,
   render: (args, context) => screen(html`${servers}
-    <ui-sheet detents="large" presented>
+    <nc-sheet detents="large" presented>
       <nc-stack>
         <nc-screen title="New Server">
           <nc-bar-item placement="leading" system-item="cancel"></nc-bar-item>
           <nc-bar-item system-item="done"></nc-bar-item>
           <nc-list>
             <nc-section>
-              <ui-collection-view-list-cell><ui-text-field placeholder="Name" text="web-03" style="width:100%"></ui-text-field></ui-collection-view-list-cell>
+              <nc-collection-view-list-cell><nc-text-field placeholder="Name" text="web-03" style="width:100%"></nc-text-field></nc-collection-view-list-cell>
             </nc-section>
             <nc-section header="Placement">
               <nc-row text="Region" value="eu-west" accessory="chevron"></nc-row>
@@ -83,14 +83,14 @@ export const FormWithCancelAndDone = {
           </nc-list>
         </nc-screen>
       </nc-stack>
-    </ui-sheet>`, { appearance: appearanceOf(context) }),
+    </nc-sheet>`, { appearance: appearanceOf(context) }),
 };
 
 /** A medium sheet with the grabber: the person can pull it up to large, or down to dismiss it. */
 export const Medium = {
   ...onScreen,
   render: (args, context) => screen(html`${servers}
-    <ui-sheet detents="medium,large" selected-detent-identifier="medium" prefers-grabber-visible presented>
+    <nc-sheet detents="medium,large" selected-detent-identifier="medium" prefers-grabber-visible presented>
       <nc-stack>
         <nc-screen title="web-01">
           <nc-bar-item system-item="done"></nc-bar-item>
@@ -104,14 +104,14 @@ export const Medium = {
           </nc-list>
         </nc-screen>
       </nc-stack>
-    </ui-sheet>`, { appearance: appearanceOf(context) }),
+    </nc-sheet>`, { appearance: appearanceOf(context) }),
 };
 
 /** A large sheet the person can't swipe away while it has unsaved changes: Cancel asks first. */
 export const ModalInPresentation = {
   ...onScreen,
   render: (args, context) => screen(html`${servers}
-    <ui-sheet detents="large" is-modal-in-presentation presented>
+    <nc-sheet detents="large" is-modal-in-presentation presented>
       <nc-stack>
         <nc-screen title="Edit web-01">
           <nc-bar-item placement="leading" system-item="cancel"></nc-bar-item>
@@ -125,5 +125,5 @@ export const ModalInPresentation = {
           </nc-list>
         </nc-screen>
       </nc-stack>
-    </ui-sheet>`, { appearance: appearanceOf(context) }),
+    </nc-sheet>`, { appearance: appearanceOf(context) }),
 };

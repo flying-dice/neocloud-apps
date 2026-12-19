@@ -1,11 +1,11 @@
 // Whether the on-screen keyboard is open. In Safari the keyboard shrinks only the visual viewport, so comparing it with
-// the page's height is enough. An installed iPhone web app shrinks the page itself as well (innerHeight and #app follow
+// the window's height is enough. An installed iPhone web app shrinks the window itself as well (innerHeight follows
 // the keyboard), so the page's current height can't tell: compare with the tallest the page has been at this width.
 let full = 0;
 let width = 0;
 
 function remember() {
-  const height = document.getElementById('app')?.clientHeight || window.innerHeight;
+  const height = window.innerHeight;
   if (window.innerWidth !== width) {
     // A rotation or a resized window starts again from the page as it is now.
     width = window.innerWidth;

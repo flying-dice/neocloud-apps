@@ -18,10 +18,10 @@ const fitWindow = (content) => {
  */
 export const panel = (content, { appearance = 'light', height, ground = 'grouped', padding = 16, width = 402, align = 'start' } = {}) => html`
   <div style="width:${width}px">
-    <ui-window user-interface-idiom="phone" user-interface-style=${appearance} shows-status-bar="false" shows-home-indicator="false"
-      style="${height ? `height:${height}px;` : ''}background:var(--ui-color-${ground === 'plain' ? 'system-background' : 'system-grouped-background'})">
+    <nc-window user-interface-idiom="phone" user-interface-style=${appearance} shows-status-bar="false" shows-home-indicator="false"
+      style="${height ? `height:${height}px;` : ''}background:var(--nc-color-${ground === 'plain' ? 'system-background' : 'system-grouped-background'})">
       <div ${height ? null : ref(fitWindow)} style="padding:${padding}px;display:grid;gap:12px;justify-items:${align};${height ? 'height:100%;box-sizing:border-box' : ''}">${content}</div>
-    </ui-window>
+    </nc-window>
   </div>`;
 
 /**
@@ -47,14 +47,14 @@ class DocsScreen extends HTMLElement {
     const inDocs = !!this.closest('#storybook-docs, .sb-story');
     const window = inDocs
       // In a docs page: a phone-sized window of its own, its bar at the top as on a page (no simulated status bar).
-      ? Object.assign(document.createElement('ui-window'), {})
+      ? Object.assign(document.createElement('nc-window'), {})
       : document.createElement('nc-app');
     window.setAttribute('user-interface-idiom', this.idiom);
     window.setAttribute('user-interface-style', this.appearance);
     if (inDocs) {
       window.setAttribute('shows-status-bar', 'false');
       window.setAttribute('shows-home-indicator', 'false');
-      window.style.cssText = `display:block;width:${this.size[0]}px;height:${this.size[1]}px;margin:0 auto;border-radius:12px;box-shadow:0 0 0 1px rgb(0 0 0 / 0.08);--ui-m-navigation-bar-top:${this.idiom === 'phone' ? '-5.67px' : '0px'}`;
+      window.style.cssText = `display:block;width:${this.size[0]}px;height:${this.size[1]}px;margin:0 auto;border-radius:12px;box-shadow:0 0 0 1px rgb(0 0 0 / 0.08);--nc-m-navigation-bar-top:${this.idiom === 'phone' ? '-5.67px' : '0px'}`;
     }
     this.replaceChildren(window);
     const update = () => render(typeof this.content === 'function' ? this.content(update) : this.content, window);

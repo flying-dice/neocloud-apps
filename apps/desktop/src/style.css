@@ -1,14 +1,23 @@
-/* The desktop's page: the wallpaper, edge to edge under the device's safe areas. Framework7's CSS comes first. */
-/* Framework7 mounts the window menu beside #app. Both surfaces use the
-   platform system font, including search inputs, without bundling a face. */
-:root.ios {
-  --f7-font-family: -apple-system, system-ui, sans-serif;
-  --f7-font-size: 17px;
-  --f7-line-height: 22px;
+/* The desktop's page: the wallpaper, edge to edge under the device's safe areas. No UI framework: the launcher's own
+   shell, in the platform's system font (no bundled face), following the device's appearance. */
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, system-ui, sans-serif;
   --nc-footnote: 13px;
   --nc-footnote-line: 18px;
-}
-:root {
+  /* the NC kit's system colours (packages/kit/src/tokens, light then dark below) */
+  --ink: #000;
+  --tint: #007aff;
+  --destructive: #ff3b30;
+  --secondary-ink: rgb(60 60 67 / 0.6);
+  --pressed-fill: rgb(116 116 128 / 0.078);
+  --track-fill: rgb(118 118 128 / 0.122);
+  --opaque-separator: #c6c6c8;
+  /* the kit's menu platter: a flat, translucent material over a strong blur, with a soft shadow */
+  --material: rgb(245 245 245 / 0.906);
+  --material-filter: blur(29.5px) saturate(4.92);
+  --menu-separator: rgb(0 0 0 / 0.265);
+  --menu-gap: rgb(0 0 0 / 0.082);
   --wallpaper: radial-gradient(120% 90% at 15% 10%, #6d5dfc 0%, transparent 55%),
                radial-gradient(90% 80% at 85% 20%, #ff7ac6 0%, transparent 55%),
                radial-gradient(120% 100% at 60% 100%, #ffb057 0%, transparent 60%), #2a1f5c;
@@ -16,11 +25,30 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
+  /* Where the screen's content starts: below the status bar, and on iOS 26 and later below the soft edge iOS fades
+     over the top of an installed page (about the top 100 pt, apps/pwadebug's README), so nothing sits in the fade. */
+  --fade-top: var(--safe-top);
+  /* A phone app's top inset: below the fade, and at least 32 below the status bar, room for the launcher's ••• */
+  --app-top: max(var(--fade-top), calc(var(--safe-top) + 32px));
   /* a window's corners, which the snap preview shares */
   --window-radius: 14px;
 }
-/* Framework7 Icons as framework7-icons/css/framework7-icons.css declares them, from the woff2 alone: the build inlines
-   it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fff; --tint: #0a84ff; --destructive: #ff453a; --secondary-ink: rgb(235 235 245 / 0.6);
+    --pressed-fill: rgb(118 118 128 / 0.18); --track-fill: rgb(118 118 128 / 0.239); --opaque-separator: #38383a;
+    --material: rgb(48 48 48 / 0.643); --material-filter: blur(29.5px) saturate(1.721);
+    --menu-separator: rgb(255 255 255 / 0.295); --menu-gap: rgb(0 0 0 / 0.136);
+  }
+}
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+body {
+  font: 17px/22px var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+}
+button, input { font: inherit; }
+/* The Framework7 Icons font (an MIT icon set; the framework itself is gone), as its own CSS declares it, from the woff2
+   alone: the build inlines it (vite.config.js), and the woff and ttf fallbacks would ship as binary files. */
 @font-face {
   font-family: 'Framework7 Icons';
   font-style: normal;
@@ -28,16 +56,16 @@
   font-display: block;
   src: url('../node_modules/framework7-icons/fonts/Framework7Icons-Regular.woff2') format('woff2');
 }
-.f7-icons {
-  font-family: 'Framework7 Icons'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
-  text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased; text-align: center;
-}
-:root, :root body { overflow: clip; }
-/* Framework7 paints the body white, or black in dark appearance: the launcher's page is the wallpaper. */
-:root body { background: var(--wallpaper); background-attachment: fixed; }
+/* Only the page scrolls, and only down: never sideways. */
+:root { overflow-x: clip; }
+/* The wallpaper is a fixed layer (App.svelte); the page's own colour is its darkest, for the bounce past either end. */
+:root body { background: #2a1f5c; }
 /* No zoom, as a native home screen: pinch and double-tap zoom are off; the viewport tag stops zoom on a focused field. */
 html { touch-action: pan-x pan-y; }
+/* iOS 26 and later (Safari 26 brought anchor positioning), installed: clear the fade. */
+@media (display-mode: standalone) {
+  @supports (anchor-name: --nc) { :root { --fade-top: max(var(--safe-top), 100px); } }
+}
 /* With an app in front on a phone the page's own background is the app's colour, which iOS paints the status bar in. */
 :root.app-front, :root.app-front body { background: var(--status-surface); }
 

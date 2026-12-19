@@ -1,6 +1,6 @@
 ---
 name: neocloud-design-guide
-description: Use the NeoCloud design guidance (the developer docs Storybook in packages/docs, and the style guide) when designing, building or reviewing any screen of an app on @neocloud/shell or @neocloud/uikit, and keep that guidance up to date. Use whenever a screen, list, bar, menu, search, sheet or layout decision comes up, when the user corrects how something looks or behaves, when the guidance is wrong, or when something needs a pattern the docs don't have yet.
+description: Use the NeoCloud design guidance (the developer docs Storybook in packages/docs, and the style guide) when designing, building or reviewing any screen of an app on @neocloud/shell or @neocloud/kit, and keep that guidance up to date. Use whenever a screen, list, bar, menu, search, sheet or layout decision comes up, when the user corrects how something looks or behaves, when the guidance is wrong, or when something needs a pattern the docs don't have yet.
 ---
 
 # The NeoCloud design guidance
@@ -13,11 +13,11 @@ is how to use them, and how to change them.
 | What | Where |
 | --- | --- |
 | The rules, and why | `packages/shell/STYLE-GUIDE.md` (shown in the docs as Guidelines/Style guide) |
-| The docs (one Storybook) | Published at http://pages.beluga-sirius.net/neocloud-apps-3ec072 (GitLab Pages, from `main`). The source is `packages/docs`; `bun run docs` at the root serves it locally on port 6006 |
+| The docs (one Storybook) | Published at http://pages.beluga-sirius.net/flying-dice/nc/neocloud-apps (GitLab Pages, from `main`). The source is `packages/docs`; `bun run docs` at the root serves it locally on port 6006 |
 | Guides | `packages/docs/src/guides/`: Welcome, Getting started, Frameworks, Screen anatomy, Composing lists |
 | Patterns (whole screens and flows) | `packages/docs/src/patterns/`: lists, detail pages, menus, search and empty states, the Notes app |
 | Shell elements (`nc-*`) | `packages/docs/src/shell/`, source in `packages/shell/src/` |
-| UI kit components (`ui-*`) | `packages/docs/src/kit/{atoms,molecules,organisms,templates}/`, source in `packages/ui-kit/src/components/` |
+| NC kit components (`nc-*`) | `packages/docs/src/kit/{atoms,molecules,organisms,templates}/`, source in `packages/kit/src/components/` |
 | How to write a story | `packages/docs/CONVENTIONS.md` |
 
 ## Using it
@@ -26,7 +26,7 @@ Before designing or building a screen, read Guidelines/Style guide, Guidelines/S
 Guidelines/Composing lists. Then find the pattern closest to the screen in Patterns and build from it:
 
 1. Use the shell's elements (`nc-app`, `nc-stack`, `nc-screen`, `nc-bar-item`, `nc-action`, `nc-search`, `nc-list`,
-   `nc-section`, `nc-row`, `nc-message-row`, `nc-content`). Reach for a `ui-*` component only where the shell has no
+   `nc-section`, `nc-row`, `nc-message-row`, `nc-content`). Reach for a `nc-*` component only where the shell has no
    element, and keep the house look inside it.
 2. Follow the pattern's placement: what goes in the bar and where, what sits under it, the ground, the row kinds.
 3. When reviewing, check the screen against the style guide's rules one by one and name the rule a difference breaks.
@@ -60,7 +60,7 @@ Keep the three in step, in one change:
 - **The example:** a story in `packages/docs/src/patterns/` (a whole screen) or `src/shell/` (an element), with a JSDoc
   description saying when to use it, following `CONVENTIONS.md`. Screens use `screen()`; no device frames.
 - **The behaviour:** if the shell should do it for every app, change the element in `packages/shell/src/` (or the kit
-  in `packages/ui-kit/src/`), and say what changed in its doc comment.
+  in `packages/kit/src/`), and say what changed in its doc comment.
 - Update a guide (Screen anatomy, Composing lists) if the change is about where things go.
 
 Then check, from `packages/docs`:

@@ -1,0 +1,183 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here/Coming from SwiftUI" />
+
+# Coming from SwiftUI
+
+You know how you'd build Contacts, Mail, Notes, Reminders or Settings in SwiftUI. This page maps what you'd write there
+to what you write here, so you can find the element for each view and modifier. NeoCloud apps are written in Svelte,
+so the examples are Svelte 5; the elements are the same in any framework (Start here/Frameworks).
+
+## The model
+
+| SwiftUI | NeoCloud |
+| --- | --- |
+| A tree of views | A tree of elements: the shell's (`nc-app`, `nc-stack`, `nc-screen`, `nc-list`, `nc-row`, …) and, where the shell has none, the kit's (`nc-sheet`, `nc-alert-controller`, `nc-date-picker`, …) |
+| `@State`, `@Observable` | Your framework's state: `$state` in Svelte |
+| A `Binding` (`$text`, `$isOn`) | A property you set and an event you listen for: `on` and `change`, `text` and `search` |
+| View modifiers | Attributes on the element (`ground="plain"`, `accessory="chevron"`, `placement="leading"`) |
+| SF Symbols | The same names (`folder`, `trash`, `square.and.pencil`), from the set the kit bundles; the docs' checker warns on any other |
+| The navigation path | The screens your state renders: a screen that appears is pushed, one that goes is popped |
+
+Two habits change. Booleans are present or absent, so write `current={selected || undefined}` rather than
+`current={selected}`. And going back is something the person does: the stack pops the screen and fires `pop`, and
+your state follows it.
+
+## A first screen, both ways
+
+```swift
+NavigationStack {
+  List {
+    Section("iCloud") {
+      ForEach(folders) { folder in
+        NavigationLink(value: folder) {
+          LabeledContent { Text("\(folder.count)") } label: { Label(folder.title, systemImage: "folder") }
+        }
+      }
+    }
+  }
+  .navigationTitle("Folders")
+  .toolbar { Button("New Note", systemImage: "square.and.pencil", action: compose) }
+  .navigationDestination(for: Folder.self) { NotesList(folder: $0) }
+}
+```
+
+```svelte
+<script>
+  import '@neocloud/shell';
+  let folder = $state(null);
+</script>
+
+<nc-app>
+  <nc-stack onpop={(e) => { if (e.detail.screen?.dataset.screen === 'folders') folder = null; }}>
+    <nc-screen title="Folders" data-screen="folders">
+      <nc-bar-item system-item="compose" aria-label="New Note" onclick={compose}></nc-bar-item>
+      <nc-list>
+        <nc-section header="iCloud">
+          {#each folders as f (f.id)}
+            <nc-row text={f.title} symbol="folder" value={String(f.count)} accessory="chevron" onselect={() => (folder = f)}></nc-row>
+          {/each}
+        </nc-section>
+      </nc-list>
+    </nc-screen>
+    {#if folder}
+      <nc-screen title={folder.title} data-screen="notes">…</nc-screen>
+    {/if}
+  </nc-stack>
+</nc-app>
+```
+
+## App structure and navigation
+
+| SwiftUI | NeoCloud |
+| --- | --- |
+| `WindowGroup` | `<nc-app>`: the window, its light and dark, keyboard and safe areas |
+| `NavigationStack` | `<nc-stack>` |
+| `NavigationLink`, `.navigationDestination` | Set your state in the row's `select`; render the next `<nc-screen>` while it is set |
+| `.navigationTitle("Inbox")` | `<nc-screen title="Inbox">`. Always the small title: there is no large one in the house look |
+| `.navigationBarTitleDisplayMode(.large)` | Not used (`<nc-stack bar="large">` exists for an app whose approved design asks for it) |
+| An empty title on a detail page | `title=""`: the back button says where you came from |
+| `NavigationSplitView` | `<nc-split-view-controller>` with an `nc-stack` per column (Patterns/iPad split view) |
+| `TabView` | `<nc-tab-bar-controller>` (NC Kit), only for a handful of equal top-level sections |
+| `.background(Color(.systemGroupedBackground))` | `<nc-screen ground="grouped">` (the default); `ground="plain"` for white |
+| `.tint(.orange)` | `tint-color="systemOrange"` on `nc-app`, or on one screen |
+| `.preferredColorScheme(.dark)` | `user-interface-style="dark"` on `nc-app`; by default it follows the system, live |
+
+## The bar and menus
+
+| SwiftUI | NeoCloud |
+| --- | --- |
+| `ToolbarItem(placement: .primaryAction)` | `<nc-bar-item system-item="compose">`: the first trailing item, so the outermost |
+| `ToolbarItem(placement: .topBarLeading)` | `placement="leading"`: only Cancel (in a sheet) or Select All (in edit mode); the back button is the stack's |
+| `.cancellationAction`, `.confirmationAction` | `system-item="cancel" placement="leading"`; `system-item="done" prominent` |
+| `ToolbarItemGroup(placement: .bottomBar)` | `<nc-bar-item placement="toolbar">` in an `<nc-stack toolbar>`: only for actions on a selection |
+| `Button("Edit")`, `Button(systemImage:)` | `<nc-bar-item title="Edit">`, `<nc-bar-item image="trash" aria-label="Trash">` |
+| `Menu { … } label: { Image(systemName: "ellipsis.circle") }` | `<nc-bar-item image="ellipsis.circle" aria-label="More">` with `<nc-action>`s |
+| `Picker` inside a `Menu` (Sort By) | `<nc-action title="Sort By" single subtitle="Date Edited">` with `checked` on the current choice |
+| `Section` and `Divider` inside a `Menu` | `<nc-action inline>` around a group |
+| `Button(role: .destructive)` in a menu | `<nc-action destructive>`, last, in its own `inline` group |
+
+## Lists and rows
+
+| SwiftUI | NeoCloud |
+| --- | --- |
+| `List` with `.listStyle(.insetGrouped)` | `<nc-list>` (inset grouped is the default) |
+| `.listStyle(.plain)`, `.grouped`, `.sidebar` | `appearance="plain"`, `"grouped"`, `"sidebar"` |
+| `Section("Header") { … } footer: { … }` | `<nc-section header="Header" footer="…">` |
+| `Label("Notes", systemImage: "folder")` in a `NavigationLink` with a count | `<nc-row text="Notes" symbol="folder" value="3" accessory="chevron">` |
+| Settings' white-on-colour icon | `symbol="wifi" tile="systemBlue"` |
+| `VStack { Text(title); Text(detail).foregroundStyle(.secondary) }` | `<nc-row text subtitle>` |
+| `LabeledContent("Region", value: "eu-west")` | `<nc-row text="Region" value="eu-west">` |
+| A checkmark on the chosen row | `accessory="checkmark"` |
+| `Toggle("Sync", isOn: $sync)` | `<nc-row text="Sync" accessory="switch" on>`, `change` gives `{ on }` |
+| `Button("Add Folder")` in a list | `<nc-row text="Add Folder" action>`; `destructive` for red |
+| Mail's message row | `<nc-message-row name subject subtitle time lines="2" unread chevron>` |
+| `List(selection:)` | `current` on the open row; your state owns it |
+| `.swipeActions` | An `nc-collection-view` with a diffable data source and swipe-action providers (Patterns/Swipe actions and context menus) |
+| `.contextMenu` | An `NCContextMenuInteraction` on the row |
+| `EditButton()`, `List(selection:)` in edit mode | `<nc-list editing>`, `accessories="multiselect"` on the rows, `current` on the chosen ones (Patterns/Edit mode and selection) |
+| `.onDelete`, a ⊕ row | `accessory="delete"` and `accessory="insert"` in an `editing` list |
+| `.onMove` | Not yet on shell rows |
+| `.listSectionIndexVisibility` (iOS 26) | Not yet; iOS 18's SwiftUI has none either |
+
+## Forms and controls
+
+A `Form` is an `<nc-list>` on the grey ground; its controls sit in rows.
+
+| SwiftUI | NeoCloud |
+| --- | --- |
+| `TextField("Name", text: $name)` in a form | `<nc-row><nc-text-field placeholder="Name"></nc-text-field></nc-row>` |
+| A `TextField` with a label before it (Mail's To:) | `<nc-text-field left-view-mode="always">` with an `nc-label slot="left-view"` |
+| `TextEditor`, a note's text | a `textarea` in `<nc-content>`: it takes the page's type and grows |
+| `Picker` (a form's menu style) | the row's `NCCellAccessory.popUpMenu(menu)` (Patterns/Settings app) |
+| `Picker` with `.pickerStyle(.navigationLink)` | a row with `value` and `accessory="chevron"` that opens a page of `checkmark` rows |
+| `Picker` with `.pickerStyle(.segmented)` | `<nc-segmented-control items="Light,Dark,Automatic">` in a row |
+| `DatePicker` (compact, graphical) | `<nc-date-picker>` in the row's `slot="accessory"`; `preferred-date-picker-style="inline"` in a row of its own |
+| `Stepper` | `<nc-stepper slot="accessory">` |
+| `Slider` | `<nc-slider>` in a row, with `minimum-value-image` and `maximum-value-image` |
+| `ColorPicker` | `<nc-color-well slot="accessory">` |
+| `@FocusState`, `.focused` | `autofocus` on the field: its screen focuses it as it comes on top |
+
+## Presenting
+
+| SwiftUI | NeoCloud |
+| --- | --- |
+| `.sheet(isPresented:)` | `<nc-sheet presented>` beside the stack, holding its own `nc-stack` |
+| `.presentationDetents([.medium, .large])` | `detents="medium,large"` |
+| `.interactiveDismissDisabled()` | `is-modal-in-presentation`, then `didAttemptToDismiss` |
+| `.alert` | `<nc-alert-controller presented title message>` with `<nc-alert-action>`s |
+| `.confirmationDialog` | `<nc-alert-controller preferred-style="actionSheet">` |
+| `.popover` | `<nc-popover>` (NC Kit) |
+| `ShareLink` | `<nc-activity-sheet-view>` (NC Kit) |
+
+All of them are in Patterns/Sheets, alerts and confirmations.
+
+## Search, empty states and loading
+
+| SwiftUI | NeoCloud |
+| --- | --- |
+| `.searchable(text: $query)` | `<nc-search>` in the screen; `search` gives `{ text }` as the person types |
+| `.searchable(text:scopes:)` | `scope-button-titles="All Mailboxes, Current Mailbox" shows-scope-bar`, and `shows-cancel-button` while searching |
+| `ContentUnavailableView.search(text:)` | `<nc-content-unavailable-view image="magnifyingglass" text="No Results for “dns”" secondary-text="Check the spelling or try a new search.">` |
+| `ContentUnavailableView("No Notes", …)` | the same element, saying what would be here and how to add the first |
+| `ProgressView()` | `<nc-activity-indicator-view>` |
+| `.refreshable` | `<nc-refresh-control>` belongs to a scroll view; a screen's own scrolling doesn't host one yet |
+
+## Where NeoCloud looks different on purpose
+
+The house look (Guidelines/Style guide) differs from iOS 18 in a few decided ways. Build to it, not to the Apple app
+you are copying:
+
+- **Small titles only.** iOS 12's solid bar with a centred title, the same scrolled or not; no large titles.
+- **Actions in the bar.** The primary action (compose, add) is the outermost trailing bar item, where Notes, Mail and
+  Reminders put it in a bottom toolbar. A toolbar is only for actions on a selection.
+- **Search on the ground.** The field sits 10 pt below the bar on the page's ground, and stays there while searching:
+  the title doesn't give way to it.
+- **The default status bar,** and no device frames in these docs.
+
+## What isn't there yet
+
+Some things you'd reach for have no element yet; the patterns build them from the kit where they can and say so:
+swipe actions on the shell's `nc-list` (use `nc-collection-view`), a section index, a profile header, a
+label-over-value row, a one-line `subtitle` on `nc-row`, the smart lists' grid of tiles, pull to refresh on a screen,
+reordering rows by dragging, and some symbols (flag, paperplane, video, location).

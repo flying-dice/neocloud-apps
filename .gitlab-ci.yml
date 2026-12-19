@@ -32,8 +32,9 @@ build:
       when: never
     - when: on_success
 
-# The UI spec: each app with a prototype spec (requirements/prototype/spec) is built and checked screen by screen
-# against its SwiftUI prototype (packages/tooling/prototype-spec). This is the check that the product matches the design.
+# The UI spec: each app with a prototype spec (requirements/prototype/spec) is type-checked (svelte-check, TypeScript),
+# then built and checked screen by screen against its SwiftUI prototype (packages/tooling/prototype-spec). This is the
+# check that the product matches the design.
 spec:
   stage: test
   needs: [build]
@@ -46,6 +47,7 @@ spec:
     - when: on_success
   script:
     - cd apps/$APP
+    - bun run check
     - bunx playwright install --with-deps --only-shell chromium
     - bun run test:spec
   artifacts:

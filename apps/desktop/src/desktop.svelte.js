@@ -23,7 +23,7 @@ export const desktop = $state({
   snap: { box: null, z: 0, shown: false },
   /** the windows are restored and the launcher paints the status bar */
   restored: false,
-  /** open window menus: { key, id, target, dismissed }; a dismissed one stays until Framework7 reports its popover closed (forgetMenu) */
+  /** open window menus: { key, id, target, dismissed }; a dismissed one stays until its popover reports it closed (forgetMenu) */
   menus: [],
 });
 

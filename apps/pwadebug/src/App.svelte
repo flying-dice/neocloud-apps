@@ -1,6 +1,6 @@
 <script>
-  import { deviceIdiom } from '@neocloud/uikit/patterns/idiom.js';
-  import NavigationStack from '@neocloud/uikit/patterns/NavigationStack.svelte';
+  import { deviceIdiom } from '@neocloud/kit/patterns/idiom.js';
+  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
   import { app, shown } from './store.svelte.js';
   import HomeScreen from './HomeScreen.svelte';
   import DiagnosticsScreen from './DiagnosticsScreen.svelte';
@@ -18,7 +18,7 @@
   };
 </script>
 
-<ui-window user-interface-idiom={deviceIdiom()} tint-color="systemBlue" data-testid="pwadebug">
+<nc-window user-interface-idiom={deviceIdiom()} tint-color="systemBlue" data-testid="pwadebug">
   <NavigationStack bar="solid" onpop={shown}>
     <HomeScreen />
     {#each app.stack as tool (tool)}
@@ -26,4 +26,4 @@
       <Tool />
     {/each}
   </NavigationStack>
-</ui-window>
+</nc-window>

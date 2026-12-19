@@ -3,15 +3,15 @@ import { ref } from 'lit/directives/ref.js';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-window>`: UIWindow with its scene and screen, the root of everything an app shows. It sets the traits every
+ * `<nc-window>`: NCWindow with its scene and screen, the root of everything an app shows. It sets the traits every
  * element below reads (the idiom, light or dark, the size classes, the display scale, the layout direction), the safe
- * areas (as `--ui-safe-area-top` and the others), and holds presentations (sheets, alerts, popovers). It is the key
+ * areas (as `--nc-safe-area-top` and the others), and holds presentations (sheets, alerts, popovers). It is the key
  * window for keyboard shortcuts and undo.
  *
  * **In an app, use `<nc-app>`**, which is this element: it is the app's page window (it fills the page), takes the
  * idiom from the device, tints with systemBlue and keeps the status bar strip and Safari's bars in the colour of the
  * app's own bar. Every story of a whole screen here is drawn in one, so this page shows its traits rather than a
- * second window. Use the raw `<ui-window>` only for a window that is not the page: a device-sized preview of a screen
+ * second window. Use the raw `<nc-window>` only for a window that is not the page: a device-sized preview of a screen
  * (`device="iPhone 16 Pro"`), or a component in a document, as the panels of these docs are.
  *
  * | Attribute | |
@@ -35,7 +35,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * 896 pt wide. No events of its own.
  */
 export default {
-  title: 'UI Kit/Templates/Window',
+  title: 'NC Kit/Templates/Window',
   tags: ['autodocs'],
   parameters: { ...screenStory, docs: { ...screenStory.docs } },
   globals: screenGlobals,
@@ -63,25 +63,25 @@ const readTraits = (list) => {
     const page = list.querySelector('[data-page]');
     if (page) page.secondaryText = window.isScreenWindow ? 'Yes' : 'No';
     const safe = list.querySelector('[data-safe]');
-    if (safe) safe.secondaryText = getComputedStyle(window).getPropertyValue('--ui-safe-area-top').trim() || '0px';
+    if (safe) safe.secondaryText = getComputedStyle(window).getPropertyValue('--nc-safe-area-top').trim() || '0px';
   }));
 };
 
 /** The window's traits, read from it: what every element in the app adapts to. */
 export const Traits = {
   render: (args, context) => screen(html`
-    <ui-navigation-controller standard-appearance="default" scroll-edge-appearance="default">
-      <ui-view-controller title="Window" view-background-color="systemGroupedBackground">
-        <ui-collection-view list-appearance="insetGrouped" scrolls="false" ${ref(readTraits)}>
-          <ui-list-section header="Traits">
-            ${TRAITS.map(([name], index) => html`<ui-collection-view-list-cell configuration="valueCell" text=${name} data-trait=${index} selectable="false"
-              ?separator-hidden=${index === TRAITS.length - 1}></ui-collection-view-list-cell>`)}
-          </ui-list-section>
-          <ui-list-section header="Screen" footer="The page's own window: the system draws the status bar, home indicator and keyboard, and the safe areas are the browser's.">
-            <ui-collection-view-list-cell configuration="valueCell" text="Page Window" data-page selectable="false"></ui-collection-view-list-cell>
-            <ui-collection-view-list-cell configuration="valueCell" text="Top Safe Area" data-safe selectable="false" separator-hidden></ui-collection-view-list-cell>
-          </ui-list-section>
-        </ui-collection-view>
-      </ui-view-controller>
-    </ui-navigation-controller>`, { appearance: appearanceOf(context) }),
+    <nc-navigation-controller standard-appearance="default" scroll-edge-appearance="default">
+      <nc-view-controller title="Window" view-background-color="systemGroupedBackground">
+        <nc-collection-view list-appearance="insetGrouped" scrolls="false" ${ref(readTraits)}>
+          <nc-list-section header="Traits">
+            ${TRAITS.map(([name], index) => html`<nc-collection-view-list-cell configuration="valueCell" text=${name} data-trait=${index} selectable="false"
+              ?separator-hidden=${index === TRAITS.length - 1}></nc-collection-view-list-cell>`)}
+          </nc-list-section>
+          <nc-list-section header="Screen" footer="The page's own window: the system draws the status bar, home indicator and keyboard, and the safe areas are the browser's.">
+            <nc-collection-view-list-cell configuration="valueCell" text="Page Window" data-page selectable="false"></nc-collection-view-list-cell>
+            <nc-collection-view-list-cell configuration="valueCell" text="Top Safe Area" data-safe selectable="false" separator-hidden></nc-collection-view-list-cell>
+          </nc-list-section>
+        </nc-collection-view>
+      </nc-view-controller>
+    </nc-navigation-controller>`, { appearance: appearanceOf(context) }),
 };

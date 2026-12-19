@@ -11,6 +11,7 @@
     "@playwright/test": "*"
   },
   "devDependencies": {
-    "@playwright/test": "catalog:"
+    "@playwright/test": "catalog:",
+    "svelte": "catalog:"
   }
 }

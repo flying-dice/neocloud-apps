@@ -1,19 +1,29 @@
 # Writing stories for the developer docs
 
 The docs Storybook (`packages/docs`) shows how to build a NeoCloud app with `@neocloud/shell` (the `nc-*` elements),
-`@neocloud/uikit` (the `ui-*` elements) and `@neocloud/pwa`. Stories are lit-html, so their source is the markup an
+`@neocloud/kit` (the `nc-*` elements) and `@neocloud/pwa`. Stories are lit-html, so their source is the markup an
 app writes in any framework.
 
 ## Files
 
 - One file per element: `src/kit/<atoms|molecules|organisms|templates>/<Name>.stories.js`, titled
-  `UI Kit/<Atoms|Molecules|Organisms|Templates>/<Name>`, with `tags: ['autodocs']`.
+  `NC Kit/<Atoms|Molecules|Organisms|Templates>/<Name>`, with `tags: ['autodocs']`.
 - The JSDoc on `export default` is the docs page's description: what the element is (its UIKit name), when to use
   it in an app, and when to use a shell element instead (`nc-row` over a raw list cell, `nc-bar-item` over a raw bar
   button item, `nc-screen` over a raw view controller). Then a table of the attributes an app sets, and its events.
-  Read the element's source (`packages/ui-kit/src/components/<level>/<file>.ts`) for these; don't invent any.
+  Read the element's source (`packages/kit/src/components/<level>/<file>.ts`) for these; don't invent any.
 - Name each story for what it shows (`Default`, `Disabled`, `WithMenu`, `Destructive`), with realistic NeoCloud content
   (notes, assistants, folders, servers), never lorem ipsum.
+
+## Patterns
+
+- A pattern (`src/patterns/<Name>.stories.js`, titled `Patterns/<What>`) is whole screens built with the shell first,
+  then the kit. Its JSDoc says when to use it, compares it with the iOS 18 app it comes from and with the SwiftUI an
+  iOS developer would write, gives the Svelte an app writes for anything that isn't markup, and names what isn't in
+  the shell or kit yet, and where NeoCloud differs from iOS on purpose (the style guide's rules).
+- An app's blueprint shared by several patterns goes in a module beside them (`notes-app.js`, `mail-app.js`): its sample
+  data and the code an app writes for it. A story that shows a state a person reaches by a gesture (a swipe, a menu
+  open) gets there in its `play` function, with a helper marked as for the stories only.
 
 ## Frames (src/frames.js)
 
@@ -35,6 +45,6 @@ every story in light and dark:
 
     bunx storybook build -o /tmp/<you>/sb --quiet
     python3 -m http.server <port> --bind 127.0.0.1 -d /tmp/<you>/sb &
-    bun scripts/check-stories.mjs --url http://127.0.0.1:<port> --filter ui-kit-atoms --shots /tmp/<you>/shots
+    bun scripts/check-stories.mjs --url http://127.0.0.1:<port> --filter nc-kit-atoms --shots /tmp/<you>/shots
 
 Look at the screenshots too: a story that renders but looks wrong is not done.

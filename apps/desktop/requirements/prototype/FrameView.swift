@@ -69,23 +69,19 @@ private struct VersionedFrame: View {
         .background(Color(.systemBackground).ignoresSafeArea(edges: context == .phone ? .all : []))
     }
 
-    @ViewBuilder private var content: some View {
-        if appID == "calculator" {
-            CalculatorBody(display: $state.calculator)
-        } else {
-            TextEditor(text: $state.draft)
-                .font(.body)
-                .padding(12)
-                .overlay(alignment: .topLeading) {
-                    if state.draft.isEmpty {
-                        Text("Start writing…").foregroundStyle(.secondary)
-                            .padding(.horizontal, 17).padding(.vertical, 20)
-                            .allowsHitTesting(false).accessibilityHidden(true)
-                    }
+    private var content: some View {
+        TextEditor(text: $state.draft)
+            .font(.body)
+            .padding(12)
+            .overlay(alignment: .topLeading) {
+                if state.draft.isEmpty {
+                    Text("Start writing…").foregroundStyle(.secondary)
+                        .padding(.horizontal, 17).padding(.vertical, 20)
+                        .allowsHitTesting(false).accessibilityHidden(true)
                 }
-                .accessibilityLabel("\(title) draft")
-                .accessibilityIdentifier("frame.\(appID).draft")
-        }
+            }
+            .accessibilityLabel("\(title) draft")
+            .accessibilityIdentifier("frame.\(appID).draft")
     }
 }
 
@@ -177,46 +173,5 @@ private struct LoadsFooter: View {
             .font(.footnote).foregroundStyle(.secondary)
             .frame(maxWidth: .infinity).padding(.vertical, 6)
             .accessibilityIdentifier("frame.\(appID).loads")
-    }
-}
-
-/// Keypad that scrolls when a quarter window or phone landscape is too short; every key is at least 44 pt.
-private struct CalculatorBody: View {
-    @Binding var display: String
-    private let keys = [["7", "8", "9", "×"], ["4", "5", "6", "−"], ["1", "2", "3", "+"], ["C", "0", "=", ""]]
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 10) {
-                Text(display).font(.system(size: 48, weight: .light)).monospacedDigit()
-                    .lineLimit(1).minimumScaleFactor(0.3)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                    .accessibilityIdentifier("frame.calculator.display")
-                Grid(horizontalSpacing: 10, verticalSpacing: 10) {
-                    ForEach(keys, id: \.self) { row in
-                        GridRow {
-                            ForEach(row, id: \.self) { k in
-                                if k.isEmpty {
-                                    Color.clear.frame(height: 48)
-                                } else {
-                                    Button { display = Calc.press(k, on: display) } label: {
-                                        Text(k).font(.title2)
-                                            .frame(maxWidth: .infinity, minHeight: 48)
-                                            .background(Color(.tertiarySystemFill), in: .capsule)
-                                            .contentShape(.capsule)
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityIdentifier("frame.calculator.key.\(k)")
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            .padding(16)
-            .frame(maxWidth: 420)
-            .frame(maxWidth: .infinity)
-        }
-        .scrollBounceBehavior(.basedOnSize)
     }
 }

@@ -1,9 +1,10 @@
-<script>
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
+<script lang="ts">
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
   import AssistantCard from './AssistantCard.svelte';
-  import { app, checkAssistant, editAssistant, shareAssistant, showLogs } from './store.svelte.js';
+  import { checkAssistant, editAssistant, shareAssistant, showLogs } from './store.svelte.ts';
+  import type { Assistant, CardAction, CardRow } from './types.ts';
 
-  let { assistant } = $props();
+  let { assistant }: { assistant: Assistant } = $props();
 
   // Only a container assistant can chat on this node.
   const runs = $derived(assistant.kind === 'container');
@@ -11,13 +12,13 @@
   const chat = () => { location.href = new URL('../chats/?to=' + assistant.id, document.baseURI).href; };
 
   // Contacts' message, call, video and mail, for an assistant.
-  const actions = $derived([
+  const actions: CardAction[] = $derived([
     { title: 'message', symbol: 'message.fill', disabled: !runs, onselect: chat },
     { title: 'check', symbol: 'stethoscope', onselect: () => checkAssistant(assistant.id) },
     { title: 'logs', symbol: 'doc.text.fill', disabled: !runs, onselect: () => showLogs(assistant.id) },
     { title: 'share', symbol: 'square.and.arrow.up.fill', onselect: () => shareAssistant(assistant) },
   ]);
-  const rows = $derived([
+  const rows: CardRow[] = $derived([
     { id: 'start-chat', title: 'Start Chat', disabled: !runs, onselect: chat, testid: 'start-chat' },
     { id: 'share', title: 'Share Assistant', onselect: () => shareAssistant(assistant), testid: 'share-assistant' },
   ]);

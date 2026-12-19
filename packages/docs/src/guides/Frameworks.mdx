@@ -7,6 +7,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 The shell is custom elements, so every framework renders it the same way: put the elements in your markup, set their
 properties, listen for their events. Your state decides which screens exist; the stack animates the difference.
 
+NeoCloud apps are written in Svelte, and `apps/notes-svelte` is the one to copy. `notes-vanilla`, `notes-react` and
+`notes-vue` build the same Notes app to show the shell works anywhere.
+
 ## The one rule: screens follow your state
 
 Render a screen while your state says it is open. The stack slides it in when it appears and out when it goes. The back
@@ -31,7 +34,12 @@ stack.addEventListener('pop', (event) => {
 | `nc-row` (switch) | `change` | `{ on }` |
 | `nc-action` | `select` | |
 | `nc-search` | `search` | `{ text }` |
+| `nc-search` | `textDidBeginEditing`, `textDidEndEditing`, `cancelButtonClicked`, `selectedScopeButtonIndexDidChange` | `{ selectedScope }` for the scope |
 | `nc-bar-item` | `click` | |
+| `nc-sheet` (kit) | `didDismiss`, `didAttemptToDismiss` | |
+| `nc-alert-controller` (kit) | `actionTriggered` | `{ title, style, index }` |
+
+Svelte 5 matches an event attribute's case: `ondidDismiss` listens for `didDismiss`.
 
 ## Svelte 5
 
@@ -86,7 +94,7 @@ appears, set `element.autofocus` from a ref.
 
 ```js
 // vite.config.js: tell Vue the shell's and the kit's tags are custom elements
-vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('nc-') || tag.startsWith('ui-') } } })
+vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('nc-') } } })
 ```
 
 ```vue
@@ -106,16 +114,73 @@ Bind booleans the shell reads by presence as `:checked="cond || undefined"`.
 
 ## No framework
 
-Make the elements with the DOM, keep each screen while it is on the stack (append it to push, remove it to pop), and
-update its contents from your state. `apps/shell-vanilla/src/main.js` is a complete app this way.
+Plain HTML can be the whole app: the shell's elements are custom elements, so write them as markup and let a small
+script keep the state. `apps/notes-vanilla` is a complete app this way.
+
+**The markup is the app.** `index.html` holds the first screen as it is on the page, and each screen or row that comes
+and goes as a `<template>`. What an element does is said in its `data-` attributes, not wired up in code:
+
+```html
+<nc-app>
+  <nc-stack id="stack">
+    <nc-screen title="Folders" data-screen="folders">
+      <nc-bar-item system-item="compose" aria-label="New Note" data-action="compose"></nc-bar-item>
+      <nc-list id="folders"></nc-list>
+    </nc-screen>
+  </nc-stack>
+</nc-app>
+
+<!-- A folder's notes: pushed when a folder is opened. -->
+<template id="notes-screen">
+  <nc-screen data-screen="notes">
+    <nc-search placeholder="Search"></nc-search>
+    <nc-list></nc-list>
+  </nc-screen>
+</template>
+
+<!-- The parts of a list. -->
+<template id="section"><nc-section></nc-section></template>
+<template id="folder-row"><nc-row accessory="chevron"></nc-row></template>
+
+<script type="module" src="/src/main.js"></script>
+```
+
+**Clone templates to make screens and rows.** `document.importNode` makes the copy in this document, so the shell's
+elements in it are ready at once; fill in its properties and append it. Appending a screen to the stack pushes it,
+removing it pops it, and a screen kept while it is open keeps its scroll position and caret.
 
 ```js
 import '@neocloud/shell';
-const app = document.createElement('nc-app');
-const stack = document.createElement('nc-stack');
-const folders = Object.assign(document.createElement('nc-screen'), { title: 'Folders' });
-stack.append(folders);            // the first screen
-app.append(stack);
-document.body.append(app);
-// later: stack.append(notesScreen) pushes it; notesScreen.remove() pops it
+
+const stack = document.getElementById('stack');
+const clone = (id) => document.importNode(document.getElementById(id).content, true).firstElementChild;
+
+let notesScreen = null;
+function render() {
+  document.getElementById('folders').replaceChildren(...groups.map(({ header, items }) => {
+    const section = Object.assign(clone('section'), { header });
+    section.append(...items.map((folder) => {
+      const row = Object.assign(clone('folder-row'), { text: folder.title, symbol: 'folder', value: String(folder.count) });
+      row.dataset.folder = folder.id;
+      return row;
+    }));
+    return section;
+  }));
+  if (state.folder && !notesScreen) stack.append(notesScreen = clone('notes-screen'));   // push
+  else if (!state.folder && notesScreen) { notesScreen.remove(); notesScreen = null; }  // pop
+  if (notesScreen) notesScreen.title = folderTitle(state.folder);
+}
+```
+
+**One listener per event, on the stack.** The shell's events bubble, so the stack hears every row's `select`, every
+bar item's `click`, the search field's `search` and the stack's own `pop`. Read the target's `data-` attributes to know
+what was chosen, change the state, and render again:
+
+```js
+stack.addEventListener('pop', (event) => { if (event.detail.screen?.dataset.screen === 'folders') state.folder = null; render(); });
+stack.addEventListener('click', (event) => { if (event.target.closest('[data-action="compose"]')) compose(); });
+stack.addEventListener('search', (event) => { state.query = event.detail.text; render(); });
+stack.addEventListener('select', ({ target }) => {
+  if (target.dataset.folder) { state.folder = target.dataset.folder; render(); }
+});
 ```

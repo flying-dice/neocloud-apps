@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-navigation-controller>`: UINavigationController, a stack of view controllers (its `<ui-view-controller>`
+ * `<nc-navigation-controller>`: NCNavigationController, a stack of view controllers (its `<nc-view-controller>`
  * children; the last is on top) with a navigation bar that shows the top one's title, its bar items and a back button
  * to the one under it. Adding a controller pushes it with UIKit's slide; removing the top one pops it. The back
  * button and an edge swipe pop by themselves.
@@ -29,41 +29,41 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * `navigationDidChange` when the stack changes.
  */
 export default {
-  title: 'UI Kit/Templates/NavigationController',
+  title: 'NC Kit/Templates/NavigationController',
   tags: ['autodocs'],
   parameters: { ...screenStory, docs: { ...screenStory.docs } },
   globals: screenGlobals,
 };
 
 const folders = html`
-  <ui-collection-view list-appearance="insetGrouped" scrolls="false">
-    <ui-list-section header="iCloud">
-      <ui-collection-view-list-cell text="Notes" image="folder" accessories="label:24 disclosureIndicator"></ui-collection-view-list-cell>
-      <ui-collection-view-list-cell text="Meeting Notes" image="folder" accessories="label:8 disclosureIndicator"></ui-collection-view-list-cell>
-      <ui-collection-view-list-cell text="Recently Deleted" image="trash" accessories="label:3 disclosureIndicator" separator-hidden></ui-collection-view-list-cell>
-    </ui-list-section>
-  </ui-collection-view>`;
+  <nc-collection-view list-appearance="insetGrouped" scrolls="false">
+    <nc-list-section header="iCloud">
+      <nc-collection-view-list-cell text="Notes" image="folder" accessories="label:24 disclosureIndicator"></nc-collection-view-list-cell>
+      <nc-collection-view-list-cell text="Meeting Notes" image="folder" accessories="label:8 disclosureIndicator"></nc-collection-view-list-cell>
+      <nc-collection-view-list-cell text="Recently Deleted" image="trash" accessories="label:3 disclosureIndicator" separator-hidden></nc-collection-view-list-cell>
+    </nc-list-section>
+  </nc-collection-view>`;
 
 const notes = html`
-  <ui-collection-view list-appearance="insetGrouped" scrolls="false">
-    <ui-list-section header="Pinned">
-      <ui-collection-view-list-cell configuration="subtitleCell" text="Release checklist" secondary-text="Yesterday  Tag the build and write the notes" secondary-text-color="secondaryLabel" separator-hidden></ui-collection-view-list-cell>
-    </ui-list-section>
-    <ui-list-section header="December">
-      <ui-collection-view-list-cell configuration="subtitleCell" text="Standup" secondary-text="12/12/2026  DNS answers through the native module" secondary-text-color="secondaryLabel"></ui-collection-view-list-cell>
-      <ui-collection-view-list-cell configuration="subtitleCell" text="Design review" secondary-text="10/12/2026  Compose goes in the bar" secondary-text-color="secondaryLabel" separator-hidden></ui-collection-view-list-cell>
-    </ui-list-section>
-  </ui-collection-view>`;
+  <nc-collection-view list-appearance="insetGrouped" scrolls="false">
+    <nc-list-section header="Pinned">
+      <nc-collection-view-list-cell configuration="subtitleCell" text="Release checklist" secondary-text="Yesterday  Tag the build and write the notes" secondary-text-color="secondaryLabel" separator-hidden></nc-collection-view-list-cell>
+    </nc-list-section>
+    <nc-list-section header="December">
+      <nc-collection-view-list-cell configuration="subtitleCell" text="Standup" secondary-text="12/12/2026  DNS answers through the native module" secondary-text-color="secondaryLabel"></nc-collection-view-list-cell>
+      <nc-collection-view-list-cell configuration="subtitleCell" text="Design review" secondary-text="10/12/2026  Compose goes in the bar" secondary-text-color="secondaryLabel" separator-hidden></nc-collection-view-list-cell>
+    </nc-list-section>
+  </nc-collection-view>`;
 
 /** One screen: the root of the stack, its title and its primary action (compose) at the trailing edge. */
 export const Default = {
   render: (args, context) => screen(html`
-    <ui-navigation-controller standard-appearance="default" scroll-edge-appearance="default">
-      <ui-view-controller title="Folders" view-background-color="systemGroupedBackground">
-        <ui-bar-button-item slot="trailing-items" system-item="add" accessibility-label="New Folder"></ui-bar-button-item>
+    <nc-navigation-controller standard-appearance="default" scroll-edge-appearance="default">
+      <nc-view-controller title="Folders" view-background-color="systemGroupedBackground">
+        <nc-bar-button-item slot="trailing-items" system-item="add" accessibility-label="New Folder"></nc-bar-button-item>
         ${folders}
-      </ui-view-controller>
-    </ui-navigation-controller>`, { appearance: appearanceOf(context) }),
+      </nc-view-controller>
+    </nc-navigation-controller>`, { appearance: appearanceOf(context) }),
 };
 
 /**
@@ -72,12 +72,12 @@ export const Default = {
  */
 export const Pushed = {
   render: (args, context) => screen(html`
-    <ui-navigation-controller standard-appearance="default" scroll-edge-appearance="default">
-      <ui-view-controller title="Folders" view-background-color="systemGroupedBackground">${folders}</ui-view-controller>
-      <ui-view-controller title="Notes" view-background-color="systemGroupedBackground">
-        <ui-bar-button-item slot="trailing-items" system-item="compose" accessibility-label="New Note"></ui-bar-button-item>
-        <ui-bar-button-item slot="trailing-items" image="ellipsis.circle" accessibility-label="More"></ui-bar-button-item>
+    <nc-navigation-controller standard-appearance="default" scroll-edge-appearance="default">
+      <nc-view-controller title="Folders" view-background-color="systemGroupedBackground">${folders}</nc-view-controller>
+      <nc-view-controller title="Notes" view-background-color="systemGroupedBackground">
+        <nc-bar-button-item slot="trailing-items" system-item="compose" accessibility-label="New Note"></nc-bar-button-item>
+        <nc-bar-button-item slot="trailing-items" image="ellipsis.circle" accessibility-label="More"></nc-bar-button-item>
         ${notes}
-      </ui-view-controller>
-    </ui-navigation-controller>`, { appearance: appearanceOf(context) }),
+      </nc-view-controller>
+    </nc-navigation-controller>`, { appearance: appearanceOf(context) }),
 };

@@ -3,6 +3,9 @@ import * as Lists from '../patterns/Lists.stories.js';
 import * as Rows from '../shell/Row.stories.js';
 import * as Search from '../patterns/Search.stories.js';
 import * as MessageRows from '../shell/MessageRow.stories.js';
+import * as Reminders from '../patterns/RemindersApp.stories.js';
+import * as Contacts from '../patterns/ContactsApp.stories.js';
+import * as SettingsApp from '../patterns/SettingsApp.stories.js';
 
 <Meta title="Guidelines/Composing lists" />
 
@@ -27,8 +30,8 @@ row is the place's symbol, its name, a count in grey and a chevron (it opens som
 
 ## A list of items
 
-Notes, assistants, tasks: things you open. Search under the bar; pinned items first, in their own section; each row the
-item's title over a grey line saying when, then the start of its text. No chevron: the whole row opens the item.
+Notes, assistants, messages: things you open. Search under the bar; pinned items first, in their own section; each row
+the item's title over a grey line saying when, then the start of its text. No chevron: the whole row opens the item.
 
 <Canvas of={Lists.ListOfItems} />
 
@@ -37,12 +40,32 @@ picture, their name in bold, the time, the preview, the unread dot.
 
 <Canvas of={MessageRows.Default} />
 
+## A checklist
+
+Reminders, to-dos: things you tick off rather than open. Edge to edge on white (`<nc-list appearance="plain">` on a
+`ground="plain"` screen), each row a circle that completes it, its title and, under it, when it is due. A tap on the
+circle completes the item; a tap on the rest of the row edits it in place, and a new item is a row holding a text
+field. The circle is the row's leading accessory (Patterns/Reminders app).
+
+<Canvas of={Reminders.List} />
+
+## People
+
+Contacts: names under their initial letters, edge to edge on white, one `nc-section header="A"` per letter, the
+person's own card first. Search is how a long list is crossed: there is no A–Z index yet.
+
+<Canvas of={Contacts.People} />
+
 ## Settings
 
-Switches act at once; a value with a chevron opens its choices, where the chosen one has a checkmark. Explain a group in
-its footer, not in the rows. A destructive action goes last, in its own section, in red.
+Switches act at once; a value with a chevron opens its choices, where the chosen one has a checkmark. A short choice
+(a priority, a delay) can be a pop-up instead: the value with ⌃⌄, a menu on a tap. Controls (a stepper, a date, a
+colour) sit at the end of their row (`slot="accessory"`); a slider or segmented control takes a row of its own. Explain
+a group in its footer, not in the rows. A destructive action goes last, in its own section, in red.
 
 <Canvas of={Lists.Settings} />
+
+<Canvas of={SettingsApp.Controls} />
 
 ## Rows
 
@@ -55,12 +78,17 @@ Give a row what it needs and no more.
 | a setting | `text` + `accessory="switch"`, or `value` + `accessory="chevron"` |
 | a choice | `text` + `accessory="checkmark"` on the chosen one |
 | an action | `action` (in the tint) or `destructive` (in red), nothing else |
+| a person | `text`, with `image` (a picture or initials) for the person's own card |
+| a message | `nc-message-row`, not `nc-row` |
+| a field | an `nc-text-field` inside the row, or a control in its `slot="accessory"` |
+| a row in edit mode | `accessory="delete"` (⊖) or `accessory="insert"` (⊕) in an `editing` list |
 
 <Canvas of={Rows.Settings} />
 
 ## Empty and no results
 
-Say what the place would hold and how to add the first thing; for a search with no results, say so and what to try.
+Say what the place would hold and how to add the first thing; for a search with no results, say so and what to try,
+in iOS's words: No Results for “dns”, then Check the spelling or try a new search.
 
 <Canvas of={Search.NoResults} />
 
@@ -69,4 +97,4 @@ Say what the place would hold and how to add the first thing; for a search with 
 - Don't mix places and items in one list.
 - Don't put chevrons on items that open in place, or on switches.
 - Don't explain rows inside them: a footer explains a group.
-- Don't use a separate empty state for a list that is only filtered: say "No results".
+- Don't use a separate empty state for a list that is only filtered: say "No Results for “…”".

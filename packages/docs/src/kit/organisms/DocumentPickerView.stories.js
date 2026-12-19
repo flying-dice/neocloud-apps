@@ -2,16 +2,16 @@ import { html } from 'lit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-document-picker-view>`: the document browser's content (UIDocumentPickerViewController): a title with Cancel and
+ * `<nc-document-picker-view>`: the document browser's content (NCDocumentPickerViewController): a title with Cancel and
  * ⋯, a search field, the tab's empty state, and the Recents, Shared and Browse tabs. It is drawn by the kit, so opening
  * a file starts the same way in every browser; Browse opens the browser's own file chooser, which picks the files.
  *
  * Offer it where the person brings a file in (attach a file to a note, import a list of DNS records). **An app doesn't
- * write this element:** it presents a `UIDocumentPickerViewController`, which puts this view in a full-height
- * `<ui-sheet>`, switches tabs, and tells its delegate which files were picked, or that the person cancelled.
+ * write this element:** it presents a `NCDocumentPickerViewController`, which puts this view in a full-height
+ * `<nc-sheet>`, switches tabs, and tells its delegate which files were picked, or that the person cancelled.
  *
  * ```js
- * const picker = new UIDocumentPickerViewController({ forOpeningContentTypes: [UTType.plainText] });
+ * const picker = new NCDocumentPickerViewController({ forOpeningContentTypes: [UTType.plainText] });
  * picker.delegate = {
  *   documentPickerDidPickDocumentsAt: (picker, files) => attach(files),
  *   documentPickerWasCancelled: () => {},
@@ -28,7 +28,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * Events (not bubbling): `cancel` when Cancel is tapped, `tab` ({ detail: the tab's index }) when a tab is chosen.
  */
 export default {
-  title: 'UI Kit/Organisms/Document Picker View',
+  title: 'NC Kit/Organisms/Document Picker View',
   tags: ['autodocs'],
 };
 
@@ -50,9 +50,9 @@ export const Recents = {
   parameters: screenStory,
   globals: screenGlobals,
   render: (args, context) => screen(html`${note}
-    <ui-sheet presented detents="large">
-      <ui-document-picker-view></ui-document-picker-view>
-    </ui-sheet>`, { appearance: appearanceOf(context) }),
+    <nc-sheet presented detents="large">
+      <nc-document-picker-view></nc-document-picker-view>
+    </nc-sheet>`, { appearance: appearanceOf(context) }),
 };
 
 /** The Shared tab chosen: the title and the empty state follow it. */
@@ -60,7 +60,7 @@ export const Shared = {
   parameters: screenStory,
   globals: screenGlobals,
   render: (args, context) => screen(html`${note}
-    <ui-sheet presented detents="large">
-      <ui-document-picker-view heading="Shared" selected-tab="1"></ui-document-picker-view>
-    </ui-sheet>`, { appearance: appearanceOf(context) }),
+    <nc-sheet presented detents="large">
+      <nc-document-picker-view heading="Shared" selected-tab="1"></nc-document-picker-view>
+    </nc-sheet>`, { appearance: appearanceOf(context) }),
 };

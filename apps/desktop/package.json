@@ -7,9 +7,7 @@
     "dev": "vite --host 127.0.0.1"
   },
   "dependencies": {
-    "framework7": "catalog:",
     "framework7-icons": "catalog:",
-    "framework7-svelte": "catalog:",
     "svelte": "catalog:"
   },
   "devDependencies": {

@@ -12,12 +12,12 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797687965454,
+ "launchedAt": 1797705759106,
  "screenshot": "compose.png",
  "problems": [],
  "keyboard": [
   0,
-  946,
+  583,
   402,
   233
  ],
@@ -338,7 +338,7 @@
    "name": "Add and options",
    "frame": [
     12,
-    798,
+    496,
     36,
     36
    ],
@@ -350,7 +350,7 @@
    "name": "Add",
    "frame": [
     12,
-    798,
+    496,
     36,
     36
    ],
@@ -364,7 +364,7 @@
    "name": "",
    "frame": [
     70,
-    805,
+    503,
     284,
     22
    ],
@@ -377,7 +377,7 @@
    "name": "Dictate",
    "frame": [
     366,
-    807,
+    505,
     12,
     18
    ],

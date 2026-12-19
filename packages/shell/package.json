@@ -2,7 +2,7 @@
   "name": "@neocloud/shell",
   "private": true,
   "type": "module",
-  "description": "The NeoCloud app shell as custom elements (nc-app, nc-stack, nc-screen, nc-list, \u2026) any framework renders, on @neocloud/uikit. demo/notes.js is the Notes blueprint the shell-* demo apps share.",
+  "description": "The NeoCloud app shell as custom elements (nc-app, nc-stack, nc-screen, nc-list, \u2026) any framework renders, on @neocloud/kit. demo/notes.js is the Notes blueprint the notes-* demo apps share.",
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",
@@ -12,7 +12,7 @@
     "./src/*.ts"
   ],
   "dependencies": {
-    "@neocloud/uikit": "workspace:*",
+    "@neocloud/kit": "workspace:*",
     "lit": "catalog:"
   }
 }

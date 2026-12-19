@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-tab-bar>` and `<ui-tab-bar-item>`: UITabBar and UITabBarItem, the bar of tabs at the foot of an iPhone app
+ * `<nc-tab-bar>` and `<nc-tab-bar-item>`: NCTabBar and NCTabBarItem, the bar of tabs at the foot of an iPhone app
  * that moves between its top-level sections. Each tab shows its symbol over a small title, the selected one in the
  * tint; symbols take their filled form (`folder` draws `folder.fill`).
  *
@@ -10,11 +10,11 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  * Activity, Settings). An app with one list of things and its details doesn't need them: one `<nc-stack>` is enough.
  * Tabs switch sections; they are never actions (put actions in the bar).
  *
- * An app rarely places a tab bar itself: `<ui-tab-bar-controller>` with a `<ui-tab>` per section draws it at the foot
+ * An app rarely places a tab bar itself: `<nc-tab-bar-controller>` with a `<nc-tab>` per section draws it at the foot
  * of the window, keeps each section's stack, and on an iPad shows the floating tab bar instead
- * (see AtTheFootOfAScreen). Use `<ui-tab-bar>` directly only for a layout of your own.
+ * (see AtTheFootOfAScreen). Use `<nc-tab-bar>` directly only for a layout of your own.
  *
- * | `<ui-tab-bar>` | |
+ * | `<nc-tab-bar>` | |
  * | --- | --- |
  * | `selected-index` | the selected item (0 by default) |
  * | `unselected-item-tint-color` | the other items' colour (systemGray by default) |
@@ -22,7 +22,7 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  * | `appearance` | `default` (the bar material), `opaque` or `transparent` |
  * | `at-scroll-edge` | transparent, as when the content's end is above the bar |
  *
- * | `<ui-tab-bar-item>` | |
+ * | `<nc-tab-bar-item>` | |
  * | --- | --- |
  * | `title` | the label under the symbol |
  * | `image` | an SF Symbol name (or an image URL) |
@@ -34,7 +34,7 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  * Event: `didSelectItem` ({ index, item }) on the bar when the person taps a tab.
  */
 export default {
-  title: 'UI Kit/Organisms/TabBar',
+  title: 'NC Kit/Organisms/TabBar',
   tags: ['autodocs'],
 };
 
@@ -47,43 +47,43 @@ const atFoot = (bar, context) => panel(html`<div style="height:100%;display:flex
 
 /** Four sections, the first selected. */
 export const Default = {
-  render: (args, context) => atFoot(html`<ui-tab-bar style="width:402px">
-      <ui-tab-bar-item title="Servers" image="server.rack"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Activity" image="clock"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Alerts" image="bell"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Settings" image="gearshape"></ui-tab-bar-item>
-    </ui-tab-bar>`, context),
+  render: (args, context) => atFoot(html`<nc-tab-bar style="width:402px">
+      <nc-tab-bar-item title="Servers" image="server.rack"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Activity" image="clock"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Alerts" image="bell"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Settings" image="gearshape"></nc-tab-bar-item>
+    </nc-tab-bar>`, context),
 };
 
 /** A badge counts what is new in a section. */
 export const WithBadge = {
-  render: (args, context) => atFoot(html`<ui-tab-bar style="width:402px" selected-index="1">
-      <ui-tab-bar-item title="Servers" image="server.rack"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Activity" image="clock"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Alerts" image="bell" badge-value="3"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Settings" image="gearshape"></ui-tab-bar-item>
-    </ui-tab-bar>`, context),
+  render: (args, context) => atFoot(html`<nc-tab-bar style="width:402px" selected-index="1">
+      <nc-tab-bar-item title="Servers" image="server.rack"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Activity" image="clock"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Alerts" image="bell" badge-value="3"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Settings" image="gearshape"></nc-tab-bar-item>
+    </nc-tab-bar>`, context),
 };
 
 /** A section that isn't available yet is dimmed. */
 export const DisabledItem = {
-  render: (args, context) => atFoot(html`<ui-tab-bar style="width:402px">
-      <ui-tab-bar-item title="Servers" image="server.rack"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Activity" image="clock"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Alerts" image="bell" is-enabled="false"></ui-tab-bar-item>
-      <ui-tab-bar-item title="Settings" image="gearshape"></ui-tab-bar-item>
-    </ui-tab-bar>`, context),
+  render: (args, context) => atFoot(html`<nc-tab-bar style="width:402px">
+      <nc-tab-bar-item title="Servers" image="server.rack"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Activity" image="clock"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Alerts" image="bell" is-enabled="false"></nc-tab-bar-item>
+      <nc-tab-bar-item title="Settings" image="gearshape"></nc-tab-bar-item>
+    </nc-tab-bar>`, context),
 };
 
 /**
- * The way an app gets its tab bar: a `<ui-tab-bar-controller>` in the window, one `<ui-tab>` per section, each holding
+ * The way an app gets its tab bar: a `<nc-tab-bar-controller>` in the window, one `<nc-tab>` per section, each holding
  * that section's `<nc-stack>`. The controller draws the tab bar at the foot of the screen.
  */
 export const AtTheFootOfAScreen = {
   parameters: screenStory,
   globals: screenGlobals,
-  render: (args, context) => screen(html`<ui-tab-bar-controller selected-tab="servers">
-      <ui-tab identifier="servers" title="Servers" image="server.rack">
+  render: (args, context) => screen(html`<nc-tab-bar-controller selected-tab="servers">
+      <nc-tab identifier="servers" title="Servers" image="server.rack">
         <nc-stack>
           <nc-screen title="Servers">
             <nc-bar-item system-item="add"></nc-bar-item>
@@ -96,15 +96,15 @@ export const AtTheFootOfAScreen = {
             </nc-list>
           </nc-screen>
         </nc-stack>
-      </ui-tab>
-      <ui-tab identifier="activity" title="Activity" image="clock">
+      </nc-tab>
+      <nc-tab identifier="activity" title="Activity" image="clock">
         <nc-stack><nc-screen title="Activity"></nc-screen></nc-stack>
-      </ui-tab>
-      <ui-tab identifier="alerts" title="Alerts" image="bell" badge-value="3">
+      </nc-tab>
+      <nc-tab identifier="alerts" title="Alerts" image="bell" badge-value="3">
         <nc-stack><nc-screen title="Alerts"></nc-screen></nc-stack>
-      </ui-tab>
-      <ui-tab identifier="settings" title="Settings" image="gearshape">
+      </nc-tab>
+      <nc-tab identifier="settings" title="Settings" image="gearshape">
         <nc-stack><nc-screen title="Settings"></nc-screen></nc-stack>
-      </ui-tab>
-    </ui-tab-bar-controller>`, { appearance: appearanceOf(context) }),
+      </nc-tab>
+    </nc-tab-bar-controller>`, { appearance: appearanceOf(context) }),
 };

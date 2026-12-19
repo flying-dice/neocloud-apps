@@ -14,14 +14,14 @@ final class ModelChecks: XCTestCase {
         return d
     }
 
-    func testRegistryIsTheShippingFourteenInTitleOrder() {
+    func testRegistryIsTheShippingThirteenInTitleOrder() {
         let titles = Fixtures.registry.map(\.title)
-        XCTAssertEqual(titles, ["Agents", "Calculator", "Containers", "DNS", "Keychain", "Notebooks", "Notes", "Pages",
+        XCTAssertEqual(titles, ["Agents", "Containers", "DNS", "Keychain", "Notebooks", "Notes", "Pages",
                                 "Processes", "Projects", "Services", "Skills", "Terminal", "Todos"])
-        XCTAssertEqual(Fixtures.registry.first { $0.id == "calculator" }?.hex, 0xb85000)
+        XCTAssertEqual(Fixtures.registry.first { $0.id == "notes" }?.hex, 0xf5b400)
         XCTAssertFalse(Fixtures.registry.contains { $0.frame == .legacy })
         let withLegacy = Fixtures.registry(includingLegacy: true)
-        XCTAssertEqual(withLegacy.count, 15)
+        XCTAssertEqual(withLegacy.count, 14)
         XCTAssertEqual(withLegacy.map(\.title), withLegacy.map(\.title).sorted { $0.localizedStandardCompare($1) == .orderedAscending })
     }
 
@@ -35,13 +35,13 @@ final class ModelChecks: XCTestCase {
         XCTAssertEqual(Search.filter(Fixtures.registry, "note").map(\.id), ["notebooks", "notes"])
         XCTAssertEqual(Search.filter(Fixtures.registry, "docker").map(\.id), ["containers"])
         XCTAssertTrue(Search.filter(Fixtures.registry, "xxxyyy").isEmpty)
-        XCTAssertEqual(Search.filter(Fixtures.registry, "  ").count, 15)
+        XCTAssertEqual(Search.filter(Fixtures.registry, "  ").count, 13)
     }
 
     func testEnterOpensFirstMatchAndResetsSearch() {
         let d = desktop()
-        d.query = "calc"
-        XCTAssertEqual(d.openFirstMatch()?.id, "calculator")
+        d.query = "term"
+        XCTAssertEqual(d.openFirstMatch()?.id, "terminal")
         XCTAssertEqual(d.query, "")
         d.query = "xxxyyy"
         XCTAssertNil(d.openFirstMatch())
@@ -88,12 +88,12 @@ final class ModelChecks: XCTestCase {
         let d = desktop()
         d.open("notes")
         d.frame("notes").wrappedValue.draft = "Draft"
-        d.open("calculator"); d.goHome(); d.open("notes")
+        d.open("terminal"); d.goHome(); d.open("notes")
         XCTAssertEqual(d.front?.appID, "notes")
         XCTAssertEqual(d.front?.loads, 1)
         XCTAssertEqual(d.snapshot.frames["notes"]?.draft, "Draft")
         XCTAssertTrue(d.hasUnsavedWork("notes"))
-        XCTAssertFalse(d.hasUnsavedWork("calculator"))
+        XCTAssertFalse(d.hasUnsavedWork("terminal"))
     }
 
     func testReloadResetsOnlyThatFrame() {
@@ -137,41 +137,10 @@ final class ModelChecks: XCTestCase {
         XCTAssertTrue(tall.contains(Geometry.rect(for: w, in: tall)))
     }
 
-    func testCalculatorNeverTraps() {
-        XCTAssertEqual(Calc.evaluate("7×6"), "42")
-        XCTAssertEqual(Calc.evaluate("99999999999999999999"), "Error")
-        XCTAssertEqual(Calc.evaluate("9223372036854775807+1"), "Error")
-        var d = "0"
-        for _ in 0..<40 { d = Calc.press("9", on: d) }
-        XCTAssertEqual(d.count, Calc.maxDigits)
-        XCTAssertEqual(Calc.press("+", on: "7×"), "7+")
-        XCTAssertEqual(Calc.press("4", on: "Error"), "4")
-    }
-
-    /// A negative result can be calculated on, in either minus sign, and stays overflow-safe.
-    func testCalculatorNegatives() {
-        XCTAssertEqual(Calc.evaluate("3−5"), "−2")
-        XCTAssertEqual(Calc.evaluate("−2+1"), "−1")
-        XCTAssertEqual(Calc.evaluate(String(-2) + "+1"), "−1")
-        XCTAssertEqual(Calc.evaluate("−9223372036854775807−1"), "−9223372036854775808")
-        XCTAssertEqual(Calc.evaluate("−9223372036854775807−2"), "Error")
-        XCTAssertEqual(Calc.evaluate("−9223372036854775808"), "Error")   // magnitude does not fit while parsing
-        var d = "0"
-        for k in ["3", "−", "5", "=", "+", "1", "="] { d = Calc.press(k, on: d) }
-        XCTAssertEqual(d, "−1")
-    }
-
-    /// = straight after an operator keeps the entry instead of applying it to 0.
-    func testEqualsAfterOperatorKeepsEntry() {
-        XCTAssertEqual(Calc.press("=", on: "7×"), "7")
-        XCTAssertEqual(Calc.press("=", on: "12+"), "12")
-        XCTAssertEqual(Calc.press("=", on: "0"), "0")
-    }
-
     func testSubmitAndOpenFirstMatchShareOneRule() {
         let d = desktop()
-        d.query = "calc"
-        XCTAssertEqual(d.firstMatch?.id, "calculator")
+        d.query = "term"
+        XCTAssertEqual(d.firstMatch?.id, "terminal")
         d.query = "xxxyyy"
         XCTAssertNil(d.firstMatch)
     }

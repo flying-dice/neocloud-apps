@@ -17,7 +17,7 @@ otherwise, the design wins for that app; note it in the app's README.
 3. **The search field is not part of the bar.** It sits on the page's ground below the bar, with space between them
    (10 pt), and the list's first header close under it (20 pt to the header text). Don't put it inside the bar's
    material, and don't tuck it up against the bar's edge.
-   *Shell:* `nc-search` in an `nc-screen` (`--ui-search-lift: 0px`, `--ui-search-after: -10px`).
+   *Shell:* `nc-search` in an `nc-screen` (`--nc-search-lift: 0px`, `--nc-search-after: -10px`).
 4. **Actions live in the bar, not a bottom toolbar.** The screen's primary action (compose, add) is the outermost item
    at the trailing edge (top right), as iOS places it; secondary actions sit to its left, with ⋯ menus holding the rest
    (sort, filter, pin, delete). Don't use a bottom toolbar for one or two actions.

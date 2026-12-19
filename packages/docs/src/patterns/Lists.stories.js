@@ -11,7 +11,8 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  *
  * **A list of items** (notes, messages, assistants) puts its search field under the bar, its pinned items in a section
  * of their own at the top, and each row's title over a grey second line (when, then the start of its text). No
- * chevrons: the whole row opens the item.
+ * chevrons: the whole row opens the item (Mail's message rows are the exception: iOS 18 draws a small chevron after
+ * the time, `nc-message-row chevron`).
  *
  * **Settings** mixes switches, values that open a choice (with a chevron), and a destructive action in its own group at
  * the end, with a footer saying what it does.

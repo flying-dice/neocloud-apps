@@ -2,15 +2,15 @@ import { html } from 'lit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-print-options-view>`: the Options sheet UIPrintInteractionController shows before printing: Cancel, Print,
+ * `<nc-print-options-view>`: the Options sheet NCPrintInteractionController shows before printing: Cancel, Print,
  * the printer, copies, paper size, orientation, scaling and layout. It is the sheet the person sees; Print then opens
  * the browser's own print dialog, which does the printing.
  *
- * An app doesn't build it. To print, give `UIPrintInteractionController.shared` (from `@neocloud/uikit`) what to
- * print and present it: it shows this view in a large `<ui-sheet>`, and prints when the person taps Print.
+ * An app doesn't build it. To print, give `NCPrintInteractionController.shared` (from `@neocloud/kit`) what to
+ * print and present it: it shows this view in a large `<nc-sheet>`, and prints when the person taps Print.
  *
  * ```js
- * const print = UIPrintInteractionController.shared;
+ * const print = NCPrintInteractionController.shared;
  * print.printInfo = { ...print.printInfo, jobName: 'Restarting web-01' };
  * print.printingItem = noteElement;          // an element, an HTML string or a Blob
  * print.present(true, (controller, completed) => {});
@@ -31,7 +31,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * Events (on the element): `cancel` when the person taps Cancel, `print` when they tap Print.
  */
 export default {
-  title: 'UI Kit/Organisms/PrintOptionsView',
+  title: 'NC Kit/Organisms/PrintOptionsView',
   tags: ['autodocs'],
   render: (args, context) => screen(html`<nc-stack>
       <nc-screen title="Runbook" ground="plain">
@@ -42,10 +42,10 @@ export default {
         </nc-content>
       </nc-screen>
     </nc-stack>
-    <ui-sheet detents="large" presented>
-      <ui-print-options-view style="height:100%" printer=${args.printer} copies=${args.copies} paper-size=${args.paperSize}
-        orientation=${args.orientation} .canPrint=${args.canPrint}></ui-print-options-view>
-    </ui-sheet>`, { appearance: appearanceOf(context) }),
+    <nc-sheet detents="large" presented>
+      <nc-print-options-view style="height:100%" printer=${args.printer} copies=${args.copies} paper-size=${args.paperSize}
+        orientation=${args.orientation} .canPrint=${args.canPrint}></nc-print-options-view>
+    </nc-sheet>`, { appearance: appearanceOf(context) }),
   args: { printer: 'Browser Print Dialog', copies: 1, paperSize: 'A4', orientation: 'portrait', canPrint: true },
   argTypes: { orientation: { control: 'inline-radio', options: ['portrait', 'landscape'] } },
 };
@@ -53,7 +53,7 @@ export default {
 // A screen's parameters go on each story: the docs page's description replaces the meta's own parameters.
 const onScreen = { parameters: screenStory, globals: screenGlobals };
 
-/** As UIPrintInteractionController presents it: the browser's print dialog as the printer, Print enabled. */
+/** As NCPrintInteractionController presents it: the browser's print dialog as the printer, Print enabled. */
 export const Default = { ...onScreen };
 
 /** Two copies in landscape. */

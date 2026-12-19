@@ -1,33 +1,33 @@
 import { html } from 'lit';
-import { UIFontPickerViewController } from '@neocloud/uikit';
+import { NCFontPickerViewController } from '@neocloud/kit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-font-picker>`: the view of UIFontPickerViewController, the system font picker: a search field and the font
+ * `<nc-font-picker>`: the view of NCFontPickerViewController, the system font picker: a search field and the font
  * families in alphabetical sections, each name drawn in its own font, the chosen one ticked. Use it where the person
  * picks a typeface for their own content (a note's or a page's font).
  *
- * Don't create the element yourself: make a `UIFontPickerViewController` (from `@neocloud/uikit`) and present its
- * `view` in a `<ui-sheet>`, as UIKit presents the picker. The web can't list the fonts a device has, so the picker
+ * Don't create the element yourself: make a `NCFontPickerViewController` (from `@neocloud/kit`) and present its
+ * `view` in a `<nc-sheet>`, as UIKit presents the picker. The web can't list the fonts a device has, so the picker
  * offers iOS's own families unless the app gives it `families`.
  *
  * ```js
- * const picker = new UIFontPickerViewController({ filteredTraits: ['traitMonoSpace'] });
+ * const picker = new NCFontPickerViewController({ filteredTraits: ['traitMonoSpace'] });
  * picker.delegate = { fontPickerViewControllerDidPickFont: (picker, font) => { setFont(font.family); sheet.dismiss(); } };
  * sheet.append(picker.view);
  * sheet.present();
  * ```
  *
- * | UIFontPickerViewController | |
+ * | NCFontPickerViewController | |
  * | --- | --- |
- * | `new UIFontPickerViewController(configuration)` | `includeFaces`, `displayUsingSystemFont` (names in the system font), `filteredTraits` (`['traitMonoSpace']` lists monospaced families only), `filteredLanguages` |
+ * | `new NCFontPickerViewController(configuration)` | `includeFaces`, `displayUsingSystemFont` (names in the system font), `filteredTraits` (`['traitMonoSpace']` lists monospaced families only), `filteredLanguages` |
  * | `families` | the family names offered |
  * | `selectedFontDescriptor` | the chosen { family, face }, ticked in the list |
  * | `delegate` | `fontPickerViewControllerDidPickFont(picker, { family, face })` when the person taps a family; `fontPickerViewControllerDidCancel(picker)` when `cancel()` is called |
- * | `view` | the `<ui-font-picker>` to present |
+ * | `view` | the `<nc-font-picker>` to present |
  */
 export default {
-  title: 'UI Kit/Organisms/FontPicker',
+  title: 'NC Kit/Organisms/FontPicker',
   tags: ['autodocs'],
 };
 
@@ -46,13 +46,13 @@ const note = html`<nc-stack>
 </nc-stack>`;
 
 const presentPicker = (context, picker) =>
-  screen(html`${note}<ui-sheet detents="large" presented>${picker.view}</ui-sheet>`, { appearance: appearanceOf(context) });
+  screen(html`${note}<nc-sheet detents="large" presented>${picker.view}</nc-sheet>`, { appearance: appearanceOf(context) });
 
 /** Every family, Avenir Next chosen, each name in its own font. */
 export const Default = {
   ...onScreen,
   render: (args, context) => {
-    const picker = new UIFontPickerViewController();
+    const picker = new NCFontPickerViewController();
     picker.selectedFontDescriptor = { family: 'Avenir Next' };
     return presentPicker(context, picker);
   },
@@ -61,11 +61,11 @@ export const Default = {
 /** Only monospaced families, for code. */
 export const Monospaced = {
   ...onScreen,
-  render: (args, context) => presentPicker(context, new UIFontPickerViewController({ filteredTraits: ['traitMonoSpace'] })),
+  render: (args, context) => presentPicker(context, new NCFontPickerViewController({ filteredTraits: ['traitMonoSpace'] })),
 };
 
 /** The names drawn in the system font, for a long list that reads evenly. */
 export const InTheSystemFont = {
   ...onScreen,
-  render: (args, context) => presentPicker(context, new UIFontPickerViewController({ displayUsingSystemFont: true })),
+  render: (args, context) => presentPicker(context, new NCFontPickerViewController({ displayUsingSystemFont: true })),
 };

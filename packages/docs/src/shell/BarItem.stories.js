@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import { presentMenu } from '@neocloud/uikit';
+import { presentMenu } from '@neocloud/kit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
 
 /**
@@ -9,7 +9,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  *
  * | Attribute | |
  * | --- | --- |
- * | `system-item` | a system button: `add`, `compose`, `edit`, `done`, `cancel`, `save`, `trash`, `action`, … |
+ * | `system-item` | a system button: `add`, `compose`, `edit`, `done`, `cancel`, `save`, `trash`, `action`, …; `flexibleSpace` between toolbar items |
  * | `image` | an SF Symbol name, for a button of your own (`ellipsis.circle` for a ⋯ menu) |
  * | `title` | a text button (`Edit`, `Select`) |
  * | `placement` | `trailing` (the default), `leading`, or `toolbar` (only with several actions on a selection) |

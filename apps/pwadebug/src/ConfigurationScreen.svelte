@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
 
   // What this page installs with, as the browser has it: the manifest the page links to, fetched, and the install tags
   // in its head (the shared tooling's, plus anything the kit added at run time, such as its own theme-color).

@@ -1,20 +1,23 @@
-<script>
-  import ProfileHeader from '@neocloud/uikit/patterns/ProfileHeader.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import { KINDS, chatBlocker, secretLabel } from './model.js';
-  import { app } from './store.svelte.js';
+<script lang="ts">
+  import ProfileHeader from '@neocloud/kit/patterns/ProfileHeader.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import { KINDS, chatBlocker, isSecret, secretLabel } from './model.ts';
+  import { app } from './store.svelte.ts';
+  import type { HTMLAttributes } from 'svelte/elements';
+  import type { Assistant, CardAction, CardRow } from './types.ts';
 
   /**
    * An assistant's card, as Contacts shows a person: its picture or monogram and name on the grey header with four
    * quick actions, then its fields as small labels over their values, its secrets, variables and skills, its notes,
    * and the action rows passed in.
    */
-  let { assistant, actions = [], rows = [], ...rest } = $props();
+  interface Props extends HTMLAttributes<HTMLDivElement> { assistant: Assistant; actions?: CardAction[]; rows?: CardRow[] }
+  let { assistant, actions = [], rows = [], ...rest }: Props = $props();
 
   const kind = $derived(KINDS[assistant.kind] ?? KINDS.remote);
   // A field as the prototype's card draws one: 10 pt above and below its label and value (61 pt with SwiftUI's frames).
-  const field = (title, value, id, more = {}) => ({ id, title, value: value || '—', stacked: true, plain: true, pad: 10.5, ...more });
-  const secrets = $derived((assistant.env ?? []).filter(entry => entry.secret));
+  const field = (title: string, value: string | null, id: string, more: Record<string, unknown> = {}) => ({ id, title, value: value || '—', stacked: true, plain: true, pad: 10.5, ...more });
+  const secrets = $derived((assistant.env ?? []).filter(isSecret));
   const variables = $derived((assistant.env ?? []).filter(entry => !entry.secret));
   const blocker = $derived(chatBlocker(assistant, app.providers));
   const sections = $derived([
@@ -43,5 +46,5 @@
 
 <style>
   /* The prototype's cards: 20 pt below the header and 20 pt apart (a grouped list's sections are 35). */
-  .card { display: grid; padding-bottom: 24px; --ui-m-list-grouped-section-spacing: 20px; }
+  .card { display: grid; padding-bottom: 24px; --nc-m-list-grouped-section-spacing: 20px; }
 </style>

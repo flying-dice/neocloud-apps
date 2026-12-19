@@ -1,10 +1,10 @@
-<script>
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import EmptyState from '@neocloud/uikit/patterns/EmptyState.svelte';
-  import SectionIndex from '@neocloud/uikit/patterns/SectionIndex.svelte';
-  import { KINDS, inScope, letter, nameParts, scopeTitle } from './model.js';
-  import { app, load, newAssistant, openAssistant } from './store.svelte.js';
+<script lang="ts">
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
+  import SectionIndex from '@neocloud/kit/patterns/SectionIndex.svelte';
+  import { KINDS, inScope, letter, nameParts, scopeTitle } from './model.ts';
+  import { app, load, newAssistant, openAssistant } from './store.svelte.ts';
 
   // Contacts' list of people: the list's name as a large title, search, the assistants in A–Z sections with the last
   // word of each name bold, the letters down the trailing edge, + for a new assistant, swipe to delete.
@@ -25,7 +25,7 @@
   })));
 </script>
 
-<Screen title={scopeTitle(scope)} ground="plain" search="Search" onsearch={text => (query = text)}
+<Screen title={scopeTitle(scope)} ground="plain" search="Search" onsearch={(text: string) => (query = text)}
   data-screen="list" data-testid="assistants-list"
   items={{ trailing: [{ systemItem: 'add', label: 'New Assistant', testid: 'new-assistant', onselect: newAssistant }] }}>
   {#if app.failed}

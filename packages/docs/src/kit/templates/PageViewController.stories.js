@@ -3,7 +3,7 @@ import { ref } from 'lit/directives/ref.js';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-page-view-controller>`: UIPageViewController in its scroll style, pages the person swipes between (an
+ * `<nc-page-view-controller>`: NCPageViewController in its scroll style, pages the person swipes between (an
  * onboarding flow, a photo viewer, the days of a calendar). Its pages are elements; a `dataSource` says which page
  * comes before and after each, and `setViewControllers([page])` shows one. With `presentationCount` and
  * `presentationIndex` on the data source it shows a page control: white dots, as UIKit's, in a 24 pt strip under the
@@ -25,7 +25,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.j
  * No DOM events: the delegate hears the transitions.
  */
 export default {
-  title: 'UI Kit/Templates/PageViewController',
+  title: 'NC Kit/Templates/PageViewController',
   tags: ['autodocs'],
   parameters: { ...screenStory, docs: { ...screenStory.docs } },
   globals: screenGlobals,
@@ -50,9 +50,9 @@ const showPages = (controller, start) => {
 
 const page = (symbol, title, text) => html`
   <div style="display:grid;place-content:center;justify-items:center;gap:12px;padding:32px;text-align:center">
-    <ui-image-view image=${symbol} point-size="64" tint-color="white"></ui-image-view>
-    <ui-label font="title1.emphasized" text-color="white" text=${title}></ui-label>
-    <ui-label font="body" text-color="white" number-of-lines="0" text-alignment="center" text=${text}></ui-label>
+    <nc-image-view image=${symbol} point-size="64" tint-color="white"></nc-image-view>
+    <nc-label font="title1.emphasized" text-color="white" text=${title}></nc-label>
+    <nc-label font="body" text-color="white" number-of-lines="0" text-alignment="center" text=${text}></nc-label>
   </div>`;
 
 const welcome = html`
@@ -63,11 +63,11 @@ const welcome = html`
 /** An onboarding flow, as a whole screen: swipe sideways between the pages. */
 export const Onboarding = {
   render: (args, context) => screen(html`
-    <ui-page-view-controller style="display:block;height:100%;background:var(--ui-color-system-indigo)" ${ref(pageThrough(0))}>${welcome}</ui-page-view-controller>`, { appearance: appearanceOf(context) }),
+    <nc-page-view-controller style="display:block;height:100%;background:var(--nc-color-system-indigo)" ${ref(pageThrough(0))}>${welcome}</nc-page-view-controller>`, { appearance: appearanceOf(context) }),
 };
 
 /** Shown at a later page: `setViewControllers([pages[2]])`. The page control follows `presentationIndex`. */
 export const LastPage = {
   render: (args, context) => screen(html`
-    <ui-page-view-controller style="display:block;height:100%;background:var(--ui-color-system-indigo)" ${ref(pageThrough(2))}>${welcome}</ui-page-view-controller>`, { appearance: appearanceOf(context) }),
+    <nc-page-view-controller style="display:block;height:100%;background:var(--nc-color-system-indigo)" ${ref(pageThrough(2))}>${welcome}</nc-page-view-controller>`, { appearance: appearanceOf(context) }),
 };

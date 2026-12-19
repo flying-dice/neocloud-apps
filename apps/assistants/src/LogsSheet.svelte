@@ -1,13 +1,14 @@
-<script>
-  import Sheet from '@neocloud/uikit/patterns/Sheet.svelte';
-  import NavigationStack from '@neocloud/uikit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import EmptyState from '@neocloud/uikit/patterns/EmptyState.svelte';
-  import { app, assistantById, showLogs } from './store.svelte.js';
+<script lang="ts">
+  import Sheet from '@neocloud/kit/patterns/Sheet.svelte';
+  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
+  import { app, assistantById, showLogs } from './store.svelte.ts';
 
   // The assistant's last lines of output from its most recent chat, newest at the bottom, as a console shows them.
   let open = $state(true);
-  const logs = $derived(app.logs);
+  // Shown only while there are logs to show (App.svelte).
+  const logs = $derived(app.logs!);
   const name = $derived(assistantById(logs.id)?.name ?? 'Assistant');
 </script>
 
@@ -31,5 +32,5 @@
 <style>
   /* 12 pt monospaced on SwiftUI's 14 pt lines, as the prototype's logs. */
   pre { margin: 0; padding: 12px 16px 24px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere;
-    font: 12px/14px ui-monospace, Menlo, monospace; color: var(--ui-color-label); }
+    font: 12px/14px ui-monospace, Menlo, monospace; color: var(--nc-color-label); }
 </style>

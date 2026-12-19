@@ -1,47 +1,47 @@
 import { html } from 'lit';
 import { ref } from 'lit/directives/ref.js';
-import { UIFindInteraction, UIFindSession, UIPlainTextSearching } from '@neocloud/uikit';
+import { NCFindInteraction, NCFindSession, NCPlainTextSearching } from '@neocloud/kit';
 import { screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-find-bar>` and `<ui-find-highlights>`: find (and replace) in a page of text, as UIFindInteraction does it in
+ * `<nc-find-bar>` and `<nc-find-highlights>`: find (and replace) in a page of text, as NCFindInteraction does it in
  * Notes and Safari.
  *
- * - **`<ui-find-bar>`** is the find navigator: Done, the search field with its "2 of 5" count and clear button, and
+ * - **`<nc-find-bar>`** is the find navigator: Done, the search field with its "2 of 5" count and clear button, and
  *   the previous and next chevrons; with replace, a second row with a Replace field and button. It sits at the foot of
  *   the window, where the keyboard's accessory bar would be: put it in the window (`<nc-app>`), beside the stack.
- * - **`<ui-find-highlights>`** marks the results in the text: the page dims, each result sits in a clear pill, and the
- *   current one is yellow and lifted. Put it over the `<ui-text-view>` it searches, in a positioned container the
+ * - **`<nc-find-highlights>`** marks the results in the text: the page dims, each result sits in a clear pill, and the
+ *   current one is yellow and lifted. Put it over the `<nc-text-view>` it searches, in a positioned container the
  *   size of the text view; it measures the results from the text view's own layout.
  *
  * Offer find on a screen of text the person reads or edits (a note, a log, a page), from its ⋯ menu ("Find in Note")
- * and ⌘F. Both are driven by a `UIFindInteraction`, whose session searches the text:
+ * and ⌘F. Both are driven by a `NCFindInteraction`, whose session searches the text:
  *
  * ```js
- * const interaction = new UIFindInteraction({ makeSession: () => new UIFindSession(new UIPlainTextSearching(note.text)) });
+ * const interaction = new NCFindInteraction({ makeSession: () => new NCFindSession(new NCPlainTextSearching(note.text)) });
  * interaction.presentFindNavigator(false);   // true shows the Replace row
  * findBar.interaction = interaction;
  * highlights.textView = textView;
  * highlights.session = interaction.session;
  * ```
  *
- * | `<ui-find-bar>` | |
+ * | `<nc-find-bar>` | |
  * | --- | --- |
- * | `interaction` (property) | the UIFindInteraction it shows; it draws nothing until `presentFindNavigator()` |
+ * | `interaction` (property) | the NCFindInteraction it shows; it draws nothing until `presentFindNavigator()` |
  * | `shows-replace` | shows the Replace row (as `presentFindNavigator(true)` does) |
  * | `focusSearchField()` | focuses its search field, as presenting the navigator does |
  *
- * | `<ui-find-highlights>` | |
+ * | `<nc-find-highlights>` | |
  * | --- | --- |
- * | `textView` (property) | the `<ui-text-view>` whose results it marks |
- * | `session` (property) | the UIFindSession: its `results` and `highlightedIndex` |
+ * | `textView` (property) | the `<nc-text-view>` whose results it marks |
+ * | `session` (property) | the NCFindSession: its `results` and `highlightedIndex` |
  *
  * The bar has no events of its own: typing searches the session, the chevrons call the interaction's `findPrevious()` and
  * `findNext()`, Replace calls the session's `replaceCurrent()`, and Done calls `dismissFindNavigator()`, which ends the
  * session (the interaction's `didEndFindSession` hears it). The session's `onChange` tells you the results changed.
  */
 export default {
-  title: 'UI Kit/Organisms/Find Bar',
+  title: 'NC Kit/Organisms/Find Bar',
   tags: ['autodocs'],
 };
 
@@ -60,11 +60,11 @@ const find = (options) => ref((bar) => {
   if (bar && !bar.interaction) requestAnimationFrame(() => startFinding(bar, options));
 });
 const startFinding = (bar, { query, next = 0, replace = false }) => {
-  const app = bar.closest('nc-app, ui-window');
+  const app = bar.closest('nc-app, nc-window');
   if (bar.interaction || !app) return;
-  const textView = app.querySelector('ui-text-view');
-  const highlights = app.querySelector('ui-find-highlights');
-  const interaction = new UIFindInteraction({ makeSession: () => new UIFindSession(new UIPlainTextSearching(textView.text)) });
+  const textView = app.querySelector('nc-text-view');
+  const highlights = app.querySelector('nc-find-highlights');
+  const interaction = new NCFindInteraction({ makeSession: () => new NCFindSession(new NCPlainTextSearching(textView.text)) });
   interaction.presentFindNavigator(replace);
   interaction.session.performSearch(query);
   for (let i = 0; i < next; i++) interaction.findNext();
@@ -80,12 +80,12 @@ const note = (options, context) => screen(html`<nc-stack>
     <nc-screen title="" ground="plain">
       <nc-bar-item image="ellipsis.circle" aria-label="More"></nc-bar-item>
       <div style="position:relative;margin:8px 16px">
-        <ui-text-view font="body" scroll-enabled="false" editable="false" text=${text}></ui-text-view>
-        <ui-find-highlights></ui-find-highlights>
+        <nc-text-view font="body" scroll-enabled="false" editable="false" text=${text}></nc-text-view>
+        <nc-find-highlights></nc-find-highlights>
       </div>
     </nc-screen>
   </nc-stack>
-  <ui-find-bar ${find(options)}></ui-find-bar>`, { appearance: appearanceOf(context) });
+  <nc-find-bar ${find(options)}></nc-find-bar>`, { appearance: appearanceOf(context) });
 
 /** Finding "DNS" in a note: the bar counts the results, and the second one is the current, yellow one. */
 export const Find = {

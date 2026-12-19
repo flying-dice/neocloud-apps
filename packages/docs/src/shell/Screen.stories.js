@@ -10,6 +10,7 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  * | `title` | the bar's title; empty on a page for one thing (the back button says where you came from) |
  * | `ground` | `grouped` (grey, the default: lists of places, settings) or `plain` (white: a page of text) |
  * | `large-title` | a large title, in a stack with `bar="large"` |
+ * | `tint-color` | this screen's tint, for its buttons, symbols and controls (a Reminders list in its own colour) |
  *
  * An `[autofocus]` field inside it is focused as the screen comes on top, straight after the tap that opened it, so
  * iOS brings the keyboard up (a new note opens ready to type).

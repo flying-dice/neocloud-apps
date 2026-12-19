@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { pwa } from '@neocloud/pwa/vite';
 
-// The UI is @neocloud/uikit (packages/ui-kit): its exports are TypeScript source, which Vite compiles with the app.
+// The UI is @neocloud/kit (packages/kit): its exports are TypeScript source, which Vite compiles with the app.
 // `bun run build` writes one bundle (a single script, its stylesheet and the kit's fonts) with the web app manifest
 // and icons to build/public/, which the deploy packages as the app's public/ (scripts/deploy.mjs).
 export default defineConfig({

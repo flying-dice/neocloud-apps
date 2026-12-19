@@ -1,9 +1,9 @@
 <script>
   import { onMount } from 'svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import EmptyState from '@neocloud/uikit/patterns/EmptyState.svelte';
-  import ConfirmAlert from '@neocloud/uikit/patterns/ConfirmAlert.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
+  import ConfirmAlert from '@neocloud/kit/patterns/ConfirmAlert.svelte';
   import { readLog, clearLog } from '../shared/log.js';
   import { LOG_ENDPOINT } from './store.svelte.js';
 

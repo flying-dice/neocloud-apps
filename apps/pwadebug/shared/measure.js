@@ -28,7 +28,7 @@ const round = value => Math.round(value * 100) / 100;
 export function measure() {
   const viewport = window.visualViewport;
   const standaloneMode = matchMedia('(display-mode: standalone)').matches;
-  const win = document.querySelector('ui-window');
+  const win = document.querySelector('nc-window');
   return {
     displayMode: standaloneMode ? 'standalone' : matchMedia('(display-mode: fullscreen)').matches ? 'fullscreen' : 'browser',
     navigatorStandalone: navigator.standalone === undefined ? 'n/a' : String(navigator.standalone),

@@ -1,6 +1,6 @@
-import { UIViewController, UIBarButtonItem, UISearchBar, menu, action } from '@neocloud/uikit';
+import { NCViewController, NCBarButtonItem, NCSearchBar, menu, action } from '@neocloud/kit';
 import { css, type PropertyValues } from 'lit';
-import { canDictate, dictate } from '@neocloud/uikit/patterns/dictation.js';
+import { canDictate, dictate } from '@neocloud/kit/patterns/dictation.js';
 import { define } from './define.js';
 
 /**
@@ -10,11 +10,11 @@ import { define } from './define.js';
  * When it comes on top it focuses its `[autofocus]` element (a new note's text), straight after the tap that opened
  * it, so iOS brings the keyboard up (an element can't take focus while its screen is still hidden).
  */
-export class NCScreen extends UIViewController {
+export class NCScreen extends NCViewController {
   // The house look: the search field sits clear of the bar on the page's ground, under the bar's edge, not tucked up
   // against it, with the list's first header close under it.
-  static override styles = [UIViewController.styles, css`:host { --ui-search-lift: 0px; --ui-search-after: -10px; }`];
-  static override properties = { ...UIViewController.properties, ground: { reflect: true }, largeTitle: { type: Boolean, attribute: 'large-title' } };
+  static override styles = [NCViewController.styles, css`:host { --nc-search-lift: 0px; --nc-search-after: -10px; }`];
+  static override properties = { ...NCViewController.properties, ground: { reflect: true }, largeTitle: { type: Boolean, attribute: 'large-title' } };
   ground: 'grouped' | 'plain' = 'grouped';
   largeTitle = false;
   #shown = new MutationObserver(() => {
@@ -41,14 +41,14 @@ export class NCScreen extends UIViewController {
 
 /**
  * <nc-bar-item>: a button in its screen's bar. `placement`: trailing (the default), leading, or toolbar (the stack's
- * bottom toolbar, shown when the stack has `toolbar`). As ui-bar-button-item otherwise: `system-item` (add, edit,
+ * bottom toolbar, shown when the stack has `toolbar`). As nc-bar-button-item otherwise: `system-item` (add, edit,
  * done, compose, trash, …), `title`, `image` (an SF Symbol name), `prominent`, `disabled`. A tap fires `click`.
  *
  * With <nc-action> children it is a pull-down instead (Mail's ⋯): a tap opens the menu, and the chosen action fires
  * `select`. Actions are rebuilt whenever they change.
  */
-export class NCBarItem extends UIBarButtonItem {
-  static override properties = { ...UIBarButtonItem.properties, placement: { reflect: true }, prominent: { type: Boolean } };
+export class NCBarItem extends NCBarButtonItem {
+  static override properties = { ...NCBarButtonItem.properties, placement: { reflect: true }, prominent: { type: Boolean } };
   placement: 'leading' | 'trailing' | 'toolbar' = 'trailing';
   prominent = false;
   // Rebuilt when its actions change, not when the item itself does (setting the menu updates the item's own
@@ -103,7 +103,7 @@ export class NCAction extends HTMLElement {
  * <nc-search>: the screen's search field, under its title. `placeholder`. Fires `search` ({ text }) as the text
  * changes; its microphone dictates into it where the browser can.
  */
-export class NCSearch extends UISearchBar {
+export class NCSearch extends NCSearchBar {
   override connectedCallback() {
     this.slot = 'search';
     super.connectedCallback();

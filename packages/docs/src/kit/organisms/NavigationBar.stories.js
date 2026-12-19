@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-navigation-bar>`: UINavigationBar with its navigation item: the bar at the top of a screen, with the screen's
+ * `<nc-navigation-bar>`: NCNavigationBar with its navigation item: the bar at the top of a screen, with the screen's
  * title in the middle, a back button (or leading items) at the leading edge and the screen's actions at the trailing
  * edge.
  *
@@ -30,11 +30,11 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  * | `prefers-large-titles` / `large-title-display-mode` | the large title (not the house look) |
  * | `item-style` | `navigator` (the default), `browser` or `editor` (title at the leading edge) |
  *
- * Slots: `leading` and `trailing` (`<ui-bar-button-item>`s; the first in each is the outermost), `title-view`,
+ * Slots: `leading` and `trailing` (`<nc-bar-button-item>`s; the first in each is the outermost), `title-view`,
  * `search`, `bottom`. Event: `backButtonTapped` when the back button is tapped.
  */
 export default {
-  title: 'UI Kit/Organisms/Navigation Bar',
+  title: 'NC Kit/Organisms/Navigation Bar',
   tags: ['autodocs'],
 };
 
@@ -44,46 +44,46 @@ const bar = (content, context) => panel(html`${content}<div style="height:12px">
 
 /** A title on its own. */
 export const Title = {
-  render: (args, context) => bar(html`<ui-navigation-bar title="Server Notes"></ui-navigation-bar>`, context),
+  render: (args, context) => bar(html`<nc-navigation-bar title="Server Notes"></nc-navigation-bar>`, context),
 };
 
 /** A pushed screen: the back button carries the previous screen's title. */
 export const BackButton = {
-  render: (args, context) => bar(html`<ui-navigation-bar title="Server Notes" back-button-title="Folders"></ui-navigation-bar>`, context),
+  render: (args, context) => bar(html`<nc-navigation-bar title="Server Notes" back-button-title="Folders"></nc-navigation-bar>`, context),
 };
 
 /** Trailing items: the primary action (New Note) outermost, written first, with the ⋯ menu to its left. */
 export const TrailingItems = {
   render: (args, context) => bar(html`
-    <ui-navigation-bar title="Server Notes" back-button-title="Folders">
-      <ui-bar-button-item slot="trailing" system-item="compose" aria-label="New Note"></ui-bar-button-item>
-      <ui-bar-button-item slot="trailing" image="ellipsis.circle" aria-label="More"></ui-bar-button-item>
-    </ui-navigation-bar>`, context),
+    <nc-navigation-bar title="Server Notes" back-button-title="Folders">
+      <nc-bar-button-item slot="trailing" system-item="compose" aria-label="New Note"></nc-bar-button-item>
+      <nc-bar-button-item slot="trailing" image="ellipsis.circle" aria-label="More"></nc-bar-button-item>
+    </nc-navigation-bar>`, context),
 };
 
 /** A leading item instead of a back button (a root screen), and Done as the prominent trailing action. */
 export const LeadingAndDone = {
   render: (args, context) => bar(html`
-    <ui-navigation-bar title="Edit Folders">
-      <ui-bar-button-item slot="leading" system-item="cancel"></ui-bar-button-item>
-      <ui-bar-button-item slot="trailing" system-item="done" item-style="done"></ui-bar-button-item>
-    </ui-navigation-bar>`, context),
+    <nc-navigation-bar title="Edit Folders">
+      <nc-bar-button-item slot="leading" system-item="cancel"></nc-bar-button-item>
+      <nc-bar-button-item slot="trailing" system-item="done" item-style="done"></nc-bar-button-item>
+    </nc-navigation-bar>`, context),
 };
 
 /** The solid bar, the house look: the translucent material, at the top of the content as when it scrolls. */
 export const Solid = {
   render: (args, context) => bar(html`
-    <ui-navigation-bar title="Server Notes" appearance="default" scroll-edge-appearance="default" at-scroll-edge>
-      <ui-bar-button-item slot="trailing" system-item="compose" aria-label="New Note"></ui-bar-button-item>
-    </ui-navigation-bar>`, context),
+    <nc-navigation-bar title="Server Notes" appearance="default" scroll-edge-appearance="default" at-scroll-edge>
+      <nc-bar-button-item slot="trailing" system-item="compose" aria-label="New Note"></nc-bar-button-item>
+    </nc-navigation-bar>`, context),
 };
 
 /** The opaque appearance: the system background, with no translucency. */
 export const Opaque = {
   render: (args, context) => bar(html`
-    <ui-navigation-bar title="Server Notes" appearance="opaque">
-      <ui-bar-button-item slot="trailing" system-item="compose" aria-label="New Note"></ui-bar-button-item>
-    </ui-navigation-bar>`, context),
+    <nc-navigation-bar title="Server Notes" appearance="opaque">
+      <nc-bar-button-item slot="trailing" system-item="compose" aria-label="New Note"></nc-bar-button-item>
+    </nc-navigation-bar>`, context),
 };
 
 /** The house way: an `nc-screen` in an `nc-stack` gives its bar a title, the back button and its `nc-bar-item`s. */

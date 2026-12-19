@@ -13,4 +13,4 @@ As someone building a NeoCloud app, I want one app that is installed exactly as 
 - Added to the Home Screen from Safari, it opens on its own, full screen, with its own icon and name, and starts on its home screen.
 - The home screen says how it is running (installed or in a browser tab) and summarises the viewport, the screen and the safe areas, and each summary opens the full readout.
 - A Configuration screen shows the manifest the page links to (fetched, as JSON) and the install tags in the page's head, as the browser sees them.
-- In light and dark, the colour behind the status bar, and in Safari behind its bars, matches the screen on top (the kit's `ui-window` keeps them in step).
+- In light and dark, the colour behind the status bar, and in Safari behind its bars, matches the screen on top (the kit's `nc-window` keeps them in step).

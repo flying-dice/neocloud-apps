@@ -15,8 +15,8 @@ const picker = (components, selected = []) => ref((el) => {
 const FOLDERS = ['Inbox', 'Work', 'Personal', 'Servers', 'Recipes', 'Archive'];
 
 /**
- * `<ui-picker-view>`: UIPickerView, spinning wheels for choosing from a short, ordered set (an interval, a time, a
- * unit). For a date use `<ui-date-picker>`; for a few options shown together, a `<ui-segmented-control>`; for a long or
+ * `<nc-picker-view>`: NCPickerView, spinning wheels for choosing from a short, ordered set (an interval, a time, a
+ * unit). For a date use `<nc-date-picker>`; for a few options shown together, a `<nc-segmented-control>`; for a long or
  * searchable list, a list screen of rows.
  *
  * It is set up from code, as in UIKit:
@@ -33,19 +33,19 @@ const FOLDERS = ['Inbox', 'Work', 'Personal', 'Servers', 'Recipes', 'Archive'];
  * runs too).
  */
 export default {
-  title: 'UI Kit/Atoms/PickerView',
+  title: 'NC Kit/Atoms/PickerView',
   tags: ['autodocs'],
 };
 
 /** One wheel: the folder a note moves to. */
 export const OneComponent = {
-  render: (args, context) => frame(html`<ui-picker-view ${picker([FOLDERS], [3])} aria-label="Folder"></ui-picker-view>`, context),
+  render: (args, context) => frame(html`<nc-picker-view ${picker([FOLDERS], [3])} aria-label="Folder"></nc-picker-view>`, context),
 };
 
 /** Two wheels: how often a backup runs. */
 export const TwoComponents = {
-  render: (args, context) => frame(html`<ui-picker-view ${picker([
+  render: (args, context) => frame(html`<nc-picker-view ${picker([
     Array.from({ length: 24 }, (_, i) => String(i + 1)),
     ['Minutes', 'Hours', 'Days', 'Weeks'],
-  ], [5, 1])} aria-label="Backup interval"></ui-picker-view>`, context),
+  ], [5, 1])} aria-label="Backup interval"></nc-picker-view>`, context),
 };

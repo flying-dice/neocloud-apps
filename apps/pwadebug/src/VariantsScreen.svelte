@@ -1,6 +1,6 @@
 <script>
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
   import { VARIANTS } from '../variants/list.js';
   import { log } from './store.svelte.js';
 

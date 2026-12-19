@@ -7,7 +7,7 @@ const over = (content) => html`<div style="display:flex;justify-content:center;a
   background:linear-gradient(160deg, #1c3d6e, #0b1424)">${content}</div>`;
 
 /**
- * `<ui-page-control>`: UIPageControl, the row of dots under paged content (onboarding pages, a gallery) showing which
+ * `<nc-page-control>`: NCPageControl, the row of dots under paged content (onboarding pages, a gallery) showing which
  * page is on screen. Its dots are white by default, for use over imagery; give it other colours over a plain ground.
  * The app pages the content and sets `current-page` as it scrolls.
  *
@@ -24,9 +24,9 @@ const over = (content) => html`<div style="display:flex;justify-content:center;a
  * Event: `valueChanged` ({ currentPage }) when a tap on either side moves a page; page the content to match.
  */
 export default {
-  title: 'UI Kit/Atoms/PageControl',
+  title: 'NC Kit/Atoms/PageControl',
   tags: ['autodocs'],
-  render: (args, context) => frame(over(html`<ui-page-control number-of-pages=${args.numberOfPages} current-page=${args.currentPage} background-style=${args.backgroundStyle}></ui-page-control>`), context, { align: 'stretch' }),
+  render: (args, context) => frame(over(html`<nc-page-control number-of-pages=${args.numberOfPages} current-page=${args.currentPage} background-style=${args.backgroundStyle}></nc-page-control>`), context, { align: 'stretch' }),
   args: { numberOfPages: 4, currentPage: 1, backgroundStyle: 'automatic' },
   argTypes: { backgroundStyle: { control: 'inline-radio', options: ['automatic', 'prominent', 'minimal'] } },
 };
@@ -38,10 +38,10 @@ export const Prominent = { args: { backgroundStyle: 'prominent' } };
 
 /** On the screen's own ground: give the dots label colours so they show in light and dark. */
 export const OnPlainGround = {
-  render: (args, context) => frame(html`<ui-page-control number-of-pages="3" current-page="0"
-    page-indicator-tint-color="tertiaryLabel" current-page-indicator-tint-color="label"></ui-page-control>`, context),
+  render: (args, context) => frame(html`<nc-page-control number-of-pages="3" current-page="0"
+    page-indicator-tint-color="tertiaryLabel" current-page-indicator-tint-color="label"></nc-page-control>`, context),
 };
 
 export const Vertical = {
-  render: (args, context) => frame(over(html`<ui-page-control number-of-pages="3" current-page="2" direction="topToBottom" style="align-self:center"></ui-page-control>`), context, { align: 'stretch' }),
+  render: (args, context) => frame(over(html`<nc-page-control number-of-pages="3" current-page="2" direction="topToBottom" style="align-self:center"></nc-page-control>`), context, { align: 'stretch' }),
 };

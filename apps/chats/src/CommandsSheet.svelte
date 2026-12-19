@@ -1,12 +1,13 @@
-<script>
-  import NavigationStack from '@neocloud/uikit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import EmptyState from '@neocloud/uikit/patterns/EmptyState.svelte';
-  import { commandsOf, members } from './model.js';
-  import { app, assistantById, chatById, closeSheet, nameOf } from './store.svelte.js';
+<script lang="ts">
+  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
+  import { commandsOf, members } from './model.ts';
+  import { app, assistantById, chatById, closeSheet, nameOf } from './store.svelte.ts';
+  import type { SheetOf } from './types.ts';
 
-  let { sheet } = $props();
+  let { sheet }: { sheet: SheetOf<'commands'> } = $props();
 
   // The slash commands the chat's assistants offer (a command per skill): choosing one starts the message with it.
   const chat = $derived(chatById(sheet.chat));

@@ -5,23 +5,27 @@ import { Meta } from '@storybook/addon-docs/blocks';
 # Building NeoCloud apps
 
 A NeoCloud app is a web page that installs on a phone or iPad and looks and behaves like the system's own apps. Three
-packages make one, and they work with any framework (Svelte, React, Vue, or none):
+packages make one. NeoCloud apps are written in Svelte, but the packages work with any framework (React, Vue, or
+none):
 
 | Package | What it gives you |
 | --- | --- |
 | `@neocloud/shell` | The app shell: `nc-app`, `nc-stack`, `nc-screen`, `nc-bar-item`, `nc-search`, `nc-list`, `nc-row` and the rest. Opinionated: one way to lay out an app, in the house look. Start here. |
-| `@neocloud/uikit` | UIKit's components as web components (`ui-*`): buttons, switches, sliders, sheets, alerts, menus, pickers and the controllers behind them. The shell is built on it; reach for it when the shell has no element for what you need. |
+| `@neocloud/kit` | NeoCloud's component kit (`nc-*`): buttons, switches, sliders, sheets, alerts, menus, pickers and the controllers behind them. The shell is built on it; reach for it when the shell has no element for what you need. |
 | `@neocloud/pwa` | What makes the app installable: the manifest, icons and page head, as one Vite plugin. |
 
 ## How these docs are organised
 
-- **Start here**: getting started (a new app from nothing to deployed) and how each framework talks to the elements.
+- **Start here**: getting started (a new app from nothing to deployed), how each framework talks to the elements, and
+  **Coming from SwiftUI**: every SwiftUI view and modifier you'd reach for, and the element that does it here.
 - **Guidelines**: the style guide (the rules, and why), the anatomy of a screen (where everything goes), and how to
   compose lists.
 - **Shell**: every `nc-*` element, with what it does and the attributes it takes.
 - **Patterns**: whole screens and flows built from the shell: lists of places, lists of items, a detail page, settings,
-  menus, search, empty states, and the Notes app the four demos build.
-- **UI Kit**: every `ui-*` component, from atoms (a switch, a label) to templates (the controllers a screen is made of).
+  menus, search, empty states, swipe actions and context menus, edit mode, sheets and alerts, the iPad split view, and
+  the apps themselves: Notes (the one the four demos build), Mail, Contacts, Reminders and Settings, each compared
+  with iOS 18's.
+- **NC Kit**: every `nc-*` component, from atoms (a switch, a label) to templates (the controllers a screen is made of).
 
 Use the toolbar's **Appearance** to see any example in light or dark. Every example's **Show code** is the markup an
 app writes, whatever its framework.

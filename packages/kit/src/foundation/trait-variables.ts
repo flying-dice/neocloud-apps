@@ -1,0 +1,55 @@
+/**
+ * Projects a NCTraitCollection onto CSS custom properties:
+ *   --nc-color-*            every NCColor, resolved for style × contrast × level
+ *   --nc-font-<style>[-emphasized], --nc-tracking-<style>   text styles at the default text size
+ *   --nc-m-*                idiom-dependent metrics
+ *   --nc-hairline           1 physical pixel
+ */
+import { colors, colorNames, colorVar, resolveColorSpec } from '../tokens/colors.js';
+import { textStyles, preferredFontMetrics, cssWeight, SYSTEM_FONT_STACK, textStyleVar, pixelCeil, fallbackTrackingDelta } from '../tokens/typography.js';
+import { metricNames, metricVar, metricsFor } from '../tokens/metrics.js';
+import type { NCTraitCollection } from './trait-collection.js';
+
+const r = (n: number) => Math.round(n * 1000) / 1000;
+/** A device-pixel line height (40.667 pt) is not a multiple of WebKit's 1/64 pt layout unit and would be floored short, so take the next unit up. */
+const lu = (n: number) => Math.round(n * 64) / 64;
+
+export function traitVariables(tc: NCTraitCollection): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const name of colorNames) {
+    out[colorVar(name)] = resolveColorSpec(colors[name], tc.isDark, tc.isElevated);
+  }
+  for (const s of textStyles) {
+    const m = preferredFontMetrics(s);
+    const e = preferredFontMetrics(s, true);
+    const v = textStyleVar(s);
+    const lh = pixelCeil(m.lineHeight, tc.displayScale);
+    out[`--nc-font-${v}`] = `${cssWeight[m.weight]} ${m.pointSize}px/${r(lu(lh))}px ${SYSTEM_FONT_STACK}`;
+    out[`--nc-font-${v}-emphasized`] = `${cssWeight[e.weight]} ${e.pointSize}px/${r(lu(pixelCeil(e.lineHeight, tc.displayScale)))}px ${SYSTEM_FONT_STACK}`;
+    out[`--nc-font-size-${v}`] = `${m.pointSize}px`;
+    out[`--nc-line-height-${v}`] = `${r(lu(lh))}px`;
+    const d = fallbackTrackingDelta(m.pointSize);
+    out[`--nc-tracking-${v}`] = d ? `calc(${r(m.tracking)}px + ${d}px * var(--nc-font-fallback, 1))` : `${r(m.tracking)}px`;
+  }
+  const metrics = metricsFor(tc.metricIdiom);
+  for (const name of metricNames) out[metricVar(name)] = `${metrics[name]}px`;
+  out['--nc-hairline'] = `${r(1 / tc.displayScale)}px`;
+  out['--nc-display-scale'] = String(tc.displayScale);
+  // CoreText applies each font's 'trak' table; WebKit does too for a web font that has one, Chromium doesn't. The
+  // bundled fonts leave 'trak' out (scripts/fonts/extract.py) and the kit applies it as letter-spacing everywhere.
+  out['--nc-tracking-scale'] = '1';
+  // readableContentGuide width: the probed iPad column (664 pt at the default text size). The phone probe is just its
+  // content width (370 = 402 - 2 x 16), so a phone keeps the wide default and the guide never narrows below its margins.
+  out['--nc-readable-width'] = tc.metricIdiom === 'pad' ? `${metrics.readableContentWidth}px` : '672px';
+  out['color-scheme'] = tc.isDark ? 'dark' : 'light';
+  return out;
+}
+
+export function applyTraitVariables(el: HTMLElement, tc: NCTraitCollection) {
+  const vars = traitVariables(tc);
+  for (const [k, v] of Object.entries(vars)) {
+    if (k === 'color-scheme') el.style.colorScheme = v;
+    else el.style.setProperty(k, v);
+  }
+  el.dir = tc.isRTL ? 'rtl' : 'ltr';
+}

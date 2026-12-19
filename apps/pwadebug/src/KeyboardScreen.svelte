@@ -1,7 +1,7 @@
 <script>
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import Composer from '@neocloud/uikit/patterns/Composer.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import Composer from '@neocloud/kit/patterns/Composer.svelte';
   import { app, log } from './store.svelte.js';
 
   // A conversation's layout, as Chats has it: the readout above, the kit's Composer at the foot. Tapping the field

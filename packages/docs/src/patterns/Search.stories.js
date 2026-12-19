@@ -3,8 +3,14 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
 
 /**
  * Search lives under the bar (`<nc-search>` in the screen), on the page's ground, and filters the list as the person
- * types. When nothing matches, say so where the list was, with what to try next (`ui-content-unavailable-view`).
- * An empty place says what it would hold and how to add the first thing.
+ * types. When nothing matches, say so where the list was, with what to try next (`nc-content-unavailable-view`), in
+ * iOS's words: No Results for “quarterly”, Check the spelling or try a new search. An empty place says what it would
+ * hold and how to add the first thing.
+ *
+ * In SwiftUI this is `.searchable(text:)` with `ContentUnavailableView.search(text:)`. iOS also shows Cancel beside the
+ * field while searching, and Mail a scope bar under it: `shows-cancel-button` and `scope-button-titles` with
+ * `shows-scope-bar` (Patterns/Mail app › Searching). Settings lists its results with where each one is as the second
+ * line (Patterns/Settings app › Searching). Unlike iOS, the field stays on the ground under the bar while searching.
  */
 export default {
   title: 'Patterns/Search and empty states',

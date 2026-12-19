@@ -25,5 +25,5 @@ export const Default = { render: (args, context) => screen(content, { appearance
 /** A different tint: every tinted thing in the app follows it. */
 export const Tinted = {
   render: (args, context) => screen(html`<div style="display:contents" tint-color="systemOrange">${content}</div>`, { appearance: appearanceOf(context) }),
-  play: ({ canvasElement }) => canvasElement.querySelector('nc-app, ui-window')?.setAttribute('tint-color', 'systemOrange'),
+  play: ({ canvasElement }) => canvasElement.querySelector('nc-app, nc-window')?.setAttribute('tint-color', 'systemOrange'),
 };

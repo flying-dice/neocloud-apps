@@ -4,8 +4,8 @@ import { panel, appearanceOf } from '../../frames.js';
 const frame = (content, context) => panel(content, { appearance: appearanceOf(context), align: 'stretch' });
 
 /**
- * `<ui-progress-view>`: UIProgressView, a bar that fills as a task of known length goes on (an upload, a backup, a
- * download). For work of unknown length use `<ui-activity-indicator-view>`. It has no width of its own: it fills its
+ * `<nc-progress-view>`: NCProgressView, a bar that fills as a task of known length goes on (an upload, a backup, a
+ * download). For work of unknown length use `<nc-activity-indicator-view>`. It has no width of its own: it fills its
  * container.
  *
  * | Attribute | |
@@ -18,10 +18,10 @@ const frame = (content, context) => panel(content, { appearance: appearanceOf(co
  * No events.
  */
 export default {
-  title: 'UI Kit/Atoms/ProgressView',
+  title: 'NC Kit/Atoms/ProgressView',
   tags: ['autodocs'],
-  render: (args, context) => frame(html`<ui-progress-view progress=${args.progress} progress-view-style=${args.style}
-    progress-tint-color=${args.progressTintColor || ''} aria-label="Upload"></ui-progress-view>`, context),
+  render: (args, context) => frame(html`<nc-progress-view progress=${args.progress} progress-view-style=${args.style}
+    progress-tint-color=${args.progressTintColor || ''} aria-label="Upload"></nc-progress-view>`, context),
   args: { progress: 0.4, style: 'default', progressTintColor: '' },
   argTypes: {
     progress: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
@@ -37,7 +37,7 @@ export const Complete = { args: { progress: 1, progressTintColor: 'systemGreen' 
 /** With a caption above, as in a row for a download. */
 export const WithCaption = {
   render: (args, context) => frame(html`<div style="display:grid;gap:8px">
-    <div style="display:flex;justify-content:space-between"><ui-label font="subheadline" text="Uploading backup"></ui-label>
-      <ui-label font="subheadline" text-color="secondaryLabel" text="18 of 24 MB"></ui-label></div>
-    <ui-progress-view progress="0.75" aria-label="Uploading backup"></ui-progress-view></div>`, context),
+    <div style="display:flex;justify-content:space-between"><nc-label font="subheadline" text="Uploading backup"></nc-label>
+      <nc-label font="subheadline" text-color="secondaryLabel" text="18 of 24 MB"></nc-label></div>
+    <nc-progress-view progress="0.75" aria-label="Uploading backup"></nc-progress-view></div>`, context),
 };

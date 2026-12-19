@@ -1,14 +1,15 @@
-<script>
-  import NavigationStack from '@neocloud/uikit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/uikit/patterns/Screen.svelte';
-  import ProfileHeader from '@neocloud/uikit/patterns/ProfileHeader.svelte';
-  import GroupedList from '@neocloud/uikit/patterns/GroupedList.svelte';
-  import FormList from '@neocloud/uikit/patterns/FormList.svelte';
-  import { groupMonogram, monogram, stackedMonograms } from '@neocloud/uikit/patterns/icon-tile.js';
-  import { members } from './model.js';
-  import { app, canChatWith, chatById, closeSheet, nameOf, openSheet, removeMember, update } from './store.svelte.js';
+<script lang="ts">
+  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
+  import Screen from '@neocloud/kit/patterns/Screen.svelte';
+  import ProfileHeader from '@neocloud/kit/patterns/ProfileHeader.svelte';
+  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
+  import FormList from '@neocloud/kit/patterns/FormList.svelte';
+  import { groupMonogram, monogram, stackedMonograms } from '@neocloud/kit/patterns/icon-tile.js';
+  import { members } from './model.ts';
+  import { app, canChatWith, chatById, closeSheet, nameOf, openSheet, removeMember, update } from './store.svelte.ts';
+  import type { SheetOf } from './types.ts';
 
-  let { sheet } = $props();
+  let { sheet }: { sheet: SheetOf<'details'> } = $props();
 
   // Messages' group details: the group's picture and name with Change Name and Photo, "N Assistants" opening onto the
   // members and Add Assistant, Hide Alerts, and Delete this Conversation.
@@ -32,7 +33,7 @@
         disabled: !app.assistants.some(assistant => !ids.includes(assistant.id) && canChatWith(assistant.id)),
         onselect: () => openSheet({ kind: 'add', chat: chat.id }) }] : []),
     ] },
-    { id: 'alerts', rows: [{ id: 'mute', title: 'Hide Alerts', accessory: 'switch', on: !!chat.muted, onchange: (_, on) => update([chat.id], { muted: on }) }] },
+    { id: 'alerts', rows: [{ id: 'mute', title: 'Hide Alerts', accessory: 'switch', on: !!chat.muted, onchange: (_: unknown, on: boolean) => update([chat.id], { muted: on }) }] },
     { id: 'delete', rows: [{ id: 'delete', title: 'Delete this Conversation', destructive: true, testid: 'details-delete',
       onselect: () => (app.alert = { kind: 'delete-chat', chat: chat.id }) }] },
   ] : []);
@@ -46,7 +47,7 @@
         link={{ title: 'Change Name and Photo', onselect: () => { name = chat.title; renaming = !renaming; } }} />
       {#if renaming}
         <FormList sections={[{ id: 'rename', footer: 'The name everyone in the chat sees.', rows: [
-          { id: 'name', placeholder: 'Name', value: name, oninput: text => (name = text) },
+          { id: 'name', placeholder: 'Name', value: name, oninput: (text: string) => (name = text) },
           { id: 'save', kind: 'action', label: 'Save Name', disabled: !name.trim(), onselect: () => { update([chat.id], { title: name.trim() }); renaming = false; } },
         ] }]} />
       {/if}

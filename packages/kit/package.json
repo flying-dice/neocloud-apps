@@ -1,0 +1,37 @@
+{
+  "name": "@neocloud/kit",
+  "private": true,
+  "type": "module",
+  "description": "NeoCloud's component kit: Lit web components (nc-* custom elements) for screens, lists, bars, menus, sheets and controls, and the Svelte patterns Chats and Assistants build their screens from. Grown from uikit-lit at 21b8078. Documented in packages/docs.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./foundation": "./src/foundation/index.ts",
+    "./tokens": "./src/tokens/index.ts",
+    "./patterns/*.svelte": "./patterns/*.svelte",
+    "./patterns/*.js": "./patterns/*.js"
+  },
+  "sideEffects": [
+    "./src/index.ts",
+    "./src/components/**/*.ts",
+    "./src/foundation/shape.ts",
+    "./src/foundation/view.ts",
+    "./src/foundation/system-fonts.ts",
+    "./src/foundation/open-symbols.ts"
+  ],
+  "dependencies": {
+    "@lit/context": "catalog:",
+    "kiwi.js": "catalog:",
+    "lit": "catalog:",
+    "markdown-it": "catalog:",
+    "framework7-icons": "catalog:"
+  },
+  "peerDependencies": {
+    "svelte": "*"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "svelte": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { panel, appearanceOf } from '../../frames.js';
 
 /**
- * `<ui-color-well>`: UIColorWell, a 28 pt swatch that opens the colour picker (here the browser's own). Use it where the
+ * `<nc-color-well>`: NCColorWell, a 28 pt swatch that opens the colour picker (here the browser's own). Use it where the
  * person chooses a colour (a folder's or a tag's), usually at the trailing end of a row beside its label.
  *
  * | Attribute | |
@@ -15,9 +15,9 @@ import { panel, appearanceOf } from '../../frames.js';
  * Event: `valueChanged` ({ color }, as `#rrggbb`) when the person picks a colour.
  */
 export default {
-  title: 'UI Kit/Atoms/ColorWell',
+  title: 'NC Kit/Atoms/ColorWell',
   tags: ['autodocs'],
-  render: (args, context) => panel(html`<ui-color-well selected-color=${args.selectedColor || ''} title="Folder Colour" ?disabled=${args.disabled}></ui-color-well>`, { appearance: appearanceOf(context) }),
+  render: (args, context) => panel(html`<nc-color-well selected-color=${args.selectedColor || ''} title="Folder Colour" ?disabled=${args.disabled}></nc-color-well>`, { appearance: appearanceOf(context) }),
   args: { selectedColor: 'systemBlue', disabled: false },
   argTypes: { selectedColor: { control: 'select', options: ['', 'systemBlue', 'systemGreen', 'systemOrange', 'systemPurple', '#ff2d55'] } },
 };
@@ -30,6 +30,6 @@ export const NoColour = { args: { selectedColor: '' } };
 /** Beside its label, as a folder's colour in a settings screen. */
 export const WithLabel = {
   render: (args, context) => panel(html`<div style="display:flex;align-items:center;justify-content:space-between;width:100%">
-    <ui-label text="Folder Colour"></ui-label>
-    <ui-color-well selected-color="systemOrange" title="Folder Colour"></ui-color-well></div>`, { appearance: appearanceOf(context), align: 'stretch' }),
+    <nc-label text="Folder Colour"></nc-label>
+    <nc-color-well selected-color="systemOrange" title="Folder Colour"></nc-color-well></div>`, { appearance: appearanceOf(context), align: 'stretch' }),
 };

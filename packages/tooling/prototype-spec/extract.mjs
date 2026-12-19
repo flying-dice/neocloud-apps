@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Tokenises an app's SwiftUI prototype into the spec its web UI is checked against (check.js).
 //
-//   bun ../../packages/tooling/prototype-spec/extract.mjs [--device "iPhone 16 Pro"] [--only list,chat] [--appearance dark]
+//   bun ../../packages/tooling/prototype-spec/extract.mjs [--device "iPhone 16 Pro"] [--udid <simulator>] [--only list,chat] [--appearance dark]
 //
 // Run from an app folder. It reads requirements/prototype/spec/screens.json, builds the prototype and its spec target
 // (SpecCapture.swift), opens every screen in the Simulator and records its accessibility elements, then writes one
@@ -34,8 +34,12 @@ const run = (command, argv, options = {}) => execFileSync(command, argv, { encod
 
 // The Simulator: the named device, booted, in the spec's appearance, with a fixed status bar.
 const devices = Object.values(JSON.parse(run('xcrun', ['simctl', 'list', 'devices', 'available', '-j'])).devices).flat();
-const device = devices.find(d => d.name === deviceName && d.state === 'Booted') ?? devices.find(d => d.name === deviceName);
-if (!device) throw new Error(`No simulator named ${deviceName}.`);
+// --udid picks one simulator of that model when several share the name (one someone else is using stays untouched);
+// the spec is still filed under the model's name.
+const udid = option('udid', null);
+const device = udid ? devices.find(d => d.udid === udid)
+  : devices.find(d => d.name === deviceName && d.state === 'Booted') ?? devices.find(d => d.name === deviceName);
+if (!device) throw new Error(udid ? `No simulator with UDID ${udid}.` : `No simulator named ${deviceName}.`);
 if (device.state !== 'Booted') { run('xcrun', ['simctl', 'boot', device.udid]); run('xcrun', ['simctl', 'bootstatus', device.udid, '-b']); }
 run('xcrun', ['simctl', 'ui', device.udid, 'appearance', appearance]);
 spawnSync('xcrun', ['simctl', 'status_bar', device.udid, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100',

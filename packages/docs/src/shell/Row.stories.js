@@ -13,14 +13,20 @@ import { panel, appearanceOf } from '../frames.js';
  * | `symbol` | an SF Symbol before the title, in the tint |
  * | `tile` | with `symbol`: a colour (`systemBlue`, `systemGreen`, …) for Settings' white-on-colour icon |
  * | `image` | a picture (a URL) before the title |
- * | `accessory` | `chevron` (it opens something), `checkmark` (the chosen one), `detail` (ⓘ), `switch` (with `on`) |
+ * | `accessory` | `chevron` (it opens something), `checkmark` (the chosen one), `detail` (ⓘ), `switch` (with `on`); in an `editing` list, `delete` (⊖) or `insert` (⊕) |
  * | `on` | a switch row's state |
  * | `action` | the title in the tint: a button row (Add Folder) |
  * | `destructive` | the title in red: a destructive action, in its own section at the end |
  * | `disabled` | dimmed, can't be chosen |
  * | `current` | the open row (beside the content on an iPad) |
  *
- * A tap fires `select`; a switch fires `change` ({ on }).
+ * A tap fires `select`, on the ⓘ too; a switch fires `change` ({ on }).
+ *
+ * Children: a field or control in the row's content (`<nc-row><nc-text-field></nc-text-field></nc-row>`, a slider, a
+ * segmented control), or at its end in `slot="accessory"` (`<nc-stepper slot="accessory">`, a date picker, a colour
+ * well). The kit's other accessories (a leading custom view, a pop-up menu, a detail button with its own action) are
+ * `accessories` (`NCCellAccessory`), set once the row has drawn (`row.updateComplete.then(…)`): the row sets its own
+ * from `accessory` as it first draws (Patterns/Reminders app, Patterns/Settings app).
  */
 export default { title: 'Shell/Row', tags: ['autodocs'] };
 

@@ -40,8 +40,8 @@
 <style>
   /* clip, not hidden: a window reaching past the edge must never scroll the desktop to show its iframe */
   .stage {
-    position: absolute; pointer-events: none; overflow: clip;
-    inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    position: fixed; pointer-events: none; overflow: clip; z-index: 3;
+    inset: var(--fade-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
   }
   /* where a dragged window will snap, shown before it is let go */
   .snap-preview {
