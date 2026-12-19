@@ -13,7 +13,8 @@
   import ConversationScreen from './ConversationScreen.svelte';
   import Sheets from './Sheets.svelte';
 
-  // Messages' layout. On iPad: Filters with the chat list pushed on it, beside the conversation. On a phone: one
+  // iPad, as iPadOS Notes (STYLE-GUIDE rule 19): Filters, the Chats list and the conversation. At rest Filters is
+  // hidden; the list's sidebar button shows it, and the conversation's expand button hides the list. On a phone: one
   // stack, Filters › Chats › the conversation. Going back clears what was open.
   const popped = (screen?: HTMLElement) => {
     const shown = screen?.dataset.screen;
@@ -31,11 +32,15 @@
 </script>
 
 <nc-window user-interface-idiom={deviceIdiom()} tint-color="systemBlue" data-testid="chats">
-  <SplitView oncollapse={(collapsed: boolean) => (app.compact = collapsed)} sidebarWidth={380}>
+  <SplitView oncollapse={(collapsed: boolean) => (app.compact = collapsed)} sidebarWidth={320} listWidth={380} expanded={app.expanded}>
     {#snippet primary()}
-      <NavigationStack bar="solid" column="primary" onpop={popped} toolbar={!!app.picking}>
+      <NavigationStack bar="solid" column="primary">
         <FiltersScreen />
-        {#if app.filter}<ChatsScreen />{/if}
+      </NavigationStack>
+    {/snippet}
+    {#snippet supplementary()}
+      <NavigationStack bar="solid" column="supplementary" toolbar={!!app.picking}>
+        <ChatsScreen />
       </NavigationStack>
     {/snippet}
     {#snippet secondary()}
@@ -43,7 +48,8 @@
         {#if selected}
           {#key selected.id}<ConversationScreen chat={selected} />{/key}
         {:else}
-          <Screen title="" ground="plain">
+          <!-- Compose sits top right of the rightmost panel, open chat or not (STYLE-GUIDE rule 20). -->
+          <Screen title="" ground="plain" items={{ trailing: [{ systemItem: 'compose', label: 'New Chat', testid: 'compose', onselect: () => openSheet({ kind: 'compose' }) }] }}>
             <EmptyState symbol="message.fill" title="No Chat Selected" message="Pick a chat, or start one." />
           </Screen>
         {/if}

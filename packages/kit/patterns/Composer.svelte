@@ -102,7 +102,10 @@
   .error { flex-basis: 100%; margin: 0; padding: 0 0 0 44px; font: var(--nc-font-footnote); color: var(--nc-color-system-red); }
   /* The screen's content already ends at the bottom safe area, so the composer sits on it; its ground is drawn on down
      over the home indicator's strip, so text scrolling beneath doesn't show there. */
-  .composer { position: sticky; bottom: 0; z-index: 1; margin-top: auto; display: flex; align-items: flex-end; gap: 8px; padding: 6px 12px;
+  /* 6 above a home indicator (the safe area adds the rest), else 12 below as at the sides: a home-button iPad. The
+     device's own inset counts too, since the window zeroes its variable while the keyboard is up. */
+  .composer { position: sticky; bottom: 0; z-index: 1; margin-top: auto; display: flex; align-items: flex-end; gap: 8px;
+    padding: 6px 12px max(6px, calc(12px - max(var(--nc-safe-area-bottom, 0px), env(safe-area-inset-bottom, 0px))));
     background: var(--nc-color-system-background);
     box-shadow: 0 var(--nc-safe-area-bottom, 0px) 0 var(--nc-color-system-background); }
   .plus { --nc-button-size: 36px; flex: none; width: 36px; height: 36px; }

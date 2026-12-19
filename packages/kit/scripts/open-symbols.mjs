@@ -17,6 +17,7 @@ const MAP = {
   'slash.circle': 'slash_circle', 'chevron.right.circle': 'chevron_right_circle', 'chevron.down.circle': 'chevron_down_circle',
   'shippingbox': 'cube_box', 'shippingbox.fill': 'cube_box_fill', 'stethoscope': 'waveform_path_ecg', 'doc.text': 'doc_text',
   'doc.text.fill': 'doc_text_fill', 'message.fill': 'chat_bubble_fill', 'checkmark.shield': 'checkmark_shield', 'arrow.uturn.backward.circle': 'arrow_uturn_left_circle',
+  'arrow.up.left.and.arrow.down.right': 'arrow_up_left_arrow_down_right', 'arrow.down.right.and.arrow.up.left': 'arrow_down_right_arrow_up_left',
 };
 const out = {};
 for (const [sf, f7] of Object.entries(MAP)) {

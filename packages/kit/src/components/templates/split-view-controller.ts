@@ -68,6 +68,8 @@ export class NCSplitViewController extends NCView {
   maximumSupplementaryColumnWidth: number | null = null;
   #width = 0;
   #ro?: ResizeObserver;
+  /** A column added or replaced after the first render gets the sidebar button, if it's the column that shows it. */
+  #mo?: MutationObserver;
 
   /**
    * A column's width: the preferred width in points when set, else the fraction of the split view's width, else the
@@ -182,8 +184,15 @@ export class NCSplitViewController extends NCView {
       if (this.preferredPrimaryColumnWidthFraction !== null || this.preferredSupplementaryColumnWidthFraction !== null) this.requestUpdate();
     });
     this.#ro.observe(this);
+    // Frameworks render the columns after the split view's first update: place the sidebar button again when they come.
+    this.#mo ??= new MutationObserver(() => this.requestUpdate());
+    this.#mo.observe(this, { childList: true });
   }
-  override disconnectedCallback() { super.disconnectedCallback(); this.#ro?.disconnect(); this.#ro = undefined; }
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.#ro?.disconnect(); this.#ro = undefined;
+    this.#mo?.disconnect(); this.#mo = undefined;
+  }
 
   protected override traitCollectionDidChange(previous: NCTraitCollection) {
     if (previous.horizontalSizeClass !== this.traitCollection.horizontalSizeClass) {

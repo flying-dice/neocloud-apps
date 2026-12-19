@@ -129,6 +129,8 @@ export interface AppState {
   filter: FilterId | null;
   selected: number | null;
   compact: boolean;
+  /** iPad: the conversation fills the window (its expand button), the Chats list and Filters hidden. */
+  expanded: boolean;
   /** Select Chats: the ids picked, or null. */
   picking: number[] | null;
   /** Edit Pins: pinning and unpinning from the list, or false. */

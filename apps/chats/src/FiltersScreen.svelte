@@ -7,7 +7,7 @@
   const sections = $derived([0, 1, 2].map(group => ({ id: 'group-' + group,
     rows: FILTERS.filter(filter => filter.group === group).map(filter => ({
       id: 'filter-' + filter.id, title: filter.title, symbol: filter.symbol, value: countIn(filter.id),
-      selected: !app.compact && app.filter === filter.id, testid: 'filter-' + filter.id, onselect: () => openFilter(filter.id),
+      selected: !app.compact && (app.filter ?? 'all') === filter.id, testid: 'filter-' + filter.id, onselect: () => openFilter(filter.id),
     })) })));
 </script>
 

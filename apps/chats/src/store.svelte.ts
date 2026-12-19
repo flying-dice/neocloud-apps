@@ -14,6 +14,7 @@ export const app: AppState = $state({
   filter: 'all',
   selected: null,
   compact: false,
+  expanded: false,
   picking: null,
   editingPins: false,
   sheets: [],

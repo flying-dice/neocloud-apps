@@ -41,7 +41,13 @@
     label={heading} onselect={() => showHeader(chat)} data-testid="conversation-header" />
 {/snippet}
 
+<!-- iPad (STYLE-GUIDE rules 19, 20): the expand button gives the conversation the whole window; compose sits top right. -->
 <Screen title={chat.title} ground="plain" fill titleView={header} barHeight={88} barAppearance="opaque" back-button-display-mode="minimal"
+  items={app.compact ? {} : {
+    leading: [{ image: app.expanded ? 'arrow.down.right.and.arrow.up.left' : 'arrow.up.left.and.arrow.down.right',
+      label: app.expanded ? 'Exit Full Screen' : 'Full Screen', testid: 'expand', onselect: () => (app.expanded = !app.expanded) }],
+    trailing: [{ systemItem: 'compose', label: 'New Chat', testid: 'compose', onselect: () => openSheet({ kind: 'compose' }) }],
+  }}
   data-screen="conversation" data-testid="conversation">
   {#if !live}
     <EmptyState symbol="info.circle" title="Chat Unavailable" message={reasonFor(chat.agent)} />

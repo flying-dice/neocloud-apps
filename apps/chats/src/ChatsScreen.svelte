@@ -67,7 +67,8 @@
   } : {
     // Trailing items run from the edge inwards (UIKit's order): compose at the edge, ⋯ beside it, as Mail.
     trailing: [
-      { systemItem: 'compose', label: 'New Chat', testid: 'compose', onselect: () => openSheet({ kind: 'compose' }) },
+      // On iPad compose sits top right of the conversation's panel instead (STYLE-GUIDE rule 20).
+      ...(app.compact ? [{ systemItem: 'compose', label: 'New Chat', testid: 'compose', onselect: () => openSheet({ kind: 'compose' }) }] : []),
       { image: 'ellipsis.circle', label: 'More', testid: 'more', menu: { items: [
         { title: 'Select Chats', symbol: 'checkmark.circle', onselect: () => (app.picking = []) },
         { title: 'Edit Pins', symbol: 'pin', onselect: () => (app.editingPins = true) },
