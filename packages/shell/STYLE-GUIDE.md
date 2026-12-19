@@ -5,6 +5,10 @@ its Notes demos, and grows as more are made. Each rule says what to do, why, and
 app built on the shell gets it without thinking about it. When an app's approved design (its SwiftUI prototype) says
 otherwise, the design wins for that app; note it in the app's README.
 
+**iOS 18 settles open questions.** Where this guide doesn't decide something, do what iOS 18 does, checked on the iOS 18
+simulator, not from memory. The rules below that depart from iOS 18 (compose in the bar, no bottom toolbar for one or
+two actions) are deliberate house decisions.
+
 ## The bar
 
 1. **One bar style: a solid bar.** A bar of one fixed colour (`#F9F9F9` light, `#1C1C1E` dark), not a translucent
@@ -25,6 +29,8 @@ otherwise, the design wins for that app; note it in the app's README.
    (sort, filter, pin, delete). Don't use a bottom toolbar for one or two actions.
    *Shell:* `nc-bar-item` (trailing by default). The first trailing item is the outermost, so write the primary action
    first.
+   *Selecting several items* (iOS 18, Files): Select All takes the leading place, Done the trailing one, and the
+   actions on the selection sit in a bottom toolbar. Where there is no Select All (Reminders), the back button stays.
 5. **The bar's surroundings match it.** The strip behind the status bar, and Safari's band around its address bar, are
    the colour of the bar, in light and dark. No grey band, no blocky step.
    *Shell:* `nc-app` keeps them in step (theme-color, page background, Safari's edge sampling).
@@ -45,8 +51,12 @@ otherwise, the design wins for that app; note it in the app's README.
    range, so an HDR phone shows the same whites as a screenshot.
    *Shell:* the kit's material recipes are capped at white.
 10. **Grounds:** grey (grouped) for lists of places and settings (folders, mailboxes, lists of lists), with rows in
-    rounded inset groups; white (plain) for a page of text (a note, a message).
+    rounded inset groups; white (plain), edge to edge, for a page of text (a note, a message), a checklist (iOS 18
+    Reminders) and a list of people (iOS 18 Contacts).
     *Shell:* `nc-screen ground="grouped|plain"`, `nc-list` (insetGrouped by default).
+
+A list's own colour (a Reminders list's) tints its title and its add button, not the back button or the bar's other
+items, which keep the app's tint (iOS 18 Reminders).
 
 ## Lists
 
@@ -78,6 +88,9 @@ otherwise, the design wins for that app; note it in the app's README.
     *Shell:* `nc-app`.
 
 ## Open questions
+
+- A text editor's toolbar (Notes' checklist, attachments, markup) against rule 4: not settled, because iOS 18 Notes isn't
+  on the simulator to check.
 
 - Phones only so far: the iPad layout (sidebar beside the content) is not yet part of the shell.
 - Chats and Assistants still use the older Svelte patterns, with the search field tucked under the bar as their

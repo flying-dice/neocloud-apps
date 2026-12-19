@@ -12,8 +12,9 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  *
  * The house look (see the style guide):
  *
- * - **One bar style**: a translucent, solid bar with a small centred title, the same at the top of the content as
- *   when content scrolls under it. No large titles.
+ * - **One bar style**: a solid bar of one fixed colour (`--nc-bar-background`: #F9F9F9 light, #1C1C1E dark), not a
+ *   material, with a small centred title, the same at the top of the content as when content scrolls under it. No
+ *   large titles.
  * - **Actions live in the bar.** The primary action (compose, add) is the outermost item at the trailing edge; secondary
  *   actions sit to its left, with a ⋯ menu for the rest. The first trailing item is the outermost: write it first.
  * - **The search field is not part of the bar**: it sits below it on the page's ground (`<nc-search>`).
@@ -24,7 +25,7 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../../f
  * | `back-button-title` | shows the back button, titled with the previous screen's title |
  * | `back-button-display-mode` | `default`, `generic` ("Back") or `minimal` (the chevron alone) |
  * | `hides-back-button` | hides it |
- * | `appearance` | `default` (the translucent material and its hairline), `opaque` or `transparent` |
+ * | `appearance` | `default` (the translucent material and its hairline), `opaque` (one colour: `--nc-bar-background`, else the system background; the house bar) or `transparent` |
  * | `scroll-edge-appearance` / `at-scroll-edge` | the appearance used while the content is at the top (transparent unless set) |
  * | `prompt` | a line of text above the bar |
  * | `prefers-large-titles` / `large-title-display-mode` | the large title (not the house look) |
@@ -70,10 +71,11 @@ export const LeadingAndDone = {
     </nc-navigation-bar>`, context),
 };
 
-/** The solid bar, the house look: the translucent material, at the top of the content as when it scrolls. */
+/** The solid bar, the house look: `opaque` in one fixed colour (`--nc-bar-background`), at the top of the content as when it scrolls. */
 export const Solid = {
   render: (args, context) => bar(html`
-    <nc-navigation-bar title="Server Notes" appearance="default" scroll-edge-appearance="default" at-scroll-edge>
+    <nc-navigation-bar title="Server Notes" appearance="opaque" scroll-edge-appearance="opaque" at-scroll-edge
+      style="--nc-bar-background: light-dark(#f9f9f9, #1c1c1e)">
       <nc-bar-button-item slot="trailing" system-item="compose" aria-label="New Note"></nc-bar-button-item>
     </nc-navigation-bar>`, context),
 };

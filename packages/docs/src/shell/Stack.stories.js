@@ -7,8 +7,8 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  * left edge pop by themselves and fire `pop` ({ screen }: the screen now on top): set your state to match, and your
  * framework's own removal of the popped screen is then a no-op.
  *
- * Every screen's bar is the house bar: the bar material, a small centred title, the screen's actions, the same at the
- * top of the content as when it scrolls under (Guidelines/Style guide).
+ * Every screen's bar is the house bar: one fixed colour (no material), a small centred title, the screen's actions, the
+ * same at the top of the content as when it scrolls under (Guidelines/Style guide). Screens don't overscroll.
  *
  * | Attribute | |
  * | --- | --- |
