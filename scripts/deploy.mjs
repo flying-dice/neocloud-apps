@@ -165,10 +165,12 @@ async function sealApp(dir, scratch) {
   const built = spawnSync('bun', ['run', 'build'], { cwd: `apps/${dir}`, stdio: 'inherit' });
   if (built.status !== 0) throw new Error('The build failed.');
 
-  // The app folder, with the build laid over its public/ when the build is not written there.
+  // The app folder, with the build as its public/ when the build is not written there. The build replaces
+  // app/public rather than lying over it, so files left there (the launcher's retired kit bundle) don't ship.
   const stage = mkdtempSync(join(scratch, `${dir}-`));
-  cpSync(`apps/${dir}/app`, stage, { recursive: true });
-  if (existsSync(`apps/${dir}/build/public`)) cpSync(`apps/${dir}/build/public`, join(stage, 'public'), { recursive: true });
+  const fromBuild = existsSync(`apps/${dir}/build/public`);
+  cpSync(`apps/${dir}/app`, stage, { recursive: true, filter: (from) => !(fromBuild && from.startsWith(`apps/${dir}/app/public`)) });
+  if (fromBuild) cpSync(`apps/${dir}/build/public`, join(stage, 'public'), { recursive: true });
   const page = join(stage, 'public', 'index.html');
   if (!existsSync(page) || statSync(page).size === 0) throw new Error(`apps/${dir} has no public/index.html.`);
 

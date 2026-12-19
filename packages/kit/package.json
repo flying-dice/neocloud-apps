@@ -9,7 +9,8 @@
     "./foundation": "./src/foundation/index.ts",
     "./tokens": "./src/tokens/index.ts",
     "./patterns/*.svelte": "./patterns/*.svelte",
-    "./patterns/*.js": "./patterns/*.js"
+    "./patterns/*.js": "./patterns/*.js",
+    "./vite": "./vite.js"
   },
   "sideEffects": [
     "./src/index.ts",

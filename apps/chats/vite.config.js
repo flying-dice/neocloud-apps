@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { pwa } from '@neocloud/pwa/vite';
+import { kit } from '@neocloud/kit/vite';
 
 // The UI is @neocloud/kit (packages/kit): its exports are TypeScript source, which Vite compiles with the app.
 // `bun run build` writes one bundle (a single script, its stylesheet and the kit's fonts) with the web app manifest
@@ -10,6 +11,8 @@ export default defineConfig({
   publicDir: false,
   plugins: [
     svelte({ compilerOptions: { customElement: false } }),
+    // Only the kit components and SF Symbols Chats uses (packages/kit/vite.js).
+    kit(),
     // Installable on its own, on the launcher's colours with its own icon (`bun run icons`): Add to Home Screen opens Chats full screen, with its own icon.
     pwa({ name: 'Chats', icons: new URL('./app-icon/', import.meta.url) }),
   ],

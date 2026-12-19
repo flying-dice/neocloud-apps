@@ -2,7 +2,7 @@
   "name": "@neocloud/notes-vanilla",
   "private": true,
   "type": "module",
-  "description": "The shell demo in Vanilla: Mailboxes \u203a a mailbox \u203a a message, on @neocloud/shell, installable through @neocloud/pwa.",
+  "description": "The shell demo in Vanilla: Mailboxes › a mailbox › a message, on @neocloud/shell, installable through @neocloud/pwa.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@neocloud/pwa": "workspace:*",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "@neocloud/kit": "workspace:*"
   }
 }

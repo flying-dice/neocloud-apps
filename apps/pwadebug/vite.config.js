@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { pwa } from '@neocloud/pwa/vite';
+import { kit } from '@neocloud/kit/vite';
 import { variants } from './variants/plugin.js';
 
 // The reference configuration: built exactly as every kit app is (Assistants, Chats), with the shared webApp() and
@@ -12,6 +13,8 @@ export default defineConfig({
   publicDir: false,
   plugins: [
     svelte({ compilerOptions: { customElement: false } }),
+    // Only the kit components and SF Symbols the app uses (packages/kit/vite.js).
+    kit(),
     pwa({ name: 'PWA Debug', icons: new URL('./app-icon/', import.meta.url) }),
     variants(),
   ],

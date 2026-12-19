@@ -150,6 +150,7 @@
         "react-dom": "catalog:",
       },
       "devDependencies": {
+        "@neocloud/kit": "workspace:*",
         "@neocloud/pwa": "workspace:*",
         "@vitejs/plugin-react": "catalog:",
         "vite": "catalog:",
@@ -161,6 +162,7 @@
         "@neocloud/shell": "workspace:*",
       },
       "devDependencies": {
+        "@neocloud/kit": "workspace:*",
         "@neocloud/pwa": "workspace:*",
         "@sveltejs/vite-plugin-svelte": "catalog:",
         "svelte": "catalog:",
@@ -173,6 +175,7 @@
         "@neocloud/shell": "workspace:*",
       },
       "devDependencies": {
+        "@neocloud/kit": "workspace:*",
         "@neocloud/pwa": "workspace:*",
         "vite": "catalog:",
       },
@@ -184,6 +187,7 @@
         "vue": "catalog:",
       },
       "devDependencies": {
+        "@neocloud/kit": "workspace:*",
         "@neocloud/pwa": "workspace:*",
         "@vitejs/plugin-vue": "catalog:",
         "vite": "catalog:",

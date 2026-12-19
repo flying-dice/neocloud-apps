@@ -6,19 +6,27 @@
 // The app's index.html needs only its <title> and its script: the plugin writes the rest of the <head> (pageHead and
 // webAppHead), serves the manifest and icons in development and emits them with the build. `icons` is a folder holding
 // icon-180.png, icon-192.png and icon-512.png, made by `bun ../../packages/pwa/app-icon.mjs <glyph>` in the app's folder.
+//
+// The build also writes sw.js, a service worker that keeps the build's hashed files (assets/*-<hash>.*) once fetched,
+// and has the page register it. A hashed file never changes under its name, so the cached copy is always right, and a
+// launch after the first loads the script, stylesheet and fonts from the device. The page, the manifest and the API
+// always go to the network, so a deploy is picked up on the next launch: its new page names new files, and its sw.js
+// (which lists the build's files) replaces the old worker, which drops the files the build no longer has.
 import { readFile } from 'node:fs/promises';
 import { ICONS, pageHead, webAppHead, webAppManifest } from './index.js';
 
 export function pwa({ name, shortName = name, color, background, icons }) {
   const manifest = JSON.stringify(webAppManifest({ name, shortName, color, background }), null, 2) + '\n';
   const icon = file => readFile(new URL(file, icons));
+  let assetsDir = 'assets';
   return {
     name: 'neocloud-pwa',
+    configResolved(config) { assetsDir = config.build.assetsDir; },
     transformIndexHtml: {
       order: 'pre',
-      handler: html => html
+      handler: (html, context) => html
         .replace(/<head>/, '<head>' + pageHead())
-        .replace('</head>', webAppHead({ shortName }) + '</head>'),
+        .replace('</head>', webAppHead({ shortName }) + (context.server ? '' : REGISTER) + '</head>'),
     },
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
@@ -33,11 +41,43 @@ export function pwa({ name, shortName = name, color, background, icons }) {
         response.end(await icon(file));
       });
     },
-    async generateBundle() {
+    async generateBundle(options, bundle) {
+      const hashed = Object.keys(bundle).filter(file => file.startsWith(assetsDir + '/')).sort();
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: serviceWorker(assetsDir, hashed) });
       this.emitFile({ type: 'asset', fileName: 'manifest.json', source: manifest });
       for (const file of ICONS) this.emitFile({ type: 'asset', fileName: 'icons/' + file, source: await icon(file) });
     },
   };
+}
+
+const REGISTER = `<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>`;
+
+/** The service worker: the build's hashed files from the cache, once fetched; everything else from the network. */
+function serviceWorker(assetsDir, files) {
+  return `// Written by @neocloud/pwa (packages/pwa/vite.js) for this build.
+const FILES = ${JSON.stringify(files)};
+const HASHED = new URL('${assetsDir}/', self.registration.scope).href;
+const CACHE = 'neocloud-assets ' + self.registration.scope;
+
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const keep = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
+  const cache = await caches.open(CACHE);
+  for (const request of await cache.keys()) if (!keep.has(request.url)) await cache.delete(request);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(HASHED)) return;
+  event.respondWith(caches.open(CACHE).then(async cache => {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  }));
+});
+`;
 }
 
 /**
