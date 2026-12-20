@@ -35,10 +35,15 @@ Pieces the shell doesn't have, Pages' own from kit atoms:
   subtitle cell (a caption line, 44 pt).
 - `Spinner.svelte`: the spinner in place of a row's picture while its site turns on or off (decision 006).
 - `FieldRow.svelte`: a value's name, then its field (the form, the port and the Docker address), as Settings' Other
-  Network sheet.
+  Network sheet. The name turns red while the form refuses that value: the docs have no pattern for an invalid field,
+  so this is proposed for the shell or kit (a field row with a label and an invalid state). Its red is set per scheme
+  with a media query: the build rewrites `light-dark()` in a stylesheet to depend on a `color-scheme` the stylesheet
+  doesn't set, which left the name white.
 - `Footer.svelte`: a section footer that turns red when it refuses a value or says why a site isn't served.
 - `SitesScreen.svelte`'s `removeAsks`: Remove has no full swipe (decision 005); the shell's swipe actions always do.
 - `SiteScreen.svelte` sets the switch row's `on` as a property: Svelte reads an attribute named `on` as an event handler.
+- `SiteScreen.svelte`'s Remove Site drops `destructive` while a change is in flight: the shell's `nc-row` draws a
+  destructive row red even when it is `disabled`, where iOS greys it (as the prototype does).
 
 ## Where the design overrides the style guide
 

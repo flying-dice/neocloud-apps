@@ -33,6 +33,9 @@
 <style>
   .field { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 44px; }
   .label { font: var(--nc-font-body); color: var(--nc-color-label); }
-  .label.warning { color: light-dark(#d70015, #ff6961); }
+  /* The warning red, as the footer's (#D70015, 4.8:1 on light; #FF6961 on dark). Not light-dark(): the build rewrites it
+     to depend on a color-scheme this stylesheet doesn't set, and the label stayed white (as Chats' ProfileHeader). */
+  .label.warning { color: #d70015; }
+  @media (prefers-color-scheme: dark) { .label.warning { color: #ff6961; } }
   nc-text-field { width: 100%; }
 </style>

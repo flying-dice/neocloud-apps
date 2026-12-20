@@ -50,7 +50,9 @@
       <nc-row text={site.folder} selectable="false" class="selectable"></nc-row>
     </nc-section>
     <nc-section>
-      <nc-row bind:this={remove} text="Remove Site" destructive disabled={busy || undefined} data-testid="remove-site"
+      <!-- Greyed while a change is in flight, as the prototype's disabled destructive button: the row draws `destructive`
+           red even when disabled, so it is red only while it can be used. -->
+      <nc-row bind:this={remove} text="Remove Site" destructive={!busy || undefined} disabled={busy || undefined} data-testid="remove-site"
         onselect={() => askToRemove(site.id, remove ?? null)}></nc-row>
       <Footer text="The site is no longer served. Its folder is not touched." />
     </nc-section>
