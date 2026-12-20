@@ -51,7 +51,7 @@ Svelte 5 and Vite on `@neocloud/shell`, laid out as `apps/notes-svelte`, the ref
 
 ## CI and releases
 
-`.gitlab-ci.yml` installs once, builds every app, and runs the UI spec of each app that has one (its build checked screen by screen against its SwiftUI prototype) on merge requests and on `main`. An app that gets a prototype spec is added to the `spec` matrix.
+`.gitlab-ci.yml` installs once, builds every app, and runs the UI spec of each app that has one (its build checked screen by screen against its SwiftUI prototype) on merge requests and on `main`. An app that gets a prototype spec is added to the `spec` matrix. Barricade (`flying-dice/barricade`) reviews every merge request with Claude: it approves the commit or asks for changes, and a defect fails the pipeline.
 
 On `main`, a `pages` job publishes the developer docs (`packages/docs`) as the GitLab Pages site: http://pages.beluga-sirius.net/flying-dice/nc/neocloud-apps.
 
