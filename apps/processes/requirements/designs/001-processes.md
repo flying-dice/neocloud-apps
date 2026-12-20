@@ -166,8 +166,9 @@ Keyboard and assistive technology: the rows are list cells, read as name, PID, u
 for their part; the question's Cancel answers Escape (story 007). Pieces the shell lacks are the app's own, from kit
 atoms: `ProcessRow`, `PartRow` (a row with a bar under its name), the failed-reading notice and the page's header row.
 
-Web test ids the spec's steps use: `places`, `place-processes`, `place-machine`, `more`, `process-<pid>`, `part-<part>`,
-`endings` (the first ending group) and `confirm-ending` (the question's ending button).
+Web test ids the spec's steps use: `place-processes`, `place-machine`, `more`, `process-<pid>`, `part-<part>`,
+`ending-terminate` and `ending-force-terminate` (the ending rows). The places are reached by the list's back button
+(Processes) and the question's ending by its button's name, as the web build has them (`spec/screens.json`).
 
 ## Known limits and decisions needed
 
