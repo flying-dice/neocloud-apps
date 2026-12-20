@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797755592596,
+ "launchedAt": 1797756931347,
  "screenshot": "fresh.png",
  "problems": [],
  "keyboard": [
@@ -61,7 +61,7 @@
   {
    "id": 3,
    "role": "text",
-   "name": "Session 1, 08:33, Running",
+   "name": "Session 1, 08:55, Running",
    "frame": [
     -100,
     70,
@@ -101,7 +101,7 @@
   {
    "id": 6,
    "role": "text",
-   "name": "08:33",
+   "name": "08:55",
    "frame": [
     262.5,
     86.5,
@@ -132,7 +132,7 @@
     490,
     50
    ],
-   "identifier": "Session 1"
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
    "id": 9,
@@ -151,7 +151,7 @@
    "role": "text",
    "name": "Session 1",
    "frame": [
-    382.5,
+    528,
     35,
     74.5,
     20.5

@@ -63,10 +63,13 @@ struct SessionRow: View {
             SessionPicture(live: session.state.isLive)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(session.title).font(.body.weight(.semibold)).lineLimit(1)
+                    // Cut in the middle, so the folder that tells sessions apart stays (decisions/008); the time
+                    // keeps its own width and the title has the rest.
+                    SessionTitle(title: session.title, font: .body.weight(.semibold))
                     Spacer(minLength: 8)
                     Text(session.lastOutput, format: .dateTime.hour().minute())
                         .font(.subheadline).foregroundStyle(.secondary)
+                        .fixedSize()
                 }
                 // Story 005: which have ended is readable without opening them; story 013: what each last printed.
                 Group {

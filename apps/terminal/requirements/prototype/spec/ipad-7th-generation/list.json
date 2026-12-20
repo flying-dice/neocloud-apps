@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797755587469,
+ "launchedAt": 1797756925197,
  "screenshot": "list.png",
  "problems": [],
  "keyboard": null,
@@ -55,7 +55,7 @@
   {
    "id": 3,
    "role": "text",
-   "name": "neocloud@vos-dev: ~/notes, 08:32, ✓ built in 3.21s",
+   "name": "neocloud@vos-dev: ~/notes, 08:54, ✓ built in 3.21s",
    "frame": [
     -100,
     70,
@@ -86,7 +86,7 @@
    "frame": [
     68,
     85,
-    173,
+    177,
     20.5
    ],
    "within": 2
@@ -94,11 +94,11 @@
   {
    "id": 6,
    "role": "text",
-   "name": "08:32",
+   "name": "08:54",
    "frame": [
-    263,
+    262.5,
     86.5,
-    41,
+    41.5,
     18
    ],
    "within": 2
@@ -129,7 +129,7 @@
   {
    "id": 9,
    "role": "text",
-   "name": "neocloud@vos-dev: /var/log, 08:30, 09:39:40 INFO  keychain: token renewed",
+   "name": "neocloud@vos-dev: /var/log, 08:52, 09:39:40 INFO  keychain: token renewed",
    "frame": [
     -100,
     140.5,
@@ -160,7 +160,7 @@
    "frame": [
     68,
     155.5,
-    182.5,
+    186,
     20.5
    ],
    "within": 8
@@ -168,11 +168,11 @@
   {
    "id": 12,
    "role": "text",
-   "name": "08:30",
+   "name": "08:52",
    "frame": [
-    262.5,
+    263,
     157,
-    41.5,
+    41,
     18
    ],
    "within": 8
@@ -203,7 +203,7 @@
   {
    "id": 15,
    "role": "text",
-   "name": "Session 3, 08:07, Shell exited",
+   "name": "Session 3, 08:29, Shell exited",
    "frame": [
     -100,
     211,
@@ -242,11 +242,11 @@
   {
    "id": 18,
    "role": "text",
-   "name": "08:07",
+   "name": "08:29",
    "frame": [
-    263.5,
+    263,
     227.5,
-    40.5,
+    41,
     18
    ],
    "within": 14

@@ -74,10 +74,10 @@ struct TerminalScreen: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if session.state.sentence != nil, !isFailed { StatusStrip(state: session.state) { store.restart(session.id) } }
         }
-        .navigationTitle(session.title)
         .navigationBarTitleDisplayMode(.inline)
-        // The back button is a chevron alone, as Messages' is: the session's title needs the room.
-        .toolbarRole(.editor)
+        // iPhone: the back button is a chevron alone, as Messages' is, so the session's title has the room. Only on
+        // iPhone: on iPad the editor role moves the title to the leading edge, and the house title is centred (rule 1).
+        .toolbarRole(sizeClass == .compact ? .editor : .automatic)
         .toolbar { bar }
         .toolbar {
             // The keys a touch keyboard lacks, on top of the keyboard while typing (decisions/003, story 011).
@@ -103,6 +103,11 @@ struct TerminalScreen: View {
     private var isFailed: Bool { if case .failed = session.state { true } else { false } }
 
     @ToolbarContentBuilder private var bar: some ToolbarContent {
+        // The title, small and centred (rule 1), cut in the middle when it doesn't fit (decisions/008): a shell's title
+        // is user@host: folder, and the folder at its end is what tells sessions apart, as Files keeps a name's end.
+        // It is the bar's only title: a .navigationTitle beside it would put the title in the accessibility tree twice
+        // (measured with spec:extract), so the drawn text is the heading VoiceOver reads.
+        ToolbarItem(placement: .principal) { SessionTitle(title: session.title, font: .headline).accessibilityAddTraits(.isHeader) }
         if sizeClass == .regular, let toggle = expansion.toggle {
             // As iPadOS Notes: give the session the whole window, and bring the list back (story 020).
             ToolbarItem(placement: .topBarLeading) {
@@ -328,5 +333,15 @@ enum Palette {
 extension UIColor {
     convenience init(hex: UInt32) {
         self.init(red: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+}
+
+/// A session's title on one line, cut in the middle when it doesn't fit, so its folder stays (decisions/008).
+struct SessionTitle: View {
+    let title: String
+    var font: Font = .body
+
+    var body: some View {
+        Text(title).font(font).lineLimit(1).truncationMode(.middle)
     }
 }

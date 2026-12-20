@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797755505351,
+ "launchedAt": 1797756811818,
  "screenshot": "exited.png",
  "problems": [],
  "keyboard": null,
@@ -27,7 +27,7 @@
     402,
     44
    ],
-   "identifier": "Session 3"
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
    "id": 1,
@@ -47,7 +47,7 @@
    "name": "Session 3",
    "frame": [
     162.67,
-    68,
+    68.33,
     77,
     20.33
    ],

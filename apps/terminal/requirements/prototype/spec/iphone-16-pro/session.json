@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797755442236,
+ "launchedAt": 1797756745945,
  "screenshot": "session.png",
  "problems": [],
  "keyboard": null,
@@ -27,7 +27,7 @@
     402,
     44
    ],
-   "identifier": "neocloud@vos-dev: ~/notes"
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
    "id": 1,
@@ -47,7 +47,7 @@
    "name": "neocloud@vos-dev: ~/notes",
    "frame": [
     89.67,
-    68,
+    68.33,
     222.67,
     20.33
    ],

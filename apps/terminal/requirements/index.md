@@ -47,6 +47,7 @@ A working shell on the host within two seconds of opening Terminal, as many as t
 - [No passing messages](decisions/005-no-passing-messages.md)
 - [On iPad, two columns: the sessions and the session](decisions/006-ipad-two-columns.md)
 - [Ending a running shell asks first](decisions/007-ending-a-running-shell-asks-first.md)
+- [A session's title is cut in the middle, and centred on iPad too](decisions/008-titles-cut-in-the-middle.md)
 
 ## Non-functional requirements
 

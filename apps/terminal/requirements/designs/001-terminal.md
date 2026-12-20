@@ -50,6 +50,8 @@ Principles:
 | Asking before ending | Before New Session (earlier); before ending a running shell (built) | Before ending ([decision 007](../decisions/007-ending-a-running-shell-asks-first.md)) |
 | Back to the newest line | Status-bar tap (iOS scrolls to the top, not the end); a round button at the bottom trailing corner while scrolled back (built) | The button: iOS 18 has no "scroll to end" control, so this is **Judgement** |
 | Back button | Titled (iOS shortens a long title to "Back"); a chevron alone, as Messages (built) | The chevron, labelled "Sessions" for VoiceOver |
+| Long titles | Cut at the end, iOS's own (`neocloud@vos-dev:...` hides the folder); cut in the middle, as Files (built) | The middle, so the folder stays, in the list and the bar ([decision 008](../decisions/008-titles-cut-in-the-middle.md)) |
+| Title on iPad | Leading, the editor role's (earlier); centred, as Chats (built) | Centred (rule 1): the editor role on iPhone only ([decision 008](../decisions/008-titles-cut-in-the-middle.md)) |
 | Row of an ended session | Last line (as a running one); its status word (built) with a grey picture | The status word: the colour is never the only sign (story 005) |
 
 ## The design
@@ -67,14 +69,14 @@ Principles:
 <img src="../prototype/screens/ipad-session.png" width="420" alt="iPad: the sessions beside the open session, expand button and New Session in the session's bar">
 <img src="../prototype/screens/ipad-expanded-dark.png" width="420" alt="iPad: the session fills the window, dark">
 
-**Never changes:** the house bar (rule 1) with the session's title, small and centred; ⋯ as the session's only bar item on iPhone; the output from the top of the page, monospaced, at the system's footnote size (13 pt on 18-point lines at the default Text Size, scaling with it); the cursor a steady block.
+**Never changes:** the house bar (rule 1) with the session's title, small and centred on iPhone and iPad, cut in the middle when it doesn't fit (decision 008); ⋯ as the session's only bar item on iPhone; the output from the top of the page, monospaced, at the system's footnote size (13 pt on 18-point lines at the default Text Size, scaling with it); the cursor a steady block.
 
 **Per screen:**
 
 | Screen (spec id) | What it shows | Stories |
 | --- | --- | --- |
 | `session` | The output, the cursor at the prompt. Bar: back (Sessions), title, ⋯ (Copy, Paste, Session Info, End Session). iPad adds the expand button at the leading edge and New Session (+) outermost | 002, 003, 004 |
-| `list` | Sessions, a plain list: picture (blue while live, grey once ended), title and time, then the last line printed (monospaced) or the status word. + New Session top right (iPhone) | 005, 013 |
+| `list` | Sessions, a plain list: picture (blue while live, grey once ended), title (cut in the middle, decision 008) and time, then the last line printed (monospaced) or the status word. + New Session top right (iPhone) | 005, 013 |
 | `fresh` | A new session, keyboard up, esc, tab, ctrl and the four arrows on top of it (rule 16: new things open ready) | 001, 011, 013 |
 | `starting` | Strip: spinner, "Starting the shell…" | 001 |
 | `away` | Strip: spinner, "The host isn't answering. What you type is sent when the connection is back." No button | 007 |
@@ -103,11 +105,12 @@ Principles:
 
 ## Independent review
 
-Not done at this stage: the design agent had no way to start a separate reviewer. To do before the build: a read-only reviewer with the vault, the prototype and the style guide, findings recorded here with their dispositions.
+A senior UX designer reviewed the vault, the prototype and its captures against the style guide and Chats.
 
 | Finding | Evidence | Disposition |
 | --- | --- | --- |
-| — | — | — |
+| Major: on iPad the session's title sat at the leading edge (rule 1; Chats centres it) | `ipad-expanded`: the title started at x 127; `session`: x 765–1210 px in a column centred at 1130 px | Fixed: the editor role on iPhone only. Title now x 453.5–676.5 pt in the column 320–810, centred at 565 (decision 008) |
+| Major: the iPad list cut titles at the end, hiding the folder that tells two running sessions apart (story 013, rule 11) | `list`: `neocloud@vos-dev:...` and `neocloud@vos-dev: /...` | Fixed: titles cut in the middle in the list and the bar (`neocloud…ev: ~/notes`, `neocloud…dev: /var/log`), the time at its own width (decision 008) |
 
 ## Handoff to the web UI
 
@@ -117,7 +120,7 @@ Not done at this stage: the design agent had no way to start a separate reviewer
 | iPad columns | kit `nc-split-view-controller`, two columns (sessions, session), `compact` on iPhone | Patterns/iPad split view | 19 (without places), 20 |
 | Sessions list | `nc-screen ground="plain"`, `nc-list` plain, rows app-local (picture tile, title + time, monospaced second line): the shell's `nc-message-row` is Mail's | Patterns/Lists | 10, 11 |
 | New Session | `nc-bar-item` (+), list's bar on iPhone, session's bar (outermost) on iPad, also on "No Session Open" | — | 4, 20 |
-| Session bar | `nc-bar-item` ⋯ menu (kit menu), expand button leading on iPad | Patterns/Menus | 4, 19 |
+| Session bar | `nc-bar-item` ⋯ menu (kit menu), expand button leading on iPad; the title centred and cut in the middle (app-local until the shell's title can: decision 008) | Patterns/Menus | 4, 19 |
 | Output | `@xterm/xterm` in an `nc-screen`; theme from the prototype's `Palette` (light and dark), cursor block steady, 13 px on 18 px lines scaled by the root text size; output from the top | — | 8, 9, 15 |
 | Missing keys | an app-local bar above the touch keyboard (visualViewport), shown while the terminal has focus on a touch device | — | 17 |
 | Status strip | app-local, `--nc-bar-background`, a hairline on top, kit button (bordered) | — | 18 |
