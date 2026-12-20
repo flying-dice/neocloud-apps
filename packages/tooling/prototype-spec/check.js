@@ -193,7 +193,10 @@ function collect() {
     if (node.nodeType === 3) {
       if (!node.textContent.trim()) return [];
       const range = document.createRange(); range.selectNodeContents(node);
-      return [...range.getClientRects()];
+      // Lines its element clips (a title clamped to two lines) aren't drawn: only the lines inside it count.
+      const parent = node.parentElement, clips = parent && getComputedStyle(parent).overflowY !== 'visible';
+      const box = clips && parent.getBoundingClientRect();
+      return [...range.getClientRects()].filter(q => !box || (q.top < box.bottom - 1 && q.bottom > box.top + 1));
     }
     if (!deep || node.nodeType !== 1 || node.getAttribute('aria-hidden') === 'true') return [];
     const style = getComputedStyle(node);

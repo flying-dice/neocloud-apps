@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DX5Ei+Li02AKRftE39QfHYTEeehvshVJ9mrEoPWxV0k=' 'sha256-eDmbJa3zTv/Kzp/7H1eng+hb2hBiYG6JnQyyCQck2BE='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>Keychain</title>
+  <script>
+    if (/^\/apps\/[^/]+$/.test(location.pathname)) {
+      history.replaceState(null, '', location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+
+
+</head>
+<body>
+  <p id="opening" role="status" data-testid="availability-opening">Checking Keychain…</p>
+  <template id="keychain-assets">  <script type="module" crossorigin src="./assets/index-Bxp9dkL7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CqcXVdYI.css"></template>
+  <script>document.head.append(document.getElementById('keychain-assets').content);</script>
+</body>
+</html>

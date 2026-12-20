@@ -1,0 +1,755 @@
+{
+ "screen": "compose",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734949110,
+ "screenshot": "compose.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    152,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    126,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Pinned",
+   "frame": [
+    16,
+    126,
+    343,
+    39
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    165,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Shopping",
+   "frame": [
+    32,
+    178,
+    76,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "2:48",
+   "frame": [
+    32,
+    200.5,
+    32,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Milk, eggs, coffee beans",
+   "frame": [
+    70,
+    200.5,
+    167,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    224,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    33.5,
+    220.5,
+    60,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    251.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Shell rollout",
+   "frame": [
+    32,
+    264.5,
+    94.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Friday",
+   "frame": [
+    32,
+    287,
+    42,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "One set of elements for every app: nc-app, nc-stack, nc-screen, nc-list.",
+   "frame": [
+    80,
+    287,
+    261,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    310.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    33.5,
+    307,
+    55,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    355.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    16,
+    355.5,
+    343,
+    39
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    394.5,
+    343,
+    86.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "New Note",
+   "frame": [
+    32,
+    407.5,
+    78,
+    20.5
+   ],
+   "selected": true,
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "2:49",
+   "frame": [
+    32,
+    430,
+    32,
+    18
+   ],
+   "selected": true,
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "No additional text",
+   "frame": [
+    70,
+    430,
+    120.5,
+    18
+   ],
+   "selected": true,
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    453.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "selected": true,
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    33.5,
+    450,
+    60,
+    18
+   ],
+   "selected": true,
+   "within": 19
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    481,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Christmas cards",
+   "frame": [
+    32,
+    494,
+    130,
+    20.5
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "2:46",
+   "frame": [
+    32,
+    516.5,
+    32,
+    18
+   ],
+   "within": 25
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Still to send: Grandma, the neighbours, the team at work.",
+   "frame": [
+    70,
+    516.5,
+    267,
+    18
+   ],
+   "within": 25
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    540,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 25,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    33.5,
+    536.5,
+    60,
+    18
+   ],
+   "within": 25
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    567.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Call the plumber about the boiler",
+   "frame": [
+    32,
+    580.5,
+    260,
+    20.5
+   ],
+   "within": 31
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "2:44",
+   "frame": [
+    32,
+    603,
+    32,
+    18
+   ],
+   "within": 31
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "No additional text",
+   "frame": [
+    70,
+    603,
+    120.5,
+    18
+   ],
+   "within": 31
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    626.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 31,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    33.5,
+    623,
+    60,
+    18
+   ],
+   "within": 31
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    671.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    16,
+    671.5,
+    343,
+    39
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    710.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Review notes",
+   "frame": [
+    32,
+    723.5,
+    105.5,
+    20.5
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    32,
+    746,
+    68,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "Move Chats and Assistants onto the shell elements.",
+   "frame": [
+    106,
+    746,
+    231.5,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    769.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    33.5,
+    766,
+    55,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    814.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "Previous 7 Days",
+   "frame": [
+    16,
+    814.5,
+    343,
+    39
+   ],
+   "within": 45
+  },
+  {
+   "id": 47,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 48,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 49,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 50,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 51,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 52,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    387,
+    23,
+    44.5,
+    44
+   ],
+   "within": 51
+  },
+  {
+   "id": 53,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    696,
+    23,
+    48,
+    44
+   ],
+   "within": 51
+  },
+  {
+   "id": 54,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "within": 51
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Notes · 20 December 2026 at 2:49",
+   "frame": [
+    486.75,
+    78,
+    211.5,
+    16
+   ]
+  },
+  {
+   "id": 56,
+   "role": "textbox",
+   "name": "Note",
+   "frame": [
+    386,
+    94,
+    413,
+    666
+   ]
+  },
+  {
+   "id": 57,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 58,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 59,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:"
+  }
+ ]
+}

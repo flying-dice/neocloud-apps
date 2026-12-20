@@ -1,0 +1,102 @@
+{
+ "screen": "deleted-note",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734751017,
+ "screenshot": "deleted-note.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Recently Deleted",
+   "frame": [
+    0,
+    56.33,
+    160,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Delete Now",
+   "frame": [
+    262,
+    56.33,
+    46,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Recover",
+   "frame": [
+    316,
+    64.33,
+    70,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Deleted 17 December 2026 at 2:45",
+   "frame": [
+    94.83,
+    108.33,
+    212.33,
+    15.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Edited 8 December 2026 at 2:45",
+   "frame": [
+    101.5,
+    128,
+    199,
+    15.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Old standup notes\nMonday: the bar’s hairline. Tuesday: the search field’s place.",
+   "frame": [
+    16,
+    155.67,
+    362.33,
+    64.33
+   ]
+  }
+ ]
+}

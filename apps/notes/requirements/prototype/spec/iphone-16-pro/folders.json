@@ -1,0 +1,524 @@
+{
+ "screen": "folders",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734652560,
+ "screenshot": "folders.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Folders"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Folders",
+   "frame": [
+    171.33,
+    68,
+    59.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Folder",
+   "frame": [
+    285.67,
+    56.33,
+    54.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "All Notes",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "value": "13",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    42,
+    147.33,
+    24.33,
+    19.67
+   ],
+   "value": "13",
+   "identifier": "folder",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "13",
+   "frame": [
+    325.67,
+    147.17,
+    18,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "",
+   "frame": [
+    354.33,
+    151.33,
+    7,
+    12
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Notes",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ],
+   "value": "5",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    42,
+    191.33,
+    24.33,
+    19.67
+   ],
+   "value": "5",
+   "identifier": "folder",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    333.33,
+    191.17,
+    10.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "",
+   "frame": [
+    354.33,
+    195.33,
+    7,
+    12
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Work",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ],
+   "value": "3",
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    42,
+    235.33,
+    24.33,
+    19.67
+   ],
+   "value": "3",
+   "identifier": "folder",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    333.33,
+    235.17,
+    10.33,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "",
+   "frame": [
+    354.33,
+    239.33,
+    7,
+    12
+   ],
+   "identifier": "chevron.forward",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Recipes",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ],
+   "value": "2",
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    42,
+    279.33,
+    24.33,
+    19.67
+   ],
+   "value": "2",
+   "identifier": "folder",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    333.67,
+    279.17,
+    10,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "",
+   "frame": [
+    354.33,
+    283.33,
+    7,
+    12
+   ],
+   "identifier": "chevron.forward",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    311.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Ideas",
+   "frame": [
+    20,
+    311.33,
+    362,
+    44
+   ],
+   "value": "2",
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    42,
+    323.33,
+    24.33,
+    19.67
+   ],
+   "value": "2",
+   "identifier": "folder",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    333.67,
+    323.17,
+    10,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "",
+   "frame": [
+    354.33,
+    327.33,
+    7,
+    12
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    355.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Receipts, warranties and the manuals for things in the house",
+   "frame": [
+    20,
+    355.33,
+    362,
+    44
+   ],
+   "value": "1",
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    42,
+    367.33,
+    24.33,
+    19.67
+   ],
+   "value": "1",
+   "identifier": "folder",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    336,
+    367.17,
+    7.67,
+    20.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "",
+   "frame": [
+    354.33,
+    371.33,
+    7,
+    12
+   ],
+   "identifier": "chevron.forward",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    399.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "Recently Deleted",
+   "frame": [
+    20,
+    399.33,
+    362,
+    44
+   ],
+   "value": "2",
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Bin",
+   "frame": [
+    43.67,
+    409.33,
+    20.67,
+    24
+   ],
+   "value": "2",
+   "identifier": "trash",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    333.67,
+    411.17,
+    10,
+    20.33
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "",
+   "frame": [
+    354.33,
+    415.33,
+    7,
+    12
+   ],
+   "identifier": "chevron.forward",
+   "within": 34,
+   "optional": true
+  }
+ ]
+}

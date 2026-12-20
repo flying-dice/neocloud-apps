@@ -1,0 +1,647 @@
+{
+ "screen": "list",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734646410,
+ "screenshot": "list.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Folders",
+   "frame": [
+    0,
+    56.33,
+    87,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    165.33,
+    68,
+    71.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Pinned",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    195,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Shopping",
+   "frame": [
+    40,
+    208,
+    76,
+    20.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "2:43",
+   "frame": [
+    40,
+    230.33,
+    31.67,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Milk, eggs, coffee beans",
+   "frame": [
+    77.67,
+    230.33,
+    167,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    254,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    41.33,
+    250.33,
+    59.33,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    281.33,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Shell rollout",
+   "frame": [
+    40,
+    294.33,
+    94.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Friday",
+   "frame": [
+    40,
+    316.67,
+    42,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "One set of elements for every app: nc-app, nc-stack, nc-screen, nc-list.",
+   "frame": [
+    88,
+    316.67,
+    269,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    340.33,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    41.33,
+    336.67,
+    54.33,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    385.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    20,
+    385.33,
+    362,
+    38.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    424,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Christmas cards",
+   "frame": [
+    40,
+    437,
+    130,
+    20.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "2:41",
+   "frame": [
+    40,
+    459.33,
+    29.33,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Still to send: Grandma, the neighbours, the team at work.",
+   "frame": [
+    75.33,
+    459.33,
+    278.67,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    483,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    41.33,
+    479.33,
+    59.33,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    510.33,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Call the plumber about the boiler",
+   "frame": [
+    40,
+    523.33,
+    259.67,
+    20.33
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "2:39",
+   "frame": [
+    40,
+    545.67,
+    31.67,
+    18
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "No additional text",
+   "frame": [
+    77.67,
+    545.67,
+    120.67,
+    18
+   ],
+   "within": 26
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    569.33,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    41.33,
+    565.67,
+    59.33,
+    18
+   ],
+   "within": 26
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    614.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    20,
+    614.33,
+    362,
+    38.67
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    653,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Review notes",
+   "frame": [
+    40,
+    666,
+    105.67,
+    20.33
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    40,
+    688.33,
+    67.67,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Move Chats and Assistants onto the shell elements.",
+   "frame": [
+    113.67,
+    688.33,
+    240.67,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    712,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    41.33,
+    708.33,
+    54.33,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    757,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Previous 7 Days",
+   "frame": [
+    20,
+    757,
+    362,
+    38.67
+   ],
+   "within": 40
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    795.67,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Mince pies",
+   "frame": [
+    40,
+    808.67,
+    85.33,
+    20.33
+   ],
+   "within": 42
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Thursday",
+   "frame": [
+    40,
+    831,
+    64,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "250 g flour, 125 g butter, 1 egg, a jar of mincemeat.",
+   "frame": [
+    110,
+    831,
+    245.33,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    854.67,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "Recipes",
+   "frame": [
+    41.33,
+    851,
+    73,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

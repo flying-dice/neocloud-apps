@@ -1,0 +1,308 @@
+{
+ "screen": "deleted",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734745150,
+ "screenshot": "deleted.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Recently Deleted"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Folders",
+   "frame": [
+    0,
+    56.33,
+    87,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Recently Deleted",
+   "frame": [
+    133.33,
+    68,
+    135.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Notes wait here for 30 days, then are deleted for good.",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Previous 7 Days",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    235.67,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Parking",
+   "frame": [
+    40,
+    248.67,
+    60.33,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Friday",
+   "frame": [
+    40,
+    271,
+    42,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Level 3, bay 42",
+   "frame": [
+    88,
+    271,
+    103.33,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    294.67,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    41.33,
+    291,
+    59.33,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    339.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Previous 30 Days",
+   "frame": [
+    20,
+    339.67,
+    362,
+    38.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    378.33,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Old standup notes",
+   "frame": [
+    40,
+    391.33,
+    145.67,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "08/12/2026",
+   "frame": [
+    40,
+    413.67,
+    79,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Monday: the bar’s hairline. Tuesday: the search field’s place.",
+   "frame": [
+    125,
+    413.67,
+    229.67,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    41.33,
+    437.33,
+    13.33,
+    10.67
+   ],
+   "identifier": "folder",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    41.33,
+    433.67,
+    54.33,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    500,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "2 Notes",
+   "frame": [
+    20,
+    500,
+    362,
+    33.67
+   ],
+   "within": 22
+  }
+ ]
+}

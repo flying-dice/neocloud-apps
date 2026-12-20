@@ -1,0 +1,56 @@
+{
+ "screen": "name-taken",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797735071445,
+ "screenshot": "name-taken.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "The name “Work” is already taken. Please choose a different name.",
+   "frame": [
+    270,
+    476,
+    270,
+    148.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "The name “Work” is already taken. Please choose a different name.",
+   "frame": [
+    286,
+    496,
+    238,
+    64.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    270,
+    580.5,
+    270,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}
