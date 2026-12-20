@@ -1,0 +1,1391 @@
+{
+ "screen": "readonly",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741343816,
+ "screenshot": "readonly.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Services"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Services",
+   "frame": [
+    141,
+    35,
+    93,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    16,
+    141,
+    30,
+    30
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "backup-sync",
+   "frame": [
+    58,
+    139,
+    104,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Failed · Exited with code 1 at 02:14",
+   "frame": [
+    58,
+    161.5,
+    236,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Copies the nightly backup to the second disk",
+   "frame": [
+    58,
+    181.5,
+    226.5,
+    38
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    232.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    16,
+    247.5,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "cron-reports",
+   "frame": [
+    58,
+    245.5,
+    102,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Stopped · Stopped yesterday",
+   "frame": [
+    58,
+    268,
+    199.5,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Weekly usage report mailer",
+   "frame": [
+    58,
+    288,
+    187,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    319,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    16,
+    334,
+    30,
+    30
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "docker-helper",
+   "frame": [
+    58,
+    332,
+    113,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Stopping · Waiting for the program to exit",
+   "frame": [
+    58,
+    354.5,
+    282.5,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Prunes unused container images each night",
+   "frame": [
+    58,
+    374.5,
+    300,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    405.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    16,
+    420.5,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "legacy-vpn",
+   "frame": [
+    58,
+    418.5,
+    89.5,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Stopped",
+   "frame": [
+    58,
+    441,
+    58.5,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    472,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    487,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "metrics-agent",
+   "frame": [
+    58,
+    485,
+    113.5,
+    20.5
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Running · Up 6 hours",
+   "frame": [
+    58,
+    507.5,
+    144,
+    18
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Sends host metrics to the dashboard every 15 seconds",
+   "frame": [
+    58,
+    527.5,
+    298.5,
+    38
+   ],
+   "within": 22
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    578.5,
+    375,
+    86.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    593.5,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "selected": true,
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    58,
+    591.5,
+    44,
+    20.5
+   ],
+   "selected": true,
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Running · Up 3 days",
+   "frame": [
+    58,
+    614,
+    137.5,
+    18
+   ],
+   "selected": true,
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Web server and reverse proxy",
+   "frame": [
+    58,
+    634,
+    204,
+    18
+   ],
+   "selected": true,
+   "within": 27
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    665,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    680,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    58,
+    678,
+    71,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Running · Up 12 days",
+   "frame": [
+    58,
+    700.5,
+    143.5,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "Database server for the notes and projects apps",
+   "frame": [
+    58,
+    720.5,
+    237,
+    38
+   ],
+   "within": 32
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    771.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    16,
+    786.5,
+    30,
+    30
+   ],
+   "identifier": "pause.fill",
+   "within": 37,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "print-spooler",
+   "frame": [
+    58,
+    784.5,
+    105,
+    20.5
+   ],
+   "within": 37
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Paused · Paused by an administrator",
+   "frame": [
+    58,
+    807,
+    249.5,
+    18
+   ],
+   "within": 37
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Queues documents for the office printer",
+   "frame": [
+    58,
+    827,
+    275,
+    18
+   ],
+   "within": 37
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    858,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    16,
+    873,
+    30,
+    30
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "redis",
+   "frame": [
+    58,
+    871,
+    40,
+    20.5
+   ],
+   "within": 42
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Starting · Waiting for the socket",
+   "frame": [
+    58,
+    893.5,
+    216.5,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "In-memory cache",
+   "frame": [
+    58,
+    913.5,
+    120.5,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    944.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    16,
+    959.5,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 47,
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "sshd",
+   "frame": [
+    58,
+    957.5,
+    38.5,
+    20.5
+   ],
+   "within": 47
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "Stopped · Stopped 2 hours ago",
+   "frame": [
+    58,
+    980,
+    214,
+    18
+   ],
+   "within": 47
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "Remote login",
+   "frame": [
+    58,
+    1000,
+    90,
+    18
+   ],
+   "within": 47
+  },
+  {
+   "id": 52,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    1031,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 53,
+   "role": "img",
+   "name": "More",
+   "frame": [
+    16,
+    1046,
+    30,
+    30
+   ],
+   "identifier": "ellipsis",
+   "within": 52,
+   "optional": true
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "unreadable-unit",
+   "frame": [
+    58,
+    1044,
+    127.5,
+    20.5
+   ],
+   "within": 52
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Unknown · Couldn’t read this unit: permission denied",
+   "frame": [
+    58,
+    1066.5,
+    294.5,
+    18
+   ],
+   "within": 52
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 58,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 59,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 60,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "nginx"
+  },
+  {
+   "id": 61,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    387,
+    23,
+    44.5,
+    44
+   ],
+   "within": 60
+  },
+  {
+   "id": 62,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    570.5,
+    35,
+    44,
+    20.5
+   ],
+   "within": 60
+  },
+  {
+   "id": 63,
+   "role": "button",
+   "name": "New Service",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "disabled": true,
+   "within": 60
+  },
+  {
+   "id": 64,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    105,
+    403,
+    62.5
+   ]
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "Running, Up 3 days",
+   "frame": [
+    391,
+    105,
+    403,
+    62.5
+   ],
+   "within": 64
+  },
+  {
+   "id": 66,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    407,
+    121.5,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 64,
+   "optional": true
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "Running",
+   "frame": [
+    449,
+    116,
+    65.5,
+    20.5
+   ],
+   "within": 64
+  },
+  {
+   "id": 68,
+   "role": "text",
+   "name": "Up 3 days",
+   "frame": [
+    449,
+    138.5,
+    69,
+    18
+   ],
+   "within": 64
+  },
+  {
+   "id": 69,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    167.5,
+    403,
+    50
+   ]
+  },
+  {
+   "id": 70,
+   "role": "text",
+   "name": "This machine’s service manager only reports services: starting, stopping and changing them isn’t available here.",
+   "frame": [
+    391,
+    167.5,
+    403,
+    50
+   ],
+   "within": 69
+  },
+  {
+   "id": 71,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    217.5,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 72,
+   "role": "text",
+   "name": "SETTINGS",
+   "frame": [
+    391,
+    217.5,
+    403,
+    39
+   ],
+   "within": 71
+  },
+  {
+   "id": 73,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    256.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 74,
+   "role": "switch",
+   "name": "Start Automatically",
+   "frame": [
+    391,
+    256.5,
+    403,
+    44
+   ],
+   "value": "1",
+   "disabled": true,
+   "within": 73
+  },
+  {
+   "id": 75,
+   "role": "text",
+   "name": "Start Automatically",
+   "frame": [
+    407,
+    268.25,
+    144.5,
+    20.5
+   ],
+   "disabled": true,
+   "within": 73
+  },
+  {
+   "id": 76,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    729,
+    263,
+    51,
+    31
+   ],
+   "value": "1",
+   "disabled": true,
+   "within": 73
+  },
+  {
+   "id": 77,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    300.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 78,
+   "role": "text",
+   "name": "Restart",
+   "frame": [
+    407,
+    312.25,
+    55,
+    20.5
+   ],
+   "disabled": true,
+   "within": 77
+  },
+  {
+   "id": 79,
+   "role": "button",
+   "name": "Restart, On Failure",
+   "frame": [
+    391,
+    300.5,
+    403,
+    44
+   ],
+   "disabled": true,
+   "within": 77
+  },
+  {
+   "id": 80,
+   "role": "text",
+   "name": "On Failure",
+   "frame": [
+    685.5,
+    312.5,
+    76.5,
+    20.5
+   ],
+   "within": 77
+  },
+  {
+   "id": 81,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    344.5,
+    403,
+    66
+   ]
+  },
+  {
+   "id": 82,
+   "role": "text",
+   "name": "Description",
+   "frame": [
+    407,
+    357.5,
+    69.5,
+    16
+   ],
+   "within": 81
+  },
+  {
+   "id": 83,
+   "role": "textbox",
+   "name": "Description",
+   "frame": [
+    407,
+    375.5,
+    371,
+    22
+   ],
+   "value": "Web server and reverse proxy",
+   "disabled": true,
+   "within": 81
+  },
+  {
+   "id": 84,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    428,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 85,
+   "role": "text",
+   "name": "DEFINITION",
+   "frame": [
+    391,
+    428,
+    403,
+    39
+   ],
+   "within": 84
+  },
+  {
+   "id": 86,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    467,
+    403,
+    64.5
+   ]
+  },
+  {
+   "id": 87,
+   "role": "text",
+   "name": "Program, /usr/sbin/nginx",
+   "frame": [
+    391,
+    467,
+    403,
+    64.5
+   ],
+   "within": 86
+  },
+  {
+   "id": 88,
+   "role": "text",
+   "name": "Program",
+   "frame": [
+    407,
+    480,
+    52,
+    16
+   ],
+   "within": 86
+  },
+  {
+   "id": 89,
+   "role": "text",
+   "name": "/usr/sbin/nginx",
+   "frame": [
+    407,
+    498,
+    111,
+    20.5
+   ],
+   "within": 86
+  },
+  {
+   "id": 90,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    531.5,
+    403,
+    86.5
+   ]
+  },
+  {
+   "id": 91,
+   "role": "text",
+   "name": "Arguments, -g\ndaemon off;",
+   "frame": [
+    391,
+    531.5,
+    403,
+    86.5
+   ],
+   "within": 90
+  },
+  {
+   "id": 92,
+   "role": "text",
+   "name": "Arguments",
+   "frame": [
+    407,
+    544.5,
+    66.5,
+    16
+   ],
+   "within": 90
+  },
+  {
+   "id": 93,
+   "role": "text",
+   "name": "-g\ndaemon off;",
+   "frame": [
+    407,
+    562.5,
+    92,
+    42.5
+   ],
+   "within": 90
+  },
+  {
+   "id": 94,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    618,
+    403,
+    64.5
+   ]
+  },
+  {
+   "id": 95,
+   "role": "text",
+   "name": "Working Directory, /",
+   "frame": [
+    391,
+    618,
+    403,
+    64.5
+   ],
+   "within": 94
+  },
+  {
+   "id": 96,
+   "role": "text",
+   "name": "Working Directory",
+   "frame": [
+    407,
+    631,
+    109.5,
+    16
+   ],
+   "within": 94
+  },
+  {
+   "id": 97,
+   "role": "text",
+   "name": "/",
+   "frame": [
+    407,
+    649,
+    5,
+    20.5
+   ],
+   "within": 94
+  },
+  {
+   "id": 98,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    682.5,
+    403,
+    86.5
+   ]
+  },
+  {
+   "id": 99,
+   "role": "text",
+   "name": "Environment, NGINX_ENV\nTZ",
+   "frame": [
+    391,
+    682.5,
+    403,
+    86.5
+   ],
+   "within": 98
+  },
+  {
+   "id": 100,
+   "role": "text",
+   "name": "Environment",
+   "frame": [
+    407,
+    695.5,
+    76,
+    16
+   ],
+   "within": 98
+  },
+  {
+   "id": 101,
+   "role": "text",
+   "name": "NGINX_ENV\nTZ",
+   "frame": [
+    407,
+    713.5,
+    94.5,
+    42.5
+   ],
+   "within": 98
+  },
+  {
+   "id": 102,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    769,
+    403,
+    64.5
+   ]
+  },
+  {
+   "id": 103,
+   "role": "text",
+   "name": "Runs As, www-data",
+   "frame": [
+    391,
+    769,
+    403,
+    64.5
+   ],
+   "within": 102
+  },
+  {
+   "id": 104,
+   "role": "text",
+   "name": "Runs As",
+   "frame": [
+    407,
+    782,
+    49.5,
+    16
+   ],
+   "within": 102
+  },
+  {
+   "id": 105,
+   "role": "text",
+   "name": "www-data",
+   "frame": [
+    407,
+    800,
+    79.5,
+    20.5
+   ],
+   "within": 102
+  },
+  {
+   "id": 106,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    833.5,
+    403,
+    64.5
+   ]
+  },
+  {
+   "id": 107,
+   "role": "text",
+   "name": "Defined In, /etc/systemd/system/nginx.service",
+   "frame": [
+    391,
+    833.5,
+    403,
+    64.5
+   ],
+   "within": 106
+  },
+  {
+   "id": 108,
+   "role": "text",
+   "name": "Defined In",
+   "frame": [
+    407,
+    846.5,
+    62,
+    16
+   ],
+   "within": 106
+  },
+  {
+   "id": 109,
+   "role": "text",
+   "name": "/etc/systemd/system/nginx.service",
+   "frame": [
+    407,
+    864.5,
+    262.5,
+    20.5
+   ],
+   "within": 106
+  },
+  {
+   "id": 110,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    898,
+    403,
+    50
+   ]
+  },
+  {
+   "id": 111,
+   "role": "text",
+   "name": "Only the environment’s variable names are shown: their values can hold passwords and keys.",
+   "frame": [
+    391,
+    898,
+    403,
+    50
+   ],
+   "within": 110
+  },
+  {
+   "id": 112,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    965.5,
+    403,
+    44
+   ]
+  }
+ ]
+}

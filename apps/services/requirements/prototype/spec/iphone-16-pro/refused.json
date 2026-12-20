@@ -1,0 +1,68 @@
+{
+ "screen": "refused",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741161288,
+ "screenshot": "refused.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Not Allowed",
+   "frame": [
+    66,
+    357,
+    270,
+    188.33
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Not Allowed",
+   "frame": [
+    82,
+    376.67,
+    238,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "The operating system didn’t allow this. Changing a service needs administrator rights, which Services doesn’t raise on its own. Nothing was changed.",
+   "frame": [
+    82,
+    400.67,
+    238,
+    79.67
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    66,
+    501.33,
+    270,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "screen": "loading",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741205080,
+ "screenshot": "loading.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Services"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Filters",
+   "frame": [
+    0,
+    56.33,
+    76.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Services",
+   "frame": [
+    154.67,
+    68,
+    93,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Service",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    182.67,
+    459.33,
+    37,
+    37
+   ],
+   "value": "1"
+  },
+  {
+   "id": 5,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    182.67,
+    459.33,
+    37,
+    37
+   ],
+   "value": "1"
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Asking the service manager…",
+   "frame": [
+    100.67,
+    499.17,
+    200.67,
+    18
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "screen": "restart-menu",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741148837,
+ "screenshot": "restart-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -38.33,
+    280.33,
+    550,
+    431.67
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    111.67,
+    430.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Never",
+   "frame": [
+    111.67,
+    430.33,
+    250,
+    43.67
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    111.67,
+    474.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "On Failure",
+   "frame": [
+    111.67,
+    474.33,
+    250,
+    43.67
+   ],
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    122.67,
+    489.67,
+    15.33,
+    13.67
+   ],
+   "identifier": "checkmark",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    111.67,
+    518.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Always",
+   "frame": [
+    111.67,
+    518.33,
+    250,
+    43.67
+   ],
+   "within": 6
+  }
+ ]
+}

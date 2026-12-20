@@ -1,0 +1,45 @@
+# Services prototype: a SwiftUI app for iOS and iPadOS 18.6, the design Services's web UI is built to match.
+# Generate and build:  xcodegen && xcodebuild -scheme ServicesPrototype -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' -derivedDataPath build build
+# Check the model:      xcrun simctl launch --console <simulator> dev.neocloud.services.prototype -selftest
+name: ServicesPrototype
+options:
+  bundleIdPrefix: dev.neocloud
+  deploymentTarget:
+    iOS: "18.6"
+targets:
+  ServicesPrototype:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.services.prototype
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Services
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGNING_ALLOWED: NO
+  # The prototype as data for the web UI's checks: packages/tooling/prototype-spec (bun run spec:extract).
+  ServicesPrototypeSpec:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+    dependencies:
+      - target: ServicesPrototype
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: ServicesPrototype
+schemes:
+  ServicesPrototype:
+    build:
+      targets:
+        ServicesPrototype: all
+    test:
+      targets: [ServicesPrototypeSpec]

@@ -1,0 +1,811 @@
+{
+ "screen": "stale",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741392281,
+ "screenshot": "stale.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Services"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Services",
+   "frame": [
+    141,
+    35,
+    93,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    21.5,
+    140,
+    17.5,
+    16
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Not updated since 9:38. The machine didn’t answer; Services keeps trying.",
+   "frame": [
+    0,
+    126,
+    375,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    170,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    16,
+    185,
+    30,
+    30
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "backup-sync",
+   "frame": [
+    58,
+    183,
+    104,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Failed · Exited with code 1 at 02:14",
+   "frame": [
+    58,
+    205.5,
+    236,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Copies the nightly backup to the second disk",
+   "frame": [
+    58,
+    225.5,
+    226.5,
+    38
+   ],
+   "within": 6
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    276.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    16,
+    291.5,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "cron-reports",
+   "frame": [
+    58,
+    289.5,
+    102,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Stopped · Stopped yesterday",
+   "frame": [
+    58,
+    312,
+    199.5,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Weekly usage report mailer",
+   "frame": [
+    58,
+    332,
+    187,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    363,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    16,
+    378,
+    30,
+    30
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "docker-helper",
+   "frame": [
+    58,
+    376,
+    113,
+    20.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Stopping · Waiting for the program to exit",
+   "frame": [
+    58,
+    398.5,
+    282.5,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Prunes unused container images each night",
+   "frame": [
+    58,
+    418.5,
+    300,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    449.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    16,
+    464.5,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "legacy-vpn",
+   "frame": [
+    58,
+    462.5,
+    89.5,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Stopped",
+   "frame": [
+    58,
+    485,
+    58.5,
+    18
+   ],
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    516,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    531,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 25,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "metrics-agent",
+   "frame": [
+    58,
+    529,
+    113.5,
+    20.5
+   ],
+   "within": 25
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Running · Up 6 hours",
+   "frame": [
+    58,
+    551.5,
+    144,
+    18
+   ],
+   "within": 25
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Sends host metrics to the dashboard every 15 seconds",
+   "frame": [
+    58,
+    571.5,
+    298.5,
+    38
+   ],
+   "within": 25
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    622.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    637.5,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    58,
+    635.5,
+    44,
+    20.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Running · Up 3 days",
+   "frame": [
+    58,
+    658,
+    137.5,
+    18
+   ],
+   "within": 30
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Web server and reverse proxy",
+   "frame": [
+    58,
+    678,
+    204,
+    18
+   ],
+   "within": 30
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    709,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    724,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    58,
+    722,
+    71,
+    20.5
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Running · Up 12 days",
+   "frame": [
+    58,
+    744.5,
+    143.5,
+    18
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Database server for the notes and projects apps",
+   "frame": [
+    58,
+    764.5,
+    237,
+    38
+   ],
+   "within": 35
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    815.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    16,
+    830.5,
+    30,
+    30
+   ],
+   "identifier": "pause.fill",
+   "within": 40,
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "print-spooler",
+   "frame": [
+    58,
+    828.5,
+    105,
+    20.5
+   ],
+   "within": 40
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Paused · Paused by an administrator",
+   "frame": [
+    58,
+    851,
+    249.5,
+    18
+   ],
+   "within": 40
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Queues documents for the office printer",
+   "frame": [
+    58,
+    871,
+    275,
+    18
+   ],
+   "within": 40
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    902,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    16,
+    917,
+    30,
+    30
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 45,
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "redis",
+   "frame": [
+    58,
+    915,
+    40,
+    20.5
+   ],
+   "within": 45
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "Starting · Waiting for the socket",
+   "frame": [
+    58,
+    937.5,
+    216.5,
+    18
+   ],
+   "within": 45
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "In-memory cache",
+   "frame": [
+    58,
+    957.5,
+    120.5,
+    18
+   ],
+   "within": 45
+  },
+  {
+   "id": 50,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    988.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 51,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    16,
+    1003.5,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 50,
+   "optional": true
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "sshd",
+   "frame": [
+    58,
+    1001.5,
+    38.5,
+    20.5
+   ],
+   "within": 50
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "Stopped · Stopped 2 hours ago",
+   "frame": [
+    58,
+    1024,
+    214,
+    18
+   ],
+   "within": 50
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "Remote login",
+   "frame": [
+    58,
+    1044,
+    90,
+    18
+   ],
+   "within": 50
+  },
+  {
+   "id": 55,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    1075,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 58,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 59,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 60,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 61,
+   "role": "button",
+   "name": "New Service",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 60
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    565,
+    512,
+    55.5,
+    43.5
+   ],
+   "identifier": "server.rack",
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "No Service Selected",
+   "frame": [
+    489.25,
+    512,
+    206.5,
+    88.5
+   ]
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "Choose a service from the list.",
+   "frame": [
+    488.5,
+    603.5,
+    208,
+    18
+   ]
+  }
+ ]
+}

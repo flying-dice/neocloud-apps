@@ -1,0 +1,554 @@
+{
+ "screen": "running",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741273449,
+ "screenshot": "running.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Running"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Running",
+   "frame": [
+    155,
+    35,
+    65.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    141,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "metrics-agent",
+   "frame": [
+    58,
+    139,
+    113.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Running · Up 6 hours",
+   "frame": [
+    58,
+    161.5,
+    144,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Sends host metrics to the dashboard every 15 seconds",
+   "frame": [
+    58,
+    181.5,
+    298.5,
+    38
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    232.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    247.5,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    58,
+    245.5,
+    44,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Running · Up 3 days",
+   "frame": [
+    58,
+    268,
+    137.5,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Web server and reverse proxy",
+   "frame": [
+    58,
+    288,
+    204,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    319,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    334,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    58,
+    332,
+    71,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Running · Up 12 days",
+   "frame": [
+    58,
+    354.5,
+    143.5,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Database server for the notes and projects apps",
+   "frame": [
+    58,
+    374.5,
+    237,
+    38
+   ],
+   "within": 13
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    425.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    16,
+    440.5,
+    30,
+    30
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "redis",
+   "frame": [
+    58,
+    438.5,
+    40,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Starting · Waiting for the socket",
+   "frame": [
+    58,
+    461,
+    216.5,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "In-memory cache",
+   "frame": [
+    58,
+    481,
+    120.5,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    512,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    527,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "worker2",
+   "frame": [
+    58,
+    525,
+    65.5,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Running · Up 2 days",
+   "frame": [
+    58,
+    547.5,
+    137,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Queue worker for the projects app",
+   "frame": [
+    58,
+    567.5,
+    234.5,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    598.5,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    16,
+    613.5,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "worker10",
+   "frame": [
+    58,
+    611.5,
+    74,
+    20.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Running · Up 2 days",
+   "frame": [
+    58,
+    634,
+    137,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Queue worker for the projects app",
+   "frame": [
+    58,
+    654,
+    234.5,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    685,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "6 services",
+   "frame": [
+    0,
+    685,
+    375,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 39,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "New Service",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    565,
+    512,
+    55.5,
+    43.5
+   ],
+   "identifier": "server.rack",
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "No Service Selected",
+   "frame": [
+    489.25,
+    512,
+    206.5,
+    88.5
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Choose a service from the list.",
+   "frame": [
+    488.5,
+    603.5,
+    208,
+    18
+   ]
+  }
+ ]
+}

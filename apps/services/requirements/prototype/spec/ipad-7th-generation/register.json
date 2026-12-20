@@ -1,0 +1,370 @@
+{
+ "screen": "register",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741353611,
+ "screenshot": "register.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    70,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    220,
+    580,
+    56
+   ],
+   "identifier": "New Service"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    234,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Service",
+   "frame": [
+    355.5,
+    238,
+    99.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    635,
+    234,
+    40,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ],
+   "placeholder": "Name",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ],
+   "placeholder": "Program, like /usr/local/bin/sync",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    434,
+    548,
+    64.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    147,
+    445,
+    516,
+    42.5
+   ],
+   "placeholder": "Arguments, one per line",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    498.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    147,
+    509.5,
+    516,
+    22
+   ],
+   "placeholder": "Description",
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    577.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    131,
+    577.5,
+    548,
+    44
+   ],
+   "placeholder": "Working Directory",
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    621.5,
+    548,
+    64.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    147,
+    632.5,
+    516,
+    42.5
+   ],
+   "placeholder": "Environment, NAME=value, one per line",
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    721,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "switch",
+   "name": "Start Automatically",
+   "frame": [
+    131,
+    721,
+    548,
+    44
+   ],
+   "value": "0",
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Start Automatically",
+   "frame": [
+    147,
+    732.75,
+    144.5,
+    20.5
+   ],
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    614,
+    727.5,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    765,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Restart",
+   "frame": [
+    147,
+    776.75,
+    55,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Restart, Never",
+   "frame": [
+    131,
+    765,
+    548,
+    44
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Never",
+   "frame": [
+    601.5,
+    777,
+    45.5,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    809,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Restart Delay",
+   "frame": [
+    147,
+    820.75,
+    102,
+    20.5
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "textbox",
+   "name": "Restart Delay",
+   "frame": [
+    514.5,
+    820,
+    80,
+    22
+   ],
+   "placeholder": "0",
+   "within": 25
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Restart Delay, seconds",
+   "frame": [
+    598.5,
+    820.75,
+    64.5,
+    20.5
+   ],
+   "within": 25
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+{
+ "screen": "service-end",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741134605,
+ "screenshot": "service-end.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "nginx"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Services",
+   "frame": [
+    0,
+    56.33,
+    118.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    179.33,
+    68,
+    43.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    -9.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Restart Service",
+   "frame": [
+    20,
+    -9.67,
+    362,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    52,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "SETTINGS",
+   "frame": [
+    20,
+    52,
+    362,
+    38.67
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    90.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "switch",
+   "name": "Start Automatically",
+   "frame": [
+    20,
+    90.67,
+    362,
+    44
+   ],
+   "value": "1",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Start Automatically",
+   "frame": [
+    40,
+    102.5,
+    144.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    97.33,
+    51,
+    31
+   ],
+   "value": "1",
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    134.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Restart",
+   "frame": [
+    40,
+    146.5,
+    55,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Restart, On Failure",
+   "frame": [
+    20,
+    134.67,
+    362,
+    44
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "On Failure",
+   "frame": [
+    269,
+    146.33,
+    76.67,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    178.67,
+    362,
+    65.67
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Description",
+   "frame": [
+    40,
+    191.67,
+    69.67,
+    15.67
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "textbox",
+   "name": "Description",
+   "frame": [
+    40,
+    209.33,
+    322,
+    22
+   ],
+   "value": "Web server and reverse proxy",
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    262,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "DEFINITION",
+   "frame": [
+    20,
+    262,
+    362,
+    38.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    300.67,
+    362,
+    64
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Program, /usr/sbin/nginx",
+   "frame": [
+    20,
+    300.67,
+    362,
+    64
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Program",
+   "frame": [
+    40,
+    313.67,
+    51.67,
+    15.67
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "/usr/sbin/nginx",
+   "frame": [
+    40,
+    331.33,
+    110.67,
+    20.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    364.67,
+    362,
+    86
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Arguments, -g\ndaemon off;",
+   "frame": [
+    20,
+    364.67,
+    362,
+    86
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Arguments",
+   "frame": [
+    40,
+    377.67,
+    66.33,
+    15.67
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "-g\ndaemon off;",
+   "frame": [
+    40,
+    395.33,
+    92,
+    42.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    450.67,
+    362,
+    64
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Working Directory, /",
+   "frame": [
+    20,
+    450.67,
+    362,
+    64
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Working Directory",
+   "frame": [
+    40,
+    463.67,
+    109.67,
+    15.67
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "/",
+   "frame": [
+    40,
+    481.33,
+    5,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    514.67,
+    362,
+    86
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Environment, NGINX_ENV\nTZ",
+   "frame": [
+    20,
+    514.67,
+    362,
+    86
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Environment",
+   "frame": [
+    40,
+    527.67,
+    75.67,
+    15.67
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "NGINX_ENV\nTZ",
+   "frame": [
+    40,
+    545.33,
+    94.33,
+    42.33
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    600.67,
+    362,
+    64
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Runs As, www-data",
+   "frame": [
+    20,
+    600.67,
+    362,
+    64
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Runs As",
+   "frame": [
+    40,
+    613.67,
+    49.33,
+    15.67
+   ],
+   "within": 36
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "www-data",
+   "frame": [
+    40,
+    631.33,
+    79.33,
+    20.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    664.67,
+    362,
+    64
+   ]
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Defined In, /etc/systemd/system/nginx.service",
+   "frame": [
+    20,
+    664.67,
+    362,
+    64
+   ],
+   "within": 40
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "Defined In",
+   "frame": [
+    40,
+    677.67,
+    62,
+    15.67
+   ],
+   "within": 40
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "/etc/systemd/system/nginx.service",
+   "frame": [
+    40,
+    695.33,
+    262.67,
+    20.33
+   ],
+   "within": 40
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    728.67,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Only the environment’s variable names are shown: their values can hold passwords and keys.",
+   "frame": [
+    20,
+    728.67,
+    362,
+    49.67
+   ],
+   "within": 44
+  },
+  {
+   "id": 46,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    796,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 47,
+   "role": "button",
+   "name": "Unregister Service",
+   "frame": [
+    20,
+    796,
+    362,
+    44
+   ],
+   "within": 46
+  }
+ ]
+}

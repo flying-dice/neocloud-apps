@@ -1,0 +1,303 @@
+{
+ "screen": "filters",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741102837,
+ "screenshot": "filters.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Filters"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Filters",
+   "frame": [
+    176.33,
+    68,
+    49.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    41.33,
+    147.33,
+    25.33,
+    19.67
+   ],
+   "value": "13",
+   "identifier": "server.rack",
+   "selected": true,
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "All Services",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "value": "13",
+   "selected": true,
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "13",
+   "frame": [
+    344,
+    147.17,
+    18,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    214.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    47,
+    227.67,
+    16,
+    18
+   ],
+   "value": "6",
+   "identifier": "play.fill",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Running",
+   "frame": [
+    20,
+    214.67,
+    362,
+    44
+   ],
+   "value": "6",
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "6",
+   "frame": [
+    351.33,
+    226.5,
+    10.67,
+    20.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    258.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    44.33,
+    270.67,
+    19.67,
+    19.67
+   ],
+   "value": "3",
+   "identifier": "square.fill",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Stopped",
+   "frame": [
+    20,
+    258.67,
+    362,
+    44
+   ],
+   "value": "3",
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    351.67,
+    270.5,
+    10.33,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    302.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    42.67,
+    314.67,
+    22.67,
+    20.33
+   ],
+   "value": "1",
+   "identifier": "exclamationmark.triangle",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Failed",
+   "frame": [
+    20,
+    302.67,
+    362,
+    44
+   ],
+   "value": "1",
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    354.33,
+    314.5,
+    7.67,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    382,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Flash",
+   "frame": [
+    46.67,
+    391.67,
+    15,
+    24.67
+   ],
+   "value": "9",
+   "identifier": "bolt.fill",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Start Automatically",
+   "frame": [
+    20,
+    382,
+    362,
+    44
+   ],
+   "value": "9",
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "9",
+   "frame": [
+    351.33,
+    393.83,
+    10.67,
+    20.33
+   ],
+   "within": 18
+  }
+ ]
+}

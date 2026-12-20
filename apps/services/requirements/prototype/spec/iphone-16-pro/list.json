@@ -1,0 +1,716 @@
+{
+ "screen": "list",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741098236,
+ "screenshot": "list.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Services"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Filters",
+   "frame": [
+    0,
+    56.33,
+    76.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Services",
+   "frame": [
+    154.67,
+    68,
+    93,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Service",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    86.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    20,
+    171.33,
+    30,
+    30
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "backup-sync",
+   "frame": [
+    62,
+    169.33,
+    104,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    175,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Failed · Exited with code 1 at 02:14",
+   "frame": [
+    62,
+    191.67,
+    236,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Copies the nightly backup to the second disk",
+   "frame": [
+    62,
+    211.67,
+    308.33,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    242.67,
+    402,
+    86.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    20,
+    257.67,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "cron-reports",
+   "frame": [
+    62,
+    255.67,
+    101.67,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    261.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Stopped · Stopped yesterday",
+   "frame": [
+    62,
+    278,
+    199.67,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Weekly usage report mailer",
+   "frame": [
+    62,
+    298,
+    186.67,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    329,
+    402,
+    86.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    20,
+    344,
+    30,
+    30
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "docker-helper",
+   "frame": [
+    62,
+    342,
+    112.67,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    347.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Stopping · Waiting for the program to exit",
+   "frame": [
+    62,
+    364.33,
+    282.67,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Prunes unused container images each night",
+   "frame": [
+    62,
+    384.33,
+    299.67,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    415.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    20,
+    430.33,
+    30,
+    30
+   ],
+   "identifier": "square.fill",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "legacy-vpn",
+   "frame": [
+    62,
+    428.33,
+    89.33,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    434,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Stopped",
+   "frame": [
+    62,
+    450.67,
+    58.33,
+    18
+   ],
+   "within": 22
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    481.67,
+    402,
+    106.33
+   ]
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    20,
+    496.67,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "metrics-agent",
+   "frame": [
+    62,
+    494.67,
+    113.33,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    500.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Running · Up 6 hours",
+   "frame": [
+    62,
+    517,
+    144,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Sends host metrics to the dashboard every 15 seconds",
+   "frame": [
+    62,
+    537,
+    298.33,
+    38
+   ],
+   "within": 27
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    588,
+    402,
+    86.33
+   ]
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    20,
+    603,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 33,
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    62,
+    601,
+    43.67,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    606.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 33,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Running · Up 3 days",
+   "frame": [
+    62,
+    623.33,
+    137.33,
+    18
+   ],
+   "within": 33
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Web server and reverse proxy",
+   "frame": [
+    62,
+    643.33,
+    204,
+    18
+   ],
+   "within": 33
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    674.33,
+    402,
+    106.33
+   ]
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    20,
+    689.33,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    62,
+    687.33,
+    70.67,
+    20.33
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    693,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Running · Up 12 days",
+   "frame": [
+    62,
+    709.67,
+    143.67,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Database server for the notes and projects apps",
+   "frame": [
+    62,
+    729.67,
+    236.67,
+    38
+   ],
+   "within": 39
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    780.67,
+    402,
+    86.33
+   ]
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    20,
+    795.67,
+    30,
+    30
+   ],
+   "identifier": "pause.fill",
+   "within": 45,
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "print-spooler",
+   "frame": [
+    62,
+    793.67,
+    104.67,
+    20.33
+   ],
+   "within": 45
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    799.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 45,
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "Paused · Paused by an administrator",
+   "frame": [
+    62,
+    816,
+    249.33,
+    18
+   ],
+   "within": 45
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "Queues documents for the office printer",
+   "frame": [
+    62,
+    836,
+    274.67,
+    18
+   ],
+   "within": 45
+  },
+  {
+   "id": 51,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    867,
+    402,
+    86.33
+   ]
+  },
+  {
+   "id": 52,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 53,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 54,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 55,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

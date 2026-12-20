@@ -1,0 +1,65 @@
+{
+ "screen": "unregister",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741165846,
+ "screenshot": "unregister.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Unregister “nginx”?",
+   "frame": [
+    24,
+    637.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "It’s removed from the service manager and no longer starts. The program it ran is kept.",
+   "frame": [
+    24,
+    659.33,
+    354,
+    33.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Unregister",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "screen": "failed",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741210869,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Services"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Filters",
+   "frame": [
+    0,
+    56.33,
+    76.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Services",
+   "frame": [
+    154.67,
+    68,
+    93,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Service",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    410.67,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Services Didn’t Load",
+   "frame": [
+    95.67,
+    410.67,
+    210.67,
+    89.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "The machine didn’t answer. Check that it’s connected, then try again.",
+   "frame": [
+    54,
+    503,
+    294,
+    38
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    159,
+    561,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

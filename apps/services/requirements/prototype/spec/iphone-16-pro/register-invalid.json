@@ -1,0 +1,384 @@
+{
+ "screen": "register-invalid",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741188745,
+ "screenshot": "register-invalid.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Service"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Service",
+   "frame": [
+    151.33,
+    89.67,
+    99.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    346,
+    86,
+    40,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "value": "report mailer",
+   "placeholder": "Name",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    44
+   ],
+   "value": "/opt/reports/mail",
+   "placeholder": "Program, like /usr/local/bin/sync",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    251,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Start with a letter or digit, then use letters, digits, “.”, “_” or “-”, like report-mailer.",
+   "frame": [
+    20,
+    251,
+    362,
+    49.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    318.33,
+    362,
+    64.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    329.33,
+    322,
+    42.33
+   ],
+   "value": "--weekly",
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    382.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    393.67,
+    322,
+    22
+   ],
+   "value": "Mails the weekly usage report",
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    462,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    462,
+    362,
+    44
+   ],
+   "placeholder": "Working Directory",
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    506,
+    362,
+    64.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    517,
+    322,
+    42.33
+   ],
+   "placeholder": "Environment, NAME=value, one per line",
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    605.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "switch",
+   "name": "Start Automatically",
+   "frame": [
+    20,
+    605.67,
+    362,
+    44
+   ],
+   "value": "1",
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Start Automatically",
+   "frame": [
+    40,
+    617.5,
+    144.33,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    612.33,
+    51,
+    31
+   ],
+   "value": "1",
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    649.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Restart",
+   "frame": [
+    40,
+    661.5,
+    55,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Restart, On Failure",
+   "frame": [
+    20,
+    649.67,
+    362,
+    44
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "On Failure",
+   "frame": [
+    269,
+    661.33,
+    76.67,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    693.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Restart Delay",
+   "frame": [
+    40,
+    705.5,
+    101.67,
+    20.33
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "textbox",
+   "name": "Restart Delay",
+   "frame": [
+    213.33,
+    704.67,
+    80,
+    22
+   ],
+   "value": "5",
+   "placeholder": "0",
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Restart Delay, seconds",
+   "frame": [
+    297.33,
+    705.5,
+    64.67,
+    20.33
+   ],
+   "within": 26
+  }
+ ]
+}

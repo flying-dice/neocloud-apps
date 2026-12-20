@@ -1,0 +1,560 @@
+{
+ "screen": "readonly",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741173964,
+ "screenshot": "readonly.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "nginx"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Services",
+   "frame": [
+    0,
+    56.33,
+    118.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    179.33,
+    68,
+    43.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Running, Up 3 days",
+   "frame": [
+    20,
+    135.33,
+    362,
+    62.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    40,
+    151.67,
+    30,
+    30
+   ],
+   "identifier": "play.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Running",
+   "frame": [
+    82,
+    146.33,
+    65.67,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Up 3 days",
+   "frame": [
+    82,
+    168.67,
+    69,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    197.67,
+    362,
+    65.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "This machine’s service manager only reports services: starting, stopping and changing them isn’t available here.",
+   "frame": [
+    20,
+    197.67,
+    362,
+    65.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    263.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "SETTINGS",
+   "frame": [
+    20,
+    263.33,
+    362,
+    38.67
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    302,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "switch",
+   "name": "Start Automatically",
+   "frame": [
+    20,
+    302,
+    362,
+    44
+   ],
+   "value": "1",
+   "disabled": true,
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Start Automatically",
+   "frame": [
+    40,
+    313.83,
+    144.33,
+    20.33
+   ],
+   "disabled": true,
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    308.67,
+    51,
+    31
+   ],
+   "value": "1",
+   "disabled": true,
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    346,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Restart",
+   "frame": [
+    40,
+    357.83,
+    55,
+    20.33
+   ],
+   "disabled": true,
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Restart, On Failure",
+   "frame": [
+    20,
+    346,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "On Failure",
+   "frame": [
+    269,
+    357.67,
+    76.67,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    390,
+    362,
+    65.67
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Description",
+   "frame": [
+    40,
+    403,
+    69.67,
+    15.67
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "textbox",
+   "name": "Description",
+   "frame": [
+    40,
+    420.67,
+    322,
+    22
+   ],
+   "value": "Web server and reverse proxy",
+   "disabled": true,
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    473.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "DEFINITION",
+   "frame": [
+    20,
+    473.33,
+    362,
+    38.67
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    512,
+    362,
+    64
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Program, /usr/sbin/nginx",
+   "frame": [
+    20,
+    512,
+    362,
+    64
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Program",
+   "frame": [
+    40,
+    525,
+    51.67,
+    15.67
+   ],
+   "within": 25
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "/usr/sbin/nginx",
+   "frame": [
+    40,
+    542.67,
+    110.67,
+    20.33
+   ],
+   "within": 25
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    576,
+    362,
+    86
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Arguments, -g\ndaemon off;",
+   "frame": [
+    20,
+    576,
+    362,
+    86
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Arguments",
+   "frame": [
+    40,
+    589,
+    66.33,
+    15.67
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "-g\ndaemon off;",
+   "frame": [
+    40,
+    606.67,
+    92,
+    42.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    662,
+    362,
+    64
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Working Directory, /",
+   "frame": [
+    20,
+    662,
+    362,
+    64
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Working Directory",
+   "frame": [
+    40,
+    675,
+    109.67,
+    15.67
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "/",
+   "frame": [
+    40,
+    692.67,
+    5,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    726,
+    362,
+    86
+   ]
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Environment, NGINX_ENV\nTZ",
+   "frame": [
+    20,
+    726,
+    362,
+    86
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Environment",
+   "frame": [
+    40,
+    739,
+    75.67,
+    15.67
+   ],
+   "within": 37
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "NGINX_ENV\nTZ",
+   "frame": [
+    40,
+    756.67,
+    94.33,
+    42.33
+   ],
+   "within": 37
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    812,
+    362,
+    64
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "Runs As, www-data",
+   "frame": [
+    20,
+    812,
+    362,
+    64
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Runs As",
+   "frame": [
+    40,
+    825,
+    49.33,
+    15.67
+   ],
+   "within": 41
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "www-data",
+   "frame": [
+    40,
+    842.67,
+    79.33,
+    20.33
+   ],
+   "within": 41
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "screen": "restart-menu",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741315928,
+ "screenshot": "restart-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    378,
+    251,
+    550,
+    431.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    528,
+    401,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Never",
+   "frame": [
+    528,
+    401,
+    250,
+    43.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    528,
+    445,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "On Failure",
+   "frame": [
+    528,
+    445,
+    250,
+    43.5
+   ],
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    539,
+    460,
+    15,
+    14
+   ],
+   "identifier": "checkmark",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    528,
+    489,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Always",
+   "frame": [
+    528,
+    489,
+    250,
+    43.5
+   ],
+   "within": 6
+  }
+ ]
+}

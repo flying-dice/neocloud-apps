@@ -1,0 +1,80 @@
+{
+ "screen": "removed",
+ "app": "ServicesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741178762,
+ "screenshot": "removed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Services",
+   "frame": [
+    0,
+    56.33,
+    118.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    173.33,
+    397.33,
+    55.33,
+    43.33
+   ],
+   "identifier": "server.rack",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Service Removed",
+   "frame": [
+    112,
+    397.33,
+    178,
+    88
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "“nginx” is not there any more. It was removed outside Services.",
+   "frame": [
+    44,
+    488.33,
+    314,
+    38
+   ]
+  }
+ ]
+}
