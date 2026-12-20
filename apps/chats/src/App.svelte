@@ -40,7 +40,9 @@
 </script>
 
 <nc-app data-testid="chats">
-  <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="oneBesideSecondary" preferred-split-behavior="tile"
+  <!-- The kit picks how Filters comes out: tiled where all three fit, otherwise pushing the list and the conversation
+       aside (displace) so the conversation keeps its width, as the prototype's automatic style does. -->
+  <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="oneBesideSecondary"
     preferred-primary-column-width="320" preferred-supplementary-column-width="380"
     display-mode-button-visibility={app.expanded ? 'never' : 'automatic'} {@attach columns}>
     {#if app.compact}

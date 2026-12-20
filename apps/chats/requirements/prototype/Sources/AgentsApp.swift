@@ -80,6 +80,10 @@ struct RootView: View {
         @Bindable var store = store
         NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
             FiltersView()
+                // While Filters is out the column's own button stands in for the system's, which is removed there so
+                // landscape's tiled layout can't show two.
+                .toolbar(removing: columns == .all ? .sidebarToggle : nil)
+                .toolbar { if columns == .all { HideSidebarItem(columns: $columns) } }
         } content: {
             SidebarView(sheet: $sheet, wide: windowSize == .regular)
         } detail: {
@@ -89,11 +93,42 @@ struct RootView: View {
             .environment(\.expansion, Expansion(expanded: columns == .detailOnly,
                 toggle: { withAnimation { columns = columns == .detailOnly ? .doubleColumn : .detailOnly } }))
         }
-        .navigationSplitViewStyle(.balanced)
+        .modifier(ColumnsStyle(filtersShown: columns == .all))
         .onChange(of: store.selection) { _, selection in compactColumn = selection == nil ? .content : .detail }
         .onChange(of: store.filter) { _, filter in if filter != nil { compactColumn = .content } }
         .sheet(item: $sheet) { route in
             if case .compose(let agent) = route { NewChatView(recipient: agent, sheet: $sheet) }
+        }
+    }
+}
+
+/// At rest the list sits beside the conversation (balanced: tiled). With Filters out, the system's own layout: all three
+/// tiled where they fit; otherwise (portrait, and landscape on the smaller iPads) Filters pushes the list and the
+/// conversation aside and dims the conversation, which keeps its width (UIKit's displace), instead of squeezing it until
+/// its bar items overlap. Tapping the dimmed conversation puts Filters away. As DNS's places.
+struct ColumnsStyle: ViewModifier {
+    let filtersShown: Bool
+    func body(content: Content) -> some View {
+        if filtersShown { content.navigationSplitViewStyle(.automatic) } else { content.navigationSplitViewStyle(.balanced) }
+    }
+}
+
+/// The sidebar button while Filters is out (rule 19): at the leading edge of Filters' bar. SwiftUI's displace layout
+/// draws no button there in portrait, so the column carries its own, with the system's name, identifier and frame, and
+/// Notes' shortcut (Control-Command-S).
+struct HideSidebarItem: ToolbarContent {
+    @Binding var columns: NavigationSplitViewVisibility
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            // The system button's own box (52.5 × 44 at 5 points in), so the web's sidebar button is checked against
+            // the same frame in either column.
+            Button { withAnimation { columns = .doubleColumn } } label: {
+                Image(systemName: "sidebar.left").offset(x: 4).frame(width: 44.5, height: 36)
+            }
+                .offset(x: -11)
+                .accessibilityLabel("Hide Sidebar")
+                .accessibilityIdentifier("ToggleSidebar")
+                .keyboardShortcut("s", modifiers: [.command, .control])
         }
     }
 }
