@@ -70,7 +70,6 @@ struct ProjectsView: View {
                     .disabled(model.failed)
             }
         }
-        .deleteProjectAlert()
     }
 }
 

@@ -91,7 +91,11 @@ Success criteria, with results:
 
 | At rest | An issue open | A page open | Editing |
 | --- | --- | --- | --- |
-| <img src="../prototype/spec/ipad-7th-generation/issues.png" width="220" alt="iPad: Website's issues beside No Issue Open, add top right"> | <img src="../prototype/spec/ipad-7th-generation/issue.png" width="220" alt="iPad: the list beside WEB-1"> | <img src="../prototype/spec/ipad-7th-generation/page.png" width="220" alt="iPad: pages beside the Design page"> | <img src="../prototype/spec/ipad-7th-generation/page-editing.png" width="220" alt="iPad: the Design page being edited"> |
+| <img src="../prototype/spec/ipad-7th-generation/issues.png" width="220" alt="iPad: Website's issues beside No Issue Open, add top right"> | <img src="../prototype/spec/ipad-7th-generation/issue.png" width="220" alt="iPad: the list beside WEB-1"> | <img src="../prototype/spec/ipad-7th-generation/page.png" width="220" alt="iPad: pages beside the Design page, Edit then add top right"> | <img src="../prototype/spec/ipad-7th-generation/page-editing.png" width="220" alt="iPad: the Design page being edited"> |
+
+| Projects shown | Search | Delete a project | No projects |
+| --- | --- | --- | --- |
+| <img src="../prototype/spec/ipad-7th-generation/projects.png" width="220" alt="iPad: the projects column shown, Website highlighted as open, beside its issues"> | <img src="../prototype/spec/ipad-7th-generation/search.png" width="220" alt="iPad: pri typed in the projects column's search, an issue and a page found"> | <img src="../prototype/spec/ipad-7th-generation/delete-project.png" width="220" alt="iPad: Delete Website? alert over the list and the item panel"> | <img src="../prototype/spec/ipad-7th-generation/empty.png" width="220" alt="iPad: No Projects in the list column titled Projects; the item panel blank with New Project top right"> |
 
 What changes per screen: the bar's title (Projects, the project's name, an issue's key, nothing over a page) and its
 items. What never changes: the solid bar with a small title, the add button as the outermost trailing item, the grey
@@ -99,12 +103,17 @@ ground for lists and forms, the white ground for a page.
 
 **iPhone** is one stack: Projects › a project (Issues or Pages) › an issue or a page › a page under it. **iPad** is
 three columns as iPadOS Notes (rule 19): Projects (hidden at rest; the list's sidebar button shows it), the project, and
-the open issue or page, whose bar has the expand button leading and the add button top right (rule 20). The smallest
+the open issue or page, whose bar has the expand button leading and the add button top right (rule 20), also beside a
+page's Edit (Edit, then add outermost) and also when nothing is open. Choosing a project or a search result in the
+projects column hides it again, so the list and the item sit side by side. With no project to show (none yet, or they
+didn't load) the list column, titled Projects, says why, and the item panel is blank with New Project top right
+(disabled when they didn't load) ([decision 007](../decisions/007-ipad-with-no-project.md)). On iPhone the project's
+bar is ⋯ then add, add outermost (rule 4), as Chats' ⋯ then compose. The smallest
 size is a 320-point-wide phone; the layout has no breakpoint of its own besides the split view's.
 
 | State | Launch arguments |
 | --- | --- |
-| Projects, search, New Project | none, `-search pri`, `-new-project` |
+| Projects, search, New Project | none, `-search pri`, `-new-project`; the spec taps Show Sidebar first (iPad) and New Project |
 | A project's issues: list, columns, adding, ⋯, delete | `-project WEB`, `-columns`, `-adding`, tap More, `-delete-project` |
 | An issue, deleting it | `-issue WEB-1`, tap Delete Issue |
 | Pages, a page, editing, discarding, new | `-pages`, `-page WEB/1`, `-edit`, `-dirty` then Cancel, `-new-page` |
@@ -118,8 +127,9 @@ size is a 320-point-wide phone; the layout has no breakpoint of its own besides 
 | --- | --- | --- |
 | Story rules | `xcrun simctl launch --console-pty <iPhone> dev.neocloud.projects.prototype -selftest` | **Measured**: ALL PASS (71 checks) |
 | Every screen, iPhone 16 Pro, dark | `bun run spec:extract -- --udid …` | **Measured**: 20 screens, no problems |
-| Every screen, iPad (7th generation), dark | `bun run spec:extract -- --device "iPad (7th generation)" --udid …` | **Measured**: 20 screens, no problems |
-| Light | screenshots of Projects, issues, pages, an issue, editing, New Project, adding, delete, search on iPhone; rest and three columns on iPad | **Measured** by eye: no clipped or invisible text |
+| Every screen, iPad (7th generation), dark | `bun run spec:extract -- --device "iPad (7th generation)" --udid …` | **Measured**: 20 screens, no problems, 20 different images (checked by MD5: no two captures alike) |
+| Places at launch on iPad, iOS 18 | Reminders launched on the iPad (7th generation), iOS 18.6 | **Measured**: Reminders opens with its lists and search shown beside the open list. Not followed: rule 19 keeps places hidden at rest; the spec shows them with Show Sidebar |
+| Light | screenshots of Projects, issues, pages, an issue, editing, New Project, adding, delete, search on iPhone; rest and three columns on iPad; after review round 1, iPad no projects and a page open (Edit then add) | **Measured** by eye: no clipped or invisible text |
 | Delete's question on iPad | iPad `delete-issue` | **Measured**: first pointed at the form's edge; moved onto the button, now points at it |
 | Landscape, Dynamic Type, VoiceOver, hardware keyboard, drag and drop | | **Not tested**: drag needs a pointer the capture doesn't drive |
 | iOS 18 Reminders' columns and sections, Contacts' discard sheet | the iOS 18.6 simulator | **Not proven**: the simulator panel's access wasn't granted while the user was away, so built-in apps weren't driven; these follow iOS 18 from knowledge (Judgement) |
@@ -129,8 +139,14 @@ size is a 320-point-wide phone; the layout has no breakpoint of its own besides 
 Not done: no reviewer was available in this stage. To do before implementation: a read-only reviewer with the vault, the
 prototype and the style guide, not this page's conclusions.
 
+Senior UX review, round 1:
+
 | Finding | Evidence | Disposition |
 | --- | --- | --- |
+| iPhone project bar had + left of ⋯ (rule 4, Chats) | `iphone-16-pro/issues.png` and the rest | **Fixed**: ⋯ then add, add outermost |
+| iPad page bar read "+ Edit" (rule 20) | `ipad-7th-generation/page.png` | **Fixed**: Edit, then add outermost; Cancel and Done replace both while editing |
+| iPad projects, search and delete-project were the same image as issues | MD5 of the PNGs | **Fixed**: projects and search tap Show Sidebar (the places column shown, Website highlighted, search in it); the delete alert was swallowed by the hidden projects column, which also presented it: one alert now, presented by the window. The alert is raised from the project's ⋯, where the web reaches it, so the projects column stays hidden there |
+| iPad empty said "No Issue Open", had no add and no list title (rule 20) | `ipad-7th-generation/empty.png` | **Fixed**: list column titled Projects with No Projects; item panel blank with New Project top right. The same for didn't load, with New Project disabled ([decision 007](../decisions/007-ipad-with-no-project.md)) |
 
 ## Handoff to the web UI
 
@@ -139,13 +155,13 @@ prototype and the style guide, not this page's conclusions.
 | The three columns | `nc-split-view-controller split-style="tripleColumn"`, an `nc-stack` per column | Patterns/iPad split view | 19, 20 |
 | Projects | `nc-screen` (grouped), `nc-bar-item system-item="add"`, `nc-search`, `nc-list` › `nc-section` › `nc-row symbol="folder.fill" tile=<colour> value=<open> accessory="chevron"`, swipe Delete | Patterns/Reminders app (Lists) | 1, 3, 4, 10, 11 |
 | Search results | `nc-section header="Issues"/"Pages"`, `nc-row text subtitle` | Patterns/Search | 3, 11 |
-| A project | `nc-screen` (grouped), title the project's name; `nc-bar-item add` (iPhone) and ⋯ (`nc-action` View as List / View as Columns, single; Delete Project, destructive); the kit's `nc-segmented-control` on the ground under the bar (app-local: the shell has no slot for it) | Patterns/Reminders app (A list), Menus | 3, 4 |
+| A project | `nc-screen` (grouped), title the project's name; ⋯ then `nc-bar-item add` outermost (add on iPhone only) (⋯: `nc-action` View as List / View as Columns, single; Delete Project, destructive); the kit's `nc-segmented-control` on the ground under the bar (app-local: the shell has no slot for it) | Patterns/Reminders app (A list), Menus | 3, 4 |
 | Issues by status | `nc-list` › three `nc-section`s, header "To Do" with the count at the trailing edge (app-local header: the shell's header has no trailing value), `nc-row text subtitle accessory="chevron"`, a context menu (Move to …, Delete), swipe Delete, drag between sections (the kit's drag and drop) | Patterns/Swipe actions and context menus | 11, 18 |
 | Issues as columns | app-local: a horizontal scroller of three columns, each a header and an inset group of rows, the next peeking under 3 × 280 points; drag between columns | none (shared need) | 15 |
 | Adding an issue | an `nc-row` holding an `nc-text-field` placeholder "New Issue", Done replacing the bar's items | Patterns/Reminders app (Adding) | 4, 16 |
 | An issue | `nc-screen` (grouped), title the key; `nc-list` with an `nc-text-field` (title), three rows with pop-up menus (Status, Type, Priority), a text view (Description) with "Updated …" as the footer, a red Delete Issue row; `nc-alert-controller` action sheet from it | Patterns/Detail, Sheets and alerts | 10, 18 |
 | Pages | `nc-list` › one `nc-section`, `nc-row text subtitle` indented 20 points per level (app-local: no indentation on `nc-row`) | Patterns/Notes app | 10, 11 |
-| A page | `nc-screen ground="plain"`, no title; Edit (and add on iPad) in the bar; the Markdown app-local; Pages Under It as plain rows and a tinted Add Page Under It row | Patterns/Notes app, Detail | 10, 16 |
+| A page | `nc-screen ground="plain"`, no title; Edit in the bar (on iPad, then add outermost); the Markdown app-local; Pages Under It as plain rows and a tinted Add Page Under It row | Patterns/Notes app, Detail | 10, 16 |
 | Editing a page | Cancel and Done (prominent, disabled until changed and titled) in the bar; `nc-text-field` (title), `nc-text-view` (text, placeholder "Start writing"); the reason as a grey line; Delete Page; Discard Changes / Keep Editing action sheet from Cancel | Patterns/Sheets and alerts | 16, 17, 18 |
 | New Project | `nc-sheet` with Cancel and Add; Name, Key, the colour's row; the unmet rule as the section's footer, in red | Patterns/Reminders app (List Info) | 4 |
 | Delete a project | `nc-alert-controller` (alert) | Patterns/Sheets and alerts | 18 |
@@ -177,5 +193,6 @@ is Cancel in the editor and New Project.
   [021](../stories/021-keep-in-step-with-agents.md), [022](../stories/022-use-the-fleet-workspace.md)
 - Decisions: [001](../decisions/001-nearest-app-is-reminders.md), [002](../decisions/002-no-undo-banner.md),
   [003](../decisions/003-typing-stops-at-the-limit.md), [004](../decisions/004-find-by-search.md),
-  [005](../decisions/005-when-changes-are-kept.md), [006](../decisions/006-the-person-wins.md)
+  [005](../decisions/005-when-changes-are-kept.md), [006](../decisions/006-the-person-wins.md),
+  [007](../decisions/007-ipad-with-no-project.md)
 - API: [Projects API](002-projects-api.md)

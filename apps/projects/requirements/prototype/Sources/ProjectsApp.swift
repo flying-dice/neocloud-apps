@@ -90,6 +90,8 @@ struct ProjectsApp: App {
         if args.contains("-error") {
             model.failure = Failure(title: "Couldn’t Move WEB-4", message: "The node didn’t answer. Check your connection, then try again.")
         }
+        // At rest on iPad the projects column is hidden and the list sits beside the item (STYLE-GUIDE rule 19); the
+        // spec shows it with the list's Show Sidebar, as a person does.
         return (model, args.contains("-sidebar") ? .all : .doubleColumn, compact)
     }
 }
@@ -106,7 +108,11 @@ struct RootView: View {
     var body: some View {
         @Bindable var model = model
         NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
-            ProjectsView(wide: windowSize == .regular, openProject: { compactColumn = .content })
+            // Choosing a project (or a search result) shows it: on iPhone it is pushed; on iPad the projects column makes
+            // way for the list and the item, as iPadOS Notes' folders do.
+            ProjectsView(wide: windowSize == .regular, openProject: {
+                if windowSize == .compact { compactColumn = .content } else { withAnimation { columns = .doubleColumn } }
+            })
         } content: {
             ProjectView(wide: windowSize == .regular)
         } detail: {
@@ -123,6 +129,9 @@ struct RootView: View {
             if windowSize == .compact { compactColumn = item == nil ? .content : .detail }
         }
         .sheet(isPresented: $model.newProject) { NewProjectView() }
+        // One alert for deleting a project, presented by the window, whichever column asked: a column the split view
+        // hides can't present it (on iPad the hidden projects column swallowed it).
+        .deleteProjectAlert()
         .alert(model.failure?.title ?? "", isPresented: Binding(get: { model.failure != nil }, set: { if !$0 { model.failure = nil } }),
                presenting: model.failure) { _ in
             Button("OK") { model.failure = nil }

@@ -34,7 +34,6 @@ struct ProjectView: View {
             .navigationTitle(project.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar(project) }
-            .deleteProjectAlert()
         } else if model.failed {
             ContentUnavailableView {
                 Label("Projects Didn’t Load", systemImage: "exclamationmark.triangle")
@@ -43,6 +42,8 @@ struct ProjectView: View {
             } actions: {
                 Button("Try Again") { model.failed = false }.buttonStyle(.bordered)
             }
+            .navigationTitle("Projects")
+            .navigationBarTitleDisplayMode(.inline)
         } else {
             ContentUnavailableView {
                 Label("No Projects", systemImage: "folder")
@@ -51,6 +52,8 @@ struct ProjectView: View {
             } actions: {
                 Button("New Project") { model.newProject = true }.buttonStyle(.bordered)
             }
+            .navigationTitle("Projects")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 
@@ -61,8 +64,9 @@ struct ProjectView: View {
                 Button("Done") { model.adding = false }.fontWeight(.semibold)
             }
         } else {
+            // ⋯ first, then add: the primary action is the outermost trailing item (STYLE-GUIDE rule 4), as Chats' ⋯ then
+            // compose. On iPad add is the item panel's instead (rule 20).
             ToolbarItemGroup(placement: .primaryAction) {
-                if !wide { AddButton() }
                 Menu {
                     if model.segment == .issues {
                         // Reminders' ⋯: one status after another, or side by side.
@@ -76,6 +80,7 @@ struct ProjectView: View {
                         Button(role: .destructive) { model.confirmDelete = project.key } label: { Label("Delete Project", systemImage: "trash") }
                     }
                 } label: { Label("More", systemImage: "ellipsis.circle") }
+                if !wide { AddButton() }
             }
         }
     }

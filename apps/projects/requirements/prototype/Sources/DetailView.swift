@@ -6,8 +6,13 @@ struct DetailView: View {
     @Environment(AppModel.self) private var model
     var wide = false
     var body: some View {
-        if let item = model.item, model.current != nil {
+        if let item = model.item, model.showsProject {
             ItemView(item: item, wide: wide)
+        } else if !model.showsProject {
+            // No project to open (none yet, or they didn't load): the list column says why; this panel stays blank,
+            // with New Project top right (STYLE-GUIDE rule 20).
+            Color(.systemBackground).ignoresSafeArea()
+                .toolbar { ItemBar(wide: wide) }
         } else {
             let pages = model.segment == .pages
             ContentUnavailableView(pages ? "No Page Open" : "No Issue Open", systemImage: pages ? "doc.text" : "checkmark.square",
@@ -36,7 +41,7 @@ struct ItemBar: ToolbarContent {
     @Environment(\.expansion) private var expansion
     var wide: Bool
     var body: some ToolbarContent {
-        if wide, let toggle = expansion.toggle {
+        if wide, model.showsProject, let toggle = expansion.toggle {
             ToolbarItem(placement: .topBarLeading) {
                 Button(action: toggle) {
                     Image(systemName: expansion.expanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
@@ -44,8 +49,13 @@ struct ItemBar: ToolbarContent {
                 .accessibilityLabel(expansion.expanded ? "Exit Full Screen" : "Full Screen")
             }
         }
-        if wide && model.current != nil {
+        if wide && model.showsProject {
             ToolbarItem(placement: .primaryAction) { AddButton() }
+        } else if wide {
+            ToolbarItem(placement: .primaryAction) {
+                Button { model.newProject = true } label: { Label("New Project", systemImage: "plus") }
+                    .disabled(model.failed)
+            }
         }
     }
 }
@@ -164,10 +174,11 @@ struct PageView: View {
                     Button("Done") { model.keepDraft() }.fontWeight(.semibold).disabled(!model.canKeepDraft)
                 }
             } else {
-                ItemBar(wide: wide)
+                // Edit, then add outermost (STYLE-GUIDE rule 20): the page's own action sits inside the project's add.
                 ToolbarItem(placement: .primaryAction) {
                     Button("Edit") { if let id { model.edit(page: id) } }
                 }
+                ItemBar(wide: wide)
             }
         }
     }

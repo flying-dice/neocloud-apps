@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797747035769,
+ "launchedAt": 1797748540407,
  "screenshot": "failed.png",
  "problems": [],
  "keyboard": null,
@@ -27,7 +27,7 @@
     375,
     50
    ],
-   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+   "identifier": "Projects"
   },
   {
    "id": 1,
@@ -44,6 +44,18 @@
   },
   {
    "id": 2,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    155,
+    35,
+    65.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
    "role": "img",
    "name": "Warning",
    "frame": [
@@ -56,7 +68,7 @@
    "optional": true
   },
   {
-   "id": 3,
+   "id": 4,
    "role": "text",
    "name": "Projects Didn’t Load",
    "frame": [
@@ -67,7 +79,7 @@
    ]
   },
   {
-   "id": 4,
+   "id": 5,
    "role": "text",
    "name": "The node didn’t answer. Check your connection, then try again.",
    "frame": [
@@ -78,7 +90,7 @@
    ]
   },
   {
-   "id": 5,
+   "id": 6,
    "role": "button",
    "name": "Try Again",
    "frame": [
@@ -89,7 +101,7 @@
    ]
   },
   {
-   "id": 6,
+   "id": 7,
    "role": "navigation",
    "name": "",
    "frame": [
@@ -101,65 +113,17 @@
    "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
-   "id": 7,
-   "role": "button",
-   "name": "Full Screen",
-   "frame": [
-    395,
-    29,
-    33.5,
-    32.5
-   ],
-   "identifier": "arrow.up.left.and.arrow.down.right",
-   "within": 6
-  },
-  {
    "id": 8,
    "role": "button",
-   "name": "New Issue",
+   "name": "New Project",
    "frame": [
     756.5,
     23,
     41.5,
     44
    ],
-   "within": 6
-  },
-  {
-   "id": 9,
-   "role": "img",
-   "name": "Selected",
-   "frame": [
-    571,
-    512,
-    43.5,
-    43.5
-   ],
-   "identifier": "checkmark.square",
-   "selected": true,
-   "optional": true
-  },
-  {
-   "id": 10,
-   "role": "text",
-   "name": "No Issue Open",
-   "frame": [
-    518.25,
-    512,
-    148.5,
-    88.5
-   ]
-  },
-  {
-   "id": 11,
-   "role": "text",
-   "name": "Choose an issue from the list.",
-   "frame": [
-    491.25,
-    603.5,
-    202.5,
-    18
-   ]
+   "disabled": true,
+   "within": 7
   }
  ]
 }

@@ -53,6 +53,7 @@ never overwrites what they are typing.
 - [One issue is found by searching, not by a list of every issue](decisions/004-find-by-search.md)
 - [An issue is kept as it is changed; a page is kept when the person is done](decisions/005-when-changes-are-kept.md)
 - [The person's version of a page wins over an agent's, once they are told](decisions/006-the-person-wins.md)
+- [On iPad with no project to show, the item panel is blank and offers New Project](decisions/007-ipad-with-no-project.md)
 
 ## Non-functional requirements
 

@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797746978100,
+ "launchedAt": 1797748505175,
  "screenshot": "page.png",
  "problems": [],
  "keyboard": null,
@@ -497,24 +497,24 @@
   {
    "id": 39,
    "role": "button",
-   "name": "New Page",
+   "name": "Edit",
    "frame": [
-    700,
-    23,
-    44.5,
-    44
+    703,
+    31,
+    45.5,
+    28.5
    ],
    "within": 37
   },
   {
    "id": 40,
    "role": "button",
-   "name": "Edit",
+   "name": "New Page",
    "frame": [
-    752.5,
-    31,
-    37.5,
-    28.5
+    756.5,
+    23,
+    41.5,
+    44
    ],
    "within": 37
   },

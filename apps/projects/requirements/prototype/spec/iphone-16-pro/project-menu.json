@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797746748957,
+ "launchedAt": 1797748611727,
  "screenshot": "project-menu.png",
  "problems": [],
  "keyboard": null,
@@ -22,7 +22,7 @@
    "role": "img",
    "name": "",
    "frame": [
-    -6,
+    -51,
     -49.33,
     550,
     439.33
@@ -34,7 +34,7 @@
    "role": "row",
    "name": "",
    "frame": [
-    144,
+    99,
     100.67,
     250,
     43.67
@@ -45,7 +45,7 @@
    "role": "button",
    "name": "View as List",
    "frame": [
-    144,
+    99,
     100.67,
     250,
     43.67
@@ -59,7 +59,7 @@
    "role": "img",
    "name": "selected",
    "frame": [
-    155,
+    110,
     116,
     15.33,
     13.67
@@ -73,7 +73,7 @@
    "role": "img",
    "name": "List",
    "frame": [
-    355.67,
+    310.67,
     115.33,
     21,
     14.33
@@ -87,7 +87,7 @@
    "role": "row",
    "name": "",
    "frame": [
-    144,
+    99,
     144.67,
     250,
     43.67
@@ -98,7 +98,7 @@
    "role": "button",
    "name": "View as Columns",
    "frame": [
-    144,
+    99,
     144.67,
     250,
     43.67
@@ -111,7 +111,7 @@
    "role": "img",
    "name": "column view",
    "frame": [
-    354.33,
+    309.33,
     158,
     23.67,
     17.33
@@ -125,7 +125,7 @@
    "role": "row",
    "name": "",
    "frame": [
-    144,
+    99,
     196.33,
     250,
     43.67
@@ -136,7 +136,7 @@
    "role": "button",
    "name": "Delete Project",
    "frame": [
-    144,
+    99,
     196.33,
     250,
     43.67
@@ -149,7 +149,7 @@
    "role": "img",
    "name": "trash",
    "frame": [
-    356.67,
+    311.67,
     207.33,
     19,
     20.67

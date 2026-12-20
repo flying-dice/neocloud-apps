@@ -62,6 +62,8 @@ struct Failure: Equatable { var title: String; var message: String }
     }
 
     var current: Project? { store.project(project) }
+    /// A project is open and shown: there are projects, they loaded, and one is chosen.
+    var showsProject: Bool { current != nil && !failed }
 
     func open(project key: String) {
         if project != key { item = nil; path = []; adding = false; draft = nil }
