@@ -1,0 +1,327 @@
+{
+ "screen": "details",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738427796,
+ "screenshot": "details.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Details"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Work",
+   "frame": [
+    0,
+    56.33,
+    70,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Details",
+   "frame": [
+    173.67,
+    68,
+    55,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    146.33,
+    322,
+    22
+   ],
+   "value": "Review the rollout checklist",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    190.33,
+    322,
+    64.33
+   ],
+   "value": "Confirm the release owner and check that the rollback steps are current.",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    301,
+    362,
+    59
+   ]
+  },
+  {
+   "id": 8,
+   "role": "switch",
+   "name": "Due Date, Today",
+   "frame": [
+    20,
+    301,
+    362,
+    59
+   ],
+   "value": "1",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Due Date, Today",
+   "frame": [
+    39,
+    312,
+    116,
+    37
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    39,
+    315.67,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Due Date",
+   "frame": [
+    84,
+    312,
+    71,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    84,
+    333.33,
+    36.33,
+    15.67
+   ],
+   "within": 7
+  },
+  {
+   "id": 13,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    315,
+    51,
+    31
+   ],
+   "value": "1",
+   "within": 7
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    360,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "switch",
+   "name": "Flag",
+   "frame": [
+    20,
+    360,
+    362,
+    44
+   ],
+   "value": "0",
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Flag",
+   "frame": [
+    39,
+    367,
+    30,
+    30
+   ],
+   "identifier": "flag.fill",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Flag",
+   "frame": [
+    39,
+    367,
+    77.33,
+    30
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    366.67,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    439.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    39,
+    446.33,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "List",
+   "frame": [
+    39,
+    446.33,
+    72.33,
+    30
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    322.33,
+    451.17,
+    39.67,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    518.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Delete Todo",
+   "frame": [
+    20,
+    518.67,
+    362,
+    44
+   ],
+   "within": 23
+  }
+ ]
+}

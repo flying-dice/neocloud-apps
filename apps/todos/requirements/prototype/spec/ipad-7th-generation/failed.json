@@ -1,0 +1,176 @@
+{
+ "screen": "failed",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738685098,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Today"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    8,
+    23,
+    49.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    163.5,
+    35,
+    48,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    163.5,
+    35,
+    48,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    163,
+    487.5,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Todos Didn’t Load",
+   "frame": [
+    95.75,
+    487.5,
+    183.5,
+    89.75
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    62.5,
+    580.25,
+    250,
+    38
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    145.5,
+    638.5,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 8,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "New Todo",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "disabled": true,
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "No Todo Open",
+   "frame": [
+    520.25,
+    510,
+    144.5,
+    92.75
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Choose a todo from the list.",
+   "frame": [
+    497.5,
+    605.75,
+    190,
+    18
+   ]
+  }
+ ]
+}

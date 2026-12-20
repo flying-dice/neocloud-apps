@@ -1,0 +1,282 @@
+{
+ "screen": "adding-refused",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738448053,
+ "screenshot": "adding-refused.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Work"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Lists",
+   "frame": [
+    0,
+    56.33,
+    66,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    180.33,
+    57.33,
+    41.67,
+    42.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    180.33,
+    68.33,
+    41.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    64.33,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    100.33,
+    402,
+    62.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Complete Review the rollout checklist",
+   "frame": [
+    11,
+    100.33,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Review the rollout checklist",
+   "frame": [
+    59,
+    111.33,
+    207.33,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Today · Confirm the release owner and check that the rollback steps are current.",
+   "frame": [
+    59,
+    133.67,
+    320.33,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    162.67,
+    402,
+    62.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Complete Draft the quarterly plan",
+   "frame": [
+    11,
+    162.67,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Draft the quarterly plan",
+   "frame": [
+    59,
+    173.67,
+    176.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Start from last quarter’s numbers.",
+   "frame": [
+    59,
+    196,
+    232,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    225,
+    402,
+    106.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Complete Reply to the security review with the findings from last week’s audit and a plan for the items still open",
+   "frame": [
+    11,
+    225,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Reply to the security review with the findings from last week’s audit and a plan for the items still open",
+   "frame": [
+    59,
+    236,
+    317.33,
+    64.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "23 Dec 2026",
+   "frame": [
+    59,
+    302.33,
+    89.33,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    331.33,
+    402,
+    61.67
+   ]
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    22,
+    342.33,
+    22,
+    22
+   ],
+   "identifier": "circle",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    59,
+    342.33,
+    327,
+    22
+   ],
+   "value": "Write up the notes from the planning session and send them round to everyone who was there, Write up the notes from the planning session and send them round to everyone who was there, Write up the notes from the planning session and send them round to everyone who was there, Write up the notes from the planning session and send them round to everyone who was there, Write up the notes from the planning session and send them round to everyone who was there, Write up the notes from the planning sess",
+   "placeholder": "New Todo",
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "A title can have at most 500 characters.",
+   "frame": [
+    59,
+    366.33,
+    241.67,
+    15.67
+   ],
+   "within": 17
+  }
+ ]
+}

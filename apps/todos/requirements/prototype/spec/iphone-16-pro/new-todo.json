@@ -1,0 +1,184 @@
+{
+ "screen": "new-todo",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738458078,
+ "screenshot": "new-todo.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Todo"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Todo",
+   "frame": [
+    161.67,
+    89.67,
+    79,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    346,
+    86,
+    40,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "placeholder": "Title",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    218,
+    322,
+    64.33
+   ],
+   "placeholder": "Notes",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    328.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    39,
+    335.67,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "List",
+   "frame": [
+    39,
+    335.67,
+    72.33,
+    30
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "List, Personal",
+   "frame": [
+    20,
+    328.67,
+    362,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Personal",
+   "frame": [
+    280,
+    340.33,
+    65.67,
+    20.33
+   ],
+   "within": 8
+  }
+ ]
+}

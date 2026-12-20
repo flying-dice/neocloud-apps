@@ -1,0 +1,817 @@
+{
+ "screen": "search",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738654621,
+ "screenshot": "search.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Lists"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Lists",
+   "frame": [
+    141,
+    35,
+    38,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    267,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    126,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Personal",
+   "frame": [
+    16,
+    126,
+    288,
+    39
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    171,
+    288,
+    62.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Send the venue deposit, Yesterday, Flagged",
+   "frame": [
+    16,
+    171,
+    288,
+    62.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Complete Send the venue deposit",
+   "frame": [
+    27,
+    171,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Send the venue deposit",
+   "frame": [
+    75,
+    182,
+    180,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    75,
+    204.5,
+    68,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Flagged",
+   "frame": [
+    273,
+    186,
+    13.5,
+    14.5
+   ],
+   "identifier": "flag.fill",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    233.5,
+    288,
+    62.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Book the return train, Tomorrow, Flagged",
+   "frame": [
+    16,
+    233.5,
+    288,
+    62.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Complete Book the return train",
+   "frame": [
+    27,
+    233.5,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Book the return train",
+   "frame": [
+    75,
+    244.5,
+    156.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Tomorrow",
+   "frame": [
+    75,
+    267,
+    68.5,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Flagged",
+   "frame": [
+    273,
+    248.5,
+    13.5,
+    14.5
+   ],
+   "identifier": "flag.fill",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    296,
+    288,
+    62.5
+   ]
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Renew the passport, 1 Jan 2027 · The photos are in the top drawer.",
+   "frame": [
+    16,
+    296,
+    288,
+    62.5
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Complete Renew the passport",
+   "frame": [
+    27,
+    296,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Renew the passport",
+   "frame": [
+    75,
+    307,
+    152,
+    20.5
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "1 Jan 2027 · The photos are in the top drawer.",
+   "frame": [
+    75,
+    329.5,
+    202,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    376,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    16,
+    376,
+    288,
+    39
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    415,
+    288,
+    62.5
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Review the rollout checklist, Today · Confirm the release owner and check that the rollback steps are current.",
+   "frame": [
+    16,
+    415,
+    288,
+    62.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Complete Review the rollout checklist",
+   "frame": [
+    27,
+    415,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Review the rollout checklist",
+   "frame": [
+    75,
+    426,
+    207.5,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Today · Confirm the release owner and check that the rollback steps are current.",
+   "frame": [
+    75,
+    448.5,
+    199.5,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    477.5,
+    288,
+    62.5
+   ]
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Draft the quarterly plan, Start from last quarter’s numbers.",
+   "frame": [
+    16,
+    477.5,
+    288,
+    62.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "button",
+   "name": "Complete Draft the quarterly plan",
+   "frame": [
+    27,
+    477.5,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Draft the quarterly plan",
+   "frame": [
+    75,
+    488.5,
+    176.5,
+    20.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Start from last quarter’s numbers.",
+   "frame": [
+    75,
+    511,
+    196.5,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    540,
+    288,
+    106.5
+   ]
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "Reply to the security review with the findings from last week’s audit and a plan for the items still open, 23 Dec 2026",
+   "frame": [
+    16,
+    540,
+    288,
+    106.5
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "Complete Reply to the security review with the findings from last week’s audit and a plan for the items still open",
+   "frame": [
+    27,
+    540,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Reply to the security review with the findings from last week’s audit and a plan for the items still open",
+   "frame": [
+    75,
+    551,
+    201.5,
+    64.5
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "23 Dec 2026",
+   "frame": [
+    75,
+    617.5,
+    89.5,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    664,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Home",
+   "frame": [
+    16,
+    664,
+    288,
+    39
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    703,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 42,
+   "role": "button",
+   "name": "Sort the toolbox",
+   "frame": [
+    16,
+    703,
+    288,
+    44
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "button",
+   "name": "Complete Sort the toolbox",
+   "frame": [
+    27,
+    703,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 41
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    304,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    288,
+    36
+   ],
+   "value": "the",
+   "placeholder": "Search"
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    279,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 48,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Today"
+  },
+  {
+   "id": 49,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    328.5,
+    23,
+    49.5,
+    44
+   ],
+   "within": 48
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    484,
+    35,
+    48,
+    20.5
+   ],
+   "within": 48
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    484,
+    35,
+    48,
+    20.5
+   ],
+   "within": 48
+  },
+  {
+   "id": 52,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    70,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 53,
+   "role": "button",
+   "name": "Complete Send the venue deposit",
+   "frame": [
+    331.5,
+    70,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 52
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "Send the venue deposit",
+   "frame": [
+    379.5,
+    81,
+    180,
+    20.5
+   ],
+   "within": 52
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Yesterday · Personal",
+   "frame": [
+    379.5,
+    103.5,
+    139,
+    18
+   ],
+   "within": 52
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "Flagged",
+   "frame": [
+    664.5,
+    85,
+    13.5,
+    14.5
+   ],
+   "identifier": "flag.fill",
+   "within": 52,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    132.5,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 58,
+   "role": "button",
+   "name": "Complete Review the rollout checklist",
+   "frame": [
+    331.5,
+    132.5,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 57
+  },
+  {
+   "id": 59,
+   "role": "text",
+   "name": "Review the rollout checklist",
+   "frame": [
+    379.5,
+    143.5,
+    207.5,
+    20.5
+   ],
+   "within": 57
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "Today · Work · Confirm the release owner and check that the rollback steps are current.",
+   "frame": [
+    379.5,
+    166,
+    293.5,
+    18
+   ],
+   "within": 57
+  },
+  {
+   "id": 61,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    695.5,
+    20,
+    114.5,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 62,
+   "role": "button",
+   "name": "New Todo",
+   "frame": [
+    760.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 61
+  },
+  {
+   "id": 63,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    729,
+    452,
+    48,
+    48
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "No Todo Open",
+   "frame": [
+    724.75,
+    452,
+    56,
+    148.75
+   ]
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "Choose a todo from the list.",
+   "frame": [
+    724.75,
+    603.75,
+    56,
+    78
+   ]
+  }
+ ]
+}

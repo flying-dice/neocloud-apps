@@ -1,0 +1,34 @@
+/*
+ * Row separators as the prototype draws them (iOS 18 Reminders): a hairline under every row, starting at the row's
+ * text. App-local until the kit and shell do this themselves (README: shared need).
+ *
+ * 1. One device pixel at any scale. The kit draws the hairline as a box of 1/scale px, which Chromium on macOS lays
+ *    out and paints in whole CSS pixels: a hairline that doesn't cross a pixel's middle collapses to nothing, one
+ *    that does is drawn 1 px (3 device px) thick. A 1 px box scaled down to the hairline is drawn on the device's
+ *    pixel grid instead, in every engine.
+ * 2. At the text. The kit finds the text in its own content view; a row whose content is the app's (a todo's circle
+ *    and title, a tile and its name) gets the row's margin (20 pt), under the circle or the tile. Each such content
+ *    names where its text starts (data-separator), and the separator starts there.
+ * 3. Under the last row of a plain list too (Reminders' checklist); the shell takes the last row's separator away in
+ *    every list, which is right only for a rounded group.
+ */
+:root { --todos-hairline-scale: 1; }
+@media (min-resolution: 2dppx) { :root { --todos-hairline-scale: 0.5; } }
+@media (min-resolution: 3dppx) { :root { --todos-hairline-scale: 0.3333; } }
+
+nc-row::part(separator), nc-row::part(top-separator) { height: 1px; transform: scaleY(var(--todos-hairline-scale)); }
+nc-row::part(separator) { transform-origin: bottom; }
+nc-row::part(top-separator) { transform-origin: top; }
+
+/* The circle's 44 pt square 9 pt before the row's 20 pt margin, then 4 pt: the title 59 pt in (TodoRow). */
+nc-row:has(> [data-separator='checklist']) { --todos-separator-inset: 59px; }
+/* A 30 pt tile at the margin, then its gap: 12 pt in the overview's List, 15 pt in a Form's Label (TileLabel). */
+nc-row:has(> [data-separator='tile-12']) { --todos-separator-inset: 62px; }
+nc-row:has(> [data-separator='tile-15']) { --todos-separator-inset: 65px; }
+/* Every other row of this app starts its text at the margin, where the kit puts the separator too. */
+nc-row::part(separator), nc-row::part(top-separator) { inset-inline-start: var(--todos-separator-inset, 20px) !important; }
+
+nc-list.checklist nc-section > nc-row:last-of-type::after {
+  content: ''; position: absolute; z-index: 1; bottom: 0; inset-inline: var(--todos-separator-inset, 20px) 0; height: 1px;
+  transform: scaleY(var(--todos-hairline-scale)); transform-origin: bottom; background: var(--nc-color-separator); pointer-events: none;
+}

@@ -1,0 +1,109 @@
+{
+ "screen": "more-menu",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738404339,
+ "screenshot": "more-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -51,
+    -49.33,
+    550,
+    395.33
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    99,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Show List Info",
+   "frame": [
+    99,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "info.circle",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "info",
+   "frame": [
+    311.33,
+    113,
+    19.67,
+    19
+   ],
+   "identifier": "info.circle",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    99,
+    152.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Delete List",
+   "frame": [
+    99,
+    152.33,
+    250,
+    43.67
+   ],
+   "identifier": "trash",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    311.67,
+    163.33,
+    19,
+    20.67
+   ],
+   "identifier": "trash",
+   "within": 4,
+   "optional": true
+  }
+ ]
+}

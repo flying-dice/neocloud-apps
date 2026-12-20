@@ -1,0 +1,228 @@
+{
+ "screen": "completed",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738604604,
+ "screenshot": "completed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Completed"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    8,
+    23,
+    49.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Completed",
+   "frame": [
+    144,
+    35,
+    87.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Completed",
+   "frame": [
+    144,
+    35,
+    87.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    70,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Restore Water the plants",
+   "frame": [
+    11,
+    70,
+    44,
+    44
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Water the plants",
+   "frame": [
+    59,
+    81,
+    125,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Home",
+   "frame": [
+    59,
+    103.5,
+    41,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    132.5,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Restore Share the meeting notes",
+   "frame": [
+    11,
+    132.5,
+    44,
+    44
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Share the meeting notes",
+   "frame": [
+    59,
+    143.5,
+    186,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    59,
+    166,
+    36,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "New Todo",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "disabled": true,
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "No Todo Open",
+   "frame": [
+    520.25,
+    510,
+    144.5,
+    92.75
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Choose a todo from the list.",
+   "frame": [
+    497.5,
+    605.75,
+    190,
+    18
+   ]
+  }
+ ]
+}

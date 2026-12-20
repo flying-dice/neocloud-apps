@@ -1,0 +1,1148 @@
+{
+ "screen": "details-calendar",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738433568,
+ "screenshot": "details-calendar.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Details"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Work",
+   "frame": [
+    0,
+    56.33,
+    70,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Details",
+   "frame": [
+    173.67,
+    68,
+    55,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    146.33,
+    322,
+    22
+   ],
+   "value": "Review the rollout checklist",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    190.33,
+    322,
+    64.33
+   ],
+   "value": "Confirm the release owner and check that the rollback steps are current.",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    301,
+    362,
+    59
+   ]
+  },
+  {
+   "id": 8,
+   "role": "switch",
+   "name": "Due Date, Today",
+   "frame": [
+    20,
+    301,
+    362,
+    59
+   ],
+   "value": "1",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Due Date, Today",
+   "frame": [
+    39,
+    312,
+    116,
+    37
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    39,
+    315.67,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Due Date",
+   "frame": [
+    84,
+    312,
+    71,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    84,
+    333.33,
+    36.33,
+    15.67
+   ],
+   "within": 7
+  },
+  {
+   "id": 13,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    315,
+    51,
+    31
+   ],
+   "value": "1",
+   "within": 7
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    360,
+    362,
+    347.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Month",
+   "frame": [
+    40,
+    387,
+    322,
+    37.67
+   ],
+   "value": "December 2026",
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Previous Month",
+   "frame": [
+    281.33,
+    387,
+    43.33,
+    37.67
+   ],
+   "identifier": "DatePicker.PreviousMonth",
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Next Month",
+   "frame": [
+    324.67,
+    387,
+    43.33,
+    37.67
+   ],
+   "identifier": "DatePicker.NextMonth",
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Show year picker",
+   "frame": [
+    48,
+    387,
+    151.33,
+    37.67
+   ],
+   "value": "December 2026",
+   "identifier": "DatePicker.Show",
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "December 2026",
+   "frame": [
+    52,
+    391,
+    129,
+    29.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Tuesday 1 December",
+   "frame": [
+    86.67,
+    457.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    105,
+    468.17,
+    9,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Wednesday 2 December",
+   "frame": [
+    132.33,
+    457.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    149.33,
+    468.17,
+    11.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Thursday 3 December",
+   "frame": [
+    178,
+    457.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    194.83,
+    468.17,
+    12,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Friday 4 December",
+   "frame": [
+    223.67,
+    457.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "4",
+   "frame": [
+    240.33,
+    468.17,
+    12.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "Saturday 5 December",
+   "frame": [
+    269.33,
+    457.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    286.17,
+    468.17,
+    12,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Sunday 6 December",
+   "frame": [
+    315,
+    457.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "6",
+   "frame": [
+    331.67,
+    468.17,
+    12.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 32,
+   "role": "button",
+   "name": "Monday 7 December",
+   "frame": [
+    41,
+    503,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "7",
+   "frame": [
+    58.33,
+    513.83,
+    11,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 34,
+   "role": "button",
+   "name": "Tuesday 8 December",
+   "frame": [
+    86.67,
+    503,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "8",
+   "frame": [
+    103.33,
+    513.83,
+    12.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "Wednesday 9 December",
+   "frame": [
+    132.33,
+    503,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "9",
+   "frame": [
+    149,
+    513.83,
+    12.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Thursday 10 December",
+   "frame": [
+    178,
+    503,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "10",
+   "frame": [
+    190.33,
+    513.83,
+    21,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "Friday 11 December",
+   "frame": [
+    223.67,
+    503,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "11",
+   "frame": [
+    237.67,
+    513.83,
+    17.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 42,
+   "role": "button",
+   "name": "Saturday 12 December",
+   "frame": [
+    269.33,
+    503,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "12",
+   "frame": [
+    282,
+    513.83,
+    20.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 44,
+   "role": "button",
+   "name": "Sunday 13 December",
+   "frame": [
+    315,
+    503,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "13",
+   "frame": [
+    327.5,
+    513.83,
+    20.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 46,
+   "role": "button",
+   "name": "Monday 14 December",
+   "frame": [
+    41,
+    548.67,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "14",
+   "frame": [
+    53.33,
+    559.5,
+    21,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 48,
+   "role": "button",
+   "name": "Tuesday 15 December",
+   "frame": [
+    86.67,
+    548.67,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "15",
+   "frame": [
+    99.17,
+    559.5,
+    20.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 50,
+   "role": "button",
+   "name": "Wednesday 16 December",
+   "frame": [
+    132.33,
+    548.67,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "16",
+   "frame": [
+    144.67,
+    559.5,
+    21,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 52,
+   "role": "button",
+   "name": "Thursday 17 December",
+   "frame": [
+    178,
+    548.67,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "17",
+   "frame": [
+    191,
+    559.5,
+    19.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 54,
+   "role": "button",
+   "name": "Friday 18 December",
+   "frame": [
+    223.67,
+    548.67,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "18",
+   "frame": [
+    236,
+    559.5,
+    21,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 56,
+   "role": "button",
+   "name": "Saturday 19 December",
+   "frame": [
+    269.33,
+    548.67,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "19",
+   "frame": [
+    281.67,
+    559.5,
+    21,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 58,
+   "role": "button",
+   "name": "Today, Sunday 20 December",
+   "frame": [
+    315,
+    548.67,
+    45.67,
+    45.67
+   ],
+   "selected": true,
+   "within": 14
+  },
+  {
+   "id": 59,
+   "role": "text",
+   "name": "20",
+   "frame": [
+    325.5,
+    559.5,
+    24.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 60,
+   "role": "button",
+   "name": "Monday 21 December",
+   "frame": [
+    41,
+    594.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "21",
+   "frame": [
+    53.67,
+    605.17,
+    20.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 62,
+   "role": "button",
+   "name": "Tuesday 22 December",
+   "frame": [
+    86.67,
+    594.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "22",
+   "frame": [
+    98,
+    605.17,
+    23,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 64,
+   "role": "button",
+   "name": "Wednesday 23 December",
+   "frame": [
+    132.33,
+    594.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "23",
+   "frame": [
+    143.33,
+    605.17,
+    23.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 66,
+   "role": "button",
+   "name": "Thursday 24 December",
+   "frame": [
+    178,
+    594.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "24",
+   "frame": [
+    189,
+    605.17,
+    23.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 68,
+   "role": "button",
+   "name": "Friday 25 December",
+   "frame": [
+    223.67,
+    594.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "25",
+   "frame": [
+    234.83,
+    605.17,
+    23.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 70,
+   "role": "button",
+   "name": "Saturday 26 December",
+   "frame": [
+    269.33,
+    594.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 71,
+   "role": "text",
+   "name": "26",
+   "frame": [
+    280.33,
+    605.17,
+    23.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 72,
+   "role": "button",
+   "name": "Sunday 27 December",
+   "frame": [
+    315,
+    594.33,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "27",
+   "frame": [
+    326.67,
+    605.17,
+    22.33,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 74,
+   "role": "button",
+   "name": "Monday 28 December",
+   "frame": [
+    41,
+    640,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 75,
+   "role": "text",
+   "name": "28",
+   "frame": [
+    52,
+    650.83,
+    23.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 76,
+   "role": "button",
+   "name": "Tuesday 29 December",
+   "frame": [
+    86.67,
+    640,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 77,
+   "role": "text",
+   "name": "29",
+   "frame": [
+    97.67,
+    650.83,
+    23.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 78,
+   "role": "button",
+   "name": "Wednesday 30 December",
+   "frame": [
+    132.33,
+    640,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 79,
+   "role": "text",
+   "name": "30",
+   "frame": [
+    143.17,
+    650.83,
+    24,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 80,
+   "role": "button",
+   "name": "Thursday 31 December",
+   "frame": [
+    178,
+    640,
+    45.67,
+    45.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 81,
+   "role": "text",
+   "name": "31",
+   "frame": [
+    190.5,
+    650.83,
+    20.67,
+    24
+   ],
+   "within": 14
+  },
+  {
+   "id": 82,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    707.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 83,
+   "role": "switch",
+   "name": "Flag",
+   "frame": [
+    20,
+    707.33,
+    362,
+    44
+   ],
+   "value": "0",
+   "within": 82
+  },
+  {
+   "id": 84,
+   "role": "img",
+   "name": "Flag",
+   "frame": [
+    39,
+    714.33,
+    30,
+    30
+   ],
+   "identifier": "flag.fill",
+   "within": 82,
+   "optional": true
+  },
+  {
+   "id": 85,
+   "role": "text",
+   "name": "Flag",
+   "frame": [
+    39,
+    714.33,
+    77.33,
+    30
+   ],
+   "within": 82
+  },
+  {
+   "id": 86,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    714,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 82
+  },
+  {
+   "id": 87,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    786.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 88,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    39,
+    793.67,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 87,
+   "optional": true
+  },
+  {
+   "id": 89,
+   "role": "text",
+   "name": "List",
+   "frame": [
+    39,
+    793.67,
+    72.33,
+    30
+   ],
+   "within": 87
+  },
+  {
+   "id": 90,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    322.33,
+    798.5,
+    39.67,
+    20.33
+   ],
+   "within": 87
+  },
+  {
+   "id": 91,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    866,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 92,
+   "role": "button",
+   "name": "Delete Todo",
+   "frame": [
+    20,
+    866,
+    362,
+    44
+   ],
+   "within": 91
+  }
+ ]
+}
