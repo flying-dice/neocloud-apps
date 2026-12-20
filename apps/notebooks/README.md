@@ -19,7 +19,8 @@ laid out as `apps/notes-svelte`; `bun run test:spec` checks it against the proto
 
 The places (notebooks, the library, tags) › a place's notes (or the graph) › the note, in shell stacks; on iPad the kit's
 `nc-split-view-controller` shows them as three columns, as iPadOS Notes (rule 19). Go to Note and New Notebook are the
-kit's `nc-sheet`s, the questions its `nc-alert-controller`s, both shown while the state says so. Empty, loading and
+kit's `nc-sheet`s, the questions `<notebooks-alert>`s (`src/alert.ts`, the kit's alert as UIKit's: below), both shown while
+the state says so. Empty, loading and
 failed lists are the kit's `nc-content-unavailable-view`.
 
 - `src/rules.ts`: the prototype's rules (`Model.swift`'s `Rules`) with no DOM: tags, links, excerpts, times, date
@@ -31,6 +32,15 @@ failed lists are the kit's `nc-content-unavailable-view`.
   the title over the time and the start of the text), the notebooks' rows in `PlacesScreen` (a checkmark for the open
   one), `Markdown` and `Inline` (the formatted note, with tasks that tick), the graph in `GraphScreen`, and the reader
   and writer in `NoteScreen`.
+- What the kit doesn't do yet, the app's own until a second app needs it (reported for the kit):
+  - `src/alert.ts`: `<notebooks-alert>`, the kit's alert that stacks its two actions (cancel last) when a title won't
+    fit on one line in half the alert, as UIKit's does ("Save as New Note"), and whose dialog is the card, named by its
+    title.
+  - `src/symbols.ts`: the note.text symbol, which the kit has the measured box for but no glyph (it draws an empty frame).
+  - The held note's back button (`NoteScreen`): the kit's can't be turned off, so a dimmed bar item draws it in its place,
+    chevron and title where the back button's are.
+  - Row separators (`App.svelte`): the kit's one-pixel box vanishes or thickens in Chromium's emulated 3x; the app draws
+    the same hairline as a gradient. Place rows start theirs under the name (`PlacesScreen`).
 
 The backend gained two things the design needs: each notebook's note count in the workspace (the places show it), and
 `GET /api/workspace/:id`, the same as `?notebook=` with the notebook in the path.

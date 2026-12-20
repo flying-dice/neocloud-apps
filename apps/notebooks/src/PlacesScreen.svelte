@@ -12,7 +12,7 @@
 </script>
 
 {#snippet place(place: Place, symbol: string, title: string, count: number | null, testid: string)}
-  <nc-row aria-label={count == null ? title : `${title}, ${count}`} current={current(place)} disabled={held || undefined} data-testid={testid}
+  <nc-row class="place" aria-label={count == null ? title : `${title}, ${count}`} current={current(place)} disabled={held || undefined} data-testid={testid}
     onselect={() => choosePlace(place)}>
     <PlaceRow {symbol} {title} {count} trailing={app.compact ? 'chevron' : 'none'} {held} />
   </nc-row>
@@ -32,7 +32,7 @@
       <nc-section>
         {#each app.notebooks as notebook (notebook.id)}
           {@const chosen = notebook.id === app.notebook}
-          <nc-row aria-label={`${notebook.name}, ${countOf(notebook.id)}`} aria-selected={chosen ? 'true' : 'false'} disabled={held || undefined}
+          <nc-row class="place" aria-label={`${notebook.name}, ${countOf(notebook.id)}`} aria-selected={chosen ? 'true' : 'false'} disabled={held || undefined}
             data-testid={'notebook-' + notebook.id} onselect={() => chooseNotebook(notebook.id)}>
             <PlaceRow symbol="book" title={notebook.name} count={countOf(notebook.id)} trailing="check" checked={chosen} {held} />
             {#if app.notebooks.length > 1}
@@ -44,7 +44,7 @@
       <nc-section header={openNotebook()?.name ?? ''}>
         {@render place({ kind: 'all' }, 'note.text', 'All Notes', app.notes.length, 'place-all')}
         <!-- Today's note: one step, opened among All Notes (stories/009). -->
-        <nc-row aria-label="Today" disabled={held || undefined} data-testid="place-today" onselect={() => openToday()}>
+        <nc-row class="place" aria-label="Today" disabled={held || undefined} data-testid="place-today" onselect={() => openToday()}>
           <PlaceRow symbol="calendar" title="Today" trailing={app.compact ? 'chevron' : 'none'} {held} />
         </nc-row>
         {@render place({ kind: 'bookmarked' }, 'bookmark.fill', 'Bookmarked', notesIn({ kind: 'bookmarked' }).length, 'place-bookmarked')}
@@ -60,3 +60,10 @@
     </nc-list>
   {/if}
 </nc-screen>
+
+<style>
+  /* Under the name, as the prototype's rows (and UIKit's) start their separator at the text: the kit measures that for
+     its own row content, but a row of the app's own content gets the row's margin. The name starts 40 pt in (PlaceRow:
+     a 24 pt symbol column and 16 pt). */
+  nc-row.place::part(separator) { inset-inline-start: calc(var(--nc-m-list-inset-grouped-inset) + 40px); }
+</style>

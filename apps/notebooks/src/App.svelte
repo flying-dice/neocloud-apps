@@ -6,6 +6,7 @@
   import GraphScreen from './GraphScreen.svelte';
   import NoteScreen from './NoteScreen.svelte';
   import Sheets from './Sheets.svelte';
+  import './alert.ts';
 
   // iPad, as iPadOS Notes (STYLE-GUIDE rule 19): the places, a place's notes and the note, a shell stack in each of the
   // kit's split view's columns. At rest the places are hidden; the notes' sidebar button shows them, and the note's
@@ -78,34 +79,43 @@
   <Sheets />
 
   {#if deleting}
-    <nc-alert-controller presented title={`Delete “${deleting.title}”?`}
+    <notebooks-alert presented title={`Delete “${deleting.title}”?`}
       message="Links to it in other notes stay, and lead to a new, empty note. You can’t undo this."
       onactionTriggered={(event: CustomEvent<{ title: string }>) => { const id = deleting.id; app.asking = null; if (event.detail?.title === 'Delete') void deleteNote(id); }}
       ondidDismiss={() => (app.asking = null)}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
-    </nc-alert-controller>
+    </notebooks-alert>
   {:else if droppingNotebook}
-    <nc-alert-controller presented title={`Delete “${droppingNotebook.name}”?`} message="Its notes are deleted with it. You can’t undo this."
+    <notebooks-alert presented title={`Delete “${droppingNotebook.name}”?`} message="Its notes are deleted with it. You can’t undo this."
       onactionTriggered={(event: CustomEvent<{ title: string }>) => { const id = droppingNotebook.id; app.asking = null; if (event.detail?.title === 'Delete') void deleteNotebook(id); }}
       ondidDismiss={() => (app.asking = null)}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
-    </nc-alert-controller>
+    </notebooks-alert>
   {:else if app.conflict}
-    <nc-alert-controller presented title={`“${openNote()?.title ?? ''}” Changed Elsewhere`}
+    <notebooks-alert presented title={`“${openNote()?.title ?? ''}” Changed Elsewhere`}
       message="An agent changed this note while you were writing. Keep your text and replace theirs, or use theirs and lose your unsaved changes."
       onactionTriggered={(event: CustomEvent<{ title: string }>) => { if (event.detail?.title === 'Keep Mine') void keepMine(); else useTheirs(); }}>
       <nc-alert-action title="Keep Mine"></nc-alert-action>
       <nc-alert-action title="Use Theirs"></nc-alert-action>
-    </nc-alert-controller>
+    </notebooks-alert>
   {:else if app.deletedElsewhere != null}
     <!-- Both answers keep the person in charge of their text; neither is a plain Cancel. -->
-    <nc-alert-controller presented title={`“${app.deletedElsewhere}” Was Deleted`}
+    <notebooks-alert presented title={`“${app.deletedElsewhere}” Was Deleted`}
       message="It was deleted somewhere else. Save what you wrote as a new note, or discard it."
       onactionTriggered={(event: CustomEvent<{ title: string }>) => void rescueDeleted(event.detail?.title === 'Save as New Note')}>
       <nc-alert-action title="Discard" action-style="destructive"></nc-alert-action>
       <nc-alert-action title="Save as New Note" action-style="cancel"></nc-alert-action>
-    </nc-alert-controller>
+    </notebooks-alert>
   {/if}
 </nc-app>
+
+<style>
+  /* A row's separator is one device pixel (--nc-hairline), drawn by the kit as a box that tall. Chromium, at an emulated
+     3x (the spec's screenshots), snaps that box to whole CSS pixels: on a row whose bottom lands on a whole pixel it
+     vanishes, and elsewhere it draws three device pixels thick. A gradient in a 1 pt box is drawn at the device's own
+     pixels in every engine: the same hairline, under every row. (Reported for the kit.) */
+  :global(nc-row::part(separator)) { height: 1px;
+    background: linear-gradient(to top, var(--nc-color-separator) var(--nc-hairline), transparent var(--nc-hairline)); }
+</style>

@@ -42,9 +42,11 @@
     <nc-action title="Go to Note…" symbol="arrow.right.circle" onselect={() => openSheet({ kind: 'goto', query: '' })}></nc-action>
     <nc-action title="Today’s Note" symbol="calendar" onselect={() => openToday()}></nc-action>
   </nc-bar-item>
+  <!-- The keyboard's Search key puts the keyboard away, the results staying, as iOS 18 Notes' does. -->
   {#if !app.failed}
     <nc-search placeholder="Search" text={app.query} disabled={held || undefined}
-      onsearch={(event: CustomEvent<{ text: string }>) => (app.query = event.detail.text)}></nc-search>
+      onsearch={(event: CustomEvent<{ text: string }>) => (app.query = event.detail.text)}
+      onsearchButtonClicked={(event: Event) => (event.currentTarget as HTMLElement & { resignFirstResponder(): boolean }).resignFirstResponder()}></nc-search>
   {/if}
 
   {#if app.failed}

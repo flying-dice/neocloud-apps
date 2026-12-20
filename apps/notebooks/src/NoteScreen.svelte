@@ -31,6 +31,9 @@
     : count > rules.MAX_BODY ? { text: `Not Saved. A note holds at most ${rules.MAX_BODY.toLocaleString('en-GB')} characters` + counted, alert: true }
     : { text: 'Saved' + counted, alert: false });
 
+  // The back chevron is a large-scale symbol (the kit's nc-image-view types in packages/tooling lack symbol-scale).
+  const largeScale: Record<string, string> = { 'symbol-scale': 'large' };
+
   let titleField: HTMLTextAreaElement | undefined = $state();
   let textField: HTMLTextAreaElement | undefined = $state();
 
@@ -66,9 +69,14 @@
 </script>
 
 <nc-screen title="" ground="plain" data-screen="note" data-testid="note" hides-back-button={(held && app.compact) || undefined}>
-  <!-- iPhone, held with the note: the back button stays where it was, but off, and the status line says why. -->
+  <!-- iPhone, held with the note: the back button stays where it was, chevron and all, but off (dimmed, as iOS 18 dims a
+       disabled bar button), and the status line says why. The kit's back button can't be turned off, so this is drawn
+       as it draws one: the chevron 8 pt from the edge, the title 6 pt after it. -->
   {#if held && app.compact}
-    <nc-bar-item placement="leading" image="chevron.backward" title={placeTitle(app.place)} aria-label={placeTitle(app.place)} disabled></nc-bar-item>
+    <nc-bar-item placement="leading" class="held-back" aria-label={placeTitle(app.place)} disabled>
+      <nc-image-view image="chevron.backward" point-size="17" symbol-weight="semibold" {...largeScale} tint-color="currentColor" aria-hidden="true"></nc-image-view>
+      <span>{placeTitle(app.place)}</span>
+    </nc-bar-item>
   {/if}
   <!-- iPad, as iPadOS Notes: expand to fill the window (hiding the notes), and collapse back (rule 19). -->
   {#if !app.compact && note}
@@ -175,6 +183,8 @@
     min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px)); }
   .writer > p { margin: 0; }
   .status { text-align: center; font: var(--nc-font-caption1); letter-spacing: var(--nc-tracking-caption1); color: var(--nc-color-secondary-label); }
+  .held-back nc-image-view { color: inherit; margin-inline-start: calc(var(--nc-m-back-indicator-leading) - var(--nc-m-navigation-bar-edge-inset)); }
+  .held-back span { margin-inline-start: var(--nc-m-back-indicator-title-spacing); font: var(--nc-font-body); letter-spacing: var(--nc-tracking-body); }
   .alert { color: var(--nc-color-system-red); }
   .note-line { font: var(--nc-font-footnote); letter-spacing: var(--nc-tracking-footnote); color: var(--nc-color-secondary-label); }
   .note-line.alert { color: var(--nc-color-system-red); }
