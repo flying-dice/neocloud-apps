@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797753360528,
+ "launchedAt": 1797754412649,
  "screenshot": "library.png",
  "problems": [],
  "keyboard": null,
@@ -50,11 +50,22 @@
     135.33,
     362,
     44
-   ],
-   "selected": true
+   ]
   },
   {
    "id": 3,
+   "role": "button",
+   "name": "All Skills, 6",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "within": 2
+  },
+  {
+   "id": 4,
    "role": "img",
    "name": "Bookmark",
    "frame": [
@@ -63,32 +74,28 @@
     23.67,
     19.67
    ],
-   "value": "6",
    "identifier": "book",
-   "selected": true,
    "within": 2,
    "optional": true
   },
   {
-   "id": 4,
+   "id": 5,
    "role": "text",
    "name": "All Skills",
    "frame": [
-    20,
-    135.33,
-    362,
-    44
+    42.33,
+    147.17,
+    104,
+    20.33
    ],
-   "value": "6",
-   "selected": true,
    "within": 2
   },
   {
-   "id": 5,
+   "id": 6,
    "role": "text",
    "name": "6",
    "frame": [
-    351.33,
+    329.67,
     147.17,
     10.67,
     20.33
@@ -96,7 +103,21 @@
    "within": 2
   },
   {
-   "id": 6,
+   "id": 7,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    151.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 8,
    "role": "row",
    "name": "",
    "frame": [
@@ -107,7 +128,7 @@
    ]
   },
   {
-   "id": 7,
+   "id": 9,
    "role": "text",
    "name": "TAGS",
    "frame": [
@@ -116,10 +137,10 @@
     362,
     38.67
    ],
-   "within": 6
+   "within": 8
   },
   {
-   "id": 8,
+   "id": 10,
    "role": "row",
    "name": "",
    "frame": [
@@ -130,7 +151,19 @@
    ]
   },
   {
-   "id": 9,
+   "id": 11,
+   "role": "button",
+   "name": "operations, 1",
+   "frame": [
+    20,
+    235.67,
+    362,
+    44
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
    "role": "img",
    "name": "Tag",
    "frame": [
@@ -139,38 +172,50 @@
     24.33,
     24.33
    ],
-   "value": "1",
    "identifier": "tag",
-   "within": 8,
+   "within": 10,
    "optional": true
   },
   {
-   "id": 10,
+   "id": 13,
    "role": "text",
    "name": "operations",
    "frame": [
-    20,
-    235.67,
-    362,
-    44
+    41.67,
+    245.67,
+    123.33,
+    24.33
    ],
-   "value": "1",
-   "within": 8
+   "within": 10
   },
   {
-   "id": 11,
+   "id": 14,
    "role": "text",
    "name": "1",
    "frame": [
-    354.33,
+    332.67,
     247.5,
     7.67,
     20.33
    ],
-   "within": 8
+   "within": 10
   },
   {
-   "id": 12,
+   "id": 15,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    252,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 16,
    "role": "row",
    "name": "",
    "frame": [
@@ -181,7 +226,19 @@
    ]
   },
   {
-   "id": 13,
+   "id": 17,
+   "role": "button",
+   "name": "quality, 2",
+   "frame": [
+    20,
+    279.67,
+    362,
+    44
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
    "role": "img",
    "name": "Tag",
    "frame": [
@@ -190,38 +247,50 @@
     24.33,
     24.33
    ],
-   "value": "2",
    "identifier": "tag",
-   "within": 12,
+   "within": 16,
    "optional": true
   },
   {
-   "id": 14,
+   "id": 19,
    "role": "text",
    "name": "quality",
    "frame": [
-    20,
-    279.67,
-    362,
-    44
+    41.67,
+    289.67,
+    93,
+    24.33
    ],
-   "value": "2",
-   "within": 12
+   "within": 16
   },
   {
-   "id": 15,
+   "id": 20,
    "role": "text",
    "name": "2",
    "frame": [
-    352,
+    330.33,
     291.5,
     10,
     20.33
    ],
-   "within": 12
+   "within": 16
   },
   {
-   "id": 16,
+   "id": 21,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    296,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 22,
    "role": "row",
    "name": "",
    "frame": [
@@ -232,7 +301,19 @@
    ]
   },
   {
-   "id": 17,
+   "id": 23,
+   "role": "button",
+   "name": "release, 2",
+   "frame": [
+    20,
+    323.67,
+    362,
+    44
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
    "role": "img",
    "name": "Tag",
    "frame": [
@@ -241,38 +322,50 @@
     24.33,
     24.33
    ],
-   "value": "2",
    "identifier": "tag",
-   "within": 16,
+   "within": 22,
    "optional": true
   },
   {
-   "id": 18,
+   "id": 25,
    "role": "text",
    "name": "release",
    "frame": [
-    20,
-    323.67,
-    362,
-    44
+    41.67,
+    333.67,
+    97.33,
+    24.33
    ],
-   "value": "2",
-   "within": 16
+   "within": 22
   },
   {
-   "id": 19,
+   "id": 26,
    "role": "text",
    "name": "2",
    "frame": [
-    352,
+    330.33,
     335.5,
     10,
     20.33
    ],
-   "within": 16
+   "within": 22
   },
   {
-   "id": 20,
+   "id": 27,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    340,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 28,
    "role": "row",
    "name": "",
    "frame": [
@@ -283,7 +376,19 @@
    ]
   },
   {
-   "id": 21,
+   "id": 29,
+   "role": "button",
+   "name": "writing, 3",
+   "frame": [
+    20,
+    367.67,
+    362,
+    44
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
    "role": "img",
    "name": "Tag",
    "frame": [
@@ -292,35 +397,47 @@
     24.33,
     24.33
    ],
-   "value": "3",
    "identifier": "tag",
-   "within": 20,
+   "within": 28,
    "optional": true
   },
   {
-   "id": 22,
+   "id": 31,
    "role": "text",
    "name": "writing",
    "frame": [
-    20,
-    367.67,
-    362,
-    44
+    41.67,
+    377.67,
+    94,
+    24.33
    ],
-   "value": "3",
-   "within": 20
+   "within": 28
   },
   {
-   "id": 23,
+   "id": 32,
    "role": "text",
    "name": "3",
    "frame": [
-    351.67,
+    330,
     379.5,
     10.33,
     20.33
    ],
-   "within": 20
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    384,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
   }
  ]
 }

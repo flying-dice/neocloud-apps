@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797753603050,
+ "launchedAt": 1797754169657,
  "screenshot": "file-source.png",
  "problems": [],
  "keyboard": null,
@@ -428,13 +428,25 @@
    "frame": [
     375,
     23,
-    143,
+    72.5,
     44
    ],
    "within": 33
   },
   {
    "id": 35,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    453.5,
+    23,
+    44.5,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
    "role": "text",
    "name": "checks.md",
    "frame": [
@@ -446,7 +458,7 @@
    "within": 33
   },
   {
-   "id": 36,
+   "id": 37,
    "role": "button",
    "name": "More",
    "frame": [
@@ -458,7 +470,7 @@
    "within": 33
   },
   {
-   "id": 37,
+   "id": 38,
    "role": "button",
    "name": "Edit",
    "frame": [
@@ -470,7 +482,7 @@
    "within": 33
   },
   {
-   "id": 38,
+   "id": 39,
    "role": "text",
    "name": "# Checks",
    "frame": [
@@ -481,7 +493,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 40,
    "role": "text",
    "name": " ",
    "frame": [
@@ -492,7 +504,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 41,
    "role": "text",
    "name": "- The archive is signed.",
    "frame": [
@@ -503,7 +515,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 42,
    "role": "text",
    "name": "- Record https://releases.example.invalid/very/long/verification/path/that/never/breaks/naturally/and/must/wrap/inside/its/box/v1.2.0/evidence.json in the handover.",
    "frame": [
@@ -514,7 +526,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "role": "text",
    "name": "- The changelog names every change.",
    "frame": [

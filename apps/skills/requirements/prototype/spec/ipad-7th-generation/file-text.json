@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797753607513,
+ "launchedAt": 1797754174124,
  "screenshot": "file-text.png",
  "problems": [],
  "keyboard": null,
@@ -428,13 +428,25 @@
    "frame": [
     375,
     23,
-    156.5,
+    72.5,
     44
    ],
    "within": 33
   },
   {
    "id": 35,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    453.5,
+    23,
+    44.5,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
    "role": "text",
    "name": "rubric.txt",
    "frame": [
@@ -446,7 +458,7 @@
    "within": 33
   },
   {
-   "id": 36,
+   "id": 37,
    "role": "button",
    "name": "More",
    "frame": [
@@ -458,7 +470,7 @@
    "within": 33
   },
   {
-   "id": 37,
+   "id": 38,
    "role": "button",
    "name": "Edit",
    "frame": [
@@ -470,7 +482,7 @@
    "within": 33
   },
   {
-   "id": 38,
+   "id": 39,
    "role": "text",
    "name": "correctness",
    "frame": [
@@ -481,7 +493,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 40,
    "role": "text",
    "name": "clarity",
    "frame": [
@@ -492,7 +504,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 41,
    "role": "text",
    "name": "tests",
    "frame": [

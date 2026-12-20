@@ -5,6 +5,8 @@ import SwiftUI
 
 struct FileView: View {
     @Environment(Store.self) private var store
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.expansion) private var expansion
     let fileID: Int
     @Binding var sheet: SheetRoute?
     @State private var confirmingDelete = false
@@ -29,6 +31,11 @@ struct FileView: View {
             .navigationTitle(file.path)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // iPad: a file is the skill read further, so it keeps the skill's expand arrows; a long SKILL.md can take
+                // the whole window from here, without going back to the skill (rule 19, story 014).
+                if sizeClass == .regular, expansion.toggle != nil {
+                    ToolbarItem(placement: .topBarLeading) { ExpandButton() }
+                }
                 ToolbarItemGroup(placement: .primaryAction) {
                     Menu {
                         if file.isMarkdown {

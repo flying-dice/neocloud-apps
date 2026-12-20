@@ -45,6 +45,7 @@ and their files with no risk of losing work by accident; agents can list the ski
 - [Results show where they happen: no toasts, no banners](decisions/005-results-show-where-they-happen.md)
 - [The editor takes the whole window](decisions/006-the-editor-takes-the-whole-window.md)
 - [A failure changes the list, not the screen](decisions/007-a-failure-changes-the-list-not-the-screen.md)
+- [A file keeps the skill's Full Screen, and the phone's Library steps in](decisions/008-a-file-keeps-the-skills-full-screen.md)
 
 ## Non-functional requirements
 

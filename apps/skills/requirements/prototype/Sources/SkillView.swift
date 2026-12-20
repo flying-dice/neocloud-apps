@@ -73,14 +73,9 @@ struct SkillView: View {
 
     @ToolbarContentBuilder
     private func toolbar(_ skill: Skill) -> some ToolbarContent {
-        if sizeClass == .regular, let toggle = expansion.toggle {
+        if sizeClass == .regular, expansion.toggle != nil {
             // As iPadOS Notes: expand to fill the window (hiding the list), and collapse back (STYLE-GUIDE rule 19).
-            ToolbarItem(placement: .topBarLeading) {
-                Button(action: toggle) {
-                    Label(expansion.expanded ? "Exit Full Screen" : "Full Screen",
-                          systemImage: expansion.expanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
-                }
-            }
+            ToolbarItem(placement: .topBarLeading) { ExpandButton() }
         }
         ToolbarItemGroup(placement: .primaryAction) {
             // ⋯ holds the rest (rule 4); Delete Skill last, in red.

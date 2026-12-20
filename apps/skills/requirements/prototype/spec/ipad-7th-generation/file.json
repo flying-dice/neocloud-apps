@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797753598497,
+ "launchedAt": 1797754165160,
  "screenshot": "file.png",
  "problems": [],
  "keyboard": null,
@@ -428,13 +428,25 @@
    "frame": [
     375,
     23,
-    143,
+    72.5,
     44
    ],
    "within": 33
   },
   {
    "id": 35,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    453.5,
+    23,
+    44.5,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
    "role": "text",
    "name": "SKILL.md",
    "frame": [
@@ -446,7 +458,7 @@
    "within": 33
   },
   {
-   "id": 36,
+   "id": 37,
    "role": "button",
    "name": "More",
    "frame": [
@@ -458,7 +470,7 @@
    "within": 33
   },
   {
-   "id": 37,
+   "id": 38,
    "role": "button",
    "name": "Edit",
    "frame": [
@@ -470,7 +482,7 @@
    "within": 33
   },
   {
-   "id": 38,
+   "id": 39,
    "role": "text",
    "name": "Release check",
    "frame": [
@@ -481,7 +493,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 40,
    "role": "text",
    "name": "Confirm the version, the evidence and the published link before a release goes out.",
    "frame": [
@@ -492,7 +504,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 41,
    "role": "text",
    "name": "Before publishing",
    "frame": [
@@ -503,7 +515,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 42,
    "role": "text",
    "name": "1.",
    "frame": [
@@ -514,7 +526,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "role": "text",
    "name": "Confirm the tag matches the release.",
    "frame": [
@@ -525,7 +537,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 44,
    "role": "text",
    "name": "2.",
    "frame": [
@@ -536,7 +548,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 45,
    "role": "text",
    "name": "Open each verification link.",
    "frame": [
@@ -547,7 +559,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 46,
    "role": "text",
    "name": "3.",
    "frame": [
@@ -558,7 +570,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 47,
    "role": "text",
    "name": "Read checks.md and tick every check.",
    "frame": [
@@ -569,7 +581,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 48,
    "role": "text",
    "name": "git tag --list 'v1.2.*'",
    "frame": [
@@ -580,7 +592,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
    "role": "text",
    "name": "If any check fails, stop and say which one.",
    "frame": [

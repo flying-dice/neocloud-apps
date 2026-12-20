@@ -50,6 +50,7 @@ Success criteria and results:
 | The model's rules hold (sort, tags, search, name, path, text limits, reconcile on tag and delete, agent operations) | 001, 003, 004, 005, 008 to 012 | **Measured:** `-selftest` 19 of 19 PASS |
 | Add a skill, add a file (opens in the editor), save, rename and delete a file, discard or keep changes, delete a skill, choose a tag | 004 to 007, 011, 012 | **Measured:** a UI test drove each on both simulators: iPhone 11 of 11, iPad 13 of 13 PASS |
 | Full Screen hides the list and Exit Full Screen brings it back; nothing else changes | 014 | **Measured:** iPad, PASS; the system's own sidebar button no longer joins the collapse arrows |
+| A file open on iPad can take the whole window without going back to the skill | 014 | **Measured:** iPad, the file's bar carries Full Screen beside Back (spec token `Full Screen` at x 453.5 in `file.json`); `-full-screen` shows the file over the whole window with the collapse arrows ([decision 008](../decisions/008-a-file-keeps-the-skills-full-screen.md)) |
 | A tag the open skill lacks closes it | 012 | **Measured:** iPad, PASS |
 | Nothing cut off or overlapping at 393 pt (iPhone 16 Pro) and in each iPad column | 001, 002 | **Measured:** every captured screen looked at; the 64-character name is cut with an ellipsis in the list and the bar, and wraps in full in Details |
 | Targets at least 44 pt | NFR | **Judgement:** system bar buttons, list rows and menu items, all at their system sizes |
@@ -105,9 +106,10 @@ text on white (rule 10); no toasts (rule 18); system blue tint; SF Symbols the k
 
 ### iPhone
 
-The app opens on All Skills, with the Library behind its back button.
+The app opens on All Skills, with the Library behind its back button. The Library is a page in the stack: each row has
+its symbol, name, grey count and a chevron, and none stays highlighted (rule 11, as Assistants' Lists; decision 008).
 
-<img src="../prototype/screens/iphone-list.png" width="200" alt="All Skills: the search field under the bar, six skills each with its name over a grey line of its description, and 6 skills at the foot. Library back button, + top right."> <img src="../prototype/spec/iphone-16-pro/library.png" width="200" alt="The Library in dark: All Skills with its count, then Tags: operations, quality, release, writing, each with a count."> <img src="../prototype/screens/iphone-tag.png" width="200" alt="The release tag: two skills, titled release."> <img src="../prototype/spec/iphone-16-pro/no-results.png" width="200" alt="Searching zebra: No Results for zebra.">
+<img src="../prototype/screens/iphone-list.png" width="200" alt="All Skills: the search field under the bar, six skills each with its name over a grey line of its description, and 6 skills at the foot. Library back button, + top right."> <img src="../prototype/screens/iphone-library.png" width="200" alt="The Library: All Skills with its count and a chevron, then Tags: operations, quality, release, writing, each with a grey count and a chevron; no row highlighted."> <img src="../prototype/screens/iphone-tag.png" width="200" alt="The release tag: two skills, titled release."> <img src="../prototype/spec/iphone-16-pro/no-results.png" width="200" alt="Searching zebra: No Results for zebra.">
 
 <img src="../prototype/screens/iphone-skill.png" width="200" alt="release-check: Description, then Details (Name, Version, Author, Tags) as label and value rows, then Files: SKILL.md (Instructions, 23 lines), checks.md, rollout.md, scripts/verify-links.sh, and Add File."> <img src="../prototype/spec/iphone-16-pro/skill-menu.png" width="200" alt="The skill's ⋯ menu: Rename Skill, Add File, then Delete Skill in red."> <img src="../prototype/screens/iphone-delete-skill.png" width="200" alt="Delete release-check? Agents given this skill earlier keep their copy. You can't undo this. Delete Skill in red, Cancel."> <img src="../prototype/screens/iphone-skill-no-front-matter.png" width="200" alt="scratch: No description, Name only, and a footer saying SKILL.md has no front matter and what to add.">
 
@@ -119,11 +121,12 @@ The app opens on All Skills, with the Library behind its back button.
 
 Three columns as iPadOS Notes (rule 19): at rest the list beside the skill; the sidebar button shows the Library; Full
 Screen gives the skill the window. Add Skill is top right of the rightmost panel, with or without a skill open (rule 20).
-A file opens in the skill's column, with Edit as that page's primary action (see Known limits).
+A file opens in the skill's column, with Edit as that page's primary action (see Known limits), and keeps the expand
+arrows beside its back button, so a long file takes the window in one step (story 014, decision 008).
 
 <img src="../prototype/screens/ipad-list.png" width="300" alt="iPad: the list beside No Skill Open, + top right of the right panel."> <img src="../prototype/screens/ipad-skill.png" width="300" alt="iPad: release-check selected in the list, its page beside it with the expand arrows at its leading edge and ⋯ and + at its trailing edge."> <img src="../prototype/screens/ipad-library.png" width="300" alt="iPad: the Library as a third column, All Skills highlighted.">
 
-<img src="../prototype/screens/ipad-file.png" width="300" alt="iPad: SKILL.md rendered in the right column, back to release-check."> <img src="../prototype/screens/ipad-editor.png" width="300" alt="iPad: the editor over the whole window."> <img src="../prototype/screens/ipad-delete-skill.png" width="300" alt="iPad: the delete question as a popover from ⋯.">
+<img src="../prototype/screens/ipad-file.png" width="300" alt="iPad: SKILL.md rendered in the right column; Back, then the expand arrows, at the leading edge of its bar; ⋯ and Edit trailing."> <img src="../prototype/screens/ipad-file-full-screen.png" width="300" alt="iPad: SKILL.md over the whole window; back to release-check, then the collapse arrows."> <img src="../prototype/screens/ipad-editor.png" width="300" alt="iPad: the editor over the whole window."> <img src="../prototype/screens/ipad-delete-skill.png" width="300" alt="iPad: the delete question as a popover from ⋯.">
 
 ### States
 
@@ -140,6 +143,8 @@ A file opens in the skill's column, with Edit as that page's primary action (see
 | Editing / previewing / with changes / refused | the editor | `-edit SKILL.md` / `-preview` / `-dirty` / `-save-error` |
 | New Skill / invalid name / New File / Rename | a sheet, the field focused | `-new` / `-name "Release Check!"` / `-new-file` / `-rename` |
 | Asking to delete | the question | `-skill 1 -delete` |
+| The Library (iPhone) | its page | `-library` |
+| Full Screen (iPad) | the skill or file over the whole window | `-full-screen` |
 
 The smallest supported size is 320 pt wide (the index); the prototype was run at 393 pt (iPhone 16 Pro) and in the iPad
 (7th generation)'s columns, the narrowest 320 pt (the list column).
@@ -150,33 +155,36 @@ The smallest supported size is 320 pt wide (the index); the prototype was run at
 | --- | --- | --- |
 | `-selftest`, the model's rules | 19 of 19 PASS | (the same model) |
 | Driven flows (UI test, real taps and typing) | 11 of 11 PASS | 13 of 13 PASS |
-| Every spec screen captured, light and dark looked at | 24 screens dark; 11 light | 24 screens dark; 12 light |
+| Every spec screen captured, light and dark looked at | 24 screens dark; 12 light | 24 screens dark; 13 light |
 | Contrast | see Define | see Define |
 
 Found and fixed while verifying: the delete question on iPad pointed at the list (moved onto ⋯); in Full Screen the
 system's sidebar button sat beside the collapse arrows (removed while expanded); Add Skill showed on iPad when the skills
-hadn't loaded (hidden); Rename's Done was available with nothing changed (now unavailable until the name or path
+hadn't loaded (hidden); a pushed file didn't receive the expand arrows (SwiftUI doesn't hand a stack's environment to
+its destinations: now passed in); a Library button's name took the tint (now the label colour); Rename's Done was available with nothing changed (now unavailable until the name or path
 changes, as Contacts' Done).
 
 ## Independent review
 
-Not done yet. This stage ran unattended without a reviewer agent: the review (vault, prototype and style guide only, not
-`src/` or `app/`) is still owed before the build.
+A senior UX designer reviewed the prototype and its spec against the style guide (vault, prototype and style guide only,
+not `src/` or `app/`). Fix round 1 (the list keeps search and + when empty or failed) is decision 007; fix round 2 is
+below and decision 008.
 
 | Finding | Evidence | Disposition |
 | --- | --- | --- |
-| None yet | | |
+| Fix round 2 (senior UX): the iPhone Library had no chevrons and All Skills drawn selected | `spec/iphone-16-pro/library.png` | Fixed: chevrons, no highlight on iPhone; the iPad column unchanged (decision 008) |
+| Fix round 2 (senior UX): a file on iPad had no expand button | `spec/ipad-7th-generation/file.png` | Fixed: the arrows beside Back, after it as iPadOS 18 Files places its sidebar button (decision 008) |
 
 ## Handoff to the web UI
 
 | Part | Element | Pattern | Style guide rules |
 | --- | --- | --- | --- |
 | The window | `nc-app`; on iPad `nc-split-view-controller split-style="tripleColumn"`, an `nc-stack` per column, the phone's in `compact` | Patterns/iPad split view | 5, 8, 13 to 15, 19 |
-| Library | `nc-screen title="Library"` (grouped), `nc-list` › `nc-section` (no header) › `nc-row text="All Skills" symbol="book" value accessory="chevron" current`; `nc-section header="Tags"` › an `nc-row symbol="tag"` per tag | Patterns/Notes app (Folders), Lists | 10, 11 |
+| Library | `nc-screen title="Library"` (grouped), `nc-list` › `nc-section` (no header) › `nc-row text="All Skills" symbol="book" value accessory="chevron"`; `nc-section header="Tags"` › an `nc-row symbol="tag" value accessory="chevron"` per tag (`data-testid="tag-<tag>"`). In the iPad places column: no chevron, and the open place `current` | Patterns/Notes app (Folders), Lists, iPad split view | 10, 11, 19 |
 | All Skills / a tag | `nc-screen title` (grouped), `nc-search placeholder="Search"`, `nc-list` › `nc-section footer="6 skills"` › `nc-row text subtitle current` per skill (`data-testid="skill-<id>"`); `nc-bar-item image="plus" aria-label="Add Skill"` (iPhone only, `data-testid="add-skill"`) | Patterns/Notes app (notes), Search | 3, 4, 11 |
 | Empty, no results, failed | `nc-content-unavailable-view` (`book`; `magnifyingglass`; `exclamationmark.triangle` with Try Again) | Patterns/Search | 18 |
 | A skill | `nc-screen title=<name>` (grouped); `nc-section header="Description"` › a row of wrapping text; `nc-section header="Details"` › `nc-row text value` per field; `nc-section header="Files"` › `nc-row symbol="doc.text" text subtitle accessory="chevron"` per file (`data-testid="file-<path>"`), `nc-row action text="Add File"`, footer for no front matter; bar: `nc-bar-item image="ellipsis.circle"` (`data-testid="more"`) with `nc-action`s Rename Skill, Add File, an inline group with Delete Skill `destructive`; iPad: the expand `nc-bar-item` leading and Add Skill outermost trailing | Patterns/Detail, Menus | 4, 10, 19, 20 |
-| A file | `nc-screen title=<path> ground="plain"`, `nc-content` with the rendered Markdown, or the source with line numbers (app-local); bar: `nc-bar-item title="Edit"` outermost (`data-testid="edit"`), ⋯ with `nc-action title="View As" single inline` › Preview, Source; Copy; Rename File; Delete File `destructive` | Patterns/Detail, Menus | 4, 10, 18 |
+| A file | `nc-screen title=<path> ground="plain"`, `nc-content` with the rendered Markdown, or the source with line numbers (app-local); bar: iPad: the expand `nc-bar-item` leading, after the back button; `nc-bar-item title="Edit"` outermost (`data-testid="edit"`), ⋯ with `nc-action title="View As" single inline` › Preview, Source; Copy; Rename File; Delete File `destructive` | Patterns/Detail, Menus | 4, 10, 18 |
 | Delete questions | `nc-alert-controller` as an action sheet (iPhone) or a popover from ⋯ (iPad) | Patterns/Sheets and alerts | 18 |
 | New Skill, Rename Skill, New File, Rename File | `nc-sheet` (medium detent) with an `nc-stack`: Cancel leading, Add or Done trailing (unavailable until valid), text fields in `nc-list` sections, the rule or refusal in the section footer, red when refused; the field `autofocus` | Patterns/Sheets and alerts | 16, 18 |
 | Editor | `nc-sheet` with `modalPresentationStyle="fullScreen"`: Cancel and Save in its bar; a segmented control Write and Preview under the bar (Markdown only); a fixed-width text view (`data-testid="editor-text"`); the size line at the foot; Cancel with changes asks with an action sheet; a refused save is an `nc-alert-controller` alert | Patterns/Sheets and alerts | 16 to 18 |

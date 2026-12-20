@@ -8,6 +8,7 @@
 //   -edit <path>   edit a file             -preview       the editor's Preview      -dirty    the editor has a change
 //   -save-error    saving is refused       -new           New Skill (-name <text> typed into it)
 //   -new-file      New File                -rename        Rename Skill              -delete   asks to delete the skill
+//   -full-screen   iPad: the skill or file has the whole window
 //   -empty         no skills               -failed        the skills didn't load    -selftest the model's rules
 import SwiftUI
 
@@ -102,20 +103,28 @@ struct RootView: View {
     var body: some View {
         @Bindable var store = store
         NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
-            LibraryView()
+            LibraryView(compact: windowSize != .regular, open: { compactColumn = .content })
                 // Expanded, the skill's collapse arrows are the way back: the system's sidebar button doesn't join them.
                 .toolbar(removing: columns == .detailOnly ? .sidebarToggle : nil)
         } content: {
             SkillListView(sheet: $sheet, wide: windowSize == .regular)
         } detail: {
+            // A pushed file doesn't inherit the stack's environment, so it is handed the expansion too.
+            let expansion = Expansion(expanded: columns == .detailOnly,
+                toggle: { withAnimation { columns = columns == .detailOnly ? .doubleColumn : .detailOnly } })
             NavigationStack(path: $store.files) {
                 SkillView(sheet: $sheet)
-                    .navigationDestination(for: Int.self) { id in FileView(fileID: id, sheet: $sheet) }
+                    .navigationDestination(for: Int.self) { id in
+                        FileView(fileID: id, sheet: $sheet).environment(\.expansion, expansion)
+                    }
             }
-            .environment(\.expansion, Expansion(expanded: columns == .detailOnly,
-                toggle: { withAnimation { columns = columns == .detailOnly ? .doubleColumn : .detailOnly } }))
+            .environment(\.expansion, expansion)
         }
         .navigationSplitViewStyle(.balanced)
+        .onAppear {
+            // -full-screen (iPad): the open skill or file has the whole window (story 014).
+            if ProcessInfo.processInfo.arguments.contains("-full-screen"), windowSize == .regular { columns = .detailOnly }
+        }
         .onChange(of: store.showLibrary) { _, show in
             if show { if windowSize == .regular { columns = .all } else { compactColumn = .sidebar } }
         }
@@ -144,6 +153,18 @@ struct RootView: View {
 struct Expansion {
     var expanded = false
     var toggle: (() -> Void)? = nil
+}
+/// The expand / collapse arrows at the leading edge of the item's bar (iPad, STYLE-GUIDE rule 19).
+struct ExpandButton: View {
+    @Environment(\.expansion) private var expansion
+    var body: some View {
+        if let toggle = expansion.toggle {
+            Button(action: toggle) {
+                Label(expansion.expanded ? "Exit Full Screen" : "Full Screen",
+                      systemImage: expansion.expanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+            }
+        }
+    }
 }
 private struct ExpansionKey: EnvironmentKey { static let defaultValue = Expansion() }
 extension EnvironmentValues {
