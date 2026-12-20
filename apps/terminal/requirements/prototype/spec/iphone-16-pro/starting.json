@@ -1,0 +1,115 @@
+{
+ "screen": "starting",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797757549674,
+ "screenshot": "starting.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Sessions",
+   "frame": [
+    0,
+    56.33,
+    44,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Session 1",
+   "frame": [
+    164,
+    68.33,
+    74.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "Terminal input",
+   "frame": [
+    200.67,
+    431.33,
+    1,
+    22
+   ]
+  },
+  {
+   "id": 5,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    16,
+    802,
+    20,
+    20
+   ],
+   "value": "1"
+  },
+  {
+   "id": 6,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    16,
+    802,
+    20,
+    20
+   ],
+   "value": "1"
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Starting the shell…",
+   "frame": [
+    48,
+    803,
+    128,
+    18
+   ]
+  }
+ ]
+}

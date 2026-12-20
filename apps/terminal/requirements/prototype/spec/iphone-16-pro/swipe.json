@@ -1,0 +1,277 @@
+{
+ "screen": "swipe",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797757611973,
+ "screenshot": "swipe.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Sessions"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Sessions",
+   "frame": [
+    165.33,
+    68,
+    71.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Session",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    -74,
+    100.33,
+    402,
+    70.33
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "neocloud@vos-dev: ~/notes, 09:06, ✓ built in 3.21s",
+   "frame": [
+    -74,
+    100.33,
+    402,
+    70.33
+   ],
+   "identifier": "session-1",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "neocloud@vos-dev: ~/notes",
+   "frame": [
+    -2,
+    115.33,
+    222.67,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "09:06",
+   "frame": [
+    266.67,
+    117.33,
+    41.33,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "✓ built in 3.21s",
+   "frame": [
+    -2,
+    137.67,
+    148.67,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "End",
+   "frame": [
+    328,
+    100.33,
+    74,
+    70.33
+   ],
+   "identifier": "xmark.circle"
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    170.67,
+    402,
+    70.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "neocloud@vos-dev: /var/log, 09:03, 09:39:40 INFO  keychain: token renewed",
+   "frame": [
+    0,
+    170.67,
+    402,
+    70.33
+   ],
+   "identifier": "session-2",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "apple.terminal.fill",
+   "frame": [
+    20,
+    185.67,
+    40,
+    40
+   ],
+   "identifier": "apple.terminal.fill",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "neocloud@vos-dev: /var/log",
+   "frame": [
+    72,
+    185.67,
+    221.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "09:03",
+   "frame": [
+    340.67,
+    187.67,
+    41.33,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "09:39:40 INFO  keychain: token renewed",
+   "frame": [
+    72,
+    208,
+    306,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    241,
+    402,
+    70.33
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Session 3, 08:40, Shell exited",
+   "frame": [
+    0,
+    241,
+    402,
+    70.33
+   ],
+   "identifier": "session-3",
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "apple.terminal.fill",
+   "frame": [
+    20,
+    256,
+    40,
+    40
+   ],
+   "identifier": "apple.terminal.fill",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Session 3",
+   "frame": [
+    72,
+    256,
+    77,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "08:40",
+   "frame": [
+    340.33,
+    258,
+    41.67,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Shell exited",
+   "frame": [
+    72,
+    278.33,
+    79,
+    18
+   ],
+   "within": 15
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "screen": "failed",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797757903436,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Sessions"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Sessions",
+   "frame": [
+    124.5,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    -100,
+    70,
+    420,
+    70.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Session 1, 09:11, Could not start",
+   "frame": [
+    -100,
+    70,
+    420,
+    70.5
+   ],
+   "identifier": "session-1",
+   "selected": true,
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "apple.terminal.fill",
+   "frame": [
+    16,
+    85,
+    40,
+    40
+   ],
+   "identifier": "apple.terminal.fill",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Session 1",
+   "frame": [
+    68,
+    85,
+    74.5,
+    20.5
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "09:11",
+   "frame": [
+    267.5,
+    86.5,
+    36.5,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Could not start",
+   "frame": [
+    68,
+    107.5,
+    102.5,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 8,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320,
+    20,
+    490,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    332,
+    23,
+    44.5,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Session 1",
+   "frame": [
+    528,
+    35,
+    74.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    700.5,
+    23,
+    48,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "New Session",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    540.5,
+    497.5,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Couldn’t Start the Shell",
+   "frame": [
+    446,
+    497.5,
+    238,
+    89.75
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "8 sessions are open already. End one first.",
+   "frame": [
+    420.75,
+    590.25,
+    288.5,
+    18
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    523,
+    628.5,
+    84,
+    28
+   ]
+  }
+ ]
+}

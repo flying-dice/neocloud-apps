@@ -1,0 +1,375 @@
+{
+ "screen": "away",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797757885421,
+ "screenshot": "away.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Sessions"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Sessions",
+   "frame": [
+    124.5,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    -100,
+    70,
+    420,
+    70.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "neocloud@vos-dev: ~/notes, 09:10, Connection away",
+   "frame": [
+    -100,
+    70,
+    420,
+    70.5
+   ],
+   "identifier": "session-1",
+   "selected": true,
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "apple.terminal.fill",
+   "frame": [
+    16,
+    85,
+    40,
+    40
+   ],
+   "identifier": "apple.terminal.fill",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "neocloud@vos-dev: ~/notes",
+   "frame": [
+    68,
+    85,
+    187,
+    20.5
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "09:10",
+   "frame": [
+    265,
+    86.5,
+    39,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Connection away",
+   "frame": [
+    68,
+    107.5,
+    117.5,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    -100,
+    140.5,
+    420,
+    70.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "neocloud@vos-dev: /var/log, 09:08, 09:39:40 INFO  keychain: token renewed",
+   "frame": [
+    -100,
+    140.5,
+    420,
+    70.5
+   ],
+   "identifier": "session-2",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "apple.terminal.fill",
+   "frame": [
+    16,
+    155.5,
+    40,
+    40
+   ],
+   "identifier": "apple.terminal.fill",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "neocloud@vos-dev: /var/log",
+   "frame": [
+    68,
+    155.5,
+    186,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "09:08",
+   "frame": [
+    262.5,
+    157,
+    41.5,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "09:39:40 INFO  keychain: token renewed",
+   "frame": [
+    68,
+    178,
+    232,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    -100,
+    211,
+    420,
+    70.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Session 3, 08:45, Shell exited",
+   "frame": [
+    -100,
+    211,
+    420,
+    70.5
+   ],
+   "identifier": "session-3",
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "apple.terminal.fill",
+   "frame": [
+    16,
+    226,
+    40,
+    40
+   ],
+   "identifier": "apple.terminal.fill",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Session 3",
+   "frame": [
+    68,
+    226,
+    77,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "08:45",
+   "frame": [
+    262.5,
+    227.5,
+    41.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Shell exited",
+   "frame": [
+    68,
+    248.5,
+    79,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 20,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320,
+    20,
+    490,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    332,
+    23,
+    44.5,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "neocloud@vos-dev: ~/notes",
+   "frame": [
+    453.5,
+    35,
+    223,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    700.5,
+    23,
+    48,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "New Session",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 25,
+   "role": "textbox",
+   "name": "Terminal input",
+   "frame": [
+    564.5,
+    533,
+    1,
+    22
+   ]
+  },
+  {
+   "id": 26,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    336,
+    1039,
+    20,
+    20
+   ],
+   "value": "1"
+  },
+  {
+   "id": 27,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    336,
+    1039,
+    20,
+    20
+   ],
+   "value": "1"
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "The host isn’t answering. What you type is sent when the connection is back.",
+   "frame": [
+    368,
+    1030,
+    394.5,
+    38
+   ]
+  }
+ ]
+}

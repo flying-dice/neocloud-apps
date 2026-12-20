@@ -1,0 +1,102 @@
+{
+ "screen": "exited",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797757595130,
+ "screenshot": "exited.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Sessions",
+   "frame": [
+    0,
+    56.33,
+    44,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Session 3",
+   "frame": [
+    162.67,
+    68.33,
+    77,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "Terminal input",
+   "frame": [
+    200.67,
+    430,
+    1,
+    22
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The shell exited.",
+   "frame": [
+    16,
+    801.83,
+    111.67,
+    18
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Restart",
+   "frame": [
+    307,
+    793.67,
+    79,
+    34.33
+   ]
+  }
+ ]
+}

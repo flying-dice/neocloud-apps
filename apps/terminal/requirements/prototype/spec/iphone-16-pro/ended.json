@@ -1,0 +1,102 @@
+{
+ "screen": "ended",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797757600079,
+ "screenshot": "ended.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Sessions",
+   "frame": [
+    0,
+    56.33,
+    44,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "neocloud@vos-dev: /var/log",
+   "frame": [
+    90.33,
+    68.33,
+    221.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "Terminal input",
+   "frame": [
+    200.67,
+    428.33,
+    1,
+    22
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "This session has ended: Terminal was away for too long.",
+   "frame": [
+    16,
+    790,
+    261.33,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Restart",
+   "frame": [
+    307,
+    792,
+    79,
+    34.33
+   ]
+  }
+ ]
+}

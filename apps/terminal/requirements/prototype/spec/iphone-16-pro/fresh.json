@@ -1,0 +1,185 @@
+{
+ "screen": "fresh",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797757544633,
+ "screenshot": "fresh.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Sessions",
+   "frame": [
+    0,
+    56.33,
+    44,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Session 1",
+   "frame": [
+    164,
+    68.33,
+    74.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "Terminal input",
+   "frame": [
+    200.67,
+    308.67,
+    1,
+    22
+   ]
+  },
+  {
+   "id": 5,
+   "role": "toolbar",
+   "name": "Toolbar",
+   "frame": [
+    0,
+    539,
+    402,
+    44
+   ],
+   "identifier": "Toolbar"
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Escape",
+   "frame": [
+    16,
+    547,
+    47.67,
+    28.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Tab",
+   "frame": [
+    71.33,
+    547,
+    47.67,
+    28.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Control",
+   "frame": [
+    126.33,
+    545,
+    70.33,
+    32.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Up Arrow",
+   "frame": [
+    204.33,
+    545,
+    38,
+    32.33
+   ],
+   "identifier": "arrow.up",
+   "within": 5
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Down Arrow",
+   "frame": [
+    249.67,
+    545,
+    38,
+    32.33
+   ],
+   "identifier": "arrow.down",
+   "within": 5
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Left Arrow",
+   "frame": [
+    295.33,
+    547,
+    41.67,
+    28.33
+   ],
+   "identifier": "arrow.left",
+   "within": 5
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Right Arrow",
+   "frame": [
+    344.33,
+    547,
+    41.67,
+    28.33
+   ],
+   "identifier": "arrow.right",
+   "within": 5
+  }
+ ]
+}
