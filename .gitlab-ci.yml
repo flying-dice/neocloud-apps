@@ -40,7 +40,7 @@ spec:
   needs: [build]
   parallel:
     matrix:
-      - APP: [assistants, chats]
+      - APP: [assistants, chats, containers, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, todos]
   rules:
     - if: '$DEV_APPS'
       when: never
