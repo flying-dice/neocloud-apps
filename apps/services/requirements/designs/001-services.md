@@ -70,7 +70,7 @@ Success criteria and results:
 | Where "N running of M" goes | Above the list · in a bottom toolbar · **at the end of the list** | End of the list (built), as Files and Notes count a list; no bottom toolbar (rule 4) |
 | Start, Stop, Restart | Bar ⋯ menu · Contacts-style quick-action buttons · **blue rows under the state** | Blue rows (built), as Contacts' card (Measured); always in view at the top, and say what they do in words |
 | A refusal | A banner on the page (earlier design) · **an alert** | Alert (built), rule 18 ([decision 003](../decisions/003-refusals-are-told.md)) |
-| Restart policy | Push to a checkmark list · **pop-up menu** | Pop-up (built), as Calendar's Repeat (Measured) |
+| Restart policy | Push to a checkmark list · **pop-up menu** | Pop-up (built), as Calendar's Repeat (Measured). Its value and ⌃⌄ are grey, a Form's default picker, as Assistants' Kind; the tinted value (`.pickerStyle(.menu)`) was dropped at the web review so the two apps agree |
 | Description editing | Push to an edit page · **in place** | In place (built): one field, saved on Return or leaving it |
 | Read-only manager | Disable every control · hide them · **leave out the actions, keep settings visible but unchangeable, one footer** | Built ([decision 005](../decisions/005-read-only-manager.md)) |
 | Unknown state symbol | question mark (not in the kit) · **ellipsis** | Ellipsis (built); symbols are limited to those the kit bundles |

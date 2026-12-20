@@ -78,7 +78,7 @@
 
   <nc-section header="Settings">
     {#if typeof service.startsAutomatically === 'boolean'}
-      <nc-row text="Start Automatically" accessory="switch" {@attach switchOn(service.startsAutomatically)} disabled={!idle || undefined}
+      <nc-row class="setting" class:dimmed={!idle} text="Start Automatically" accessory="switch" {@attach switchOn(service.startsAutomatically)} disabled={!idle || undefined}
         data-testid="start-automatically" onchange={(event: CustomEvent<{ on: boolean }>) => setStartsAutomatically(service.label, event.detail.on)}></nc-row>
     {:else}
       <nc-row text="Start Automatically" value={UNSET[service.startsAutomatically]} selectable="false"
@@ -87,15 +87,15 @@
     {#if definition && definition.restart !== 'notAvailable' && definition.restart !== 'notSupported'}
       {@const policy = definition.restart}
       {#key `${policy}-${idle}`}
-        <nc-row text="Restart" value={POLICY_TITLES[policy]} aria-label={`Restart, ${POLICY_TITLES[policy]}`} disabled={!idle || undefined}
+        <nc-row class="setting" class:dimmed={!idle} text="Restart" value={POLICY_TITLES[policy]} aria-label={`Restart, ${POLICY_TITLES[policy]}`} disabled={!idle || undefined}
           data-testid="restart-policy" {@attach restartMenu(policy)}></nc-row>
       {/key}
     {:else}
       {@const unset = definition?.restart === 'notSupported' ? UNSET.notSupported : UNSET.notAvailable}
       <nc-row text="Restart" value={definition ? unset : ''} selectable="false" aria-label={`Restart, ${unset}`}></nc-row>
     {/if}
-    <!-- Greyed and out of reach while the service is busy or the manager only reports (the kit's text view has no
-         disabled state of its own). -->
+    <!-- Out of reach while the service is busy or the manager only reports, its text left at full colour: read-only,
+         not unavailable, as the prototype's disabled field (the kit's text view has no disabled state of its own). -->
     <nc-row selectable="false" disabled={(!idle && service.description !== null) || undefined}>
       <span class="stacked">
         <span class="caption">Description</span>
@@ -105,7 +105,6 @@
           <span class="field">
             {#if blank}<span class="placeholder" aria-hidden="true">None</span>{/if}
             <nc-text-view scroll-enabled="false" font="body" accessibility-label="Description" inert={!idle || undefined}
-              text-color={idle ? undefined : 'secondaryLabel'}
               data-testid="description" {@attach describe}></nc-text-view>
           </span>
         {/if}
@@ -136,6 +135,11 @@
 </nc-list>
 
 <style>
+  /* A setting that can't be changed now dims only its control, as SwiftUI's Form does (the prototype, measured: the
+     switch at half opacity, the pop-up's value and ⌃⌄ in tertiary grey, the titles at full colour). The shell's disabled
+     row greys its title as well, so here its title keeps the label colour and the pop-up's grey drops a step. */
+  nc-list { --services-dimmed-control: var(--nc-color-tertiary-label); }
+  nc-row.setting.dimmed { --nc-color-tertiary-label: var(--nc-color-label); --nc-color-secondary-label: var(--services-dimmed-control); }
   .state { display: flex; align-items: center; gap: 12px; padding: 11px 0; }
   .words { display: grid; gap: 2px; }
   .word { font: var(--nc-font-headline); color: var(--nc-color-label); }

@@ -77,6 +77,8 @@ and put it right without a terminal, while never being shown a secret or offered
 - When the deployment's service manager can change services, which changes the operator approves (all of stories 005 to
   009, or only start, stop and restart).
 - Whether an agent may ever start or stop a service with the person's approval (story 013 says never, today).
+- For the product owner: a form's pop-up choice shows its value in grey (SwiftUI Form's default picker, iOS 18 Calendar's
+  Repeat), not the tint. Services now follows Assistants' Kind; settle it once for every app rather than per app.
 
 ## Reference links
 

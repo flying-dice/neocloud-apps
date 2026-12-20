@@ -56,7 +56,7 @@
 
   <!-- The prototype's confirmation dialogs, as Contacts asks: action sheets, each choice the whole width. -->
   {#if app.confirm === 'unregister'}
-    <nc-alert-controller presented preferred-style="actionSheet" title={`Unregister “${label}”?`}
+    <nc-alert-controller class="dims" presented preferred-style="actionSheet" title={`Unregister “${label}”?`}
       message="It’s removed from the service manager and no longer starts. The program it ran is kept."
       onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.confirm = null; if (event.detail?.index === 0) void unregisterOpen(); }}
       ondidDismiss={() => (app.confirm = null)}>
@@ -64,7 +64,7 @@
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
     </nc-alert-controller>
   {:else if app.confirm === 'discard'}
-    <nc-alert-controller presented preferred-style="actionSheet" title="Are you sure you want to discard this new service?"
+    <nc-alert-controller class="dims" presented preferred-style="actionSheet" title="Are you sure you want to discard this new service?"
       onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.confirm = null; if (event.detail?.index === 0) closeRegister(); }}
       ondidDismiss={() => (app.confirm = null)}>
       <nc-alert-action title="Discard Changes" action-style="destructive"></nc-alert-action>
@@ -74,9 +74,16 @@
 
   <!-- A change that didn't work: an alert, as iOS tells what the person must know (rule 18; decisions/003). -->
   {#if app.refusal}
-    <nc-alert-controller presented preferred-style="alert" title={app.refusal.title} message={app.refusal.message}
+    <nc-alert-controller class="dims" presented preferred-style="alert" title={app.refusal.title} message={app.refusal.message}
       onactionTriggered={() => (app.refusal = null)} ondidDismiss={() => (app.refusal = null)}>
       <nc-alert-action title="OK" action-style="default"></nc-alert-action>
     </nc-alert-controller>
   {/if}
 </nc-app>
+
+<style>
+  /* The dimming behind an alert or action sheet: 20% black in light, 48% in dark, as UIKit's (the prototype, measured:
+     #1C1C1E goes to #0F0F10 and white text to 133 in dark). The kit's alert controller dims 20% in both (reported). */
+  nc-alert-controller.dims::part(dimming-view) { background: rgba(0, 0, 0, 0.2); }
+  @media (prefers-color-scheme: dark) { nc-alert-controller.dims::part(dimming-view) { background: rgba(0, 0, 0, 0.48); } }
+</style>

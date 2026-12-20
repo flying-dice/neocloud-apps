@@ -48,7 +48,6 @@ struct RegisterView: View {
                     Picker("Restart", selection: $draft.restart) {
                         ForEach(RestartPolicy.allCases) { Text($0.rawValue).tag($0) }
                     }
-                    .pickerStyle(.menu)
                     if store.manager.keepsDelay {
                         LabeledContent("Restart Delay") {
                             HStack(spacing: 4) {

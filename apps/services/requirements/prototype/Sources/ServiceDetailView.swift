@@ -89,11 +89,10 @@ struct ServicePage: View {
                         LabeledContent("Start Automatically") { unset(service.startsAutomatically) }
                     }
                     if let policy = service.restart.value {
-                        // A pop-up choice that marks the current one, as Calendar's Repeat and Alert (iOS 18, measured).
+                        // A pop-up choice that marks the current one, its value grey: a Form's default picker, as Calendar's Repeat and Alert and Assistants' Kind (iOS 18, measured).
                         Picker("Restart", selection: Binding(get: { policy }, set: { store.setRestart($0, for: service.label) })) {
                             ForEach(RestartPolicy.allCases) { Text($0.rawValue).tag($0) }
                         }
-                        .pickerStyle(.menu)
                         .disabled(!idle)
                     } else {
                         LabeledContent("Restart") { unset(service.restart) }
