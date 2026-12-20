@@ -5,12 +5,18 @@ importance: "Must have"
 
 # Browse services
 
-As a person running this machine, I want to see every background service the machine has, including ones other programs registered, so that I can tell what is running without opening each.
+As a person running this machine, I want to see every background service it has, including ones other programs registered, so that I can tell what is running without opening each.
 
 ## Acceptance criteria
 
-- Each service is a row with a state-coloured tile, its name, its state in words, up to two lines of description and a line with the manager's state detail and whether it starts automatically.
-- Rows are in natural name order (`svc2` before `svc10`), case-insensitive.
-- The line above the list reads “N running of M” (starting counts as running) for All Services and Start Automatically, and “N services” for a state filter; with nothing to show it reads “No services”.
-- Services registered by other programs appear as well as ones registered here.
-- The open service stays highlighted in the list and its filter stays highlighted in the sidebar.
+- Every service the service manager has is there, whoever registered it, including one the manager couldn't read, which shows its state as Unknown with the manager's reason.
+- Each service shows its name, its state in words with the manager's own detail ("Up 3 days", "Exited with code 1 at 02:14"), and the start of its description.
+- State is never told by colour alone: the word is always there.
+- Services are in natural name order (`worker2` before `worker10`), ignoring case.
+- The person can tell how many services are running of how many shown (starting counts as running), or, for a single state, how many there are.
+- The open service stays marked among the others, and so does the state the person narrowed to.
+
+## Related
+
+- Design: [Services](../designs/001-services.md)
+- Decision: [Nearest iOS 18 app: Settings](../decisions/001-nearest-app-settings.md)

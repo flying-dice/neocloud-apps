@@ -3,13 +3,18 @@ type: story
 importance: "Should have"
 ---
 
-# Use Services in a narrow window
+# Use Services at any size
 
-As a person with a small window or a phone, I want every function to stay available, so that size never costs me a feature.
+As a person with a phone, a tablet or a small window, I want every function to stay available, so that size never costs me a feature.
 
 ## Acceptance criteria
 
-- From 900 points wide the window shows filters, list and detail side by side; from 700 the filters hide behind a button; below 700 it is one column with Back buttons.
-- Back buttons name where they go (“Filters”, “All Services”) and fall back to “Back” when the title would not fit.
-- Every action and every state in this vault is reachable at 360 by 420.
-- Rotating or resizing keeps the open service.
+- Every action and every state in this vault can be reached on a phone held upright, and in a window 360 points wide by 420 tall.
+- Where there is room, the person can read a service beside the list without losing their place in it, and can give the service the whole window and get the list back.
+- Going back always names where it goes.
+- Rotating or resizing keeps the open service, the narrowing and the search.
+- Light and dark follow the device's setting, live.
+
+## Related
+
+- Design: [Services](../designs/001-services.md)

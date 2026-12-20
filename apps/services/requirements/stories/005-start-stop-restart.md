@@ -9,8 +9,12 @@ As a person managing the machine, I want to start, stop or restart a service, so
 
 ## Acceptance criteria
 
-- The first action reads Stop for a running, starting or paused service and Start for any other; Restart is always available.
-- While the operating system works, the row and the header show a “Waiting for the operating system” indicator and every control on that service is disabled.
-- A successful change shows the new state; only that service changes.
-- A service that cannot start ends in Failed and says so in a banner.
-- Every action has a text label as well as a glyph.
+- Stopping a running, starting or paused service, or starting any other, takes one step and asks nothing first; so does restarting.
+- While the operating system works on a service, the person can still tell which service it is, sees that it is changing and waiting for the operating system, and can't start another change on it.
+- Once it answers, the service shows its new state and the manager's detail; no other service changes.
+- A service that can't start ends Failed, and the person is told it started and stopped straight away.
+
+## Related
+
+- Design: [Services](../designs/001-services.md)
+- Decision: [Refusals are told, not passing](../decisions/003-refusals-are-told.md)

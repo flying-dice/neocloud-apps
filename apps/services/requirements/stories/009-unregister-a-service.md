@@ -9,7 +9,12 @@ As a person retiring a service, I want to remove it from the service manager, so
 
 ## Acceptance criteria
 
-- Unregister asks first: “Unregister “name”? The service is removed from the service manager and stops starting. The program it ran is kept.”
-- Cancel leads and the destructive answer is red and trailing.
-- On success the service leaves the list, the detail closes and the counts update.
-- A refusal leaves the service in place and says why on its detail.
+- Unregistering asks first, naming the service and saying it is removed from the service manager and no longer starts, and that the program it ran is kept.
+- Cancelling is the easy answer; the destructive one is marked as such.
+- Once done, the service is gone from every list, it is no longer open and the counts change.
+- A refusal leaves the service in place and says why.
+
+## Related
+
+- Design: [Services](../designs/001-services.md)
+- Decision: [Questions follow iOS 18 Contacts](../decisions/006-questions-follow-contacts.md)

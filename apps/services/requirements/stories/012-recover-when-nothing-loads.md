@@ -5,11 +5,15 @@ importance: "Must have"
 
 # Recover when nothing loads
 
-As a person opening Services, I want to know why the list is empty, so that I do not mistake a missing manager for a clean machine.
+As a person opening Services, I want to know why there is nothing to show, so that I don't mistake a missing manager for a clean machine.
 
 ## Acceptance criteria
 
-- While the first answer is awaited the list says “Asking the service manager”.
-- A machine with no usable service manager shows “No Service Manager” with the reason; this is an answer, not an error, and the plus button is disabled.
-- A host that does not answer shows “Services Didn’t Load” with Try Again.
-- A machine with a manager and no services shows “No Services” with Add Service….
+- While the first answer is awaited, the person is told Services is asking the service manager.
+- A machine with no usable service manager says so with the manager's own reason; this is an answer, not an error, and nothing can be added.
+- A machine that doesn't answer says the services didn't load, and the person can try again.
+- A machine with a manager and no services says so, and the person can add one there and then.
+
+## Related
+
+- Design: [Services](../designs/001-services.md)
