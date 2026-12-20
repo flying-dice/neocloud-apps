@@ -129,7 +129,13 @@ export class NCCollectionViewListCell extends NCView {
 
   static override styles = [NCView.baseStyles, css`
     :host { display: block; position: relative; outline: none; cursor: default; user-select: none; -webkit-user-select: none; }
-    .slide { position: relative; isolation: isolate; z-index: 1; }
+    /* The separator is drawn over the rows, not inside its own row: a row's background is opaque, and an engine that
+       snaps boxes to whole CSS pixels (Chromium) puts the next row's top on the same pixel as a hairline at this row's
+       foot, so the next row would paint over it. So the row is no stacking context of its own (the base view's
+       isolation), its slide sits at 0 and its separator at 1 among its section's rows; the separator follows the swipe
+       with the slide. */
+    :host { isolation: auto; }
+    .slide { position: relative; isolation: isolate; z-index: 0; }
     /* Constraint-laid-out content (contentView subviews): the row box spans the cell's solved height. */
     /* Auto Layout content grows the host through min-height, which a percentage height can't follow: the slide (and the
        separator at its foot) stretches as a flex item instead. */
@@ -163,13 +169,16 @@ export class NCCollectionViewListCell extends NCView {
     /* Swift app (backlog, projects-list, recent): custom-view and label accessories sit 8 pt from the next accessory; the 7.166 token is the probe's detail-to-disclosure gap */
     .trailing .accessory:is([data-accessory="customView"], [data-accessory="label"]):not(:last-child) { margin-inline-end: calc(8px - var(--nc-m-list-accessory-spacing)); }
     .leading { display: flex; align-items: center; }
-    .separator { position: absolute; bottom: 0; inset-inline-end: 0; height: var(--nc-hairline); background: var(--nc-color-separator); }
+    .separator { position: absolute; z-index: 1; bottom: 0; inset-inline-end: 0; height: 1px; background: var(--nc-color-separator);
+      /* a box thinner than a CSS pixel paints a whole one in Chromium (3 device pixels), so scale a 1 px box down to one
+         device pixel, as the menu's separators (the swipe's translateX is the transform, so this is the scale) */
+      scale: 1 calc(1 / var(--nc-display-scale, 1)); transform-origin: 50% 100%; }
     /* A plain list draws a separator under each section's last row too (probe: list-plain, list-plain-sections); a
        grouped section's edge is its own hairline. */
     /* The footer supplementary is a later sibling in the footer slot, so the last row is the one with no later row after it. */
     :host(:not(:has(~ :not([slot])))) .separator:not(.top):not(.plain) { display: none; }
     /* A plain list draws a separator above its first row too (UIKit's topSeparatorVisibility .automatic). */
-    .separator.top { top: 0; bottom: auto; display: none; }
+    .separator.top { top: 0; bottom: auto; display: none; transform-origin: 50% 0; }
     :host([first-in-section]) .separator.top { display: block; }
     :host([sidebar]) { margin-inline: var(--nc-m-sidebar-cell-horizontal-inset); }
     /* probe: the selection pill spans the row inside the host's 16 pt inset (the .slide box), not a second inset */
@@ -491,8 +500,9 @@ export class NCCollectionViewListCell extends NCView {
     const cfg = this.#contentConfiguration;
     const hasContent = cfg != null || this.text != null || this.image != null || this.secondaryText != null;
     const swipeTransition = this.swipeAnimating ? 'transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none';
+    const slide = `transform:translateX(${this.swipeOffset}px);transition:${swipeTransition}`;
     return html`${this.renderSwipeActions(swipeTransition)}
-      <div class="slide" style="transform:translateX(${this.swipeOffset}px);transition:${swipeTransition}">
+      <div class="slide" style=${slide}>
       <div class="bg ${sidebarSelected ? 'selected' : ''}" part="background" style="background:${bg}"></div>
       <div class="row ${reorder ? 'has-reorder' : ''} ${this.traitCollection.horizontalSizeClass === 'regular' ? 'regular' : ''}" style="--_margin:${margin}">
         <span class="leading">${leading.map((a) => renderAccessory(this.withOutlineToggle(a), state))}</span>
@@ -508,10 +518,10 @@ export class NCCollectionViewListCell extends NCView {
         ${reorder ? html`<span class="reorder-region">${renderAccessory(reorder, state)}</span>` : nothing}
         <slot name="accessory"></slot>
       </div>
-      ${this.env.showsSeparators && !this.separatorHidden ? html`<div class="separator ${this.env.appearance === 'plain' ? 'plain' : ''}" part="separator" style="inset-inline-start:${this.separatorInset}px"></div>` : nothing}
+      </div>
+      ${this.env.showsSeparators && !this.separatorHidden ? html`<div class="separator ${this.env.appearance === 'plain' ? 'plain' : ''}" part="separator" style="inset-inline-start:${this.separatorInset}px;${slide}"></div>` : nothing}
       ${this.env.showsSeparators && !this.separatorHidden && this.env.appearance === 'plain'
-        ? html`<div class="separator top" part="top-separator" style="inset-inline-start:${this.separatorInset}px"></div>` : nothing}
-      </div>`;
+        ? html`<div class="separator top" part="top-separator" style="inset-inline-start:${this.separatorInset}px;${slide}"></div>` : nothing}`;
   }
 
   /** The revealed buttons: each grows with the swipe; a full swipe gives everything to the first action. */

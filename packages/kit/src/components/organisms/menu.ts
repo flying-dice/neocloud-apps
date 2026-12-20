@@ -83,6 +83,12 @@ export class NCMenuView extends NCPresentedView {
       padding: 0 var(--nc-m-menu-row-inset-h); ${styleFont('body')}; color: color-mix(in srgb, var(--nc-color-label) 96%, transparent); position: relative; cursor: default; }
     /* iOS 18: a row with its value under its title is 64 pt (the Chats prototype's Effort and Permission Mode). */
     .row:has(.subtitle) { padding-block: 14px; }
+    /* iOS 18: a title too long for one line wraps to a second, at UIKit's 22 pt line spacing, and is cut there with an
+       ellipsis; the row grows to keep 10.83 pt above and below it (the Notes prototype's long folder name: a 65.67 pt
+       row). One line keeps the 43.67 pt row. */
+    .row:not(:has(.subtitle)) { padding-block: 10.8333px; }
+    .row:not(:has(.subtitle)) .text > span:first-child { line-height: 22px; }
+    .row .text > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
     /* Hover only where a pointer hovers: on touch, :hover sticks to the last row tapped. */
     @media (hover: hover) { .row:hover { background: var(--nc-color-quaternary-system-fill); } }
     .row:active { background: var(--nc-color-quaternary-system-fill); }
