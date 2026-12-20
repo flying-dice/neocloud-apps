@@ -1,0 +1,92 @@
+{
+ "screen": "logs-empty",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737839363,
+ "screenshot": "logs-empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Logs"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "web-10",
+   "frame": [
+    0,
+    56.33,
+    87.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Logs",
+   "frame": [
+    182,
+    68,
+    38.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "text.page",
+   "frame": [
+    181.33,
+    404,
+    39.67,
+    50.33
+   ],
+   "identifier": "text.page",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Output",
+   "frame": [
+    148,
+    404,
+    106,
+    94.83
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "web-10 hasn’t written anything yet.",
+   "frame": [
+    80.33,
+    501.83,
+    241.33,
+    18
+   ]
+  }
+ ]
+}

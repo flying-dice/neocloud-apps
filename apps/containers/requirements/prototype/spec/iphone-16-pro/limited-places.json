@@ -1,0 +1,651 @@
+{
+ "screen": "limited-places",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738038153,
+ "screenshot": "limited-places.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Docker"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Docker",
+   "frame": [
+    172.67,
+    68,
+    56.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "All Containers, 11",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Grid View",
+   "frame": [
+    46.33,
+    149.67,
+    15.33,
+    15.33
+   ],
+   "identifier": "square.grid.2x2",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    80,
+    147.17,
+    105.67,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "11",
+   "frame": [
+    325.33,
+    147.17,
+    15,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    151.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "STACKS",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    235.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "notes, 2",
+   "frame": [
+    20,
+    235.67,
+    362,
+    44
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Hdr",
+   "frame": [
+    43.33,
+    247.67,
+    21,
+    20.33
+   ],
+   "identifier": "square.stack.3d.up",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "notes",
+   "frame": [
+    80,
+    247.5,
+    42.67,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330.33,
+    247.5,
+    10,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    252,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    279.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "web, 2",
+   "frame": [
+    20,
+    279.67,
+    362,
+    44
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Hdr",
+   "frame": [
+    43.33,
+    291.67,
+    21,
+    20.33
+   ],
+   "identifier": "square.stack.3d.up",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "web",
+   "frame": [
+    80,
+    291.5,
+    32,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330.33,
+    291.5,
+    10,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    296,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    341.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "RESOURCES",
+   "frame": [
+    20,
+    341.33,
+    362,
+    38.67
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    380,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Images, Not Shared",
+   "frame": [
+    20,
+    380,
+    362,
+    44
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    45.67,
+    393.67,
+    17,
+    17
+   ],
+   "identifier": "opticaldisc",
+   "within": 25,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Images",
+   "frame": [
+    80,
+    391.83,
+    55.33,
+    20.33
+   ],
+   "within": 25
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Not Shared",
+   "frame": [
+    254.33,
+    391.83,
+    86,
+    20.33
+   ],
+   "within": 25
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    396.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 25,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    424,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Volumes, Not Shared",
+   "frame": [
+    20,
+    424,
+    362,
+    44
+   ],
+   "within": 31
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    45.67,
+    438.33,
+    16.67,
+    15.33
+   ],
+   "identifier": "archivebox",
+   "within": 31,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Volumes",
+   "frame": [
+    80,
+    435.83,
+    65.33,
+    20.33
+   ],
+   "within": 31
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Not Shared",
+   "frame": [
+    254.33,
+    435.83,
+    86,
+    20.33
+   ],
+   "within": 31
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    440.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 31,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    468,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Networks, Not Shared",
+   "frame": [
+    20,
+    468,
+    362,
+    44
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    45.67,
+    481.67,
+    17,
+    17
+   ],
+   "identifier": "globe",
+   "within": 37,
+   "optional": true
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Networks",
+   "frame": [
+    80,
+    479.83,
+    72.33,
+    20.33
+   ],
+   "within": 37
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Not Shared",
+   "frame": [
+    254.33,
+    479.83,
+    86,
+    20.33
+   ],
+   "within": 37
+  },
+  {
+   "id": 42,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    484.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 37,
+   "optional": true
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    512,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Recipes, 3",
+   "frame": [
+    20,
+    512,
+    362,
+    44
+   ],
+   "within": 43
+  },
+  {
+   "id": 45,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    43.67,
+    524,
+    21,
+    20.33
+   ],
+   "identifier": "hammer",
+   "within": 43,
+   "optional": true
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "Recipes",
+   "frame": [
+    80,
+    523.83,
+    60.33,
+    20.33
+   ],
+   "within": 43
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    330,
+    523.83,
+    10.33,
+    20.33
+   ],
+   "within": 43
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    528.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 43,
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    556,
+    362,
+    113.67
+   ]
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "Docker 27.4.1 on this node\n\nThis node’s Docker doesn’t share starting and stopping, logs, changes, images, volumes, networks or building with Containers. Its operator decides what it shares.",
+   "frame": [
+    20,
+    556,
+    362,
+    113.67
+   ],
+   "within": 49
+  }
+ ]
+}

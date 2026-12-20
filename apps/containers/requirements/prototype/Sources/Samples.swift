@@ -5,6 +5,7 @@ import Foundation
 
 enum Samples {
     static let portInUse = "Error response from daemon: driver failed programming external connectivity on endpoint object-store: Bind for 0.0.0.0:9000 failed: port is already allocated"
+    static let port80InUse = "Error response from daemon: driver failed programming external connectivity on endpoint app-gateway: Bind for 0.0.0.0:80 failed: port is already allocated"
     static let unreachable = "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?"
     static let longName = "workspace-preview-renderer-for-long-running-branch-builds"
 

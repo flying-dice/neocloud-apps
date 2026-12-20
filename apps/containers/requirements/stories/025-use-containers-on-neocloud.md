@@ -27,5 +27,6 @@ tablet, so that I look after my containers wherever I am.
 ## Related
 
 - Design: [Containers](../designs/001-containers.md)
+- Decision: [What the node's Docker doesn't share](../decisions/010-what-isnt-shared.md)
 - Story: [Build images from recipes](014-build-from-recipes.md)
 - Story: [Recover when Docker is unreachable](017-docker-unreachable.md)

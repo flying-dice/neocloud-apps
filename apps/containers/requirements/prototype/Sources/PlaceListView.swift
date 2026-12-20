@@ -14,7 +14,8 @@ struct PlaceListView: View {
     @State private var pruningImages = false
     @State private var pruningVolumes = false
     /// What a prune removed (stories 013, 015), said at the foot of the list where it happened (rule 18), until the person
-    /// leaves the place.
+    /// leaves the place. The list scrolls the foot into view as it is said, so it is never below the fold or under the
+    /// home indicator (decision 009), and VoiceOver reads it.
     @State private var freed: String?
 
     private func matches(_ texts: String?...) -> Bool {
@@ -24,8 +25,10 @@ struct PlaceListView: View {
     var body: some View {
         @Bindable var store = store
         let place = store.place ?? .all
+        let shared = store.shares(place)
+        ScrollViewReader { proxy in
         List(selection: $store.selection) {
-            if !store.failed { switch place {
+            if !store.failed && shared { switch place {
             case .all, .stack: containerRows(place)
             case .images: imageRows
             case .volumes: volumeRows
@@ -35,16 +38,24 @@ struct PlaceListView: View {
         }
         .listStyle(.plain)
         .scrollBounceBehavior(.basedOnSize)
+        .onChange(of: freed) { _, note in
+            guard let note else { return }
+            withAnimation { proxy.scrollTo(Self.foot, anchor: .bottom) }
+            AccessibilityNotification.Announcement(note).post()
+        }
+        }
         .overlay { emptyState(place) }
-        .pageSearch($query)
+        // A place this node's Docker doesn't share has nothing to search (story 025).
+        .pageSearch($query, shown: shared)
         .navigationTitle(place.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 moreMenu(place)
                 // iPhone: the place's primary action is the outermost item of the list's bar (rule 4).
-                // A stack has none: nothing can be added to what Compose made.
-                if !wide && place.canAdd { AddButton(place: place, sheet: $sheet) }
+                // A stack has none: nothing can be added to what Compose made. Nor has a place whose adding this node's
+                // Docker doesn't share (story 025).
+                if !wide && store.canAdd(to: place) { AddButton(place: place, sheet: $sheet) }
             }
         }
         .removeContainerDialog($removing)
@@ -69,6 +80,8 @@ struct PlaceListView: View {
         .onAppear(perform: applyLaunchArguments)
     }
 
+    private static let foot = "foot"
+
     // MARK: Containers
 
     @ViewBuilder private func containerRows(_ place: Place) -> some View {
@@ -79,14 +92,20 @@ struct PlaceListView: View {
                 .tag(Selection.container(container.id))
                 .accessibilityIdentifier("container-\(container.id)")
                 // One step, nothing asked (story 005, decision 004): a full swipe from the leading edge starts or stops.
+                // What this node's Docker doesn't share isn't offered (story 025): no swipe, no hold menu, as iOS 18 Files
+                // leaves New Folder out of a place that can't hold one. The card says why.
                 .swipeActions(edge: .leading, allowsFullSwipe: true) {
-                    Button { store.toggle(container.id) } label: {
-                        Label(container.state.isUp ? "Stop" : "Start", systemImage: container.state.isUp ? "square.fill" : "play.fill")
+                    if store.can(.control) {
+                        Button { store.toggle(container.id) } label: {
+                            Label(container.state.isUp ? "Stop" : "Start", systemImage: container.state.isUp ? "square.fill" : "play.fill")
+                        }
+                        .tint(container.state.isUp ? .gray : .green)
                     }
-                    .tint(container.state.isUp ? .gray : .green)
                 }
                 .swipeActions(edge: .trailing) {
-                    Button(role: .destructive) { removing = container.id } label: { Label("Remove", systemImage: "trash") }
+                    if store.can(.change) {
+                        Button(role: .destructive) { removing = container.id } label: { Label("Remove", systemImage: "trash") }
+                    }
                 }
                 .contextMenu { ContainerMenu(container: container, sheet: $sheet, removing: $removing) }
         }
@@ -166,20 +185,24 @@ struct PlaceListView: View {
     /// The place's ⋯ menu (rule 4): a stack's actions, or removing what's unused.
     @ViewBuilder private func moreMenu(_ place: Place) -> some View {
         switch place {
-        case .stack(let name):
+        case .stack(let name) where store.can(.control) || store.can(.change):
             Menu {
-                Button { for c in store.containers(in: place) where !c.state.isUp { store.toggle(c.id) } } label: { Label("Start Stack", systemImage: "play.fill") }
-                Button { for c in store.containers(in: place) where c.state.isUp { store.toggle(c.id) } } label: { Label("Stop Stack", systemImage: "square.fill") }
-                Button { for c in store.containers(in: place) { store.restart(c.id) } } label: { Label("Restart Stack", systemImage: "arrow.clockwise") }
-                Divider()
-                Button(role: .destructive) { removingStack = name } label: { Label("Remove Stack…", systemImage: "trash") }
+                if store.can(.control) {
+                    Button { store.startStack(name) } label: { Label("Start Stack", systemImage: "play.fill") }
+                    Button { store.stopStack(name) } label: { Label("Stop Stack", systemImage: "square.fill") }
+                    Button { for c in store.containers(in: place) { store.restart(c.id) } } label: { Label("Restart Stack", systemImage: "arrow.clockwise") }
+                }
+                if store.can(.change) {
+                    Divider()
+                    Button(role: .destructive) { removingStack = name } label: { Label("Remove Stack…", systemImage: "trash") }
+                }
             } label: { Label("More", systemImage: "ellipsis.circle") }
-        case .images:
+        case .images where store.can(.images):
             Menu {
                 Button(role: .destructive) { pruningImages = true } label: { Label("Remove Dangling Images…", systemImage: "trash") }
                     .disabled(store.dangling.isEmpty)
             } label: { Label("More", systemImage: "ellipsis.circle") }
-        case .volumes:
+        case .volumes where store.can(.volumes):
             Menu {
                 Button(role: .destructive) { pruningVolumes = true } label: { Label("Remove Unused Volumes…", systemImage: "trash") }
                     .disabled(store.unusedVolumes.isEmpty)
@@ -196,11 +219,16 @@ struct PlaceListView: View {
         }
         .font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
         .listRowSeparator(.hidden).selectionDisabled().padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+        .id(Self.foot)
     }
 
     /// -prune asks to remove the place's unused things; -pruned shows the list after they went.
     private func applyLaunchArguments() {
         let args = ProcessInfo.processInfo.arguments
+        if args.contains("-remove-stack") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { if case .stack(let name) = store.place { removingStack = name } }
+        }
         guard args.contains("-prune") || args.contains("-pruned") else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
             let images = store.place == .images
@@ -223,6 +251,14 @@ struct PlaceListView: View {
                 Text("The node didn’t answer. Check your connection, then try again.")
             } actions: {
                 Button("Try Again") { store.failed = false }.buttonStyle(.bordered)
+            }
+        } else if !store.shares(place) {
+            // A place this node's Docker doesn't share says so where the person looks for it, rather than reading as
+            // empty or failing (story 025): told apart from "No Images" and from "Didn’t Load".
+            ContentUnavailableView {
+                Label("\(place.title) Aren’t Shared", systemImage: place.symbol)
+            } description: {
+                Text("This node’s Docker doesn’t share its \(place.title.lowercased()) with Containers. The node’s operator decides what it shares.")
             }
         } else {
             emptyPlace(place)
@@ -249,7 +285,7 @@ struct PlaceListView: View {
                 } description: {
                     Text("Containers you create, or start with Compose, appear here.")
                 } actions: {
-                    Button("New Container") { sheet = .newContainer(nil) }.buttonStyle(.bordered)
+                    if store.can(.change) { Button("New Container") { sheet = .newContainer(nil) }.buttonStyle(.bordered) }
                 }
             } else {
                 ContentUnavailableView("No \(place.title)", systemImage: place.symbol)
@@ -351,14 +387,19 @@ struct ContainerMenu: View {
     @Binding var sheet: SheetRoute?
     @Binding var removing: Int?
     var body: some View {
-        Button { store.toggle(container.id) } label: {
-            Label(container.state.isUp ? "Stop" : "Start", systemImage: container.state.isUp ? "square.fill" : "play.fill")
+        // Only what this node's Docker shares (story 025); with none of it, there is no menu.
+        if store.can(.control) {
+            Button { store.toggle(container.id) } label: {
+                Label(container.state.isUp ? "Stop" : "Start", systemImage: container.state.isUp ? "square.fill" : "play.fill")
+            }
+            Button { store.restart(container.id) } label: { Label("Restart", systemImage: "arrow.clockwise") }
+                .disabled(!container.state.isUp)
         }
-        Button { store.restart(container.id) } label: { Label("Restart", systemImage: "arrow.clockwise") }
-            .disabled(!container.state.isUp)
-        Button { sheet = .duplicate(container.id) } label: { Label("Duplicate", systemImage: "plus.square.on.square") }
-        Divider()
-        Button(role: .destructive) { removing = container.id } label: { Label("Remove…", systemImage: "trash") }
+        if store.can(.change) {
+            Button { sheet = .duplicate(container.id) } label: { Label("Duplicate", systemImage: "plus.square.on.square") }
+            Divider()
+            Button(role: .destructive) { removing = container.id } label: { Label("Remove…", systemImage: "trash") }
+        }
     }
 }
 

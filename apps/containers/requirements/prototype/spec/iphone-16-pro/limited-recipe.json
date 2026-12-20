@@ -1,0 +1,307 @@
+{
+ "screen": "limited-recipe",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738077592,
+ "screenshot": "limited-recipe.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "neocloud/notes:dev"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Recipes",
+   "frame": [
+    0,
+    56.33,
+    90.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    135.33,
+    370,
+    281
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    169,
+    152.33,
+    64,
+    64
+   ],
+   "identifier": "hammer",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "neocloud/notes:dev",
+   "frame": [
+    109,
+    230.17,
+    184,
+    25.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Built 2 hours ago",
+   "frame": [
+    143.17,
+    259.83,
+    115.67,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Build",
+   "frame": [
+    16,
+    296,
+    118,
+    58
+   ],
+   "disabled": true,
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    62.67,
+    304,
+    24.67,
+    23.67
+   ],
+   "identifier": "hammer.fill",
+   "disabled": true,
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "build",
+   "frame": [
+    61,
+    331.67,
+    28,
+    14.33
+   ],
+   "disabled": true,
+   "within": 3
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Output",
+   "frame": [
+    142,
+    296,
+    118,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    192.67,
+    305.33,
+    16.67,
+    21
+   ],
+   "identifier": "doc.text.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "output",
+   "frame": [
+    182.33,
+    331.67,
+    37.33,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    268,
+    296,
+    118,
+    58
+   ],
+   "disabled": true,
+   "within": 3
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    317,
+    305.67,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "disabled": true,
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "new container",
+   "frame": [
+    287,
+    331.67,
+    80,
+    14.33
+   ],
+   "disabled": true,
+   "within": 3
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "This node’s Docker doesn’t share building or changes with Containers.",
+   "frame": [
+    36.83,
+    373.83,
+    328.33,
+    33.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    436.33,
+    370,
+    38.67
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "DOCKERFILE",
+   "frame": [
+    16,
+    436.33,
+    370,
+    38.67
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    475,
+    370,
+    153.67
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nEXPOSE 80\nCMD [\"node\", \"server.js\"]",
+   "frame": [
+    16,
+    475,
+    370,
+    153.67
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    648.67,
+    370,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Remove Recipe",
+   "frame": [
+    16,
+    648.67,
+    370,
+    44
+   ],
+   "within": 21
+  }
+ ]
+}

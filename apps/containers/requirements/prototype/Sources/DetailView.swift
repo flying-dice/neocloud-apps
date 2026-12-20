@@ -32,7 +32,7 @@ struct DetailView: View {
             // expand button leads it (rule 19).
             if wide {
                 // A stack has none (nothing can be added to what Compose made); its list keeps ⋯.
-                if place.canAdd { ToolbarItem(placement: .primaryAction) { AddButton(place: place, sheet: $sheet) } }
+                if store.canAdd(to: place) { ToolbarItem(placement: .primaryAction) { AddButton(place: place, sheet: $sheet) } }
                 ToolbarItem(placement: .topBarLeading) { ExpandButton() }
             }
         }

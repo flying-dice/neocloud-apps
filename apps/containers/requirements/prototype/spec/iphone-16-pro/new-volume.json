@@ -1,0 +1,217 @@
+{
+ "screen": "new-volume",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737933825,
+ "screenshot": "new-volume.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Volume"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Volume",
+   "frame": [
+    151.67,
+    89.67,
+    99,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Create",
+   "frame": [
+    324.67,
+    86,
+    61.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Name",
+   "frame": [
+    40,
+    174.83,
+    45,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "placeholder": "Docker makes one up",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    242.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Driver",
+   "frame": [
+    40,
+    254.17,
+    45.67,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Driver, local",
+   "frame": [
+    20,
+    242.33,
+    362,
+    44
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "local",
+   "frame": [
+    310,
+    254,
+    35.67,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    304,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "LABELS",
+   "frame": [
+    20,
+    304,
+    362,
+    38.67
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    342.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "add label",
+   "frame": [
+    20,
+    342.67,
+    362,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    354.67,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 13,
+   "optional": true
+  }
+ ]
+}

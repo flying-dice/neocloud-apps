@@ -14,8 +14,8 @@ spec:extract`: the dark baselines (with their specs) into `../prototype/spec/<de
 (`--appearance light`, PNGs only) into `../prototype/screens/light/<device>/`.
 
 What the evidence is worth: **Measured** claims come from the prototype's self-test (`-selftest`), the spec capture, or
-an XCUITest run against iOS 18.6 Files on the simulator; **Judgement** claims are reasoned and untested. One
-independent review (a senior UX designer) has been run; its findings and what was done are under
+an XCUITest run against iOS 18.6 Files on the simulator; **Judgement** claims are reasoned and untested. Two
+independent reviews (a senior UX designer) have been run; their findings and what was done are under
 [Independent review](#independent-review). Dynamic Type, VoiceOver and a
 hardware keyboard were not tested.
 
@@ -55,9 +55,11 @@ Success criteria, with what was measured:
 | Problem text in red readable | 011, NFR | Measured: #FF3B30 on the grouped ground (#F2F2F7) 3.18:1, below 4.5:1 (see Known limits) |
 | Targets ≥ 44 pt | NFR | Judgement: system rows, tiles 58 pt tall; the − and ⊕ buttons are 44 pt rows |
 | Nothing cut off at 375 pt | NFR | Judgement on the 402 pt iPhone 16 Pro: long names shorten in the middle and read in full on the card |
-| Every story's rules | all | Measured: `-selftest` 18 of 18 PASS |
+| Every story's rules | all | Measured: `-selftest` 21 of 21 PASS |
+| A prune's result is on screen when it is said | 013, 015, decision 009 | Measured: "Freed 410 MB" at y 807 to 823 pt on the 874 pt iPhone 16 Pro, clear of the 34 pt home-indicator area (it overlapped it before) |
+| What the node's Docker doesn't share is said where it is looked for, never failing on a tap | 025, decision 010 | Measured: 9 `limited-*` screens per device; self-test "025" PASS; in their specs every tile, +, ⋯, Edit and Remove that isn’t shared is absent or recorded disabled (the places’ ⋯, Connect to Docker…, stays) |
 | The card is Assistants' card | Principle 5, decision 008 | Measured from the specs: the four tiles' frames are equal to Assistants' `card` (x 16, 111, 205, 300 pt, 58 pt tall); the name's line 43 pt in both; field labels 36 pt in |
-| Every state a story names has a baseline | all | Measured: 49 screens per device, dark with specs and light as PNGs (see Verify) |
+| Every state a story or a review names has a baseline | all | Measured: 71 screens per device, dark with specs and light as PNGs (see Verify). States that reuse a captured screen's pattern without their own capture are listed under Known limits |
 
 ## Develop
 
@@ -100,9 +102,22 @@ against a sheet of switches (the earlier design, rejected: three steps to say on
 | + that switches to All Containers, then New Container | One tap from a stack | A button that moves the person before acting; not what + means in iOS 18 | Rejected (reasoned) |
 | + opening New Container in place (the first round) | — | The new container isn't in the list the person is looking at (story 007) | Rejected by review |
 
-**Telling a result** ([decision 009](../decisions/009-results-where-they-happen.md)): the foot of the list says what a
-prune removed, and a cancelled pull's row or a cancelled build's recipe says so (built), against an alert with OK
-(the first round, rejected: a success the person asked for, dismissed by a tap, is a toast under rule 18).
+**Telling a result** ([decision 009](../decisions/009-results-where-they-happen.md)).
+
+| Option | For | Against | Verdict |
+| --- | --- | --- | --- |
+| The foot of the list says what went, and the list scrolls it into view (built) | Rule 18; the house's list foot; always on screen | Moves the list to its end | Chosen |
+| The foot of the list, where it falls (the second round) | — | Below the fold or under the home indicator (review) | Rejected by review |
+| A grey note under the search field, until the person leaves | Always in view; iOS 18 Files' Recently Deleted has one (measured) | A new house pattern | Proposed to the product owner, not built |
+| An alert with OK (the first round) | — | A success the person asked for, dismissed by a tap, is a toast under rule 18 | Rejected by review |
+
+**What the node's Docker doesn't share** ([decision 010](../decisions/010-what-isnt-shared.md)).
+
+| Option | For | Against | Verdict |
+| --- | --- | --- | --- |
+| Not offered where it acts (no +, swipe, hold menu or ⋯); dimmed tiles with one line why on a card; "Not Shared" on the place and its panel (built) | Files leaves New Folder out of Recently Deleted's ⋯ (measured); the reason sits where the person looks | Two treatments (hidden, dimmed) to learn | Chosen |
+| Everything offered; an alert when Docker refuses | One code path | A failure the app could prevent; rule 18 | Rejected (reasoned) |
+| Hide the unshared places | Shorter places list | The person can't tell why Images is missing | Rejected (reasoned) |
 
 **Recipes as their own place** ([decision 002](../decisions/002-places.md)): built; against recipes inside Images
 (the earlier design), rejected so the app's own data can't be mistaken for Docker's.
@@ -117,9 +132,14 @@ Dark, from the spec: a failure, the new container's problems, Images while pulli
 
 <img src="../prototype/spec/iphone-16-pro/failure.png" width="200" alt="Couldn't Start object-store, Docker's words, Copy and OK"> <img src="../prototype/spec/iphone-16-pro/new-invalid.png" width="200" alt="New Container with a bad name and clashing ports, each problem in red under its group"> <img src="../prototype/spec/iphone-16-pro/pulling.png" width="200" alt="Images with Pulling postgres:17.2 at 42% and Cancel first"> <img src="../prototype/spec/iphone-16-pro/recipe.png" width="200" alt="atlas-indexer:1.7's card with why its last build failed">
 
-Dark, from the spec: the leading swipe, touch and hold, a container changing, the prune's result.
+Dark, from the spec: the leading swipe, touch and hold, a container changing, the prune's result scrolled into view.
 
-<img src="../prototype/spec/iphone-16-pro/swipe.png" width="200" alt="A leading swipe on redis-dev shows Start"> <img src="../prototype/spec/iphone-16-pro/hold.png" width="200" alt="Touch and hold on redis-dev: Start, Restart (dimmed), Duplicate, Remove…"> <img src="../prototype/spec/iphone-16-pro/busy-list.png" width="200" alt="redis-dev's tile spinning, Starting…"> <img src="../prototype/spec/iphone-16-pro/pruned-images.png" width="200" alt="Images without the dangling ones, Freed 410 MB at the foot">
+<img src="../prototype/spec/iphone-16-pro/swipe.png" width="200" alt="A leading swipe on redis-dev shows Start"> <img src="../prototype/spec/iphone-16-pro/hold.png" width="200" alt="Touch and hold on redis-dev: Start, Restart (dimmed), Duplicate, Remove…"> <img src="../prototype/spec/iphone-16-pro/busy-list.png" width="200" alt="redis-dev's tile spinning, Starting…"> <img src="../prototype/spec/iphone-16-pro/pruned-images.png" width="200" alt="Images without the dangling ones, scrolled to the foot: 10 images, 2.7 GB over Freed 410 MB, above the home indicator">
+
+Dark, from the spec: a node whose Docker lists and inspects containers only (story 025, decision 010): the places, a
+place it doesn't share, a container's card, a stack stopped part-way.
+
+<img src="../prototype/spec/iphone-16-pro/limited-places.png" width="200" alt="The places with Not Shared beside Images, Volumes and Networks, and a sentence at the foot saying what this node's Docker doesn't share"> <img src="../prototype/spec/iphone-16-pro/limited-images.png" width="200" alt="Images Aren't Shared under the disc glyph, no search, no + and no ⋯"> <img src="../prototype/spec/iphone-16-pro/limited-container.png" width="200" alt="notes-db's card with its four tiles dimmed and one grey line saying starting and stopping, logs and changes aren't shared; no Edit"> <img src="../prototype/spec/iphone-16-pro/stack-failure.png" width="200" alt="Couldn't Start app-gateway: starting web stopped there, cache started first, then Docker's words">
 
 iPad (7th generation), light: the item beside the list, and a stack with no + in the item's bar.
 
@@ -143,26 +163,45 @@ What changes per screen, and what never changes:
   state tile, the name in 36 pt regular, "Running · Up 3 hours"; filled tiles stop or start, restart (dimmed unless
   up), logs, duplicate; then image, command, restart, health, stack; Ports,
   Mounts, Networks, Environment (dots until Show Values); Remove Container. Edit top right.
-- **Logs** (`logs`, `logs-stopped`): plain ground, 12 pt fixed-width, wrapping, newest at the foot; "redis-dev is
-  stopped. These are its last lines." above a stopped container's.
+- **Logs** (`logs`, `logs-stopped`, `logs-empty`): plain ground, 12 pt fixed-width, wrapping, newest at the foot;
+  "redis-dev is stopped. These are its last lines." above a stopped container's; "No Output", "web-10 hasn’t written
+  anything yet." in the middle of the page when it has written nothing.
+- **A stack** (`stack-remove`, `stack-failure`): Remove Stack… asks "Remove “notes”?", "This removes its 2 containers
+  and its network. Its volumes stay."; a start Docker refuses part-way is the failure alert titled for the container
+  ("Couldn’t Start “app-gateway”"), saying where the stack stopped and which started first, then Docker's words (Copy
+  copies those only); the rest stay as they were.
 - **The container's settings** (`new`, `new-invalid`, `edit`, `duplicate`): Cancel, title, Create or Save; image (with
   a menu of the Docker's images), name; command, entrypoint; Environment, Ports, Mounts, Labels as − / ⊕ rows; Network,
   Restart (Retries for On Failure); Advanced; Start Now. A problem is red text under its group, the field and its label
-  red. Edit's footer and its confirmation warn that saving recreates; Duplicate's footer says the copy shares volumes. A copy made from a stack opens in All Containers.
+  red. Edit's footer and its confirmation warn that saving recreates (`edit-recreate`: "Recreate “notes-db”?", Recreate);
+  Duplicate's footer says the copy shares volumes. A copy made from a stack opens in All Containers. Docker refusing
+  to create is "Couldn’t Create “web”" with Docker's words, Copy and OK over the form, which keeps every value
+  (`create-failure`).
 - **Images** (`images`, `pulling`, `pull-cancelled`, `pull`, `image`, `image-remove`, `image-in-use`,
-  `prune-images`, `pruned-images`): the pull in progress first with its percentage and Cancel, and once cancelled the
+  `prune-images`, `pruned-images`, `pull-invalid`): Pull Image refuses an invalid reference in one red sentence under
+  the field, with Pull unavailable; the pull in progress first with its percentage and Cancel, and once cancelled the
   row dimmed with "Pull cancelled"; ⋯ Remove Dangling Images… asks how many and about how much, then the foot says
   "Freed 410 MB"; the image's card with Used By, New Container and Remove Image, which asks Remove Anyway naming the
   stopped containers that use it, or, while a running one does, says "Can't Remove" with only OK.
-- **Volumes, Networks** (`volume`, `prune-volumes`, `pruned-volumes`, `network`, `network-builtin`,
-  `new-network-invalid`, `new-network-gateway`): cards; ⋯ Remove Unused Volumes… names them, then the foot says
-  "Removed 2 volumes"; Docker's own networks say "Docker's own network. It can't be removed." instead of Remove. New
+- **Volumes, Networks** (`volume`, `new-volume`, `volume-remove`, `volume-in-use`, `prune-volumes`, `pruned-volumes`,
+  `network`, `network-builtin`, `network-in-use`, `new-network-invalid`, `new-network-gateway`): cards; New Volume
+  (Name, "Docker makes one up", Driver, Labels); Remove Volume asks, saying its data is deleted, or, in use, says "Can’t
+  Remove “notes-data”", naming the containers, with only OK; Remove Network with a running container on it says "Can’t
+  Remove “notes_default”", naming it; ⋯ Remove Unused Volumes… names them, then the foot says
+  "Removed 2 volumes", scrolled into view; Docker's own networks say "Docker's own network. It can't be removed." instead of Remove. New
   Network marks only the setting at fault (story 011): a bad subnet alone, with "A subnet looks like 10.20.0.0/16."; the
   gateway is judged only against a valid subnet, with its own sentence ("The gateway must lie inside 10.20.0.0/16.").
 - **Recipes** (`recipes`, `recipe`, `recipe-building`, `build-cancelled`, `recipe-output`, `recipe-edit`,
-  `recipe-discard`): build (cancel while building, "Building…"), output, new container; "Build cancelled" and the
+  `recipe-discard`, `recipe-remove`, `recipe-invalid`, `recipe-duplicate`): Remove Recipe asks, saying the images it
+  built stay; an invalid name or another recipe's is one red sentence under the name, Add unavailable; build (cancel while building, "Building…"), output, new container; "Build cancelled" and the
   output ending "Cancelled." after a cancel, with no failure recorded; why the last build failed; the Dockerfile;
   Remove Recipe. Cancel with unsaved changes asks Discard Changes or Keep Editing.
+- **What the node's Docker doesn't share** (`limited-places`, `limited-list`, `limited-hold`, `limited-stack`,
+  `limited-container`, `limited-images`, `limited-volumes`, `limited-networks`, `limited-recipe`; decision 010):
+  "Not Shared" in place of the count, and the places' foot says what isn't shared; such a place's panel says "Images
+  Aren’t Shared" with no search, + or ⋯; the list has no +, no swipe and no hold menu, so a touch and hold opens the
+  container as a tap does (`limited-hold`); a stack has no ⋯; a card dims what isn't shared, with one grey line under
+  the tiles, and has no Edit or Remove; a recipe stays the person's own, with build and new container dimmed.
 - **Docker** (`connect`, `connect-invalid`, `unreachable`, `empty`, `failed`): Connect to Docker as Files' Connect to
   Server; "Can't Reach Docker" with Docker's reason, Try Again and Connect to Another Docker…; "No Containers" with
   New Container; "Containers Didn't Load" when the node doesn't answer.
@@ -175,7 +214,10 @@ hides the list). The smallest size designed for is the iPhone 16 Pro (402 × 874
 | Changing | The state tile spins; the second line says "Starting…" or "Stopping…" | `busy-list` (`-busy 8`), `busy` |
 | Refused | Alert, Docker's words, Copy, OK; the container stays as it was | `failure` (tap Start on object-store) |
 | Gone while open | "This Container Is Gone", "It was removed outside Containers."; the list is one step back (iPhone) or beside it (iPad) | `gone` (`-gone`) |
-| Pruned | The rows go; the foot says "Freed 410 MB" or "Removed 2 volumes" | `pruned-images`, `pruned-volumes` |
+| Pruned | The rows go; the foot says "Freed 410 MB" or "Removed 2 volumes", scrolled into view and read by VoiceOver | `pruned-images`, `pruned-volumes` |
+| Stopped part-way | Alert naming the container refused, where the stack stopped, what started, Docker's words | `stack-failure` (`-stack-failure`, then Start Stack) |
+| Not shared | Dimmed where looked for, with one line why; "Not Shared" places; absent where it would act | `-limited` (`limited-*`) |
+| Written nothing | "No Output", "… hasn’t written anything yet." | `logs-empty` |
 | Cancelled | "Pull cancelled" on the pull's row; "Build cancelled" on the recipe | `pull-cancelled`, `build-cancelled` |
 | Nothing matches | "No Results for “zzz”" | `search-none` |
 | Empty Docker | "No Containers", New Container | `-empty` |
@@ -186,9 +228,10 @@ hides the list). The smallest size designed for is the iPhone 16 Pro (402 × 874
 
 | Check | How | Result |
 | --- | --- | --- |
-| Story rules | `xcrun simctl launch --console <iPhone> dev.neocloud.containers.prototype -selftest` | Measured: 18 of 18 PASS |
-| Every spec screen opens on iPhone 16 Pro and iPad (7th generation), iOS 18.6, dark | `bun run spec:extract` | Measured: 49 of 49 screens on each device, no problems reported, the software keyboard up where a field is focused |
-| Light screens | `bun run spec:extract -- --appearance light`, PNGs kept in `screens/light/<device>/` | Measured: 49 of 49 on each device; the new screens looked at one by one in both appearances |
+| Story rules | `xcrun simctl launch --console <iPhone> dev.neocloud.containers.prototype -selftest` | Measured: 21 of 21 PASS |
+| Every spec screen opens on iPhone 16 Pro and iPad (7th generation), iOS 18.6, dark | `bun run spec:extract` | Measured: 71 of 71 screens on each device, no problems reported, the software keyboard up where a field is focused |
+| Light screens | `bun run spec:extract -- --appearance light`, PNGs kept in `screens/light/<device>/` | Measured: 71 of 71 on each device (the 22 new screens and the 2 changed prunes captured in the second round; the other 47 unchanged since the first); the new screens looked at one by one |
+| Files hides what a place can't do | XCUITest snapshot of `com.apple.DocumentsApp`, iOS 18.6: ⋯ in On My iPhone and in Recently Deleted | Measured: New Folder present in the first, absent (not dimmed) in the second; Recently Deleted's note under the search field |
 | Files is as described | XCUITest on `com.apple.DocumentsApp`, iOS 18.6 | Measured (see Discover) |
 | Contrast | Computed from the fixed colours | Measured (see Define) |
 | Landscape, Dynamic Type, VoiceOver, hardware keyboard | — | Not tested |
@@ -206,6 +249,14 @@ A senior UX designer reviewed the first round (the vault, the prototype and its 
 | The prune result as an OK alert was borderline under rule 18 | `Freed 410 MB` alert | Changed: said at the foot of the list (decision 009) |
 | New Network marked the gateway with no sentence of its own | `new-network-invalid` | Fixed: the gateway is judged only against a valid subnet; `new-network-gateway` shows its own sentence |
 
+The second round reviewed the fixes above.
+
+| Finding | Evidence | Disposition |
+| --- | --- | --- |
+| The prune's result sat at the foot of the list, under the home indicator in the baseline, below the fold in a longer list (013, 015, rule 18) | `pruned-images`, `pruned-volumes`, decision 009 | Fixed: the list scrolls the foot into view as the result is said, and VoiceOver reads it (measured 17 pt clear). The suggested note under the search field is iOS 18 Files' (measured) but new to the house: proposed in decision 009, not built |
+| Nothing designed what a node whose Docker allows less reads like (025, Must have) | no baseline | Fixed: decision 010 and 9 `limited-*` screens per device (`-limited`, `?scenario=limited`) |
+| States the stories name had no capture; the "every state" claim was wrong | screens.json (49) | Fixed: 13 screens added (`logs-empty`, `stack-remove`, `stack-failure`, `create-failure`, `edit-recreate`, `pull-invalid`, `new-volume`, `volume-remove`, `volume-in-use`, `network-in-use`, `recipe-remove`, `recipe-invalid`, `recipe-duplicate`); the claim now says which states reuse a captured pattern (Known limits) |
+
 ## Handoff to the web UI
 
 | Part | Element | Pattern | Style guide rules |
@@ -219,7 +270,8 @@ A senior UX designer reviewed the first round (the vault, the prototype and its 
 | Cards | `nc-screen ground="grouped"`, a header (tile, name, status), four action tiles (app-local, from kit atoms), `nc-list` sections of label-over-value rows | Detail, ContactsApp | 10 |
 | Logs, build output | `nc-screen ground="plain"`, `nc-content` with fixed-width wrapping text | Detail | 10, 15 |
 | Sheets (settings, Pull, New Volume, New Network, recipe, Connect) | kit `nc-sheet` with Cancel and the confirming action in its bar; text fields from the kit | Modals | 16 |
-| Confirmations, failures | kit `nc-alert-controller` (action sheet for confirmations; alert with Copy and OK for failures) | Modals | 18 |
+| Confirmations, failures | kit `nc-alert-controller` (action sheet for confirmations; alert with Copy and OK for failures; a stack's part-way failure puts its context before Docker's words, and Copy copies the words only) | Modals | 18 |
+| What isn't shared (`?scenario=limited`) | `nc-row` `value` "Not Shared"; the places' footer text; kit empty state for the place's panel; the card's dimmed tiles (disabled natively) and a grey footnote under them, app-local | Lists, Detail | 18 |
 | Empty and failed states | kit empty state | Search | — |
 
 Keyboard and assistive technology: every row, tile and menu is a button with the name the prototype gives it (the spec
@@ -235,6 +287,17 @@ question).
   `arrow.clockwise.circle.fill` (the restart tile). `server.rack`, `archivebox`, `globe`, `hammer.fill`,
   `doc.text.fill`, `plus.square.fill.on.square.fill`, `xmark.circle.fill`, `plus.circle.fill` and the state symbols
   are bundled.
+- States with no capture of their own, because they are a captured screen's pattern with other words: a pull Docker
+  refuses (012) and an edit Docker refuses, the old container put back (008), are the failure alert (`failure`,
+  `create-failure`); removing a network nobody runs on is `volume-remove`'s confirmation; a new volume's or network's
+  bad name is `new-network-invalid`'s sentence; the container form's unsaved changes are `recipe-discard`'s question;
+  a stack's stop and restart have no failure state of their own designed beyond the alert.
+- A touch and hold with nothing to offer opens the container as a tap does (iOS selects the row on release); the web
+  must do the same (`limited-hold`).
+- On iPad, a place that isn't shared still shows "No Image Open" (or Volume, Network) in the item panel beside its
+  "Aren’t Shared" panel (`limited-images`): redundant but not wrong; left as the other places read.
+- The places' foot in `limited-places` is a long sentence (seven things not shared); a place's note (decision 009's
+  proposal) would let each place say its own part.
 - The spec tools have no web step for a swipe: `swipe` names `swipeRight` for the web, which `check.js` doesn't run
   yet (a shared need).
 - The tablet's places column squeezes the item in portrait on the iPad (7th generation), as Chats' does.
@@ -272,4 +335,5 @@ question).
 - Decision: [Logs are a page of their own](../decisions/006-logs-page.md)
 - Decision: [A container reads as a card](../decisions/008-container-card.md)
 - Decision: [Results show where they happened](../decisions/009-results-where-they-happen.md)
+- Decision: [What the node's Docker doesn't share](../decisions/010-what-isnt-shared.md)
 - Design: [Containers API](002-containers-api.md)

@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797736439683,
+ "launchedAt": 1797738635561,
  "screenshot": "pruned-volumes.png",
  "problems": [],
  "keyboard": null,
@@ -263,6 +263,18 @@
   {
    "id": 20,
    "role": "text",
+   "name": "3 volumes, Removed 2 volumes",
+   "frame": [
+    0,
+    325.5,
+    375,
+    68
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
    "name": "3 volumes",
    "frame": [
     156.25,
@@ -273,7 +285,7 @@
    "within": 19
   },
   {
-   "id": 21,
+   "id": 22,
    "role": "text",
    "name": "Removed 2 volumes",
    "frame": [
@@ -285,7 +297,7 @@
    "within": 19
   },
   {
-   "id": 22,
+   "id": 23,
    "role": "img",
    "name": "",
    "frame": [
@@ -297,7 +309,7 @@
    "optional": true
   },
   {
-   "id": 23,
+   "id": 24,
    "role": "searchbox",
    "name": "Search",
    "frame": [
@@ -309,7 +321,7 @@
    "placeholder": "Search"
   },
   {
-   "id": 24,
+   "id": 25,
    "role": "img",
    "name": "Search",
    "frame": [
@@ -322,7 +334,7 @@
    "optional": true
   },
   {
-   "id": 25,
+   "id": 26,
    "role": "button",
    "name": "Dictate",
    "frame": [
@@ -333,7 +345,7 @@
    ]
   },
   {
-   "id": 26,
+   "id": 27,
    "role": "navigation",
    "name": "",
    "frame": [
@@ -345,7 +357,7 @@
    "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
-   "id": 27,
+   "id": 28,
    "role": "button",
    "name": "Full Screen",
    "frame": [
@@ -355,10 +367,10 @@
     32.5
    ],
    "identifier": "arrow.up.left.and.arrow.down.right",
-   "within": 26
+   "within": 27
   },
   {
-   "id": 28,
+   "id": 29,
    "role": "button",
    "name": "New Volume",
    "frame": [
@@ -367,10 +379,10 @@
     41.5,
     44
    ],
-   "within": 26
+   "within": 27
   },
   {
-   "id": 29,
+   "id": 30,
    "role": "img",
    "name": "Archive",
    "frame": [
@@ -383,7 +395,7 @@
    "optional": true
   },
   {
-   "id": 30,
+   "id": 31,
    "role": "text",
    "name": "No Volume Open",
    "frame": [

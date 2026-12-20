@@ -1,0 +1,92 @@
+{
+ "screen": "limited-images",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738064319,
+ "screenshot": "limited-images.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Images"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    0,
+    56.33,
+    84.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Images",
+   "frame": [
+    172,
+    68,
+    58,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    177,
+    385,
+    48,
+    48
+   ],
+   "identifier": "opticaldisc",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Images Aren’t Shared",
+   "frame": [
+    90.33,
+    385,
+    221.33,
+    92.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "This node’s Docker doesn’t share its images with Containers. The node’s operator decides what it shares.",
+   "frame": [
+    32,
+    480.67,
+    338,
+    58
+   ]
+  }
+ ]
+}

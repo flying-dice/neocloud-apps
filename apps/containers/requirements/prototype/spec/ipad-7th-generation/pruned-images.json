@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797736420520,
+ "launchedAt": 1797738588962,
  "screenshot": "pruned-images.png",
  "problems": [],
  "keyboard": null,
@@ -690,6 +690,18 @@
   {
    "id": 55,
    "role": "text",
+   "name": "10 images, 2.7 GB, Freed 410 MB",
+   "frame": [
+    0,
+    791,
+    375,
+    68
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "text",
    "name": "10 images, 2.7 GB",
    "frame": [
     133.25,
@@ -700,7 +712,7 @@
    "within": 54
   },
   {
-   "id": 56,
+   "id": 57,
    "role": "text",
    "name": "Freed 410 MB",
    "frame": [
@@ -712,7 +724,7 @@
    "within": 54
   },
   {
-   "id": 57,
+   "id": 58,
    "role": "img",
    "name": "",
    "frame": [
@@ -724,7 +736,7 @@
    "optional": true
   },
   {
-   "id": 58,
+   "id": 59,
    "role": "searchbox",
    "name": "Search",
    "frame": [
@@ -736,7 +748,7 @@
    "placeholder": "Search"
   },
   {
-   "id": 59,
+   "id": 60,
    "role": "img",
    "name": "Search",
    "frame": [
@@ -749,7 +761,7 @@
    "optional": true
   },
   {
-   "id": 60,
+   "id": 61,
    "role": "button",
    "name": "Dictate",
    "frame": [
@@ -760,7 +772,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "role": "navigation",
    "name": "",
    "frame": [
@@ -772,7 +784,7 @@
    "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
-   "id": 62,
+   "id": 63,
    "role": "button",
    "name": "Full Screen",
    "frame": [
@@ -782,10 +794,10 @@
     32.5
    ],
    "identifier": "arrow.up.left.and.arrow.down.right",
-   "within": 61
+   "within": 62
   },
   {
-   "id": 63,
+   "id": 64,
    "role": "button",
    "name": "Pull Image",
    "frame": [
@@ -794,10 +806,10 @@
     41.5,
     44
    ],
-   "within": 61
+   "within": 62
   },
   {
-   "id": 64,
+   "id": 65,
    "role": "img",
    "name": "opticaldisc",
    "frame": [
@@ -810,7 +822,7 @@
    "optional": true
   },
   {
-   "id": 65,
+   "id": 66,
    "role": "text",
    "name": "No Image Open",
    "frame": [

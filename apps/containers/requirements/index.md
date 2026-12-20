@@ -61,6 +61,7 @@ guessing when Docker refuses or can't be reached.
 - [Agents observe and restart, nothing more](decisions/007-agents-observe-and-restart.md)
 - [A container reads as a card](decisions/008-container-card.md)
 - [Results show where they happened](decisions/009-results-where-they-happen.md)
+- [What the node's Docker doesn't share](decisions/010-what-isnt-shared.md)
 
 ## Non-functional requirements
 
@@ -99,6 +100,8 @@ guessing when Docker refuses or can't be reached.
 - A setting the app can't show (a container on several networks, a device, a capability) is named before saving an
   edit (story 008). Which settings are named, and whether saving should be refused instead, is open.
 - Whether a container's logs should offer earlier lines than the last 200 (story 003).
+- Whether the house adopts a place's note under the search field (iOS 18 Files' Recently Deleted has one), for a
+  prune's result and what the node doesn't share; proposed in decision 009, not used until decided.
 - Whether the tablet's places column should stay open beside the list in landscape, as the phone's places are one step
   back (style guide rule 19 says hidden at rest; the design follows it).
 

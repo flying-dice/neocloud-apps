@@ -1,0 +1,66 @@
+{
+ "screen": "edit-recreate",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738494299,
+ "screenshot": "edit-recreate.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    103,
+    -57,
+    604,
+    470.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Recreate “notes-db”?",
+   "frame": [
+    269,
+    107.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Saving removes the container and makes it again. Anything it wrote outside a volume or a mounted folder is lost.",
+   "frame": [
+    269,
+    129.5,
+    272,
+    52
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Recreate",
+   "frame": [
+    253,
+    206.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

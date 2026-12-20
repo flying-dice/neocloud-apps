@@ -15,6 +15,10 @@
 //   -bad-gateway            New Network with a valid subnet and a gateway outside it
 //   -unreachable  -failed  -empty  -remote   Docker can't be reached; the node didn't answer; Docker holds nothing;
 //                           another Docker is in use
+//   -limited                the node's Docker lists and inspects containers only (story 025), as today's provider
+//   -stack-failure          the web stack stopped, and Docker refusing app-gateway when it starts (story 006)
+//   -remove-stack           a stack's removal, asked; -recreate  Edit's "saving recreates", asked
+//   -create-failure         New Container refused by Docker ("web" is taken); -duplicate-name  a recipe named as another
 //   -selftest               run the model's rules, print PASS/FAIL per criterion and exit
 import SwiftUI
 
@@ -56,6 +60,13 @@ struct ContainersApp: App {
         if args.contains("-empty") { store.containers = [] }
         if args.contains("-failed") { store.failed = true }
         if args.contains("-remote") { store.address = "tcp://build-box.node.internal:2376" }
+        if args.contains("-limited") { store.allowed = [] }
+        if args.contains("-stack-failure") {
+            for i in store.containers.indices where store.containers[i].stack == "web" {
+                store.containers[i].state = .stopped; store.containers[i].status = "Exited (0) 10 minutes ago"
+            }
+            store.refusals["app-gateway"] = Samples.port80InUse
+        }
         // After the window is up: a collapsed split view (iPhone) pushes a selection only once it is on screen.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
             if let p = value("-place") {
@@ -185,7 +196,7 @@ struct RootView: View {
                presenting: store.failure) { failure in
             Button("Copy") { UIPasteboard.general.string = failure.words }
             Button("OK") {}.keyboardShortcut(.defaultAction)
-        } message: { failure in Text(failure.words) }
+        } message: { failure in Text(failure.message) }
     }
 }
 

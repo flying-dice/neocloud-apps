@@ -1,0 +1,142 @@
+{
+ "screen": "limited-networks",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738772491,
+ "screenshot": "limited-networks.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Networks"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Networks",
+   "frame": [
+    149.5,
+    35,
+    76.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    163.5,
+    490,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Networks Aren’t Shared",
+   "frame": [
+    65,
+    490,
+    245,
+    92.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "This node’s Docker doesn’t share its networks with Containers. The node’s operator decides what it shares.",
+   "frame": [
+    56.75,
+    585.75,
+    261.5,
+    58
+   ]
+  },
+  {
+   "id": 6,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    568.5,
+    529,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "No Network Open",
+   "frame": [
+    501.75,
+    529,
+    181.5,
+    92.75
+   ]
+  }
+ ]
+}

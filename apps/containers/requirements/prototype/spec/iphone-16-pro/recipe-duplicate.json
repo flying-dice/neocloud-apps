@@ -1,0 +1,188 @@
+{
+ "screen": "recipe-duplicate",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738020389,
+ "screenshot": "recipe-duplicate.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Recipe"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Recipe",
+   "frame": [
+    154.33,
+    89.67,
+    93.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    346,
+    86,
+    40,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    128,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "IMAGE NAME",
+   "frame": [
+    20,
+    128,
+    362,
+    38.67
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    166.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Image name",
+   "frame": [
+    20,
+    166.67,
+    362,
+    44
+   ],
+   "value": "neocloud/notes:dev",
+   "placeholder": "my-app:latest",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    210.67,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Another recipe already builds “neocloud/notes:dev”.",
+   "frame": [
+    20,
+    210.67,
+    362,
+    33.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    244.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "DOCKERFILE",
+   "frame": [
+    20,
+    244.33,
+    362,
+    38.67
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    283,
+    362,
+    242
+   ]
+  },
+  {
+   "id": 13,
+   "role": "textbox",
+   "name": "Dockerfile",
+   "frame": [
+    40,
+    287,
+    322,
+    234
+   ],
+   "value": "FROM node:22-alpine\n",
+   "within": 12
+  }
+ ]
+}

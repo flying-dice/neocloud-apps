@@ -103,8 +103,8 @@ struct PullImageView: View {
 struct VolumeCardView: View {
     @Environment(Store.self) private var store
     let volume: Volume
-    @State private var removing = false
-    @State private var refused = false
+    @State var removing = false
+    @State var refused = false
     var body: some View {
         List {
             Section {
@@ -123,7 +123,7 @@ struct VolumeCardView: View {
                 ForEach(volume.users, id: \.self) { Text($0) }
             }
             Section {
-                Button("Remove Volume", role: .destructive) { if volume.users.isEmpty { removing = true } else { refused = true } }
+                Button("Remove Volume", role: .destructive, action: remove)
             }
         }
         .cardList()
@@ -135,7 +135,13 @@ struct VolumeCardView: View {
         .alert("Can’t Remove “\(volume.name)”", isPresented: $refused) { Button("OK") {} } message: {
             Text("It’s in use by \(volume.users.joined(separator: ", ")). Remove those containers first.")
         }
+        .onAppear { if ProcessInfo.processInfo.arguments.contains("-remove") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.8, execute: remove) } }
     }
+}
+
+extension VolumeCardView {
+    /// A volume in use is refused, naming the containers; otherwise ask, saying its data goes (story 015).
+    func remove() { if volume.users.isEmpty { removing = true } else { refused = true } }
 }
 
 struct NewVolumeView: View {
@@ -211,10 +217,7 @@ struct NetworkCardView: View {
                     // Docker's own: not offered, and said why (story 016).
                     Text("Docker’s own network. It can’t be removed.").foregroundStyle(.secondary)
                 } else {
-                    Button("Remove Network", role: .destructive) {
-                        if let running = network.containers.first(where: { store.container(named: $0)?.state.isUp == true }) { refused = running }
-                        else { removing = true }
-                    }
+                    Button("Remove Network", role: .destructive, action: remove)
                 }
             }
         }
@@ -227,6 +230,13 @@ struct NetworkCardView: View {
         .alert("Can’t Remove “\(network.name)”", isPresented: Binding(get: { refused != nil }, set: { if !$0 { refused = nil } })) {
             Button("OK") {}
         } message: { Text("“\(refused ?? "")” is running on it. Stop the container first.") }
+        .onAppear { if ProcessInfo.processInfo.arguments.contains("-remove") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.8, execute: remove) } }
+    }
+
+    /// Refused while a running container is on it, naming the container (story 016); otherwise ask.
+    private func remove() {
+        if let running = network.containers.first(where: { store.container(named: $0)?.state.isUp == true }) { refused = running }
+        else { removing = true }
     }
 }
 
@@ -335,20 +345,22 @@ struct RecipeCardView: View {
                         ActionTiles {
                             // One build per recipe at a time; while it runs, build becomes cancel (story 023). A cancelled
                             // build says so and records no failure.
-                            if recipe.building {
+                            if recipe.building && store.can(.build) {
                                 ActionTile(title: "cancel", symbol: "xmark.circle.fill") {
                                     store.recipes[i].building = false; store.recipes[i].cancelled = true
                                     store.recipes[i].output.append("Cancelled.")
                                 }
                             } else {
-                                ActionTile(title: "build", symbol: "hammer.fill") {
+                                ActionTile(title: "build", symbol: "hammer.fill", enabled: store.can(.build)) {
                                     store.recipes[i].building = true; store.recipes[i].cancelled = false
                                     store.recipes[i].output = ["#1 [internal] load build definition from Dockerfile"]
                                 }
                             }
                             ActionTile(title: "output", symbol: "doc.text.fill", enabled: !recipe.output.isEmpty) { store.path.append(.output(recipe.id)) }
-                            ActionTile(title: "new container", symbol: "plus.circle.fill", enabled: recipe.last != .never) { sheet = .newContainer(recipe.name) }
+                            ActionTile(title: "new container", symbol: "plus.circle.fill", enabled: recipe.last != .never && store.can(.change)) { sheet = .newContainer(recipe.name) }
                         }
+                        // The recipe is the person's own and stays editable; what Docker would do with it may not be shared.
+                        if let why = store.notShared([.build, .change]) { NotSharedNote(text: why) }
                     }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
@@ -373,6 +385,7 @@ struct RecipeCardView: View {
             .confirmationDialog("Remove “\(recipe.name)”?", isPresented: $removing, titleVisibility: .visible) {
                 Button("Remove Recipe", role: .destructive) { store.recipes.remove(at: i); store.selection = nil }
             } message: { Text("The images it built stay.") }
+            .onAppear { if ProcessInfo.processInfo.arguments.contains("-remove") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { removing = true } } }
         }
     }
 }
@@ -413,8 +426,10 @@ struct RecipeFormView: View {
 
     init(original: Recipe?) {
         self.original = original
-        let invalid = ProcessInfo.processInfo.arguments.contains("-invalid")
-        _name = State(initialValue: invalid ? "neocloud/notes:dev" : original?.name ?? "")
+        let args = ProcessInfo.processInfo.arguments
+        let invalid = args.contains("-invalid") || args.contains("-duplicate-name")
+        // -invalid: not an image name; -duplicate-name: another recipe's (story 014).
+        _name = State(initialValue: args.contains("-invalid") ? "Notes:Dev" : args.contains("-duplicate-name") ? "neocloud/notes:dev" : original?.name ?? "")
         let discard = ProcessInfo.processInfo.arguments.contains("-discard")
         _dockerfile = State(initialValue: (original?.dockerfile ?? (invalid ? "FROM node:22-alpine\n" : "")) + (discard ? "\nUSER node" : ""))
     }

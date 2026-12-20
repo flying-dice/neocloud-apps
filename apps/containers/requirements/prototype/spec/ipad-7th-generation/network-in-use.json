@@ -1,0 +1,68 @@
+{
+ "screen": "network-in-use",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738654190,
+ "screenshot": "network-in-use.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Can’t Remove “notes_default”",
+   "frame": [
+    270,
+    469,
+    270,
+    162.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Can’t Remove “notes_default”",
+   "frame": [
+    286,
+    489,
+    238,
+    42.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "“notes-db” is running on it. Stop the container first.",
+   "frame": [
+    286,
+    534.5,
+    238,
+    32
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    270,
+    587.5,
+    270,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

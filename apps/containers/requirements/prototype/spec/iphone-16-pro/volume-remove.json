@@ -1,0 +1,65 @@
+{
+ "screen": "volume-remove",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737938357,
+ "screenshot": "volume-remove.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Remove “build-cache”?",
+   "frame": [
+    24,
+    655.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Its data is deleted. You can’t undo this.",
+   "frame": [
+    24,
+    677.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Remove Volume",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "screen": "stack-failure",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737780929,
+ "screenshot": "stack-failure.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Couldn’t Start “app-gateway”",
+   "frame": [
+    66,
+    325,
+    270,
+    252.33
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Couldn’t Start “app-gateway”",
+   "frame": [
+    82,
+    344.67,
+    238,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Starting “web” stopped at “app-gateway”. Started first: “cache”. The rest are as they were.\n\nError response from daemon: driver failed programming external connectivity on endpoint app-gateway: Bind for 0.0.0.0:80 failed: port is already allocated",
+   "frame": [
+    82,
+    368.67,
+    238,
+    143.67
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Copy",
+   "frame": [
+    66,
+    533.33,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    201.33,
+    533.33,
+    134.67,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

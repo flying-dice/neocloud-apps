@@ -20,3 +20,4 @@ As a person reclaiming space, I want to remove an image, or all the dangling one
 
 - Design: [Containers](../designs/001-containers.md)
 - Decision: [Removing asks, with the choices in the question](../decisions/005-remove-asks.md)
+- Decision: [Results show where they happened](../decisions/009-results-where-they-happen.md)

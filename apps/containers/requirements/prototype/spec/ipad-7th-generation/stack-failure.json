@@ -1,0 +1,80 @@
+{
+ "screen": "stack-failure",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738389267,
+ "screenshot": "stack-failure.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Couldn’t Start “app-gateway”",
+   "frame": [
+    270,
+    424,
+    270,
+    252.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Couldn’t Start “app-gateway”",
+   "frame": [
+    286,
+    444,
+    238,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Starting “web” stopped at “app-gateway”. Started first: “cache”. The rest are as they were.\n\nError response from daemon: driver failed programming external connectivity on endpoint app-gateway: Bind for 0.0.0.0:80 failed: port is already allocated",
+   "frame": [
+    286,
+    467.5,
+    238,
+    144
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Copy",
+   "frame": [
+    270,
+    632.5,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    405.5,
+    632.5,
+    134.5,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

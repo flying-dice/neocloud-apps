@@ -22,7 +22,10 @@ struct PlacesView: View {
             } header: {
                 Text("Resources")
             } footer: {
-                Text("Docker \(store.version) on \(store.dockerName)")
+                // The Docker in use, and what of it this node shares when that is less than all (story 025).
+                Text(["Docker \(store.version) on \(store.dockerName)",
+                      store.notShared([.control, .logs, .change, .images, .volumes, .networks, .build]).map { $0 + " Its operator decides what it shares." }]
+                    .compactMap { $0 }.joined(separator: "\n\n"))
             }
         }
         // A list of places: white rows in rounded groups on the grey ground (STYLE-GUIDE rule 10), on iPhone and in the
@@ -47,7 +50,8 @@ struct PlacesView: View {
             Image(systemName: place.symbol).font(.system(size: 17)).foregroundStyle(Color.accentColor).frame(width: 28)
             Text(place.title).lineLimit(1)
             Spacer()
-            Text("\(store.count(place))").foregroundStyle(.secondary)
+            // A place this node's Docker doesn't share says so in place of its count (story 025), as Settings says "Off".
+            Text(store.shares(place) ? "\(store.count(place))" : "Not Shared").foregroundStyle(.secondary)
             Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
         }
         .tag(place)

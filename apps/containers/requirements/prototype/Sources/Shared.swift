@@ -77,6 +77,16 @@ extension CardHeader where Tiles == EmptyView {
     }
 }
 
+/// What this node's Docker doesn't share, said under a card's tiles (story 025): a grey footnote, centred, as a group's
+/// footer reads.
+struct NotSharedNote: View {
+    let text: String
+    var body: some View {
+        Text(text).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity).padding(.horizontal, 16).padding(.top, 2)
+    }
+}
+
 /// The house card's row of action tiles: Assistants' spacing.
 struct ActionTiles<Content: View>: View {
     @ViewBuilder var content: Content
@@ -175,9 +185,9 @@ struct PageSearchBar: UIViewRepresentable {
 
 extension View {
     /// The house search on a list page: on the page's ground under the bar (rule 3).
-    func pageSearch(_ text: Binding<String>) -> some View {
+    func pageSearch(_ text: Binding<String>, shown: Bool = true) -> some View {
         safeAreaInset(edge: .top, spacing: 0) {
-            PageSearchBar(text: text).padding(.horizontal, 8).background(Color(.systemBackground))
+            if shown { PageSearchBar(text: text).padding(.horizontal, 8).background(Color(.systemBackground)) }
         }
     }
 }

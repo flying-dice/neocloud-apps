@@ -20,14 +20,18 @@ struct ContainerCardView: View {
                     } tiles: {
                         // One step each, nothing asked (story 005): start or stop, restart (only while up), logs, duplicate.
                         // Filled glyphs throughout, as Assistants' and Contacts' tiles.
+                        // What this node's Docker doesn't share stays in its place, dimmed, and the line under the tiles
+                        // says why (story 025): where the person looks for it, not failing on a tap.
+                        let control = store.can(.control)
                         ActionTiles {
-                            ActionTile(title: c.state.isUp ? "stop" : "start", symbol: c.state.isUp ? "square.fill" : "play.fill", enabled: !busy) {
+                            ActionTile(title: c.state.isUp ? "stop" : "start", symbol: c.state.isUp ? "square.fill" : "play.fill", enabled: control && !busy) {
                                 store.toggle(c.id)
                             }
-                            ActionTile(title: "restart", symbol: "arrow.clockwise.circle.fill", enabled: c.state.isUp && !busy) { store.restart(c.id) }
-                            ActionTile(title: "logs", symbol: "doc.text.fill") { store.path.append(.logs(c.id)) }
-                            ActionTile(title: "duplicate", symbol: "plus.square.fill.on.square.fill") { sheet = .duplicate(c.id) }
+                            ActionTile(title: "restart", symbol: "arrow.clockwise.circle.fill", enabled: control && c.state.isUp && !busy) { store.restart(c.id) }
+                            ActionTile(title: "logs", symbol: "doc.text.fill", enabled: store.can(.logs)) { store.path.append(.logs(c.id)) }
+                            ActionTile(title: "duplicate", symbol: "plus.square.fill.on.square.fill", enabled: store.can(.change)) { sheet = .duplicate(c.id) }
                         }
+                        if let why = store.notShared([.control, .logs, .change]) { NotSharedNote(text: why) }
                     }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
@@ -72,15 +76,17 @@ struct ContainerCardView: View {
                         }
                     }
                 }
-                Section {
-                    Button("Remove Container", role: .destructive) { removing = c.id }
+                if store.can(.change) {
+                    Section {
+                        Button("Remove Container", role: .destructive) { removing = c.id }
+                    }
                 }
             }
             .cardList()
             .cardTitle(c.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { Button("Edit") { sheet = .edit(c.id) } }
+                if store.can(.change) { ToolbarItem(placement: .topBarTrailing) { Button("Edit") { sheet = .edit(c.id) } } }
             }
             .removeContainerDialog($removing)
             .onAppear { if ProcessInfo.processInfo.arguments.contains("-remove") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { removing = c.id } } }
@@ -107,22 +113,22 @@ struct LogsView: View {
     private let tick = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        if let c = store.container(containerID) {
+        if let c = store.container(containerID), c.logs.isEmpty {
+            // Nothing written yet (story 003): said in the middle of the page, as an empty place is.
+            ContentUnavailableView("No Output", systemImage: "text.page", description: Text("\(c.name) hasn’t written anything yet."))
+                .navigationTitle("Logs")
+                .navigationBarTitleDisplayMode(.inline)
+        } else if let c = store.container(containerID) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     if !c.state.isUp {
-                        Label("\(c.name) is stopped. These are its last lines.", systemImage: "info.circle")
+                        Label("\(c.name) is \(c.state == .paused ? "paused" : "stopped"). These are its last lines.", systemImage: "info.circle")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
-                    if c.logs.isEmpty {
-                        ContentUnavailableView("No Output", systemImage: "text.page",
-                                               description: Text("\(c.name) hasn’t written anything yet."))
-                    } else {
-                        Text(c.logs.suffix(200).joined(separator: "\n"))
-                            .font(.system(size: 12, design: .monospaced))
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+                    Text(c.logs.suffix(200).joined(separator: "\n"))
+                        .font(.system(size: 12, design: .monospaced))
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 12)
             }

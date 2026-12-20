@@ -17,6 +17,15 @@ enum SelfTest {
         store.toggle(7)
         check("005 a refused start stays stopped and says why", store.container(7)?.state == .stopped && store.failure?.title == "Couldn’t Start “object-store”")
         check("006 start order follows dependencies", store.startOrder("notes") == ["notes-db", "notes-web"] && store.startOrder("web") == ["cache", "app-gateway"])
+        let stacked = Store()
+        for i in stacked.containers.indices where stacked.containers[i].stack == "web" { stacked.containers[i].state = .stopped }
+        stacked.refusals["app-gateway"] = Samples.port80InUse
+        stacked.startStack("web")
+        check("006 a refusal part-way names it, stops there, leaves the rest", stacked.container(named: "cache")?.state == .running
+              && stacked.container(named: "app-gateway")?.state == .stopped && stacked.failure?.title == "Couldn’t Start “app-gateway”"
+              && stacked.failure?.words == Samples.port80InUse)
+        stacked.stopStack("web")
+        check("006 stopping takes the stack down", stacked.containers(in: .stack("web")).allSatisfy { !$0.state.isUp })
         store.removeStack("notes")
         check("006 a removed stack leaves, back to all", !store.stacks.contains("notes") && store.place == .all)
         check("009 a free copy name", Rules.copyName(of: "web", taken: ["web", "web-copy", "web-copy-2"]) == "web-copy-3")
@@ -30,6 +39,10 @@ enum SelfTest {
               && Rules.gateway("10.20.0.1", isInside: "10.20.0.0/16") && !Rules.gateway("10.30.0.1", isInside: "10.20.0.0/16"))
         check("018 addresses", Rules.validAddress("") && Rules.validAddress("tcp://h:2376") && Rules.validAddress("ssh://me@h")
               && Rules.validAddress("unix:///var/run/docker.sock") && !Rules.validAddress("h:2376") && !Rules.validAddress("tcp://"))
+        let limited = Store(); limited.allowed = []
+        check("025 what isn't shared is said, and not offered", limited.notShared([.control, .logs, .change])
+              == "This node’s Docker doesn’t share starting and stopping, logs or changes with Containers."
+              && !limited.shares(.images) && !limited.canAdd(to: .all) && limited.canAdd(to: .recipes) && Store().notShared([.control]) == nil)
         print(failed == 0 ? "ALL PASS" : "\(failed) FAILED")
         exit(failed == 0 ? 0 : 1)
     }

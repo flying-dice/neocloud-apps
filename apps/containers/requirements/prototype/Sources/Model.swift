@@ -157,11 +157,41 @@ struct Recipe: Identifiable, Hashable {
     var output: [String] = []
 }
 
+/// What the node's Docker lets the app do (story 025). The operator's provider may allow less than all of Docker; today's
+/// lists and inspects containers only (`-limited`). What isn't shared is hidden where it would act and said where the
+/// person would look for it: the places, the card.
+enum Capability: CaseIterable {
+    /// Start, stop and restart containers and stacks.
+    case control
+    /// Read a container's output.
+    case logs
+    /// Create, edit, duplicate and remove containers and stacks.
+    case change
+    case images, volumes, networks
+    /// Build images from recipes.
+    case build
+    /// How the card and the places name it in "This node’s Docker doesn’t share …".
+    var phrase: String {
+        switch self {
+        case .control: "starting and stopping"
+        case .logs: "logs"
+        case .change: "changes"
+        case .images: "images"
+        case .volumes: "volumes"
+        case .networks: "networks"
+        case .build: "building"
+        }
+    }
+}
+
 /// A refusal from Docker, as an alert: what was being done, then Docker's words unchanged (story 019).
 struct Failure: Identifiable, Hashable {
     var id: String { title + words }
     var title: String
     var words: String
+    /// What else the person needs to know, before Docker's words (a stack that stopped part-way). Copy takes the words only.
+    var context: String? = nil
+    var message: String { context.map { $0 + "\n\n" + words } ?? words }
 }
 
 // MARK: - The store
@@ -186,6 +216,37 @@ final class Store {
     var address = ""
     var version = "27.4.1"
     var failure: Failure?
+    /// What the node's Docker shares with the app (story 025): everything, unless the provider allows less.
+    var allowed: Set<Capability> = Set(Capability.allCases)
+    func can(_ capability: Capability) -> Bool { allowed.contains(capability) }
+    /// The one sentence that says what isn't shared, of the given capabilities; nil when all are.
+    func notShared(_ capabilities: [Capability]) -> String? {
+        let missing = capabilities.filter { !can($0) }.map(\.phrase)
+        guard !missing.isEmpty else { return nil }
+        let list = missing.count == 1 ? missing[0] : missing.dropLast().joined(separator: ", ") + " or " + missing.last!
+        return "This node’s Docker doesn’t share \(list) with Containers."
+    }
+    /// The places a provider may not share: Docker's images, volumes and networks.
+    func shares(_ place: Place) -> Bool {
+        switch place {
+        case .images: can(.images)
+        case .volumes: can(.volumes)
+        case .networks: can(.networks)
+        default: true
+        }
+    }
+    /// Whether the place's + is offered (rules 4 and 20): not in a stack (nothing joins what Compose made), and not where
+    /// this node's Docker doesn't share making the thing (story 025). Recipes are the app's own, so always.
+    func canAdd(to place: Place) -> Bool {
+        switch place {
+        case .all: can(.change)
+        case .stack: false
+        case .recipes: true
+        default: shares(place)
+        }
+    }
+    /// Containers Docker refuses to start, with its words (story 019).
+    var refusals: [String: String] = ["object-store": Samples.portInUse]
     /// Containers Docker is working on (story 005): starting, stopping or restarting.
     var busy: Set<Int> = []
     /// The image being pulled and how far along (story 012).
@@ -218,14 +279,17 @@ final class Store {
 
     /// Start or stop in one step, nothing asked (story 005). A start Docker refuses leaves it stopped and says why.
     func toggle(_ id: Int) {
-        guard let i = containers.firstIndex(where: { $0.id == id }) else { return }
-        if containers[i].state.isUp {
-            containers[i].state = .stopped; containers[i].status = "Exited (0) less than a second ago"
-        } else if containers[i].name == "object-store" {
-            failure = Failure(title: "Couldn’t Start “object-store”", words: Samples.portInUse)
+        guard let c = container(id) else { return }
+        if !c.state.isUp, let words = refusals[c.name] {
+            failure = Failure(title: "Couldn’t Start “\(c.name)”", words: words)
         } else {
-            containers[i].state = .running; containers[i].status = "Up less than a second"
+            set(id, up: !c.state.isUp)
         }
+    }
+    private func set(_ id: Int, up: Bool) {
+        guard let i = containers.firstIndex(where: { $0.id == id }) else { return }
+        containers[i].state = up ? .running : .stopped
+        containers[i].status = up ? "Up less than a second" : "Exited (0) less than a second ago"
     }
     func restart(_ id: Int) {
         guard let i = containers.firstIndex(where: { $0.id == id }), containers[i].state.isUp else { return }
@@ -253,6 +317,25 @@ final class Store {
         }
         for c in members { visit(c, []) }
         return order
+    }
+    /// Start a stack in dependency order (story 006). A container Docker refuses stops it there: the alert names that
+    /// container, says which had started, and gives Docker's words; the rest stay as they were.
+    func startStack(_ stack: String) {
+        var started: [String] = []
+        for name in startOrder(stack) {
+            guard let c = container(named: name), !c.state.isUp else { continue }
+            if let words = refusals[name] {
+                let before = started.isEmpty ? "Nothing had started." : "Started first: " + started.map { "“\($0)”" }.joined(separator: ", ") + "."
+                failure = Failure(title: "Couldn’t Start “\(name)”", words: words,
+                                  context: "Starting “\(stack)” stopped at “\(name)”. \(before) The rest are as they were.")
+                return
+            }
+            set(c.id, up: true); started.append(name)
+        }
+    }
+    /// Stop a stack in the reverse of its start order (story 006).
+    func stopStack(_ stack: String) {
+        for name in startOrder(stack).reversed() { if let c = container(named: name), c.state.isUp { set(c.id, up: false) } }
     }
     func removeStack(_ stack: String) {
         containers.removeAll { $0.stack == stack }

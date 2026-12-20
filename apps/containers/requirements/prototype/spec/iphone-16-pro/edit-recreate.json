@@ -1,0 +1,65 @@
+{
+ "screen": "edit-recreate",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737874792,
+ "screenshot": "edit-recreate.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Recreate “notes-db”?",
+   "frame": [
+    24,
+    619.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Saving removes the container and makes it again. Anything it wrote outside a volume or a mounted folder is lost.",
+   "frame": [
+    24,
+    641.33,
+    354,
+    51.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Recreate",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

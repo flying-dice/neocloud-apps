@@ -72,7 +72,11 @@ struct ContainerFormView: View {
         self.original = original
         var d = Draft(original, start: mode == .create || (mode == .edit && original.state.isUp))
         if mode == .duplicate { d.start = false }
-        if ProcessInfo.processInfo.arguments.contains("-invalid") {
+        let args = ProcessInfo.processInfo.arguments
+        // -recreate: a changed command, then Save (story 008). -create-failure: a name Docker refuses (story 007).
+        if args.contains("-recreate") { d.command = "postgres -c max_connections=200" }
+        if args.contains("-create-failure") { d.image = "nginx:1.27"; d.name = "web" }
+        if args.contains("-invalid") {
             d.image = "postgres:17"; d.name = "-db"
             d.ports = [PortDraft(host: "5432", container: "5432"), PortDraft(host: "5432", container: "5433"), PortDraft(container: "70000")]
         }
@@ -97,7 +101,13 @@ struct ContainerFormView: View {
             .autocorrectionDisabled()
             .scrollBounceBehavior(.basedOnSize)
             // A new container opens ready to use: the image field focused (STYLE-GUIDE rule 16).
-            .onAppear { if mode == .create && draft.image.isEmpty { imageFocused = true } }
+            .onAppear {
+                if mode == .create && draft.image.isEmpty { imageFocused = true }
+                let args = ProcessInfo.processInfo.arguments
+                if args.contains("-recreate") || args.contains("-create-failure") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { if mode == .edit { confirmingRecreate = true } else { create() } }
+                }
+            }
             .navigationTitle(mode == .create ? "New Container" : mode == .edit ? "Edit Container" : "Duplicate Container")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(draft != Draft(original, start: draft.start))
