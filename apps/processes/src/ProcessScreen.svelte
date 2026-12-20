@@ -104,8 +104,9 @@
   .who { display: grid; gap: 4px; padding: 15px 0; }
   .heading { font: var(--nc-font-title3); font-weight: 600; color: var(--nc-color-label); overflow-wrap: anywhere; }
   .state { font: var(--nc-font-subheadline); color: var(--nc-color-secondary-label); }
-  .relative { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 11px 0; font: var(--nc-font-body); font-variant-numeric: tabular-nums; }
+  /* Tabular figures on the PID only: SF's tnum also widens the hyphen, which would misdraw a name as 'sync - worker'. */
+  .relative { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 11px 0; font: var(--nc-font-body); }
   .relative .name { flex: 1; min-width: 0; color: var(--nc-color-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .relative .pid { color: var(--nc-color-secondary-label); white-space: nowrap; margin-inline-end: -4px; }
+  .relative .pid { color: var(--nc-color-secondary-label); font-variant-numeric: tabular-nums; white-space: nowrap; margin-inline-end: -4px; }
   .none { display: block; padding: 11px 0; font: var(--nc-font-body); color: var(--nc-color-secondary-label); }
 </style>
