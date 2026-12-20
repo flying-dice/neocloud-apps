@@ -1,0 +1,634 @@
+{
+ "screen": "list",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797735945014,
+ "screenshot": "list.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Items"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    0,
+    56.33,
+    99,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Items",
+   "frame": [
+    166.67,
+    68,
+    69,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Item",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "github.com, alex@example.com",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    64,
+    169.33,
+    86,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    191.67,
+    132,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "github.com, build-bot",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    64,
+    235.67,
+    86,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "build-bot",
+   "frame": [
+    64,
+    258,
+    63.33,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "host2.lan, admin",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "host2.lan",
+   "frame": [
+    64,
+    302,
+    70,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    324.33,
+    42,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "host10.lan, admin",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "host10.lan",
+   "frame": [
+    64,
+    368.33,
+    77.33,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    390.67,
+    42,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "mail.example.com, alex@example.com",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "mail.example.com",
+   "frame": [
+    64,
+    434.67,
+    136.67,
+    20.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    457,
+    132,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "nas.home, admin",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    64,
+    501,
+    74.67,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    523.33,
+    42,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "registry.example.com, build-bot",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "registry.example.com",
+   "frame": [
+    64,
+    567.33,
+    162.33,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "build-bot",
+   "frame": [
+    64,
+    589.67,
+    63.33,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "router.local, admin",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "router.local",
+   "frame": [
+    64,
+    633.67,
+    85,
+    20.33
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    656,
+    42,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "staging-database-cluster.eu-west.internal.example.com, deploy-automation-service-account",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "staging-database-cluster.eu-west.internal.example.com",
+   "frame": [
+    64,
+    700,
+    298.33,
+    20.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "deploy-automation-service-account",
+   "frame": [
+    64,
+    722.33,
+    248.33,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "vpn.example.com, alex@example.com",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ],
+   "within": 40
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "vpn.example.com",
+   "frame": [
+    64,
+    766.33,
+    134,
+    20.33
+   ],
+   "within": 40
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    788.67,
+    132,
+    18
+   ],
+   "within": 40
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    819.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "wiki.example.com, alex@example.com",
+   "frame": [
+    0,
+    819.67,
+    402,
+    66.33
+   ],
+   "within": 44
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "wiki.example.com",
+   "frame": [
+    64,
+    832.67,
+    134.67,
+    20.33
+   ],
+   "within": 44
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    855,
+    132,
+    18
+   ],
+   "within": 44
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

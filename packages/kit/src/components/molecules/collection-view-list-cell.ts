@@ -163,7 +163,10 @@ export class NCCollectionViewListCell extends NCView {
     /* Swift app (backlog, projects-list, recent): custom-view and label accessories sit 8 pt from the next accessory; the 7.166 token is the probe's detail-to-disclosure gap */
     .trailing .accessory:is([data-accessory="customView"], [data-accessory="label"]):not(:last-child) { margin-inline-end: calc(8px - var(--nc-m-list-accessory-spacing)); }
     .leading { display: flex; align-items: center; }
-    .separator { position: absolute; bottom: 0; inset-inline-end: 0; height: var(--nc-hairline); background: var(--nc-color-separator); }
+    /* The hairline is a border, not a background: a background box under one device pixel high is snapped away
+       wherever its edges land between pixels (a 44 pt row at 3x lost every separator), while a border always draws at
+       least one device pixel. */
+    .separator { position: absolute; bottom: 0; inset-inline-end: 0; height: 0; border-bottom: var(--nc-hairline) solid var(--nc-color-separator); }
     /* A plain list draws a separator under each section's last row too (probe: list-plain, list-plain-sections); a
        grouped section's edge is its own hairline. */
     /* The footer supplementary is a later sibling in the footer slot, so the last row is the one with no later row after it. */

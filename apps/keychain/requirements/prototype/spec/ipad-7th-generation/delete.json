@@ -1,0 +1,66 @@
+{
+ "screen": "delete",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736134984,
+ "screenshot": "delete.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    148,
+    138,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Delete “host2.lan”?",
+   "frame": [
+    314,
+    302.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "The password for admin is deleted from this node’s keychain, for every app that uses it.",
+   "frame": [
+    314,
+    324.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Delete Item",
+   "frame": [
+    298,
+    383.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

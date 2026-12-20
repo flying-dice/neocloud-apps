@@ -1,0 +1,376 @@
+{
+ "screen": "account",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736091433,
+ "screenshot": "account.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "admin"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    163,
+    35,
+    49,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "host2.lan, admin",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "host2.lan",
+   "frame": [
+    60,
+    139,
+    70,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    60,
+    161.5,
+    42,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "host10.lan, admin",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "host10.lan",
+   "frame": [
+    60,
+    205.5,
+    77.5,
+    20.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    60,
+    228,
+    42,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "nas.home, admin",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    60,
+    272,
+    74.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    60,
+    294.5,
+    42,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "router.local, admin",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "router.local",
+   "frame": [
+    60,
+    338.5,
+    85,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    60,
+    361,
+    42,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    392,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "4 Items",
+   "frame": [
+    0,
+    392,
+    375,
+    44
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 25,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Add Item",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Passwords",
+   "frame": [
+    577,
+    504.5,
+    31.5,
+    59
+   ],
+   "identifier": "key",
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "No Item Open",
+   "frame": [
+    522.5,
+    504.5,
+    140,
+    103.75
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Choose an item from the list.",
+   "frame": [
+    494,
+    611.25,
+    197,
+    18
+   ]
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "screen": "item-long",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797735977813,
+ "screenshot": "item-long.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Items",
+   "frame": [
+    0,
+    56.33,
+    95.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    104
+   ]
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "staging-database-cluster.eu-west.internal.example.com",
+   "frame": [
+    20,
+    135.33,
+    362,
+    104
+   ],
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    239.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Account, deploy-automation-service-account",
+   "frame": [
+    20,
+    239.33,
+    362,
+    66.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Account",
+   "frame": [
+    40,
+    252.33,
+    56.67,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "deploy-automation-service-account",
+   "frame": [
+    40,
+    272.33,
+    275.67,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    305.67,
+    362,
+    70
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Password, Hidden",
+   "frame": [
+    40,
+    320.5,
+    66,
+    40.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Password",
+   "frame": [
+    40,
+    320.5,
+    66,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Hidden",
+   "frame": [
+    40,
+    340.5,
+    61,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Show",
+   "frame": [
+    318,
+    318.67,
+    44,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    411,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Copy Account",
+   "frame": [
+    20,
+    411,
+    362,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    490.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Delete Item",
+   "frame": [
+    20,
+    490.33,
+    362,
+    44
+   ],
+   "within": 15
+  }
+ ]
+}

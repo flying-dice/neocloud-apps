@@ -1,0 +1,328 @@
+{
+ "screen": "account",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797735961349,
+ "screenshot": "account.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "admin"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    0,
+    56.33,
+    99,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    176.67,
+    68,
+    49,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Item",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "host2.lan, admin",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "host2.lan",
+   "frame": [
+    64,
+    169.33,
+    70,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    191.67,
+    42,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "host10.lan, admin",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "host10.lan",
+   "frame": [
+    64,
+    235.67,
+    77.33,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    258,
+    42,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "nas.home, admin",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    64,
+    302,
+    74.67,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    324.33,
+    42,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "router.local, admin",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "router.local",
+   "frame": [
+    64,
+    368.33,
+    85,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    390.67,
+    42,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    421.67,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "4 Items",
+   "frame": [
+    0,
+    421.67,
+    402,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

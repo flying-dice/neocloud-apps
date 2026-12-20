@@ -1,0 +1,214 @@
+{
+ "screen": "add-missing",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736162379,
+ "screenshot": "add-missing.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    70,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    220,
+    580,
+    56
+   ],
+   "identifier": "New Item"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    234,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Item",
+   "frame": [
+    367.5,
+    238,
+    75.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    628.5,
+    234,
+    46.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Service",
+   "frame": [
+    147,
+    322.75,
+    57,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Service",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ],
+   "value": "nowhere.example.com",
+   "placeholder": "example.com",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Account",
+   "frame": [
+    147,
+    366.75,
+    63.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "textbox",
+   "name": "Account",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ],
+   "value": "alex@example.com",
+   "placeholder": "name",
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    399,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Password",
+   "frame": [
+    147,
+    410.75,
+    73.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "textbox",
+   "name": "Password",
+   "frame": [
+    131,
+    399,
+    548,
+    44
+   ],
+   "placeholder": "Optional",
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    443,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "The keychain has no password for this service and account. Type one to keep it.",
+   "frame": [
+    131,
+    443,
+    548,
+    34
+   ],
+   "within": 14
+  }
+ ]
+}

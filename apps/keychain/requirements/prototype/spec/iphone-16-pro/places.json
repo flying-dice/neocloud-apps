@@ -1,0 +1,383 @@
+{
+ "screen": "places",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797735949822,
+ "screenshot": "places.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Keychain"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Keychain",
+   "frame": [
+    165,
+    68,
+    72,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Passwords",
+   "frame": [
+    51.67,
+    147,
+    10.67,
+    20.67
+   ],
+   "identifier": "key.fill",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "All Items",
+   "frame": [
+    86,
+    147.17,
+    65,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "11",
+   "frame": [
+    325.33,
+    147.17,
+    15,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    151.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "ACCOUNTS",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    235.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Account",
+   "frame": [
+    48.33,
+    249.33,
+    17,
+    17
+   ],
+   "identifier": "person.crop.circle",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    86,
+    247.5,
+    46.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "4",
+   "frame": [
+    329.67,
+    247.5,
+    10.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    252,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    279.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Account",
+   "frame": [
+    48.33,
+    293.33,
+    17,
+    17
+   ],
+   "identifier": "person.crop.circle",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    86,
+    291.5,
+    146.67,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "4",
+   "frame": [
+    329.67,
+    291.5,
+    10.67,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    296,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    323.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Account",
+   "frame": [
+    48.67,
+    337.33,
+    17,
+    17
+   ],
+   "identifier": "person.crop.circle",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "build-bot",
+   "frame": [
+    86,
+    335.5,
+    70.33,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330.33,
+    335.5,
+    10,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    340,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    367.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Account",
+   "frame": [
+    48.67,
+    381.33,
+    17,
+    17
+   ],
+   "identifier": "person.crop.circle",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "deploy-automation-service-account",
+   "frame": [
+    86,
+    379.5,
+    211.67,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    332.67,
+    379.5,
+    7.67,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    384,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  }
+ ]
+}

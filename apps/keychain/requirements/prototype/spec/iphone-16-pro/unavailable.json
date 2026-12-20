@@ -1,0 +1,92 @@
+{
+ "screen": "unavailable",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736052597,
+ "screenshot": "unavailable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Items"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    0,
+    56.33,
+    99,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Items",
+   "frame": [
+    166.67,
+    68,
+    69,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    173.33,
+    397.33,
+    55.33,
+    43.33
+   ],
+   "identifier": "server.rack",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Keychain",
+   "frame": [
+    137.33,
+    397.33,
+    127.33,
+    88
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "This node has no Secret Service running, so there is nowhere to keep passwords.",
+   "frame": [
+    48.5,
+    488.33,
+    305,
+    38
+   ]
+  }
+ ]
+}

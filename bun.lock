@@ -53,6 +53,24 @@
         "vite": "catalog:",
       },
     },
+    "apps/keychain": {
+      "name": "@neocloud/keychain",
+      "dependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
+        "svelte": "catalog:",
+      },
+      "devDependencies": {
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "apps/notes-react": {
       "name": "@neocloud/notes-react",
       "dependencies": {
@@ -177,21 +195,6 @@
       "devDependencies": {
         "@sveltejs/vite-plugin-svelte": "catalog:",
         "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
-    "f7/keychain": {
-      "name": "@neocloud/keychain",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "postcss": "catalog:",
         "vite": "catalog:",
       },
     },
@@ -517,7 +520,7 @@
 
     "@neocloud/docs": ["@neocloud/docs@workspace:packages/docs"],
 
-    "@neocloud/keychain": ["@neocloud/keychain@workspace:f7/keychain"],
+    "@neocloud/keychain": ["@neocloud/keychain@workspace:apps/keychain"],
 
     "@neocloud/kit": ["@neocloud/kit@workspace:packages/kit"],
 
