@@ -1,0 +1,190 @@
+{
+ "screen": "graph",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748295622,
+ "screenshot": "graph.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Graph"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Notebooks",
+   "frame": [
+    0,
+    56.33,
+    113.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Graph",
+   "frame": [
+    176.67,
+    68,
+    48.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "10 notes · 8 links",
+   "frame": [
+    150.17,
+    112.33,
+    101.67,
+    15.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Launch plan",
+   "frame": [
+    72,
+    268,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Navigation map",
+   "frame": [
+    20,
+    413,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Pricing",
+   "frame": [
+    134.67,
+    185,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Beta feedback",
+   "frame": [
+    145.33,
+    357.33,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Onboarding flow",
+   "frame": [
+    83.67,
+    491,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Release checklist",
+   "frame": [
+    286,
+    177.33,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Press kit",
+   "frame": [
+    20,
+    177.33,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "2026-12-19",
+   "frame": [
+    227.67,
+    434.67,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Competitor notes, with a title long enough to be cut short in the list",
+   "frame": [
+    286,
+    761.33,
+    96,
+    39.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Ideas",
+   "frame": [
+    20,
+    761.33,
+    96,
+    39.33
+   ]
+  }
+ ]
+}

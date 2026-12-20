@@ -5,13 +5,18 @@ importance: "Must have"
 
 # Rename a note
 
-As a person using VOS, I want to rename a note without breaking the notes that link to it, so that I can improve titles freely.
+As a person keeping notes on VOS, I want to rename a note without breaking the notes that link to it, so that I can improve titles freely.
 
 ## Acceptance criteria
 
-- Rename opens a sheet with the current title; keeping it (or changing only capitals) is allowed.
-- A title cannot be blank, is at most 120 characters, cannot contain `[`, `]`, `|`, `#` or `^`, and cannot be another note's title (ignoring capitals and outer spaces).
-- One sentence under the field says what is wrong, with the field in red; Save stays off until the title is valid.
-- The sheet says how many other notes' links will change.
-- On Save every `[[Old]]`, `[[Old|text]]` and `[[Old#Heading]]` in the notebook, the note's own included, becomes the new title, keeping its text and heading, except inside code; a leading `# Old` heading of the note itself becomes `# New`.
-- The note stays open under its new title; any unsaved text is saved first, and a failed save blocks the rename; the sheet says so instead of doing nothing.
+- Keeping the title, or changing only its capitals, is allowed.
+- A title can't be blank, is at most 120 characters, can't contain `[`, `]`, `|`, `#` or `^`, and can't be another note's title (ignoring capitals and outer spaces).
+- While the title can't be used, one sentence says why, and nothing changes until it can.
+- Before the new title takes effect, the person can tell how many other notes' links will follow it.
+- Every `[[Old]]`, `[[Old|text]]` and `[[Old#Heading]]` in the notebook, the note's own included, becomes the new title, keeping its text and heading, except inside code; a leading `# Old` of the note itself becomes `# New`.
+- The note stays open under its new title. Unsaved text is saved first; if that fails, the rename doesn't happen and the person is told why.
+
+## Related
+
+- Design: [Notebooks](../designs/001-notebooks.md)
+- Decision: [The title is written at the top of the note](../decisions/004-title-at-the-top.md)

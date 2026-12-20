@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite --host 127.0.0.1"
+    "dev": "vite --host 127.0.0.1",
+    "spec:extract": "bun ../../packages/tooling/prototype-spec/extract.mjs"
   },
   "dependencies": {
     "framework7": "catalog:",

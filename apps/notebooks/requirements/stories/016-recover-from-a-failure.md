@@ -5,14 +5,19 @@ importance: "Must have"
 
 # Recover from a failure or an outside change
 
-As a person using VOS, I want a failure or someone else's change to never cost me my writing, so that I can trust the app.
+As a person keeping notes on VOS, I want a failure or someone else's change never to cost me my writing, so that I can trust the app.
 
 ## Acceptance criteria
 
-- When a save fails, the text stays in the text area, the footer shows `Couldn’t save` in red, and a banner says VOS did not answer.
-- While a save is failing, a conflict is waiting for a choice, or text is being rescued from a deleted note, the person cannot leave the note, switch notebook, choose a Library entry or rename it, so typing is not lost; typing again clears a save message and tries again.
-- If the open note is deleted somewhere else, it closes and a message names it (by its stored title); any unsaved text is kept, and the person chooses Save as New Note (under a free title) or Discard.
-- If an agent writes the open note: Read shows the new text at once; Write reloads when nothing is unsaved; otherwise the person's text is kept, a notice says the note changed somewhere else, autosave pauses, and the person chooses Keep Mine (their text replaces the agent's) or Use Theirs (their unsaved edits are dropped).
-- If the first load fails, the window says so with Try Again.
+- When a save fails, the text stays as written, and the person can tell it isn't saved and that VOS didn't answer.
+- While a save is failing, a conflict waits for a choice, or text is being rescued from a deleted note, the person can't leave the note, change notebook or rename it, so nothing typed is lost. Typing again tries again.
+- If the open note is deleted elsewhere, the person is told, by its title; unsaved text is kept, and they choose to save it as a new note (under a free title) or discard it.
+- If an agent writes the open note while it is being read, the new text shows at once. While it is being written with nothing unsaved, it reloads. With unsaved text, the person's text is kept, they are told the note changed elsewhere, saving pauses, and they choose to keep theirs (replacing the agent's) or use the agent's (dropping their unsaved edits).
+- If the notes can't be loaded, the person is told so and can try again.
 - A failed tick or rename changes nothing and says why.
-- A message belongs to the note it was about: it goes when the person opens another note, and a limit or save message goes when the text is fixed.
+- A message about a note goes when the person opens another note; one about a limit or a save goes when the text is fixed.
+
+## Related
+
+- Design: [Notebooks](../designs/001-notebooks.md)
+- Decision: [Results show where they happen](../decisions/006-no-banners.md)

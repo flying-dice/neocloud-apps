@@ -1,0 +1,270 @@
+{
+ "screen": "bookmarked",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747890686,
+ "screenshot": "bookmarked.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Bookmarked"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Notebooks",
+   "frame": [
+    0,
+    56.33,
+    113.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Bookmarked",
+   "frame": [
+    150.67,
+    68,
+    100.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "identifier": "list-more",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    195,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Launch plan",
+   "frame": [
+    40,
+    208,
+    96.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "05:54",
+   "frame": [
+    40,
+    230.33,
+    41.33,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "The public beta opens on 12 January. Everything here leads up to that day; Beta feedback decides what slips.",
+   "frame": [
+    87.33,
+    230.33,
+    266.67,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    279,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    20,
+    279,
+    362,
+    38.67
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    317.67,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Pricing",
+   "frame": [
+    40,
+    330.67,
+    55.67,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    40,
+    353,
+    67.67,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Two tiers for the beta: Personal and Team. Team adds shared notebooks.",
+   "frame": [
+    113.67,
+    353,
+    245.33,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

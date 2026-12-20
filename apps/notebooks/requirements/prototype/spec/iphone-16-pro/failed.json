@@ -1,0 +1,128 @@
+{
+ "screen": "failed",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747910399,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Notebooks",
+   "frame": [
+    0,
+    56.33,
+    113.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    165.33,
+    68,
+    71.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "identifier": "list-more",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    382.67,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Notes Didn’t Load",
+   "frame": [
+    109.67,
+    382.67,
+    182.67,
+    89.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "VOS didn’t answer. Check your connection, then try again.",
+   "frame": [
+    33.67,
+    475,
+    334.67,
+    38
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    159,
+    533,
+    84,
+    28
+   ]
+  }
+ ]
+}

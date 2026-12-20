@@ -1,0 +1,447 @@
+{
+ "screen": "note",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748277988,
+ "screenshot": "note.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Notes",
+   "frame": [
+    0,
+    56.33,
+    98.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    239.33,
+    64.33,
+    45.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "identifier": "note-more",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "20 December 2026 at 06:01",
+   "frame": [
+    121.33,
+    108.33,
+    159.33,
+    14.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Launch plan",
+   "frame": [
+    20,
+    134.67,
+    159,
+    33.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Tag launch",
+   "frame": [
+    20,
+    180.33,
+    74.67,
+    26
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Tag planning",
+   "frame": [
+    102.67,
+    180.33,
+    88,
+    26
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "The public beta opens on 12 January. Everything here leads up to that day; Beta feedback decides what slips.",
+   "frame": [
+    20,
+    222.33,
+    321.67,
+    64.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "This week",
+   "frame": [
+    20,
+    302.67,
+    92.33,
+    24
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Freeze the Navigation map",
+   "frame": [
+    21.67,
+    338,
+    20,
+    20
+   ],
+   "value": "Done",
+   "identifier": "checkmark.circle.fill",
+   "selected": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Freeze the Navigation map",
+   "frame": [
+    53.33,
+    338.67,
+    203.33,
+    20.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Agree the Pricing tiers",
+   "frame": [
+    21.67,
+    370.67,
+    20,
+    20
+   ],
+   "value": "Not done",
+   "identifier": "circle"
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Agree the Pricing tiers",
+   "frame": [
+    53.33,
+    371.33,
+    168.33,
+    20.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Draft the Support playbook",
+   "frame": [
+    21.67,
+    403.33,
+    20,
+    20
+   ],
+   "value": "Not done",
+   "identifier": "circle"
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Draft the Support playbook",
+   "frame": [
+    53.33,
+    404,
+    206.67,
+    20.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Ask the agents for common questions",
+   "frame": [
+    41.67,
+    436,
+    20,
+    20
+   ],
+   "value": "Not done",
+   "identifier": "circle"
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Ask the agents for common questions",
+   "frame": [
+    73.33,
+    436.67,
+    288,
+    20.33
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Milestones",
+   "frame": [
+    20,
+    473.33,
+    100,
+    24
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Date",
+   "frame": [
+    32,
+    519.33,
+    33.67,
+    18
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Milestone",
+   "frame": [
+    92,
+    519.33,
+    69.67,
+    18
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "5 Jan",
+   "frame": [
+    32,
+    553.67,
+    37.67,
+    18
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Release candidate",
+   "frame": [
+    92,
+    553.67,
+    125.33,
+    18
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "12 Jan",
+   "frame": [
+    32,
+    579.67,
+    44,
+    18
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Public beta",
+   "frame": [
+    92,
+    579.67,
+    76.67,
+    18
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Ship the smallest thing that answers the question.",
+   "frame": [
+    32,
+    619.67,
+    278.67,
+    42.33
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "neoc deploy notebooks --namespace dev",
+   "frame": [
+    32,
+    684,
+    297.67,
+    15.67
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "LINKED FROM",
+   "frame": [
+    20,
+    739.67,
+    89,
+    15.67
+   ]
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "Navigation map, Back to the Launch plan. See also Onboarding flow.",
+   "frame": [
+    20,
+    763.67,
+    362,
+    76.33
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Navigation map",
+   "frame": [
+    20,
+    771.67,
+    118.67,
+    20.33
+   ]
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Back to the Launch plan. See also Onboarding flow.",
+   "frame": [
+    20,
+    794,
+    235,
+    38
+   ]
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    796,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "button",
+   "name": "Beta feedback, It changes the Launch plan and the Onboarding flow.",
+   "frame": [
+    20,
+    840.33,
+    362,
+    76.33
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Beta feedback",
+   "frame": [
+    20,
+    848.33,
+    110,
+    20.33
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "It changes the Launch plan and the Onboarding flow.",
+   "frame": [
+    20,
+    870.67,
+    244.33,
+    38
+   ]
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    872.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "optional": true
+  }
+ ]
+}

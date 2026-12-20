@@ -5,11 +5,14 @@ importance: "Should have"
 
 # Bookmark a note
 
-As a person using VOS, I want to bookmark notes, so that the ones I need most stay at the top.
+As a person keeping notes on VOS, I want to bookmark notes, so that the ones I need most stay at the top.
 
 ## Acceptance criteria
 
-- The star in the note's bar toggles its bookmark.
-- A bookmarked note shows a filled star in the list and sorts above the others.
-- The sidebar's Bookmarked entry lists them with a count.
-- Removing the bookmark of the note open in Bookmarked leaves it listed until the person chooses another entry.
+- The person can bookmark the open note, or remove its bookmark, in one step, and can tell which it is.
+- Bookmarked notes come before the others wherever notes are listed, and can be seen together, with how many there are.
+- Removing the bookmark of a note while browsing the bookmarks leaves it there until the person moves elsewhere.
+
+## Related
+
+- Design: [Notebooks](../designs/001-notebooks.md)

@@ -1,0 +1,123 @@
+{
+ "screen": "new-notebook",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747992428,
+ "screenshot": "new-notebook.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Notebook"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Notebook",
+   "frame": [
+    142.33,
+    89.67,
+    117.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "value": "Research",
+   "placeholder": "Name",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "There is already a notebook called “Research”.",
+   "frame": [
+    20,
+    207,
+    362,
+    33.67
+   ],
+   "within": 6
+  }
+ ]
+}

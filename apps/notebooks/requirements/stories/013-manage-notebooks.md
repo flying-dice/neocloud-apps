@@ -5,14 +5,18 @@ importance: "Must have"
 
 # Manage notebooks
 
-As a person using VOS, I want separate notebooks, so that unrelated notes and their links stay apart.
+As a person keeping notes on VOS, I want separate notebooks, so that unrelated notes and their links stay apart.
 
 ## Acceptance criteria
 
-- The sidebar shows the open notebook and how many notes it holds; choosing it lists every notebook with the open one checked.
-- Choosing another notebook shows its notes, tags and graph, with no note open and no search or filter.
-- New Notebook asks for a name of at most 60 characters that no other notebook has (ignoring capitals); one sentence says what is wrong; Add stays off until valid.
+- The person can always find which notebook is open and how many notes each holds, and change notebook in one step.
+- Changing notebook shows its notes and tags, with no note open, no search and nothing chosen.
+- A new notebook needs a name of at most 60 characters that no other notebook has (ignoring capitals). While the name can't be used, one sentence says why, and nothing is made.
 - A new notebook opens empty.
-- Delete Notebook asks first, saying its notes are deleted with it; it is unavailable when only one notebook is left.
-- There is always at least one notebook.
-- A notebook name too long for its row (up to 60 characters) is cut with an ellipsis, and a message that quotes it wraps within the screen.
+- Deleting a notebook asks first, saying its notes are deleted with it. There is always at least one notebook, so the last one can't be deleted.
+- A long notebook name (up to 60 characters) is cut short where it is listed, and shown whole where a question names it.
+
+## Related
+
+- Design: [Notebooks](../designs/001-notebooks.md)
+- Decision: [Notebooks are chosen in place](../decisions/002-notebooks-chosen-in-place.md)

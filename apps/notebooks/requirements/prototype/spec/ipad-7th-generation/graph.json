@@ -1,0 +1,238 @@
+{
+ "screen": "graph",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748327775,
+ "screenshot": "graph.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Graph"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Graph",
+   "frame": [
+    163,
+    35,
+    49,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "10 notes · 8 links",
+   "frame": [
+    136.75,
+    82,
+    101.5,
+    16
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Launch plan",
+   "frame": [
+    66.5,
+    280,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Navigation map",
+   "frame": [
+    20,
+    491.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Pricing",
+   "frame": [
+    123,
+    158.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Beta feedback",
+   "frame": [
+    132.5,
+    410.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Onboarding flow",
+   "frame": [
+    77,
+    606,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Release checklist",
+   "frame": [
+    259,
+    147.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Press kit",
+   "frame": [
+    20,
+    147.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "2026-12-19",
+   "frame": [
+    206.5,
+    523.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Competitor notes, with a title long enough to be cut short in the list",
+   "frame": [
+    259,
+    1001.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Ideas",
+   "frame": [
+    20,
+    1001.5,
+    96,
+    39.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    569,
+    502,
+    47,
+    43.5
+   ],
+   "identifier": "note.text",
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "No Note Open",
+   "frame": [
+    521,
+    502,
+    143,
+    88.5
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Choose a note, or tap the compose button to write one.",
+   "frame": [
+    436.75,
+    593.5,
+    311.5,
+    38
+   ]
+  }
+ ]
+}

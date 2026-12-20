@@ -1,0 +1,107 @@
+{
+ "screen": "unsaved",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747954746,
+ "screenshot": "unsaved.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    227,
+    64.33,
+    57.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "identifier": "note-more",
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Not Saved. VOS didn’t answer; keep typing to try again.",
+   "frame": [
+    44.17,
+    108.33,
+    313.67,
+    14.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "Title",
+   "frame": [
+    20,
+    128.67,
+    362,
+    34
+   ],
+   "value": "Pricing"
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Markdown",
+   "frame": [
+    15,
+    168.67,
+    372,
+    671.33
+   ],
+   "value": "Two tiers for the beta: *Personal* and *Team*. Team adds shared notebooks.\n\nNumbers wait for [[Beta feedback]].\n\n#launch #business\nOne more line."
+  }
+ ]
+}

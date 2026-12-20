@@ -13,3 +13,7 @@ As an agent, I want to list the notes of a notebook, so that I can see what exis
 - `notebook` is optional, ignores capitals, and defaults to the first notebook; `tag` is optional and may start with `#`.
 - An unknown notebook is an error: `There is no notebook called X.`; an unknown tag is an empty list.
 - Nothing is changed.
+
+## Related
+
+- Design: [Notebooks for agents](../designs/002-notebooks-for-agents.md)

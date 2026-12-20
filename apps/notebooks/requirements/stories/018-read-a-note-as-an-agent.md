@@ -13,3 +13,7 @@ As an agent, I want to read one note by its title, so that I get its text and wh
 - An unknown notebook or note is an error with its own sentence.
 - Links never cross notebooks.
 - Nothing is changed.
+
+## Related
+
+- Design: [Notebooks for agents](../designs/002-notebooks-for-agents.md)

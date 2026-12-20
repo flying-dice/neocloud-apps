@@ -1,0 +1,222 @@
+{
+ "screen": "goto-make",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748155426,
+ "screenshot": "goto-make.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    -90,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    60,
+    580,
+    56
+   ],
+   "identifier": "Go to Note"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    74,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Go to Note",
+   "frame": [
+    362.5,
+    78,
+    85,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    172,
+    548,
+    39
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "NOTES",
+   "frame": [
+    131,
+    172,
+    548,
+    39
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    211,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Make “Support”",
+   "frame": [
+    131,
+    211,
+    548,
+    44
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    152.5,
+    224.5,
+    17.5,
+    17.5
+   ],
+   "identifier": "plus",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "",
+   "frame": [
+    123,
+    116,
+    564,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "searchbox",
+   "name": "Find or make a note",
+   "frame": [
+    131,
+    126,
+    548,
+    36
+   ],
+   "value": "Support",
+   "placeholder": "Find or make a note"
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    137,
+    134.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Clear text",
+   "frame": [
+    653.5,
+    134.5,
+    20,
+    19
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "screen": "places-menu",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747877026,
+ "screenshot": "places-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -54.67,
+    -49.33,
+    550,
+    343.67
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Notebook",
+   "frame": [
+    95.33,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "plus",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "add",
+   "frame": [
+    308.33,
+    114.67,
+    18,
+    16
+   ],
+   "identifier": "plus",
+   "within": 1,
+   "optional": true
+  }
+ ]
+}

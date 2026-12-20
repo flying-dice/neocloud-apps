@@ -5,13 +5,18 @@ importance: "Could have"
 
 # See the graph of links
 
-As a person using VOS, I want to see my notes as a map of their links, so that I can spot clusters and orphans.
+As a person keeping notes on VOS, I want to see my notes as a map of their links, so that I can spot clusters and notes nothing links to.
 
 ## Acceptance criteria
 
-- Graph, in the sidebar's Library, shows each note as a dot and each linked pair as one line, with a count of notes and links.
-- Links to notes that do not exist draw no line.
-- Choosing a dot opens its note; the note that was open is ringed.
-- The picture is the same each time it is shown for the same notes.
-- An empty notebook explains that a note is a dot and a link is a line.
-- A note title too long for its label is cut with an ellipsis at the label's width, and the graph never scrolls or scales sideways.
+- The map shows each note as a point and each linked pair as one line, with how many notes and links there are.
+- Links to notes that don't exist draw no line.
+- Choosing a point opens its note; the note that is open stands out.
+- The map is the same each time it is shown for the same notes.
+- An empty notebook explains that each note will be a point and each link a line.
+- A long title is cut short at its point, and the whole map is in view at once: it never scrolls or scales sideways.
+
+## Related
+
+- Design: [Notebooks](../designs/001-notebooks.md)
+- Decision: [The graph is a place](../decisions/005-graph-is-a-place.md)

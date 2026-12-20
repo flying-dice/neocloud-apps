@@ -1,0 +1,1038 @@
+{
+ "screen": "places",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747872247,
+ "screenshot": "places.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Notebooks"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Notebooks",
+   "frame": [
+    157.67,
+    68,
+    86.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "identifier": "places-more",
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Launch Plan, 10",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Bookmark",
+   "frame": [
+    42.33,
+    147.33,
+    23.67,
+    19.67
+   ],
+   "identifier": "book",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Launch Plan",
+   "frame": [
+    42.33,
+    147.17,
+    134.67,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "10",
+   "frame": [
+    317,
+    147.17,
+    18,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    345,
+    150,
+    15,
+    14.67
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Research, 3",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Bookmark",
+   "frame": [
+    42.33,
+    191.33,
+    23.67,
+    19.67
+   ],
+   "identifier": "book",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Research",
+   "frame": [
+    42.33,
+    191.17,
+    112.67,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    324.67,
+    191.17,
+    10.33,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    345,
+    194,
+    15,
+    14.67
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Journal, 1",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Bookmark",
+   "frame": [
+    42.33,
+    235.33,
+    23.67,
+    19.67
+   ],
+   "identifier": "book",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Journal",
+   "frame": [
+    42.33,
+    235.17,
+    98,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    327.33,
+    235.17,
+    7.67,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    345,
+    238,
+    15,
+    14.67
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Reading List, 0",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Bookmark",
+   "frame": [
+    42.33,
+    279.33,
+    23.67,
+    19.67
+   ],
+   "identifier": "book",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Reading List",
+   "frame": [
+    42.33,
+    279.17,
+    135,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "0",
+   "frame": [
+    324.67,
+    279.17,
+    10.33,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    345,
+    282,
+    15,
+    14.67
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    329,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Launch Plan",
+   "frame": [
+    20,
+    329,
+    362,
+    38.67
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    367.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    43.33,
+    379.67,
+    21.33,
+    19.67
+   ],
+   "identifier": "note.text",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    43.33,
+    379.5,
+    109,
+    20.33
+   ],
+   "within": 30
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "10",
+   "frame": [
+    326.33,
+    379.5,
+    18,
+    20.33
+   ],
+   "within": 30
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    384,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    411.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "Today",
+   "frame": [
+    20,
+    411.67,
+    362,
+    44
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    43.33,
+    423.67,
+    21.33,
+    19.67
+   ],
+   "identifier": "calendar",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    428,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    455.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Bookmark",
+   "frame": [
+    47,
+    466.33,
+    14.33,
+    22.67
+   ],
+   "identifier": "bookmark.fill",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Bookmarked",
+   "frame": [
+    47,
+    466.33,
+    133,
+    22.67
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    334.33,
+    467.5,
+    10,
+    20.33
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    472,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    499.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 45,
+   "role": "img",
+   "name": "Show Map",
+   "frame": [
+    43,
+    511.33,
+    22,
+    21
+   ],
+   "identifier": "map",
+   "within": 44,
+   "optional": true
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "Graph",
+   "frame": [
+    20,
+    499.67,
+    362,
+    44
+   ],
+   "within": 44
+  },
+  {
+   "id": 47,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    516,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 44,
+   "optional": true
+  },
+  {
+   "id": 48,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    561.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "TAGS",
+   "frame": [
+    20,
+    561.33,
+    362,
+    38.67
+   ],
+   "within": 48
+  },
+  {
+   "id": 50,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    600,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 51,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    44.33,
+    611.67,
+    19.33,
+    21
+   ],
+   "identifier": "number",
+   "within": 50,
+   "optional": true
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "business",
+   "frame": [
+    44.33,
+    611.67,
+    107,
+    21
+   ],
+   "within": 50
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    336.67,
+    611.83,
+    7.67,
+    20.33
+   ],
+   "within": 50
+  },
+  {
+   "id": 54,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    616.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 50,
+   "optional": true
+  },
+  {
+   "id": 55,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    644,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    44.33,
+    655.67,
+    19.33,
+    21
+   ],
+   "identifier": "number",
+   "within": 55,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "daily",
+   "frame": [
+    44.33,
+    655.67,
+    75.33,
+    21
+   ],
+   "within": 55
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    336.67,
+    655.83,
+    7.67,
+    20.33
+   ],
+   "within": 55
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    660.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 55,
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    688,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 61,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    44.33,
+    699.67,
+    19.33,
+    21
+   ],
+   "identifier": "number",
+   "within": 60,
+   "optional": true
+  },
+  {
+   "id": 62,
+   "role": "text",
+   "name": "design",
+   "frame": [
+    44.33,
+    699.67,
+    90.67,
+    21
+   ],
+   "within": 60
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    334.33,
+    699.83,
+    10,
+    20.33
+   ],
+   "within": 60
+  },
+  {
+   "id": 64,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    704.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 60,
+   "optional": true
+  },
+  {
+   "id": 65,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    732,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 66,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    44.33,
+    743.67,
+    19.33,
+    21
+   ],
+   "identifier": "number",
+   "within": 65,
+   "optional": true
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "launch",
+   "frame": [
+    44.33,
+    743.67,
+    90.33,
+    21
+   ],
+   "within": 65
+  },
+  {
+   "id": 68,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    334,
+    743.83,
+    10.33,
+    20.33
+   ],
+   "within": 65
+  },
+  {
+   "id": 69,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    748.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 65,
+   "optional": true
+  },
+  {
+   "id": 70,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    776,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 71,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    44.33,
+    787.67,
+    19.33,
+    21
+   ],
+   "identifier": "number",
+   "within": 70,
+   "optional": true
+  },
+  {
+   "id": 72,
+   "role": "text",
+   "name": "marketing",
+   "frame": [
+    44.33,
+    787.67,
+    115.67,
+    21
+   ],
+   "within": 70
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    336.67,
+    787.83,
+    7.67,
+    20.33
+   ],
+   "within": 70
+  },
+  {
+   "id": 74,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    792.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 70,
+   "optional": true
+  },
+  {
+   "id": 75,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    820,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 76,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    44.33,
+    831.67,
+    19.33,
+    21
+   ],
+   "identifier": "number",
+   "within": 75,
+   "optional": true
+  },
+  {
+   "id": 77,
+   "role": "text",
+   "name": "planning",
+   "frame": [
+    44.33,
+    831.67,
+    104.67,
+    21
+   ],
+   "within": 75
+  },
+  {
+   "id": 78,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    336.67,
+    831.83,
+    7.67,
+    20.33
+   ],
+   "within": 75
+  },
+  {
+   "id": 79,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    836.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 75,
+   "optional": true
+  },
+  {
+   "id": 80,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    864,
+    362,
+    44
+   ]
+  }
+ ]
+}

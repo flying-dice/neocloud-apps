@@ -1,0 +1,457 @@
+{
+ "screen": "tag",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747885096,
+ "screenshot": "tag.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "#launch"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Notebooks",
+   "frame": [
+    0,
+    56.33,
+    113.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "#launch",
+   "frame": [
+    169,
+    68,
+    64,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "identifier": "list-more",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Bookmarked",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    195,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Launch plan",
+   "frame": [
+    40,
+    208,
+    96.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "05:54",
+   "frame": [
+    40,
+    230.33,
+    41.33,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "The public beta opens on 12 January. Everything here leads up to that day; Beta feedback decides what slips.",
+   "frame": [
+    87.33,
+    230.33,
+    266.67,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    261.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Pricing",
+   "frame": [
+    40,
+    274.33,
+    55.67,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    40,
+    296.67,
+    67.67,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Two tiers for the beta: Personal and Team. Team adds shared notebooks.",
+   "frame": [
+    113.67,
+    296.67,
+    245.33,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    345.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    20,
+    345.33,
+    362,
+    38.67
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    384,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Navigation map",
+   "frame": [
+    40,
+    397,
+    124,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "05:12",
+   "frame": [
+    40,
+    419.33,
+    38.33,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Three columns on iPad: places, the notes, the note. One stack on iPhone.",
+   "frame": [
+    84.33,
+    419.33,
+    277.67,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    468,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Previous 7 Days",
+   "frame": [
+    20,
+    468,
+    362,
+    38.67
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    506.67,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Beta feedback",
+   "frame": [
+    40,
+    519.67,
+    114.67,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "17 Dec 2026",
+   "frame": [
+    40,
+    542,
+    86.33,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Twelve testers so far. The most common ask: find a note by name faster.",
+   "frame": [
+    132.33,
+    542,
+    225,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    590.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Previous 30 Days",
+   "frame": [
+    20,
+    590.67,
+    362,
+    38.67
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    629.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Release checklist",
+   "frame": [
+    40,
+    642.33,
+    138,
+    20.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "8 Dec 2026",
+   "frame": [
+    40,
+    664.67,
+    80.67,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Icons",
+   "frame": [
+    126.67,
+    664.67,
+    37,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "screen": "goto-make",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747986240,
+ "screenshot": "goto-make.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "Go to Note"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Go to Note",
+   "frame": [
+    158.67,
+    89.67,
+    85,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    184,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "NOTES",
+   "frame": [
+    20,
+    184,
+    362,
+    38.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    222.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Make “Support”",
+   "frame": [
+    20,
+    222.67,
+    362,
+    44
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    45.33,
+    235.67,
+    17.67,
+    17.67
+   ],
+   "identifier": "plus",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    128,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "searchbox",
+   "name": "Find or make a note",
+   "frame": [
+    16,
+    138,
+    370,
+    36
+   ],
+   "value": "Support",
+   "placeholder": "Find or make a note"
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    146.33,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Clear text",
+   "frame": [
+    360.67,
+    146.67,
+    19.67,
+    19
+   ]
+  }
+ ]
+}

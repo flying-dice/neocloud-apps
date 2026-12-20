@@ -1,0 +1,176 @@
+{
+ "screen": "failed",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748085288,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    152,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "identifier": "list-more",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    163,
+    487.5,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Notes Didn’t Load",
+   "frame": [
+    96.25,
+    487.5,
+    182.5,
+    89.75
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "VOS didn’t answer. Check your connection, then try again.",
+   "frame": [
+    37.5,
+    580.25,
+    300,
+    38
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    145.5,
+    638.5,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 8,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    569,
+    502,
+    47,
+    43.5
+   ],
+   "identifier": "note.text",
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "No Note Open",
+   "frame": [
+    521,
+    502,
+    143,
+    88.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Choose a note, or tap the compose button to write one.",
+   "frame": [
+    436.75,
+    593.5,
+    311.5,
+    38
+   ]
+  }
+ ]
+}

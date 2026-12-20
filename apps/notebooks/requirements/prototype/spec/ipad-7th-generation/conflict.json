@@ -1,0 +1,80 @@
+{
+ "screen": "conflict",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748166841,
+ "screenshot": "conflict.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "“Launch plan” Changed Elsewhere",
+   "frame": [
+    270,
+    453,
+    270,
+    194.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "“Launch plan” Changed Elsewhere",
+   "frame": [
+    286,
+    473,
+    238,
+    42.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "An agent changed this note while you were writing. Keep your text and replace theirs, or use theirs and lose your unsaved changes.",
+   "frame": [
+    286,
+    518.5,
+    238,
+    64
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Keep Mine",
+   "frame": [
+    270,
+    603.5,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Use Theirs",
+   "frame": [
+    405.5,
+    603.5,
+    134.5,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

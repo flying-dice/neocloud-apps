@@ -13,3 +13,7 @@ As an agent, I want to search a notebook's text, so that I can find the note tha
 - Matching is plain text, ignores capitals, and puts title matches first, then newest.
 - A blank query returns no notes; an unknown notebook is an error.
 - Nothing is changed.
+
+## Related
+
+- Design: [Notebooks for agents](../designs/002-notebooks-for-agents.md)
