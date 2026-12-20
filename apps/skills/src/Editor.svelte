@@ -1,98 +1,60 @@
-<script>
-  import Popup from 'framework7-svelte/components/popup.svelte';
-  import Page from 'framework7-svelte/components/page.svelte';
-  import Navbar from 'framework7-svelte/components/navbar.svelte';
-  import Link from 'framework7-svelte/components/link.svelte';
-  import BlockFooter from 'framework7-svelte/components/block-footer.svelte';
-  import { isMarkdown, renderMarkdown, stripFront } from './skill.js';
-  import { app, canSave, cancelEdit, editorStatus, isRoot, save } from './skills.svelte.js';
-  import { pressable } from './elements.js';
-  import BarVerb from './BarVerb.svelte';
-  import ModeSwitch from './ModeSwitch.svelte';
-  import { keepCaretInField } from './caret.js';
+<script lang="ts">
+  import { isMain, isMarkdown, sizeLine, textError, withoutFrontMatter } from './model.ts';
+  import { app, cancelEditor, editorChanged, saveEditor } from './store.svelte.ts';
+  import Markdown from './Markdown.svelte';
 
-  // The prototype's full-screen editor (decision 004), kept drawn until its Popup has closed.
-  let editor = $state(null);
-  $effect(() => {
-    if (app.editor && editor !== app.editor) editor = app.editor;
-  });
-  const open = $derived(!!editor && app.editor === editor);
-  let blocked = $derived(!editor || !canSave(editor));
+  // The editor for one file: the whole window to write in, as Contacts' edit form takes it, with Cancel and Save in the
+  // bar (decision 006). A Markdown file can be previewed as it will read (Write and Preview, under the bar). Its size is
+  // at the foot, as Files counts a folder's items there, or why it can't be saved, in red. Cancel with changes asks
+  // first; a refused save keeps every character and says why in an alert (App.svelte).
+  // Shown only while there is an editor (App.svelte).
+  const editor = $derived(app.editor!);
+  const file = $derived({ path: editor.path });
+  const main = $derived(isMain(file));
+  const problem = $derived(textError(editor.text, main));
+  const segments = [{ title: 'Write' }, { title: 'Preview' }];
 
-  function opened(popup) {
-    if (app.editor === editor) popup.el.querySelector('textarea')?.focus({ preventScroll: true });
-  }
-  // Only Cancel, Escape and Save close the editor (Framework7's own Escape and swipe are off).
-  function closed() {
-    if (app.editor !== editor) editor = null;
-  }
-
-  // Escape asks before discarding a draft, as Cancel does; a question over the editor answers its own Escape.
-  function key(event) {
-    if (event.key !== 'Escape' || app.prompt) return;
-    event.preventDefault();
-    cancelEdit();
-  }
-
-  function send(event) {
-    event?.preventDefault();
-    if (!blocked) void save();
-  }
-
-  function write(event) {
-    editor.draft = event.currentTarget.value;
-    editor.error = '';
-  }
-
-  // The software keyboard: the editor fills what the keyboard leaves of the window (the visual viewport), so the text and
-  // its caret stay above the keyboard while the field scrolls itself.
-  let height = $state(null);
-  let field = $state(null);
-  $effect(() => {
-    const viewport = window.visualViewport;
-    if (!open || !viewport) return;
-    const fit = () => {
-      height = Math.round(viewport.height);
-      // Once the editor has its new height, its text scrolls to the line being typed.
-      requestAnimationFrame(() => { if (field) keepCaretInField(field); });
-    };
-    fit();
-    viewport.addEventListener('resize', fit);
-    return () => viewport.removeEventListener('resize', fit);
-  });
-
+  const changed = (event: Event) => { editor.mode = (event.currentTarget as HTMLElement & { selectedSegmentIndex: number }).selectedSegmentIndex === 1 ? 'preview' : 'write'; };
+  // Escape on a hardware keyboard does what Cancel does (story 006).
+  const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !app.alert) { event.preventDefault(); cancelEditor(); } };
 </script>
 
-<Popup tabletFullscreen opened={open} closeOnEscape={false} swipeToClose={false} onPopupOpened={opened} onPopupClosed={closed}
-  onkeydown={key} class="skills-editor" style={height ? `--skills-editor-height: ${height}px` : ''} id="editor"
-  role="dialog" aria-modal="true" aria-labelledby="editor-title" data-testid="skills-editor" inert={!!app.prompt}>
-  <Page pageContent={false}>
-    <Navbar class="skills-navbar">
-      {#snippet left()}
-        <Link {@attach pressable} data-testid="skills-editor-cancel" onClick={cancelEdit}>Cancel</Link>
-      {/snippet}
-      {#snippet title()}<h2 id="editor-title" class="skills-heading">{editor?.file.path ?? ''}</h2>{/snippet}
-      {#snippet right()}
-        <BarVerb label="Save" {blocked} onPress={send} data-testid="skills-editor-save" />
-      {/snippet}
-    </Navbar>
-    {#if editor}
-      <form class="skills-editor-form" onsubmit={send}>
-        {#if isMarkdown(editor.file)}
-          <ModeSwitch label="Editor mode" modes={['Write', 'Preview']} current={editor.mode} onChoose={mode => { editor.mode = mode; }} />
+<svelte:window onkeydown={escape} />
+
+<!-- With changes nothing behind it can be tapped, and no gesture throws them away. -->
+<nc-sheet presented={!editor.closing || undefined} modal-presentation-style="fullScreen" data-testid="editor"
+  is-modal-in-presentation={editorChanged() || undefined} ondidAttemptToDismiss={cancelEditor} ondidDismiss={() => (app.editor = null)}>
+  <nc-stack>
+    <nc-screen title={editor.path} ground="plain">
+      <nc-bar-item system-item="cancel" placement="leading" data-testid="editor-cancel" onclick={cancelEditor}></nc-bar-item>
+      <nc-bar-item title="Save" prominent data-testid="editor-save" onclick={saveEditor}
+        disabled={(!editorChanged() || !!problem || editor.saving) || undefined}></nc-bar-item>
+      <div class="fill">
+        {#if isMarkdown(file)}
+          <nc-segmented-control class="mode" items={segments} selected-segment-index={editor.mode === 'preview' ? 1 : 0}
+            aria-label="Mode" onvalueChanged={changed}></nc-segmented-control>
         {/if}
-        {#if editor.error}<BlockFooter class="skills-error" role="alert">{editor.error}</BlockFooter>{/if}
-        <textarea class="skills-draft skills-mono" bind:this={field} aria-label="File text" spellcheck="false" hidden={editor.mode === 'Preview'}
-          readonly={editor.saving} value={editor.draft} oninput={write} data-testid="skills-editor-text"></textarea>
-        {#if editor.mode === 'Preview'}
-          <!-- The preview scrolls in its own box, so the keyboard can reach it. -->
-          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-          <article class="skills-prose skills-editor-preview" tabindex="0" aria-label="Preview">
-            {@html renderMarkdown(isRoot(editor.file) ? stripFront(editor.draft) : editor.draft)}
-          </article>
+        {#if editor.mode === 'write' || !isMarkdown(file)}
+          <textarea class="text" aria-label={editor.path} data-testid="editor-text" autocapitalize="off" autocomplete="off" spellcheck="false"
+            bind:value={editor.text}></textarea>
+        {:else}
+          <div class="preview"><Markdown text={main ? withoutFrontMatter(editor.text) : editor.text} /></div>
         {/if}
-        <footer class="skills-editor-status" aria-live="polite" data-testid="skills-editor-status">{editorStatus(editor)}</footer>
-      </form>
-    {/if}
-  </Page>
-</Popup>
+        <p class={['size', !!problem && 'error']} role={problem ? 'alert' : undefined}>{problem ?? sizeLine(editor.text)}</p>
+      </div>
+    </nc-screen>
+  </nc-stack>
+</nc-sheet>
+
+<style>
+  /* The space between the bar and the home indicator: the text takes what the mode switch and the size line leave. */
+  .fill { display: flex; flex-direction: column; box-sizing: border-box;
+    height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px)); }
+  .mode { flex: none; margin: 10px 16px 8px; }
+  /* Callout in SF Mono, as the prototype's TextEditor: its text 20 pt from the edges. */
+  .text { flex: 1; min-height: 0; box-sizing: border-box; width: 100%; margin: 0; padding: 8px 20px; border: 0; outline: none; resize: none;
+    background: transparent; font: 400 16px/21px ui-monospace, 'SF Mono', Menlo, monospace; color: var(--nc-color-label); caret-color: var(--nc-tint); }
+  .preview { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: none; padding: 12px 20px; }
+  .size { flex: none; margin: 0; padding: 8px 16px; font: var(--nc-font-footnote); color: var(--nc-color-secondary-label); text-align: center; }
+  .size.error { color: var(--nc-color-system-red); }
+</style>
