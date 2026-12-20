@@ -7,8 +7,8 @@ description: How a NeoCloud app is built, end to end. User stories (what the per
 
 Every app in `apps/<name>/` is built the same way, and `apps/` holds only apps built this way. This skill describes
 that way. Two tools in `apps/` are exceptions, built their own way: the launcher (`apps/desktop`), the frame apps open in, and
-`apps/pwadebug`, the tool for debugging how web apps install. An app built otherwise lives in `f7/<name>/` (Framework7); it is rebuilt to this way, starting from its
-stories, and moves to `apps/` when its web UI is on the shell.
+`apps/pwadebug`, the tool for debugging how web apps install. An app built any other way is rebuilt to this way, starting
+from its stories.
 
 | Part | Where | What it is |
 | --- | --- | --- |

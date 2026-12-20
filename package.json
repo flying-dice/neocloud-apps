@@ -6,7 +6,6 @@
   "workspaces": {
     "packages": [
       "apps/*",
-      "f7/*",
       "packages/*"
     ],
     "catalog": {
@@ -16,11 +15,7 @@
       "@storybook/web-components-vite": "10.6.3",
       "@sveltejs/ts-content-mapper": "0.2.1",
       "@sveltejs/vite-plugin-svelte": "7.3.2",
-      "@xterm/addon-fit": "0.11.0",
-      "@xterm/xterm": "6.0.0",
-      "framework7": "9.4.0",
       "framework7-icons": "5.0.5",
-      "framework7-svelte": "9.4.0",
       "kiwi.js": "1.1.3",
       "lit": "3.3.3",
       "markdown-it": "15.0.3",
@@ -34,7 +29,7 @@
     }
   },
   "scripts": {
-    "build": "bun run --filter \"./apps/*\" --filter \"./f7/*\" build",
+    "build": "bun run --filter \"./apps/*\" build",
     "deploy:dev": "bun scripts/deploy.mjs",
     "deploy:main": "DEPLOY_NAMESPACE=main bun scripts/deploy.mjs",
     "deploy:dev:all": "bun scripts/deploy.mjs --all",

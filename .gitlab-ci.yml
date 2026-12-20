@@ -1,4 +1,4 @@
-# NeoCloud apps monorepo: one install, then the build of every app in apps/* and f7/*, the UI spec checks (each app with a SwiftUI
+# NeoCloud apps monorepo: one install, then the build of every app in apps/*, the UI spec checks (each app with a SwiftUI
 # prototype spec, checked against it), the developer docs on Pages (packages/docs), and dev previews on vos-dev.
 
 workflow:
@@ -40,7 +40,7 @@ spec:
   needs: [build]
   parallel:
     matrix:
-      - APP: [assistants, chats, containers, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, todos]
+      - APP: [assistants, chats, containers, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
   rules:
     - if: '$DEV_APPS'
       when: never

@@ -3,7 +3,7 @@
 // dev~<app>. The pipeline's deploy jobs run this same script, so a local run and CI do the same thing.
 //
 //   bun run deploy:dev                   the apps changed since origin/main, committed or not
-//   bun run deploy:dev -- agents dns     the named apps (folders under apps/ or f7/)
+//   bun run deploy:dev -- agents dns     the named apps (folders under apps/)
 //   bun run deploy:dev:all               every app
 //   bun run deploy:dev -- --dry-run      show what would be deployed
 //   bun run deploy:dev -- --seal-only    build and seal the packages without uploading them
@@ -55,15 +55,9 @@ const names = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
 
 // ---- Which apps ----
 
-// Apps live in apps/ (built the house way) and f7/ (still on Framework7). An app is in one or the other: rebuilding an
-// f7/ app moves its folder to apps/, so a name in both is a mistake, and deploying either copy could be the wrong one.
+// Apps live in apps/: each folder with an app/neocloud.json.
 const folderOf = new Map();
-for (const root of ['apps', 'f7']) {
-  for (const dir of readdirSync(root).filter(dir => existsSync(`${root}/${dir}/app/neocloud.json`))) {
-    if (folderOf.has(dir)) fail(`${dir} is in both ${folderOf.get(dir)} and ${root}/${dir}: an app lives in one of them.`);
-    folderOf.set(dir, `${root}/${dir}`);
-  }
-}
+for (const dir of readdirSync('apps').filter(dir => existsSync(`apps/${dir}/app/neocloud.json`))) folderOf.set(dir, `apps/${dir}`);
 const allApps = [...folderOf.keys()].sort();
 
 function changedApps() {

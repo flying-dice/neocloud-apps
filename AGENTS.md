@@ -7,10 +7,8 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 | Path | What it is |
 | --- | --- |
 | `apps/<name>/` | One app built the house way (`.claude/skills/neocloud-apps-skill/`): `app/` (manifest `neocloud.json` and Luau entry), `src/` (the UI), `requirements/`. Only such apps go here, and the two exceptions below. |
-| `f7/<name>/` | An app still on Framework7 (`framework7-svelte` and `@neocloud/ui`), laid out the same way. It moves to `apps/` once it is rebuilt the house way. |
 | `apps/desktop/` | The launcher, app id `apps`: the Home Screen that opens every registered app in a window. A standing exception: a Svelte page on no UI framework, with its own design (its README). |
 | `apps/pwadebug/` | PWA Debug: the reference install configuration and the tools for debugging installed web apps. A standing exception: a debugging tool, built its own way, not a product app (its README). |
-| `packages/ui/` | `@neocloud/ui`: the iOS frame styles the `f7/` apps import (`@neocloud/ui/ios.css`). |
 | `packages/kit/` | `@neocloud/kit`: NeoCloud's component kit, Lit web components (`nc-*`) and their `NC*` classes, and the Svelte patterns Chats and Assistants use. |
 | `packages/shell/` | `@neocloud/shell`: the app shell as framework-neutral custom elements (`nc-app`, `nc-stack`, `nc-screen`, `nc-list`, …) on the kit, and the Notes blueprint its demos share. Its `STYLE-GUIDE.md` is the house look: read it before designing or reviewing any screen. |
 | `packages/pwa/` | `@neocloud/pwa`: what makes an app installable (manifest, icons, page head) as a Vite plugin, `neocloudApp()` (an app's whole Vite config), and the icon generator. |
@@ -18,20 +16,20 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 | `packages/docs/` | `@neocloud/docs`: the developer docs, one Storybook: getting started, the guidelines, every shell element and NC kit component, and the patterns. Not used to align designs with the product: the UI spec does that. |
 | `.claude/skills/neocloud-apps-skill/` | How an app is built here, end to end. See [Skills](#skills). |
 
-Folder names are the app ids, unique across `apps/` and `f7/`, except `desktop`, whose id is `apps`. In `apps/`: `assistants`, `chats`, `containers`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills` and `todos`, the launcher `desktop`, `pwadebug`, and the `notes-*` demos. In `f7/`: `terminal`. `pwadebug` holds the reference install configuration and the tools for debugging installed web apps (see its README). `notes-vanilla`, `notes-svelte`, `notes-react` and `notes-vue` are the same Notes demo built on `@neocloud/shell` in each framework (see packages/shell's README).
+Folder names are the app ids, except `desktop`, whose id is `apps`. In `apps/`: `assistants`, `chats`, `containers`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `terminal` and `todos`, the launcher `desktop`, `pwadebug`, and the `notes-*` demos. `pwadebug` holds the reference install configuration and the tools for debugging installed web apps (see its README). `notes-vanilla`, `notes-svelte`, `notes-react` and `notes-vue` are the same Notes demo built on `@neocloud/shell` in each framework (see packages/shell's README).
 
 ## Commands
 
 Run `bun install` once at the root. Then, from the root or an app folder:
 
-- `bun run build` (root builds every app in `apps/` and `f7/`; in an app folder, only that app).
+- `bun run build` (root builds every app in `apps/`; in an app folder, only that app).
 - `bun run dev` in an app folder for its dev server.
 - `bun run docs` at the root serves the developer docs (`packages/docs`) on port 6006; `bun run --filter @neocloud/docs check` there checks every story renders, in light and dark, against a served build.
 - `bun run spec:extract` in an app folder with a prototype spec (`requirements/prototype/spec/screens.json`) opens each listed screen of the SwiftUI prototype in the Simulator and writes its controls and texts, with their frames, to `requirements/prototype/spec/<device>/` (`packages/tooling/prototype-spec`). `bun run test:spec` builds the web app and checks each screen against that spec in Playwright, with the API answered by `tests/spec/fixtures.js` (the prototype's sample data); reports go to `build/spec/`. When the implementation needs a control the prototype lacks, add it to the prototype and extract again.
 - `bun run deploy:dev` deploys the apps changed since `origin/main` to the dev namespace on vos-dev, as the pipeline does. `bun run deploy:dev -- agents dns` deploys named apps, `bun run deploy:dev:all` every app, `bun run deploy:main` the same to the main namespace (bare app ids, listener 8443; the CI job `deploy-main` is manual), and `--dry-run` or `--seal-only` stop before the upload. It reads `VOS_DEV_HOST` and `NEOCLOUD_API_TOKEN` from `.env` (copy `.env.example`; `.env` is gitignored).
 
 
-Dependency versions the house stack shares (Svelte, Vite, the kit's and the shell's dependencies, the Framework7 set the `f7/` apps share) are pinned once, in `workspaces.catalog` in the root `package.json`, and apps declare them as `"catalog:"`: change a version there and run `bun install`. A dependency only one app needs, such as React or Vue in the `notes-react` and `notes-vue` demos, is pinned to an exact version in that app's own `package.json`, so the app is self-contained; it doesn't go in the catalog. Svelte is the house's choice of framework; the shell works in any, which the other demos show.
+Dependency versions the house stack shares (Svelte, Vite, the kit's and the shell's dependencies) are pinned once, in `workspaces.catalog` in the root `package.json`, and apps declare them as `"catalog:"`: change a version there and run `bun install`. A dependency only one app needs, such as React or Vue in the `notes-react` and `notes-vue` demos, is pinned to an exact version in that app's own `package.json`, so the app is self-contained; it doesn't go in the catalog. Svelte is the house's choice of framework; the shell works in any, which the other demos show.
 
 ## Working rules
 
@@ -50,8 +48,6 @@ Svelte 5 and Vite on `@neocloud/shell`, laid out as `apps/notes-svelte`, the ref
 - **The shell's elements.** Screens are `nc-app`, `nc-stack`, `nc-screen`, `nc-list`, `nc-row` and the rest of `@neocloud/shell`, with `@neocloud/kit`'s elements only where the shell has none (sheets, alerts, the iPad split view). Don't style their insides, wrap another kit, or copy one into an app.
 - **The build.** `vite.config.js` is `neocloudApp()` from `@neocloud/pwa/vite` with `kit()` and `svelte()`; `src/main.ts` imports `@neocloud/shell` and mounts `App.svelte`.
 - **Bundled locally.** Everything ships in the Vite build. Nothing loads from a CDN or another origin.
-
-The `f7/` apps keep their Framework7 Svelte setup until they are rebuilt; a change to one is a fix, not a redesign.
 
 ## CI and releases
 

@@ -1,7 +1,0 @@
-{
-  "name": "@neocloud/ui",
-  "private": true,
-  "type": "module",
-  "description": "Shared NeoCloud app UI: the iOS frame styles every Framework7 app imports.",
-  "exports": { "./ios.css": "./ios.css" }
-}
