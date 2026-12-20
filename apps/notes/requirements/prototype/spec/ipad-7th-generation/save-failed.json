@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733233027,
+ "launchedAt": 1797735092700,
  "screenshot": "save-failed.png",
  "problems": [],
  "keyboard": null,
@@ -103,11 +103,11 @@
   {
    "id": 7,
    "role": "text",
-   "name": "2:19",
+   "name": "2:50",
    "frame": [
     32,
     200.5,
-    29.5,
+    32,
     18
    ],
    "within": 5
@@ -117,7 +117,7 @@
    "role": "text",
    "name": "Milk, eggs, coffee beans",
    "frame": [
-    67.5,
+    70,
     200.5,
     167,
     18
@@ -274,11 +274,11 @@
   {
    "id": 21,
    "role": "text",
-   "name": "2:17",
+   "name": "2:48",
    "frame": [
     32,
     430,
-    28.5,
+    32,
     18
    ],
    "selected": true,
@@ -289,9 +289,9 @@
    "role": "text",
    "name": "Still to send: Grandma, the neighbours, the team at work.",
    "frame": [
-    66.5,
+    70,
     430,
-    274.5,
+    267,
     18
    ],
    "selected": true,
@@ -351,11 +351,11 @@
   {
    "id": 27,
    "role": "text",
-   "name": "2:15",
+   "name": "2:46",
    "frame": [
     32,
     516.5,
-    29,
+    32,
     18
    ],
    "within": 25
@@ -365,7 +365,7 @@
    "role": "text",
    "name": "No additional text",
    "frame": [
-    67,
+    70,
     516.5,
     120.5,
     18

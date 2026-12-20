@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733160030,
+ "launchedAt": 1797734974644,
  "screenshot": "search.png",
  "problems": [],
  "keyboard": null,
@@ -103,11 +103,11 @@
   {
    "id": 7,
    "role": "text",
-   "name": "2:18",
+   "name": "2:48",
    "frame": [
     32,
     200.5,
-    29.5,
+    32,
     18
    ],
    "within": 5
@@ -117,7 +117,7 @@
    "role": "text",
    "name": "Milk, eggs, coffee beans",
    "frame": [
-    67.5,
+    70,
     200.5,
     167,
     18

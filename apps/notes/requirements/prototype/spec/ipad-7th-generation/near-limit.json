@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733152735,
+ "launchedAt": 1797734965452,
  "screenshot": "near-limit.png",
  "problems": [],
  "keyboard": null,
@@ -103,11 +103,11 @@
   {
    "id": 7,
    "role": "text",
-   "name": "2:18",
+   "name": "2:48",
    "frame": [
     32,
     200.5,
-    29.5,
+    32,
     18
    ],
    "within": 5
@@ -117,7 +117,7 @@
    "role": "text",
    "name": "Milk, eggs, coffee beans",
    "frame": [
-    67.5,
+    70,
     200.5,
     167,
     18
@@ -272,11 +272,11 @@
   {
    "id": 21,
    "role": "text",
-   "name": "2:16",
+   "name": "2:46",
    "frame": [
     32,
     430,
-    29.5,
+    32,
     18
    ],
    "within": 19
@@ -286,9 +286,9 @@
    "role": "text",
    "name": "Still to send: Grandma, the neighbours, the team at work.",
    "frame": [
-    67.5,
+    70,
     430,
-    274.5,
+    267,
     18
    ],
    "within": 19
@@ -345,11 +345,11 @@
   {
    "id": 27,
    "role": "text",
-   "name": "2:14",
+   "name": "2:44",
    "frame": [
     32,
     516.5,
-    29.5,
+    32,
     18
    ],
    "within": 25
@@ -359,7 +359,7 @@
    "role": "text",
    "name": "No additional text",
    "frame": [
-    67.5,
+    70,
     516.5,
     120.5,
     18
@@ -876,11 +876,11 @@
   {
    "id": 71,
    "role": "text",
-   "name": "Notes · 15 November 2025 at 2:19",
+   "name": "Notes · 15 November 2025 at 2:49",
    "frame": [
-    489.25,
+    488,
     78,
-    206.5,
+    209,
     16
    ]
   },

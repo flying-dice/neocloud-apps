@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797732880322,
+ "launchedAt": 1797734726876,
  "screenshot": "near-limit.png",
  "problems": [],
  "keyboard": null,
@@ -68,11 +68,11 @@
   {
    "id": 4,
    "role": "text",
-   "name": "Notes · 15 November 2025 at 2:14",
+   "name": "Notes · 15 November 2025 at 2:45",
    "frame": [
-    97.67,
+    96.67,
     108.33,
-    206.67,
+    208.67,
     15.67
    ]
   },

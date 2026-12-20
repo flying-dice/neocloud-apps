@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797732919352,
+ "launchedAt": 1797734751017,
  "screenshot": "deleted-note.png",
  "problems": [],
  "keyboard": null,
@@ -68,22 +68,22 @@
   {
    "id": 4,
    "role": "text",
-   "name": "Deleted 17 December 2026 at 2:15",
+   "name": "Deleted 17 December 2026 at 2:45",
    "frame": [
-    96,
+    94.83,
     108.33,
-    210,
+    212.33,
     15.67
    ]
   },
   {
    "id": 5,
    "role": "text",
-   "name": "Edited 8 December 2026 at 2:15",
+   "name": "Edited 8 December 2026 at 2:45",
    "frame": [
-    102.67,
+    101.5,
     128,
-    196.67,
+    199,
     15.67
    ]
   },

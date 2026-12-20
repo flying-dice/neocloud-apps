@@ -81,13 +81,11 @@ struct NoteEditor: View {
                 ToolbarItem(placement: .topBarLeading) { ExpandButton() }
             }
             ToolbarItemGroup(placement: .primaryAction) {
-                // Left to right: ⋯, compose, and while typing Done, which puts the keyboard away (story 002) and is
-                // then the outermost; otherwise compose is (rules 4 and 20).
+                // Left to right: ⋯, then compose, the outermost, typing or not (rules 4 and 20). No Done: the bar never
+                // changes when the keyboard comes up, and the keyboard goes away by the system's own means, a drag
+                // down the text (iPhone, above) or the keyboard's hide key (iPad) (decision 009).
                 Menu { NoteMenu(note: note) } label: { Label("More", systemImage: "ellipsis.circle") }
                 ComposeButton(compose: compose)
-                if typing {
-                    Button("Done") { typing = false }.fontWeight(.semibold)
-                }
             }
         }
         // A new note opens ready to type (rule 16).

@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733145417,
+ "launchedAt": 1797734949110,
  "screenshot": "compose.png",
  "problems": [],
  "keyboard": [
@@ -108,11 +108,11 @@
   {
    "id": 7,
    "role": "text",
-   "name": "2:18",
+   "name": "2:48",
    "frame": [
     32,
     200.5,
-    29.5,
+    32,
     18
    ],
    "within": 5
@@ -122,7 +122,7 @@
    "role": "text",
    "name": "Milk, eggs, coffee beans",
    "frame": [
-    67.5,
+    70,
     200.5,
     167,
     18
@@ -279,11 +279,11 @@
   {
    "id": 21,
    "role": "text",
-   "name": "2:19",
+   "name": "2:49",
    "frame": [
     32,
     430,
-    29.5,
+    32,
     18
    ],
    "selected": true,
@@ -294,7 +294,7 @@
    "role": "text",
    "name": "No additional text",
    "frame": [
-    67.5,
+    70,
     430,
     120.5,
     18
@@ -356,11 +356,11 @@
   {
    "id": 27,
    "role": "text",
-   "name": "2:16",
+   "name": "2:46",
    "frame": [
     32,
     516.5,
-    29.5,
+    32,
     18
    ],
    "within": 25
@@ -370,9 +370,9 @@
    "role": "text",
    "name": "Still to send: Grandma, the neighbours, the team at work.",
    "frame": [
-    67.5,
+    70,
     516.5,
-    274.5,
+    267,
     18
    ],
    "within": 25
@@ -429,11 +429,11 @@
   {
    "id": 33,
    "role": "text",
-   "name": "2:14",
+   "name": "2:44",
    "frame": [
     32,
     603,
-    29.5,
+    32,
     18
    ],
    "within": 31
@@ -443,7 +443,7 @@
    "role": "text",
    "name": "No additional text",
    "frame": [
-    67.5,
+    70,
     603,
     120.5,
     18
@@ -672,7 +672,7 @@
    "role": "button",
    "name": "More",
    "frame": [
-    627,
+    696,
     23,
     48,
     44
@@ -684,38 +684,26 @@
    "role": "button",
    "name": "New Note",
    "frame": [
-    683,
+    752,
     23,
-    49,
+    46,
     44
    ],
    "within": 51
   },
   {
    "id": 55,
-   "role": "button",
-   "name": "Done",
-   "frame": [
-    740,
-    31,
-    50,
-    28.5
-   ],
-   "within": 51
-  },
-  {
-   "id": 56,
    "role": "text",
-   "name": "Notes · 20 December 2026 at 2:19",
+   "name": "Notes · 20 December 2026 at 2:49",
    "frame": [
-    488,
+    486.75,
     78,
-    209,
+    211.5,
     16
    ]
   },
   {
-   "id": 57,
+   "id": 56,
    "role": "textbox",
    "name": "Note",
    "frame": [
@@ -726,7 +714,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 57,
    "role": "button",
    "name": "Undo",
    "frame": [
@@ -739,7 +727,7 @@
    "disabled": true
   },
   {
-   "id": 59,
+   "id": 58,
    "role": "button",
    "name": "Redo",
    "frame": [
@@ -752,7 +740,7 @@
    "disabled": true
   },
   {
-   "id": 60,
+   "id": 59,
    "role": "button",
    "name": "Paste",
    "frame": [

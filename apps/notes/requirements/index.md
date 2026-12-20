@@ -44,6 +44,7 @@ A person can write something down in one step, find it again by a word they reme
 - [Notes keeps the house tint](decisions/006-notes-keeps-the-house-tint.md)
 - [No new note among the deleted](decisions/007-no-new-note-among-the-deleted.md)
 - [Three columns on iPad, opening with no note](decisions/008-ipad-three-columns.md)
+- [No Done in the bar: the keyboard goes away by the system's own means](decisions/009-no-done-in-the-bar.md)
 
 ## Non-functional requirements
 
@@ -71,7 +72,8 @@ A person can write something down in one step, find it again by a word they reme
 
 - Should the app reopen the last note it showed, as iPadOS Notes does? (Today it opens on All Notes with none open.)
 - Renaming a folder isn't a story; the Framework7 build couldn't either. Is it wanted?
-- iOS 18 Notes isn't on the simulator: its bold first line, its Done button while typing and its dimmed compose in Recently Deleted are unproven, and the design follows the house where it can't check.
+- iOS 18 Notes isn't on the simulator: its bold first line and its dimmed compose in Recently Deleted are unproven, and the design follows the house where it can't check.
+- A Done button in the bar while typing, to the left of compose, is proposed to the product owner as a house pattern; the design doesn't use it ([decision 009](decisions/009-no-done-in-the-bar.md)).
 
 ## Reference links
 

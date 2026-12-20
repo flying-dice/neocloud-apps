@@ -8,7 +8,7 @@ type: design
 
 The design is the SwiftUI prototype in [`../prototype/`](../prototype/project.yml), built for iOS and iPadOS 18.6 and run on the iPhone 16 Pro and iPad (7th generation) simulators, in light and dark. Every image here is captured from it: the light baselines in `prototype/screens/`, and the dark ones the spec extractor wrote beside each screen's spec in `prototype/spec/<device>/`. The Framework7-era prototype (Liquid Glass, iPadOS 26) was set aside and the app redesigned on the house look and the shell's Notes blueprint.
 
-Evidence is labelled **Measured** (a test, a script or the simulator showed it), **Reviewed** (an independent reviewer found or confirmed it) or **Judgement** (reasoned, untested). No independent review has been run yet (below).
+Evidence is labelled **Measured** (a test, a script or the simulator showed it), **Reviewed** (an independent reviewer found or confirmed it) or **Judgement** (reasoned, untested). One independent review has been run (below).
 
 ## Discover
 
@@ -48,7 +48,7 @@ Principles:
 | Deleting forever | "Delete This Note Forever?"; Files' wording | Files': "Are you sure you want to delete “X”?", "This note will be deleted immediately. You can’t undo this action.", Cancel and Delete (red) | **Measured**: Files' Delete Now on 18.6; its menu reads Recover, Delete Now |
 | Moving a note | a folder picker sheet; a submenu | ⋯ › Move to Folder, every folder, the current one ticked | built; the result shows in the note's line ("Work · date") |
 | Save failure | banner; alert; in the note's line | the note's line turns red: "Not saved. Your text is still here. Try Again"; leaving asks (Stay, Try Again) | [decision 005](../decisions/005-a-failed-save-is-told-in-the-note.md) |
-| Putting the keyboard away | drag only; Done in the bar | Done in the bar while typing, outermost, compose and ⋯ to its left | Judgement: Reminders' and Contacts' editors show Done |
+| Putting the keyboard away | Done outermost while typing; Done left of compose; no Done, the system's own means | no Done: the bar never changes; a drag down the text (iPhone), the keyboard's hide key (iPad), Safari's Done above the keyboard (iPhone web) | **Measured** on 18.6: the drag and the hide key each took the keyboard count from 1 to 0, on a new and a short note; Safari's textarea shows Previous, Next, Done ([decision 009](../decisions/009-no-done-in-the-bar.md)). Done left of compose is put to the product owner as a proposed pattern |
 | Tint | Notes yellow; house blue | house blue | **Measured**: yellow is 1.5:1 on white ([decision 006](../decisions/006-notes-keeps-the-house-tint.md)) |
 | First line as a bold title | styled; plain | plain text | [decision 002](../decisions/002-a-note-is-one-plain-text.md) |
 
@@ -56,7 +56,7 @@ Principles:
 
 <img src="../prototype/screens/iphone-list.png" width="200" alt="iPhone, All Notes: search under the bar, Pinned, Today, Yesterday, each note's title, time and first line, and folder">
 <img src="../prototype/screens/iphone-folders.png" width="200" alt="iPhone, Folders: All Notes, each folder and Recently Deleted with counts and chevrons; New Folder and compose in the bar">
-<img src="../prototype/screens/iphone-compose.png" width="200" alt="iPhone, a new note ready to type, with Done in the bar">
+<img src="../prototype/screens/iphone-compose.png" width="200" alt="iPhone, a new note ready to type, the keyboard up, ⋯ and compose in the bar as at rest">
 <img src="../prototype/spec/iphone-16-pro/note-menu.png" width="200" alt="iPhone, dark: the note's ⋯ with Pin Note, Move to Folder and Delete">
 
 <img src="../prototype/screens/ipad-list.png" width="300" alt="iPad: All Notes beside No Note Open, compose top right of the note's panel">
@@ -70,7 +70,7 @@ Principles:
 | --- | --- | --- | --- |
 | Folders | the first column, behind All Notes' back button | the third column, hidden at rest | New Folder; compose (iPhone) |
 | A place's notes | pushed from Folders | beside the note; sidebar button at its leading edge | ⋯ (a folder other than Notes: Delete Folder); compose (iPhone) |
-| A note | pushed from the list | the rightmost panel; expand button at its leading edge | ⋯ (Pin, Move to Folder, Delete), compose, Done while typing |
+| A note | pushed from the list | the rightmost panel; expand button at its leading edge | ⋯ (Pin, Move to Folder, Delete), compose; the same while typing |
 | A deleted note | read only, deleted and edited dates | same | Delete Now, Recover; compose dimmed (iPad) |
 
 | State | Screen id (spec) | Launch |
@@ -105,10 +105,11 @@ Not tested: landscape, 320 pt width, Dynamic Type, VoiceOver, hardware keyboard 
 
 ## Independent review
 
-Not yet run: this stage had no reviewer agent. A read-only reviewer must be given the vault, the prototype and the style guide (not `src/` or `app/`) before the build stage.
+A senior UX designer reviewed the design (round 1, 2026-12-20).
 
 | Finding | Evidence | Disposition |
 | --- | --- | --- |
+| Major: while typing, Done took the outermost place and compose and ⋯ moved one place left, so compose left the top right and a second tap hit Done (rules 4, 20) | **Reviewed**: iPhone and iPad `compose.png` of round 1 | Fixed: Done removed, the bar the same typing or not; the keyboard goes by the system's means, **Measured** on 18.6 ([decision 009](../decisions/009-no-done-in-the-bar.md)). Done left of compose is put to the product owner as a proposed pattern, unused |
 
 ## Handoff to the web UI
 
@@ -123,18 +124,19 @@ Not yet run: this stage had no reviewer agent. A read-only reviewer must be give
 | Row shortcuts | swipe (Pin; Delete, full swipe) and long press (Pin, Move to Folder, Delete; deleted: Recover, Delete Now) | Row actions | |
 | The note | `nc-screen ground="plain"`, `nc-content` with the meta line (`nc-meta center`) and one `textarea` (`autofocus` when new) | Notes app | 16, 17 |
 | ⋯ menus | `nc-bar-item image="ellipsis.circle"` with `nc-action`s; Move to Folder a submenu with `checked` | Menus | 4 |
-| Compose, New Folder, Done, Recover, expand | `nc-bar-item system-item="compose"` (outermost), `image="folder.badge.plus"`, `title="Done" prominent`, `title="Recover"`, `image="arrow.up.left.and.arrow.down.right"` placement leading | | 4, 19, 20 |
+| Compose, New Folder, Recover, expand | `nc-bar-item system-item="compose"` (outermost, typing or not), `image="folder.badge.plus"`, `title="Recover"`, `image="arrow.up.left.and.arrow.down.right"` placement leading. No Done: the bar doesn't change while typing ([decision 009](../decisions/009-no-done-in-the-bar.md)) | | 4, 19, 20 |
 | Empty, failed, no results | `nc-content-unavailable-view` | | |
 
 Keyboard: Command-N starts a note; Return saves New Folder; Escape cancels an alert. Assistive technology: compose is named "New Note", ⋯ "More", the expand button "Full Screen" / "Exit Full Screen", the mic "Dictate".
 
-Where the design overrides the style guide: none known. The search field sits where the shell puts it (10 pt under the bar).
+Where the design overrides the style guide: none known. An earlier round put Done outermost while typing, which broke rules 4 and 20; it is gone ([decision 009](../decisions/009-no-done-in-the-bar.md)). Putting the keyboard away on the web is left to Safari: its Done above the keyboard on iPhone, the hide key on iPad. Check in the build that an installed app on iPhone still shows Safari's bar above the keyboard. The search field sits where the shell puts it (10 pt under the bar).
 
 ## Known limits and decisions needed
 
 - **Secondary text in light is 3.4:1** against the 4.5:1 the index asks for: it is iOS's own `secondaryLabel`, used by every list. Decide: accept the system colour, or ask for a darker grey across the house.
 - **`folder.badge.plus` is not in the kit's symbols**: the web needs it (or another New Folder symbol).
-- **iOS 18 Notes is unproven** on the simulator: its bold first line, Done while typing and dimmed compose in Recently Deleted are Judgement.
+- **iOS 18 Notes is unproven** on the simulator: its bold first line and dimmed compose in Recently Deleted are Judgement.
+- **Proposed pattern for the product owner:** Done while typing, to the left of compose (compose stays outermost). Not used by this design ([decision 009](../decisions/009-no-done-in-the-bar.md)); asked for only if an installed web app on iPhone turns out to have no way to put the keyboard away.
 - Reopening the last note, renaming folders: open questions in the [index](../index.md#open-questions).
 
 ## Related
@@ -157,4 +159,5 @@ Where the design overrides the style guide: none known. The search field sits wh
 - Decision: [Notes keeps the house tint](../decisions/006-notes-keeps-the-house-tint.md)
 - Decision: [No new note among the deleted](../decisions/007-no-new-note-among-the-deleted.md)
 - Decision: [Three columns on iPad, opening with no note](../decisions/008-ipad-three-columns.md)
+- Decision: [No Done in the bar](../decisions/009-no-done-in-the-bar.md)
 - Design: [Notes API](002-notes-api.md)
