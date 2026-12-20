@@ -72,6 +72,7 @@ quick change to an app that is already built this way.
 - **Secrets** never go in files or commits. A token the user pastes goes straight to where it's used.
 - **Scratch output** (screenshots, measuring scripts, extracted data) goes in the session's scratchpad, never the repo.
 - **Show running work live** in Claude's Simulator panel: the iPhone 17 Pro on iOS 27, and the iPad (7th generation).
-  Don't record videos.
+- **Every visual change ships with a video demo** on its merge request, recorded on those simulators, so it can be
+  approved from the video (AGENTS.md, "A video demo for every visual change").
 - **Don't read the implementation to judge the design.** Reviewers of stories and prototypes get the stories, the
   prototype and the style guide, not `src/` or `app/`, and not your conclusions.
