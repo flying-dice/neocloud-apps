@@ -4,8 +4,8 @@ import { pwa } from '@neocloud/pwa/vite';
 import { kit } from '@neocloud/kit/vite';
 import { variants } from './variants/plugin.js';
 
-// The reference configuration: built exactly as every kit app is (Assistants, Chats), with the shared webApp() and
-// nothing of its own, so installing PWA Debug checks what apps ship. The install variants (variants/) are built
+// The reference configuration: the install configuration every app gets, @neocloud/pwa's pwa() (which neocloudApp()
+// wraps), with nothing of its own, so installing PWA Debug checks what apps ship. The install variants (variants/) are built
 // alongside, each from the same tooling with one change. `bun run build` writes build/public/, which the deploy
 // packages as the app's public/ (scripts/deploy.mjs).
 export default defineConfig({

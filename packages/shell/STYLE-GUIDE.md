@@ -5,7 +5,7 @@ its Notes demos, and grows as more are made. Each rule says what to do, why, and
 app built on the shell gets it without thinking about it. When an app's approved design (its SwiftUI prototype) says
 otherwise, the design wins for that app; note it in the app's README.
 
-**iOS 18 settles open questions.** Where this guide doesn't decide something, do what iOS 18 does, checked on the iOS 18
+**iOS 18 settles open questions.** Where this guide doesn't decide something, do what iOS 18 does, checked on the iOS 18.6
 simulator, not from memory. The rules below that depart from iOS 18 (compose in the bar, no bottom toolbar for one or
 two actions) are deliberate house decisions.
 
@@ -15,8 +15,8 @@ two actions) are deliberate house decisions.
    material or glass, with a small, centred title and the screen's actions in it, the same at the top of the content as
    when the content scrolls under it. No large titles.
    *Why:* calm and predictable on every screen, and nothing about the bar changes as you scroll.
-   *Shell:* `nc-stack` (bar="solid", the default: the kit's `opaque` bar in `--nc-bar-background`). `bar="large"`
-   exists for an app whose design asks for it.
+   *Shell:* `nc-stack` (the kit's `opaque` bar in `--nc-bar-background`). The shell has no large-title bar: a large
+   title would break this rule, so no design asks for one.
 2. **The bar ends cleanly.** At the top of the content there is no hairline, border or divider between the bar and the
    page: the bar finishes and the page's ground begins.
    *Shell:* the bar's hairline only shows once content scrolls under it.

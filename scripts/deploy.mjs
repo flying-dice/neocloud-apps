@@ -3,7 +3,7 @@
 // dev~<app>. The pipeline's deploy jobs run this same script, so a local run and CI do the same thing.
 //
 //   bun run deploy:dev                   the apps changed since origin/main, committed or not
-//   bun run deploy:dev -- agents dns     the named apps (folders under apps/)
+//   bun run deploy:dev -- agents dns     the named apps (folders under apps/ or f7/)
 //   bun run deploy:dev:all               every app
 //   bun run deploy:dev -- --dry-run      show what would be deployed
 //   bun run deploy:dev -- --seal-only    build and seal the packages without uploading them
@@ -55,7 +55,16 @@ const names = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
 
 // ---- Which apps ----
 
-const allApps = readdirSync('apps').filter(dir => existsSync(`apps/${dir}/app/neocloud.json`)).sort();
+// Apps live in apps/ (built the house way) and f7/ (still on Framework7). An app is in one or the other: rebuilding an
+// f7/ app moves its folder to apps/, so a name in both is a mistake, and deploying either copy could be the wrong one.
+const folderOf = new Map();
+for (const root of ['apps', 'f7']) {
+  for (const dir of readdirSync(root).filter(dir => existsSync(`${root}/${dir}/app/neocloud.json`))) {
+    if (folderOf.has(dir)) fail(`${dir} is in both ${folderOf.get(dir)} and ${root}/${dir}: an app lives in one of them.`);
+    folderOf.set(dir, `${root}/${dir}`);
+  }
+}
+const allApps = [...folderOf.keys()].sort();
 
 function changedApps() {
   let base = process.env.DEPLOY_BASE || '';
@@ -68,7 +77,7 @@ function changedApps() {
     ...git('ls-files', '--others', '--exclude-standard').split('\n'),
   ].filter(Boolean);
   if (changed.some(path => SHARED.test(path))) return allApps;
-  return allApps.filter(dir => changed.some(path => path.startsWith(`apps/${dir}/`)));
+  return allApps.filter(dir => changed.some(path => path.startsWith(`${folderOf.get(dir)}/`)));
 }
 
 function selection() {
@@ -158,19 +167,20 @@ async function moduleLibrary(name, scratch) {
 // ---- One app ----
 
 async function sealApp(dir, scratch) {
-  const manifest = JSON.parse(readFileSync(`apps/${dir}/app/neocloud.json`, 'utf8'));
+  const folder = folderOf.get(dir);
+  const manifest = JSON.parse(readFileSync(`${folder}/app/neocloud.json`, 'utf8'));
   const id = manifest.app;
-  if (!/^[a-z][a-z0-9-]{0,47}$/.test(id)) throw new Error(`Bad app id in apps/${dir}/app/neocloud.json: ${id}`);
+  if (!/^[a-z][a-z0-9-]{0,47}$/.test(id)) throw new Error(`Bad app id in ${folder}/app/neocloud.json: ${id}`);
 
-  const built = spawnSync('bun', ['run', 'build'], { cwd: `apps/${dir}`, stdio: 'inherit' });
+  const built = spawnSync('bun', ['run', 'build'], { cwd: folder, stdio: 'inherit' });
   if (built.status !== 0) throw new Error('The build failed.');
 
   // The app folder, with the build laid over its public/ when the build is not written there.
   const stage = mkdtempSync(join(scratch, `${dir}-`));
-  cpSync(`apps/${dir}/app`, stage, { recursive: true });
-  if (existsSync(`apps/${dir}/build/public`)) cpSync(`apps/${dir}/build/public`, join(stage, 'public'), { recursive: true });
+  cpSync(`${folder}/app`, stage, { recursive: true });
+  if (existsSync(`${folder}/build/public`)) cpSync(`${folder}/build/public`, join(stage, 'public'), { recursive: true });
   const page = join(stage, 'public', 'index.html');
-  if (!existsSync(page) || statSync(page).size === 0) throw new Error(`apps/${dir} has no public/index.html.`);
+  if (!existsSync(page) || statSync(page).size === 0) throw new Error(`${folder} has no public/index.html.`);
 
   // The manifest and the loom config carry the dev version; an app with no loom config gets the default one.
   manifest.version = version;
@@ -185,7 +195,7 @@ async function sealApp(dir, scratch) {
   const extra = [];
   const allowed = /allow\s*=\s*\{([^}]*)\}/.exec(loom)?.[1].match(/"([a-z_]+)"/g)?.map(entry => entry.slice(1, -1)) ?? [];
   for (const name of allowed) {
-    if (!MODULES[name]) fail(`apps/${dir} allows "${name}", which has no pinned library in scripts/deploy.mjs.`);
+    if (!MODULES[name]) fail(`${folder} allows "${name}", which has no pinned library in scripts/deploy.mjs.`);
     // Supplied for the Linux target from a file, so the package builds the same on any machine that runs neoc.
     const library = await moduleLibrary(name, scratch);
     const file = join(scratch, `${dir}-${name}.so`);

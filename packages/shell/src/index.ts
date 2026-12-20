@@ -1,6 +1,6 @@
 /**
  * @neocloud/shell: the NeoCloud app shell, as custom elements any framework renders (Svelte, React, Vue or none).
- * Opinionated, as Framework7 is: one way to lay out an app, in the house look, on @neocloud/kit's UIKit elements.
+ * Opinionated: one way to lay out an app, in the house look (STYLE-GUIDE.md), on @neocloud/kit's nc-* elements.
  *
  *   <nc-app>                                  the window (fills the page; status bar, keyboard, safe areas)
  *     <nc-stack>                              a navigation stack: add a screen to push it, take it away to pop

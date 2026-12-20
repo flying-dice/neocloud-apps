@@ -2,7 +2,7 @@
   "name": "@neocloud/notes-react",
   "private": true,
   "type": "module",
-  "description": "The shell demo in React: Mailboxes › a mailbox › a message, on @neocloud/shell, installable through @neocloud/pwa.",
+  "description": "The shell demo in React: Folders › a folder's notes › a note, on @neocloud/shell, installable through @neocloud/pwa.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,13 +11,13 @@
   },
   "dependencies": {
     "@neocloud/shell": "workspace:*",
-    "react": "catalog:",
-    "react-dom": "catalog:"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@neocloud/pwa": "workspace:*",
     "vite": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
+    "@vitejs/plugin-react": "6.3.1",
     "@neocloud/kit": "workspace:*"
   }
 }

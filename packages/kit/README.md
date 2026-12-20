@@ -20,7 +20,7 @@ import { menu, action, NCCellAccessory } from '@neocloud/kit';
 ```html
 <nc-window user-interface-idiom="pad">
   <nc-split-view-controller split-style="doubleColumn">
-    <nc-navigation-controller slot="primary" prefers-large-titles>
+    <nc-navigation-controller slot="primary">
       <nc-view-controller title="Settings">
         <nc-collection-view list-appearance="sidebar" scrolls="false">
           <nc-list-section>
@@ -86,7 +86,7 @@ bars stay on screen above the keyboard (`--nc-window-height`). `Screen` bar item
 </script>
 
 <NavigationStack>
-  <Screen title="Settings" largeTitle search="Search">
+  <Screen title="Settings" search="Search">
     <GroupedList sections={[{ rows: [{ title: 'General', symbol: 'gear', tile: 'systemGray', accessory: 'chevron', onselect }] }]} />
   </Screen>
 </NavigationStack>

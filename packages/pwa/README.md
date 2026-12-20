@@ -6,11 +6,15 @@ framework. It is separate from the shell (`@neocloud/shell`): an app can take on
 ```js
 // vite.config.js: the whole config of a NeoCloud app
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { neocloudApp } from '@neocloud/pwa/vite';
+import { kit } from '@neocloud/kit/vite';
 
-export default defineConfig(neocloudApp({ name: 'Notes', icons: new URL('./app-icon/', import.meta.url), plugins: [react()] }));
+export default defineConfig(neocloudApp({ name: 'Notes', icons: new URL('./app-icon/', import.meta.url), plugins: [kit(), svelte()] }));
 ```
+
+That is `apps/notes-svelte`'s config, the house way. Another framework passes its own plugin instead of `svelte()`
+(`apps/notes-react`, `apps/notes-vue`).
 
 - `neocloudApp()` is the framework's plugins, then `pwa()`, and the build every app shares (one bundle in
   `build/public/` with relative paths, which `scripts/deploy.mjs` packages).

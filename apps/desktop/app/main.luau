@@ -1,4 +1,5 @@
--- The NeoCloud desktop (Framework7 Svelte, built into public/): every app that registers itself, opened in windows.
+-- The NeoCloud desktop (a Svelte page with no UI framework, built into public/): every app that registers itself, opened
+-- in windows.
 --
 -- This app owns the `registry` KV namespace and shares it with every app ("share": "*" in neocloud.json). An app
 -- appears on the desktop by allowlisting the registry URI and writing its entry under its own name:

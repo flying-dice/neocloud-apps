@@ -154,7 +154,7 @@ const warned = new Set<string>();
 function missingSymbol(name: string) {
   if (warned.has(name)) return;
   warned.add(name);
-  console.warn(`[nc-kit] No symbol "${name}": not one of the bundled SF Symbols or a registered custom symbol. To bundle another SF Symbol, add it to scripts/sf-symbols/names.txt and run \`npm run symbols:extract\`.`);
+  console.warn(`[nc-kit] No symbol "${name}": not one of the bundled SF Symbols or a registered custom symbol. To bundle another SF Symbol, map it to an open glyph in packages/kit/scripts/open-symbols.mjs and run \`bun scripts/open-symbols.mjs\` there.`);
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;

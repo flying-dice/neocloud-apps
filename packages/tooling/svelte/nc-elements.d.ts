@@ -1,6 +1,7 @@
-// The @neocloud/kit custom elements (nc-*) that the Svelte apps write straight into their markup, typed for
-// svelte-check through svelte/elements' SvelteHTMLElements. Only the attributes and events the apps use are here:
-// add an element or attribute when an app's markup starts using it. Without an entry, Svelte types an unknown element's
+// The nc-* custom elements (@neocloud/kit's, and @neocloud/shell's) that the Svelte apps write straight into their
+// markup, typed for svelte-check through svelte/elements' SvelteHTMLElements. Only the attributes and events the apps
+// use are here: add an element or attribute (the shell's nc-app, nc-screen, nc-row …) when an app's markup starts
+// using it under `bun run check`. Without an entry, Svelte types an unknown element's
 // attributes as `any`. Attribute names and values are the kit's (`static properties` in packages/kit/src). Included by
 // tsconfig.svelte.json.
 import type { HTMLAttributes } from 'svelte/elements';

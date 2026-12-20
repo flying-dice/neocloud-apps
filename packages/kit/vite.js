@@ -1,7 +1,7 @@
 // The kit's Vite plugin: an app's build carries only the components and SF Symbols it uses.
 //
 //   import { kit } from '@neocloud/kit/vite';
-//   plugins: [svelte(), kit(), pwa({ … })]
+//   export default defineConfig(neocloudApp({ name, icons, plugins: [kit(), svelte()] }));
 //
 // Components. Every component module registers its tag (`define('nc-…', …)`) when it loads, and the kit's entry
 // re-exports them all, so a bundler keeps every one. At build start the plugin finds the tags the app can reach: each

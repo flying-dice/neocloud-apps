@@ -3,6 +3,7 @@
   "name": "Apps",
   "version": "0.0.0-dev",
   "description": "The NeoCloud desktop: every app that registers itself, in windows, iPadOS Stage Manager style.",
+  "entry": "main.luau",
   "apis": [
     "neocloud:http"
   ],

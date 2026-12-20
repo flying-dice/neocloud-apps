@@ -24,16 +24,19 @@ export class NCApp extends NCWindow {
  * then fire `pop` ({ screen }: the screen now on top), so the app updates its state to match; the framework's own
  * removal of the popped screen afterwards is then a no-op.
  *
- * The house look: every bar is the bar material with its hairline and a small title, at the top of the content as
- * when it scrolls (iOS 12's bar). `bar="large"` gives the large-title look instead (a screen asks with `large-title`).
- * `toolbar` shows the screens' toolbar items (<nc-bar-item placement="toolbar">).
+ * The house look: every bar is the solid bar, one fixed colour with a small title, the same at the top of the content as
+ * when it scrolls (STYLE-GUIDE.md, rule 1). There are no large titles. `toolbar` shows the screens' toolbar items
+ * (<nc-bar-item placement="toolbar">), for actions on a selection (rule 4).
  */
 export class NCStack extends NCNavigationController {
-  static override properties = { ...NCNavigationController.properties, bar: {}, toolbar: { type: Boolean } };
-  bar: 'solid' | 'large' = 'solid';
+  static override properties = { ...NCNavigationController.properties, toolbar: { type: Boolean } };
   toolbar = false;
   constructor() {
     super();
+    // The solid bar: one fixed colour, no material, and small titles only (STYLE-GUIDE.md, rule 1).
+    this.prefersLargeTitles = false;
+    this.standardAppearance = 'opaque';
+    this.scrollEdgeAppearance = 'opaque';
     // The app's framework owns the screens: a screen popped by the back button or a swipe waits, hidden, for the app
     // to take it away in answer to `pop`.
     this.keepsPopped = true;
@@ -41,6 +44,7 @@ export class NCStack extends NCNavigationController {
 
   override connectedCallback() {
     super.connectedCallback();
+    this.style.setProperty('--nc-bar-background', 'light-dark(#f9f9f9, #1c1c1e)');
     this.addEventListener('didShow', this.#popped);
   }
   override disconnectedCallback() {
@@ -53,15 +57,6 @@ export class NCStack extends NCNavigationController {
   };
 
   protected override willUpdate(changed: PropertyValues) {
-    if (changed.has('bar')) {
-      const large = this.bar === 'large';
-      this.prefersLargeTitles = large;
-      // The solid bar: one fixed colour, no material (STYLE-GUIDE.md, rule 1). The large-title bar keeps iOS's material.
-      this.standardAppearance = large ? 'default' : 'opaque';
-      this.scrollEdgeAppearance = large ? null : 'opaque';
-      if (large) this.style.removeProperty('--nc-bar-background');
-      else this.style.setProperty('--nc-bar-background', 'light-dark(#f9f9f9, #1c1c1e)');
-    }
     if (changed.has('toolbar')) this.isToolbarHidden = !this.toolbar;
     super.willUpdate(changed);
   }

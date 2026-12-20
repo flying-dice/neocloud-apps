@@ -1,5 +1,5 @@
 {
-  // The strict TypeScript base for a Svelte app (Chats, Assistants): extend it from the app's tsconfig.json and add the
+  // The strict TypeScript base for a Svelte app: extend it from the app's tsconfig.json and add the
   // app's `include` and its content mapper. svelte-check (`bun run check`) uses TypeScript 7's native compiler, which
   // checks .svelte files through @sveltejs/ts-content-mapper. Vite builds without it: Svelte and Vite strip the types.
   "compilerOptions": {

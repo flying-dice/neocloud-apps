@@ -1,4 +1,4 @@
-# NeoCloud apps monorepo: one install, then the build of every app in apps/*, the UI spec checks (each app with a SwiftUI
+# NeoCloud apps monorepo: one install, then the build of every app in apps/* and f7/*, the UI spec checks (each app with a SwiftUI
 # prototype spec, checked against it), the developer docs on Pages (packages/docs), and dev previews on vos-dev.
 
 workflow:
@@ -57,7 +57,7 @@ spec:
       - apps/$APP/build/spec/
       - apps/$APP/build/spec-report/
 
-# The developer docs (packages/docs): how to build an app with the shell and the UI kit, every component, the patterns
+# The developer docs (packages/docs): how to build an app with the shell and the kit, every component, the patterns
 # and the style guide, as one Storybook on the Pages site.
 pages:
   stage: deploy

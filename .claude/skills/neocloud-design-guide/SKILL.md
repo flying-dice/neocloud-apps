@@ -14,8 +14,8 @@ is how to use them, and how to change them.
 | --- | --- |
 | The rules, and why | `packages/shell/STYLE-GUIDE.md` (shown in the docs as Guidelines/Style guide) |
 | The docs (one Storybook) | Published at http://pages.beluga-sirius.net/flying-dice/nc/neocloud-apps (GitLab Pages, from `main`). The source is `packages/docs`; `bun run docs` at the root serves it locally on port 6006 |
-| Guides | `packages/docs/src/guides/`: Welcome, Getting started, Frameworks, Screen anatomy, Composing lists |
-| Patterns (whole screens and flows) | `packages/docs/src/patterns/`: lists, detail pages, menus, search and empty states, the Notes app |
+| Guides | `packages/docs/src/guides/`: Welcome, Getting started, Coming from SwiftUI, Frameworks, Screen anatomy, Composing lists, Style guide |
+| Patterns (whole screens and flows) | `packages/docs/src/patterns/`: lists, detail pages, menus, search and empty states, swipe actions and context menus, edit mode and selection, sheets and alerts, the iPad split view, and whole apps (Notes, Mail, Contacts, Reminders, Settings) |
 | Shell elements (`nc-*`) | `packages/docs/src/shell/`, source in `packages/shell/src/` |
 | NC kit components (`nc-*`) | `packages/docs/src/kit/{atoms,molecules,organisms,templates}/`, source in `packages/kit/src/components/` |
 | How to write a story | `packages/docs/CONVENTIONS.md` |
@@ -26,8 +26,9 @@ Before designing or building a screen, read Guidelines/Style guide, Guidelines/S
 Guidelines/Composing lists. Then find the pattern closest to the screen in Patterns and build from it:
 
 1. Use the shell's elements (`nc-app`, `nc-stack`, `nc-screen`, `nc-bar-item`, `nc-action`, `nc-search`, `nc-list`,
-   `nc-section`, `nc-row`, `nc-message-row`, `nc-content`). Reach for a `nc-*` component only where the shell has no
-   element, and keep the house look inside it.
+   `nc-section`, `nc-row`, `nc-message-row`, `nc-section-index`, `nc-content`). Reach for a kit element (`nc-sheet`,
+   `nc-alert-controller`, `nc-split-view-controller` …) only where the shell has no element, and keep the house look
+   inside it.
 2. Follow the pattern's placement: what goes in the bar and where, what sits under it, the ground, the row kinds.
 3. When reviewing, check the screen against the style guide's rules one by one and name the rule a difference breaks.
 
@@ -66,9 +67,11 @@ Keep the three in step, in one change:
 Then check, from `packages/docs`:
 
 ```sh
-bun run build-storybook
-python3 -m http.server 6050 --bind 127.0.0.1 -d build/storybook &
+bun run build-storybook -o <scratchpad>/storybook
+python3 -m http.server 6050 --bind 127.0.0.1 -d <scratchpad>/storybook &
 bun scripts/check-stories.mjs --url http://127.0.0.1:6050    # every story, light and dark: 0 failing
 ```
+
+(The same recipe as `CONVENTIONS.md`: build into the session scratchpad, never the repo.)
 
 Look at the new story's screenshot at phone size, in light and dark, before calling it done.

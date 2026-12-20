@@ -1,5 +1,7 @@
 # Portfolio design decisions, 12 December 2026
 
+> **Superseded.** History from the Framework7 migration. The apps are now built as `.claude/skills/neocloud-apps-skill/` describes; this no longer governs any app.
+
 The product owner made these decisions for all fifteen NeoCloud product apps. They extend the [approved migration designs](2026-12-03-migration-review/README.md), which define the iPhone and iPad baselines.
 
 ## Desktop follows the approved iPad composition

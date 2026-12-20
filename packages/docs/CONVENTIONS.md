@@ -40,11 +40,11 @@ No device frames, status bars, islands or home indicators: the app sits under th
 
 ## Checking
 
-Symbols must be ones the kit bundles: the checker reports any other as a warning. Build to your own folder and check
-every story in light and dark:
+Symbols must be ones the kit bundles: the checker reports any other as a warning. Build into your scratch folder (an
+agent's session scratchpad, never the repo) and check every story in light and dark:
 
-    bunx storybook build -o /tmp/<you>/sb --quiet
-    python3 -m http.server <port> --bind 127.0.0.1 -d /tmp/<you>/sb &
-    bun scripts/check-stories.mjs --url http://127.0.0.1:<port> --filter nc-kit-atoms --shots /tmp/<you>/shots
+    bunx storybook build -o <scratch>/sb --quiet
+    python3 -m http.server <port> --bind 127.0.0.1 -d <scratch>/sb &
+    bun scripts/check-stories.mjs --url http://127.0.0.1:<port> --filter nc-kit-atoms --shots <scratch>/shots
 
 Look at the screenshots too: a story that renders but looks wrong is not done.

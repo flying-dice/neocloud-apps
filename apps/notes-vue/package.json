@@ -2,7 +2,7 @@
   "name": "@neocloud/notes-vue",
   "private": true,
   "type": "module",
-  "description": "The shell demo in Vue: Mailboxes › a mailbox › a message, on @neocloud/shell, installable through @neocloud/pwa.",
+  "description": "The shell demo in Vue: Folders › a folder's notes › a note, on @neocloud/shell, installable through @neocloud/pwa.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,12 +11,12 @@
   },
   "dependencies": {
     "@neocloud/shell": "workspace:*",
-    "vue": "catalog:"
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@neocloud/pwa": "workspace:*",
     "vite": "catalog:",
-    "@vitejs/plugin-vue": "catalog:",
+    "@vitejs/plugin-vue": "6.1.2",
     "@neocloud/kit": "workspace:*"
   }
 }

@@ -8,6 +8,10 @@ A new app, from nothing to running on the dev node. NeoCloud apps are written in
 finished, and the place to start (copy it when in doubt). The same Notes app in `notes-vanilla`, `notes-react` and
 `notes-vue` shows the shell works anywhere. Coming from iOS? Read **Start here/Coming from SwiftUI** too.
 
+This page is the build. An app's design comes first, in its `requirements/`: the user stories (what a person achieves,
+with no interface), then a SwiftUI prototype for iPhone and iPad that is the design and that the web UI is checked
+against. The repo's `.claude/skills/neocloud-apps-skill/` describes that path end to end.
+
 ## 1. The folder
 
 Folder names are app ids: lowercase letters, digits and hyphens. Make `apps/<id>/` with:
@@ -20,6 +24,7 @@ apps/notes-pro/
   index.html             a title and a script
   vite.config.js         one call (step 2)
   package.json
+  requirements/          the stories, decisions, designs and the SwiftUI prototype
   src/                   the app
 ```
 
@@ -51,23 +56,26 @@ end)
 
 ## 2. Vite
 
-`neocloudApp()` is the whole config: your framework's plugin, then the install configuration, and the build every app
-shares (one bundle in `build/public/`, which the deploy packages).
+`neocloudApp()` is the whole config: the kit's plugin (it keeps only the components and symbols the app names), your
+framework's plugin, then the install configuration, and the build every app shares (one bundle in `build/public/`,
+which the deploy packages).
 
 ```js
 // vite.config.js
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { neocloudApp } from '@neocloud/pwa/vite';
+import { kit } from '@neocloud/kit/vite';
 
 export default defineConfig(neocloudApp({
   name: 'Notes Pro', shortName: 'Notes Pro',
   icons: new URL('./app-icon/', import.meta.url),
-  plugins: [svelte()],
+  plugins: [kit(), svelte()],
 }));
 ```
 
-`package.json` takes its versions from the root catalog, never its own:
+`package.json` takes the versions the apps share from the root catalog (a dependency only this app needs is pinned in
+its own `package.json`):
 
 ```json
 {
@@ -76,7 +84,7 @@ export default defineConfig(neocloudApp({
   "type": "module",
   "scripts": { "dev": "vite", "build": "vite build", "icons": "bun ../../packages/pwa/app-icon.mjs square_pencil" },
   "dependencies": { "@neocloud/shell": "workspace:*" },
-  "devDependencies": { "@neocloud/pwa": "workspace:*", "@sveltejs/vite-plugin-svelte": "catalog:", "svelte": "catalog:", "vite": "catalog:" }
+  "devDependencies": { "@neocloud/kit": "workspace:*", "@neocloud/pwa": "workspace:*", "@sveltejs/vite-plugin-svelte": "catalog:", "svelte": "catalog:", "vite": "catalog:" }
 }
 ```
 

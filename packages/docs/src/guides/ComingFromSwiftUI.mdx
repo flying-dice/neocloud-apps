@@ -75,7 +75,7 @@ NavigationStack {
 | `NavigationStack` | `<nc-stack>` |
 | `NavigationLink`, `.navigationDestination` | Set your state in the row's `select`; render the next `<nc-screen>` while it is set |
 | `.navigationTitle("Inbox")` | `<nc-screen title="Inbox">`. Always the small title: there is no large one in the house look |
-| `.navigationBarTitleDisplayMode(.large)` | Not used (`<nc-stack bar="large">` exists for an app whose approved design asks for it) |
+| `.navigationBarTitleDisplayMode(.large)` | Not used: the house bar has no large titles (style guide, rule 1) |
 | An empty title on a detail page | `title=""`: the back button says where you came from |
 | `NavigationSplitView` | `<nc-split-view-controller>` with an `nc-stack` per column (Patterns/iPad split view) |
 | `TabView` | `<nc-tab-bar-controller>` (NC Kit), only for a handful of equal top-level sections |
@@ -168,7 +168,7 @@ All of them are in Patterns/Sheets, alerts and confirmations.
 The house look (Guidelines/Style guide) differs from iOS 18 in a few decided ways. Build to it, not to the Apple app
 you are copying:
 
-- **Small titles only.** iOS 12's solid bar with a centred title, the same scrolled or not; no large titles.
+- **Small titles only.** The solid bar with a centred title, the same scrolled or not; no large titles.
 - **Actions in the bar.** The primary action (compose, add) is the outermost trailing bar item, where Notes, Mail and
   Reminders put it in a bottom toolbar. A toolbar is only for actions on a selection.
 - **Search on the ground.** The field sits 10 pt below the bar on the page's ground, and stays there while searching:

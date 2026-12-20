@@ -8,11 +8,11 @@ import { screen, screenStory, screenGlobals, appearanceOf } from '../frames.js';
  * framework's own removal of the popped screen is then a no-op.
  *
  * Every screen's bar is the house bar: one fixed colour (no material), a small centred title, the screen's actions, the
- * same at the top of the content as when it scrolls under (Guidelines/Style guide). Screens don't overscroll.
+ * same at the top of the content as when it scrolls under (Guidelines/Style guide). There are no large titles. Screens
+ * don't overscroll.
  *
  * | Attribute | |
  * | --- | --- |
- * | `bar` | `solid` (the house bar, the default) or `large` (large titles, for an app whose design asks for them) |
  * | `toolbar` | shows the screens' toolbar items (`nc-bar-item placement="toolbar"`): only for several actions on a selection |
  *
  * Event: `pop` ({ screen }).
@@ -38,11 +38,4 @@ export const PushAndPop = {
         ${open[1] ? html`<nc-screen title=${open[1]} ground="plain" data-depth="2"><nc-content><p>${open[0]} that are ${open[1].toLowerCase()} would be listed here.</p></nc-content></nc-screen>` : nothing}
       </nc-stack>`, { appearance: appearanceOf(context) });
   },
-};
-
-/** `bar="large"`: large titles that collapse into the bar on scroll, for an app whose design asks for them. */
-export const LargeTitles = {
-  render: (args, context) => screen(html`<nc-stack bar="large"><nc-screen title="Servers" large-title><nc-list><nc-section>
-    <nc-row text="Containers" symbol="server.rack" accessory="chevron"></nc-row><nc-row text="Services" symbol="server.rack" accessory="chevron"></nc-row>
-  </nc-section></nc-list></nc-screen></nc-stack>`, { appearance: appearanceOf(context) }),
 };

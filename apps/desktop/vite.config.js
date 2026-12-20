@@ -5,14 +5,14 @@ import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 const ASSETS = '<!-- launcher assets: the build keeps them inert until their URLs can resolve against the mount (vite.config.js) -->';
-// The Home Screen artwork and web app manifest stay at their Git paths in app/public/, which also keeps the retired kit
-// bundle (README: Building the UI). Only these files are copied into the build or served beside the page.
+// The Home Screen artwork and web app manifest stay at their Git paths in app/public/. Only these files are copied into
+// the build or served beside the page.
 const ARTWORK = ['manifest.json', 'icons/apps-180.png', 'icons/apps-192.png', 'icons/apps-512.png'];
 const artwork = name => readFile(new URL('./app/public/' + name, import.meta.url));
 
 export default defineConfig({
   base: './',
-  // Nothing is copied wholesale into the build: app/public/ holds the retired bundle.
+  // Nothing is copied wholesale into the build: only the artwork above leaves app/public/.
   publicDir: false,
   plugins: [
     svelte(),
@@ -56,7 +56,7 @@ export default defineConfig({
       async generateBundle(_, bundle) {
         // The notices name every package whose code the bundle carries, with its licence text. The Framework7 Icons font
         // is always in it. A module belongs to the package directory after its last node_modules/,
-        // so a nested copy (dom7's own ssr-window) is a package of its own, with its own version and licence.
+        // so a nested copy is a package of its own, with its own version and licence.
         const packages = new Set(['framework7-icons']
           .map(name => fileURLToPath(new URL('./node_modules/' + name, import.meta.url))));
         for (const chunk of Object.values(bundle)) {

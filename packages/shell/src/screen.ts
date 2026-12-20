@@ -6,7 +6,7 @@ import { define } from './define.js';
 /**
  * <nc-screen>: one screen in an <nc-stack>: its bar (title, back button, <nc-bar-item>s, <nc-search>), its ground and
  * its content (the children). `title`; `ground`: grouped (the grey of Settings and of lists of lists, the default) or
- * plain (white: a list of messages, a page of text); `large-title` asks for a large title in a stack with bar="large".
+ * plain (white: a list of messages, a page of text). Its title is always the small one: there are no large titles.
  * When it comes on top it focuses its `[autofocus]` element (a new note's text), straight after the tap that opened
  * it, so iOS brings the keyboard up (an element can't take focus while its screen is still hidden).
  */
@@ -14,14 +14,18 @@ export class NCScreen extends NCViewController {
   // The house look: the search field sits clear of the bar on the page's ground, under the bar's edge, not tucked up
   // against it, with the list's first header close under it.
   static override styles = [NCViewController.styles, css`:host { --nc-search-lift: 0px; --nc-search-after: -10px; }`];
-  static override properties = { ...NCViewController.properties, ground: { reflect: true }, largeTitle: { type: Boolean, attribute: 'large-title' } };
+  static override properties = { ...NCViewController.properties, ground: { reflect: true } };
   ground: 'grouped' | 'plain' = 'grouped';
-  largeTitle = false;
   #shown = new MutationObserver(() => {
     if (!this.hasAttribute('data-visible')) return;
     const field = this.querySelector('[autofocus]') as HTMLElement | null;
     if (field && !field.contains(document.activeElement)) field.focus();
   });
+
+  constructor() {
+    super();
+    this.largeTitleDisplayMode = 'never';
+  }
 
   override connectedCallback() {
     super.connectedCallback();
@@ -34,14 +38,13 @@ export class NCScreen extends NCViewController {
 
   protected override willUpdate(changed: PropertyValues) {
     if (changed.has('ground')) this.viewBackgroundColor = this.ground === 'plain' ? 'systemBackground' : 'systemGroupedBackground';
-    if (changed.has('largeTitle')) this.largeTitleDisplayMode = this.largeTitle ? 'always' : 'never';
     super.willUpdate(changed);
   }
 }
 
 /**
  * <nc-bar-item>: a button in its screen's bar. `placement`: trailing (the default), leading, or toolbar (the stack's
- * bottom toolbar, shown when the stack has `toolbar`). As nc-bar-button-item otherwise: `system-item` (add, edit,
+ * bottom toolbar, shown when the stack has `toolbar`; only for actions on a selection, STYLE-GUIDE.md rule 4). As nc-bar-button-item otherwise: `system-item` (add, edit,
  * done, compose, trash, …), `title`, `image` (an SF Symbol name), `prominent`, `disabled`. A tap fires `click`.
  *
  * With <nc-action> children it is a pull-down instead (Mail's ⋯): a tap opens the menu, and the chosen action fires

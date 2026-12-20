@@ -3,12 +3,15 @@
 The reference install configuration for NeoCloud web apps, with the tools for debugging how they install and lay out on
 iPhone, iPad and desktop. App id `pwadebug`, served at `/apps/pwadebug/`.
 
+**PWA Debug is a standing exception to how apps are built here** (`.claude/skills/neocloud-apps-skill/`): it is a
+debugging tool, not a product app, so it is built its own way and isn't rebuilt on the shell.
+
 ## The known good configuration
 
-PWA Debug is built exactly as every kit app is (Chats, Assistants): the shared `webApp()` from
-`packages/tooling/web-app.js` (manifest, icons and install tags) and the kit's `nc-window` (safe areas, the keyboard,
-the colour behind the status bar and Safari's bars). It adds nothing of its own, so installing it checks what apps
-ship. Change the configuration in those two places, never here.
+PWA Debug installs exactly as every app does: `@neocloud/pwa`'s `pwa()` (manifest, icons and install tags; the same
+plugin `neocloudApp()` wraps) and the kit's window (safe areas, the keyboard, the colour behind the status bar and
+Safari's bars). It adds nothing of its own to either, so installing it checks what apps ship. Change the configuration
+in those places (`packages/pwa`, the kit), never here.
 
 ## Tools
 
@@ -40,7 +43,7 @@ keeps a page's tags as they were when it was added.
   works for new installs although iOS 26 deprecates it. With it: `innerHeight` 874, the document's client height
   812, the visual viewport 874, safe areas 62 top and 34 bottom, and a fixed `bottom: 0` element reaches the bottom of
   the screen. iOS picks the status bar text to suit the page under it (dark on white, white on black). Without it (the
-  variants were measured before the reference took it on) the page starts below the status bar: 812 of 874 pt, top safe area 0.
+  reference, which ships without it) the page starts below the status bar: 812 of 874 pt, top safe area 0.
 - **The strip above an app that starts below the status bar** is painted by iOS, live, from:
   1. a fixed element covering the middle of the top edge: its background, even when only its colour changes;
   2. otherwise the page's background.
@@ -60,8 +63,8 @@ keeps a page's tags as they were when it was added.
   page reports 874 pt and a 62 pt top safe area but starts scrolled to −62, and iOS fades about the top 100 pt whatever
   the page does: Assistants' Lists and + buttons blur, as do the Glass Bar and Inner Scroll titles. A native app's
   buttons sit above that fade; a web page's can't.
-- **iOS 12's bar is the reference** (`NavigationStack bar="solid"`, no `apple-mobile-web-app-status-bar-style`): the
-  bar material (translucent) at the top as when content scrolls under, with the small title and the page's actions.
+- **The solid bar is the reference** (style guide rule 1; `bar="solid"`, no `apple-mobile-web-app-status-bar-style`):
+  one fixed colour at the top as when content scrolls under, with the small title and the page's actions.
   iOS paints the strip above the page in the bar's colour, the bar starts right below it, and content scrolls under it
   with no fade and sharp buttons (Solid Bar and Classic Bar variants, iOS 27.2).
 - **Icons added with `black-translucent` before keep that layout.** On the same phone an older Chats icon draws from the

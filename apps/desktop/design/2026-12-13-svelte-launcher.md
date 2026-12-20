@@ -1,5 +1,7 @@
 # The launcher on Svelte and Framework7, 13 and 14 December 2026
 
+> **Superseded.** History from the Framework7 migration. The apps are now built as `.claude/skills/neocloud-apps-skill/` describes; this no longer governs any app.
+
 The product owner first chose option A in [neocloud-apps#1](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/issues/1): the desktop moved to Svelte 5 and Vite 8 on the Fleet UI Kit. On
 14 December the owner chose a new stack for the portfolio, Framework7 Svelte with its iOS theme, and retitled the issue. That
 choice supersedes the Fleet UI Kit requirement in older decisions

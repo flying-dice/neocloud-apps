@@ -1,4 +1,4 @@
-/* Shared with all NeoCloud apps. Edit in neocloud-app-template and run scripts/sync-ios.mjs.
+/* The iOS frame styles of the Framework7 apps in f7/ (they import @neocloud/ui/ios.css). Delete with the last of them.
    The launcher reads the version before sharing a toolbar. Direct visits keep WebKit's insets. */
 :root.ios {
   /* The same control tint in every app. Keep distinct colours for status and content. */

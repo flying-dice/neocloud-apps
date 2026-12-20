@@ -2,7 +2,7 @@
   "name": "@neocloud/notes-svelte",
   "private": true,
   "type": "module",
-  "description": "The shell demo in Svelte: Mailboxes › a mailbox › a message, on @neocloud/shell, installable through @neocloud/pwa.",
+  "description": "The shell demo in Svelte: Folders › a folder's notes › a note, on @neocloud/shell, installable through @neocloud/pwa.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
