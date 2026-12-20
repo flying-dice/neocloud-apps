@@ -1,9 +1,6 @@
 <script lang="ts">
-  import Sheet from '@neocloud/kit/patterns/Sheet.svelte';
-  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/kit/patterns/Screen.svelte';
-  import ProfileHeader from '@neocloud/kit/patterns/ProfileHeader.svelte';
-  import FormList from '@neocloud/kit/patterns/FormList.svelte';
+  import ProfileHeader from './ProfileHeader.svelte';
+  import Form from './Form.svelte';
   import { KINDS, REGISTERABLE, envName, isComplete, isSecret, secretLabel } from './model.ts';
   import { app, cancelEditor, editorChanged, saveEditor } from './store.svelte.ts';
   import { photoFrom } from './photo.ts';
@@ -89,23 +86,25 @@
   ]);
 </script>
 
-<Sheet open={!editor.closing} ondismiss={cancelEditor} onclosed={() => (app.editor = null)} data-testid="editor">
-  <NavigationStack bar="solid" largeTitles={false}>
-    <Screen title={editor.isNew ? 'New Assistant' : ''} ground="grouped" items={{
-      leading: [{ systemItem: 'cancel', testid: 'editor-cancel', onselect: cancelEditor }],
-      trailing: [{ systemItem: 'done', prominent: true, disabled: editor.saving || !isComplete(draft) || !editorChanged() || variableErrors.length > 0,
-        testid: 'editor-done', onselect: saveEditor }],
-    }}>
-      <ProfileHeader title={undefined} size={120} image={draft.picture || monogram(draft.name, 120)}
-        link={{ title: draft.picture ? 'Change Photo' : 'Add Photo', capsule: true, onselect: () => photoInput?.click() }} />
+<!-- Contacts' New Contact and Edit, as a sheet: Cancel and Done, the picture, then the form. With changes, a swipe down
+     doesn't throw them away: it asks, as Cancel does. -->
+<nc-sheet presented={!editor.closing || undefined} modal-presentation-style="formSheet" detents="large" data-testid="editor"
+  is-modal-in-presentation={editorChanged() || undefined} ondidAttemptToDismiss={cancelEditor} ondidDismiss={() => (app.editor = null)}>
+  <nc-stack>
+    <nc-screen title={editor.isNew ? 'New Assistant' : ''}>
+      <nc-bar-item system-item="cancel" placement="leading" data-testid="editor-cancel" onclick={cancelEditor}></nc-bar-item>
+      <nc-bar-item system-item="done" prominent data-testid="editor-done" onclick={saveEditor}
+        disabled={(editor.saving || !isComplete(draft) || !editorChanged() || variableErrors.length > 0) || undefined}></nc-bar-item>
+      <ProfileHeader size={120} image={draft.picture || monogram(draft.name, 120)}
+        link={{ title: draft.picture ? 'Change Photo' : 'Add Photo', onselect: () => photoInput?.click() }} />
       {#if draft.picture}
         <button type="button" class="remove-photo" onclick={() => (editor.draft.picture = '')}>Remove Photo</button>
       {/if}
       <input bind:this={photoInput} type="file" accept="image/*" hidden onchange={choosePhoto} />
-      <FormList {sections} />
-    </Screen>
-  </NavigationStack>
-</Sheet>
+      <Form {sections} />
+    </nc-screen>
+  </nc-stack>
+</nc-sheet>
 
 <style>
   .remove-photo { display: block; margin: -8px auto 8px; border: 0; background: none; font: var(--nc-font-subheadline); color: var(--nc-color-system-red); cursor: pointer; }

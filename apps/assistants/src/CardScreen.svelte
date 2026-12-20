@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Screen from '@neocloud/kit/patterns/Screen.svelte';
   import AssistantCard from './AssistantCard.svelte';
   import { checkAssistant, editAssistant, shareAssistant, showLogs } from './store.svelte.ts';
   import type { Assistant, CardAction, CardRow } from './types.ts';
@@ -24,7 +23,7 @@
   ]);
 </script>
 
-<Screen title="" ground="grouped" data-screen="card" data-testid="card"
-  items={{ trailing: [{ systemItem: 'edit', label: 'Edit', testid: 'edit', onselect: () => editAssistant(assistant.id) }] }}>
+<nc-screen title="" data-screen="card" data-testid="card">
+  <nc-bar-item system-item="edit" aria-label="Edit" data-testid="edit" onclick={() => editAssistant(assistant.id)}></nc-bar-item>
   <AssistantCard {assistant} {actions} {rows} />
-</Screen>
+</nc-screen>

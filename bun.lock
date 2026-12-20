@@ -9,6 +9,7 @@
       "name": "@neocloud/assistants",
       "dependencies": {
         "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
         "svelte": "catalog:",
       },
       "devDependencies": {

@@ -13,6 +13,7 @@
     "test:spec:built": "playwright test -c playwright.spec.config.js"
   },
   "dependencies": {
+    "@neocloud/shell": "workspace:*",
     "svelte": "catalog:",
     "@neocloud/kit": "workspace:*"
   },
