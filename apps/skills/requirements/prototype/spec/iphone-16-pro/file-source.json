@@ -1,0 +1,136 @@
+{
+ "screen": "file-source",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754334231,
+ "screenshot": "file-source.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "checks.md"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "release-check",
+   "frame": [
+    0,
+    56.33,
+    138.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "checks.md",
+   "frame": [
+    157.67,
+    68,
+    87,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    293,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "# Checks",
+   "frame": [
+    45,
+    116.33,
+    64.33,
+    15.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": " ",
+   "frame": [
+    45,
+    134,
+    8.33,
+    15.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "- The archive is signed.",
+   "frame": [
+    45,
+    151.67,
+    193,
+    15.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "- Record https://releases.example.invalid/very/long/verification/path/that/never/breaks/naturally/and/must/wrap/inside/its/box/v1.2.0/evidence.json in the handover.",
+   "frame": [
+    45,
+    169.33,
+    313.67,
+    87.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "- The changelog names every change.",
+   "frame": [
+    45,
+    259,
+    281.33,
+    15.67
+   ]
+  }
+ ]
+}

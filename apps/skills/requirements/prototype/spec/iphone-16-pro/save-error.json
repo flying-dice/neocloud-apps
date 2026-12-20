@@ -1,0 +1,68 @@
+{
+ "screen": "save-error",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754369656,
+ "screenshot": "save-error.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Couldn’t Save",
+   "frame": [
+    66,
+    381,
+    270,
+    140.33
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Couldn’t Save",
+   "frame": [
+    82,
+    400.67,
+    238,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "The node is busy and didn’t save the file. Your text is still here; try again.",
+   "frame": [
+    82,
+    424.67,
+    238,
+    31.67
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    66,
+    477.33,
+    270,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

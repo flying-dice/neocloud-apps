@@ -1,0 +1,114 @@
+{
+ "screen": "file-text",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754339344,
+ "screenshot": "file-text.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "rubric.txt"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "review-changes",
+   "frame": [
+    0,
+    56.33,
+    152,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "rubric.txt",
+   "frame": [
+    164,
+    68,
+    74,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    293,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "correctness",
+   "frame": [
+    45,
+    116.33,
+    88.67,
+    15.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "clarity",
+   "frame": [
+    45,
+    134,
+    56.33,
+    15.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "tests",
+   "frame": [
+    45,
+    151.67,
+    40.33,
+    15.67
+   ]
+  }
+ ]
+}

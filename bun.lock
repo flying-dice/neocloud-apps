@@ -158,6 +158,24 @@
         "vite": "catalog:",
       },
     },
+    "apps/processes": {
+      "name": "@neocloud/processes",
+      "dependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
+        "svelte": "catalog:",
+      },
+      "devDependencies": {
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "apps/pwadebug": {
       "name": "@neocloud/pwadebug",
       "dependencies": {
@@ -173,6 +191,42 @@
     },
     "apps/services": {
       "name": "@neocloud/services",
+      "dependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
+        "svelte": "catalog:",
+      },
+      "devDependencies": {
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
+    "apps/skills": {
+      "name": "@neocloud/skills",
+      "dependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
+        "svelte": "catalog:",
+      },
+      "devDependencies": {
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
+    "apps/todos": {
+      "name": "@neocloud/todos",
       "dependencies": {
         "@neocloud/kit": "workspace:*",
         "@neocloud/shell": "workspace:*",
@@ -250,39 +304,8 @@
         "vite": "catalog:",
       },
     },
-    "f7/processes": {
-      "name": "@neocloud/processes",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
     "f7/projects": {
       "name": "@neocloud/projects",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "markdown-it": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
-    "f7/skills": {
-      "name": "@neocloud/skills",
       "dependencies": {
         "@neocloud/ui": "workspace:*",
         "framework7": "catalog:",
@@ -303,21 +326,6 @@
         "@neocloud/ui": "workspace:*",
         "@xterm/addon-fit": "catalog:",
         "@xterm/xterm": "catalog:",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
-    "f7/todos": {
-      "name": "@neocloud/todos",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
         "framework7": "catalog:",
         "framework7-icons": "catalog:",
         "framework7-svelte": "catalog:",
@@ -544,7 +552,7 @@
 
     "@neocloud/pages": ["@neocloud/pages@workspace:apps/pages"],
 
-    "@neocloud/processes": ["@neocloud/processes@workspace:f7/processes"],
+    "@neocloud/processes": ["@neocloud/processes@workspace:apps/processes"],
 
     "@neocloud/projects": ["@neocloud/projects@workspace:f7/projects"],
 
@@ -556,11 +564,11 @@
 
     "@neocloud/shell": ["@neocloud/shell@workspace:packages/shell"],
 
-    "@neocloud/skills": ["@neocloud/skills@workspace:f7/skills"],
+    "@neocloud/skills": ["@neocloud/skills@workspace:apps/skills"],
 
     "@neocloud/terminal": ["@neocloud/terminal@workspace:f7/terminal"],
 
-    "@neocloud/todos": ["@neocloud/todos@workspace:f7/todos"],
+    "@neocloud/todos": ["@neocloud/todos@workspace:apps/todos"],
 
     "@neocloud/tooling": ["@neocloud/tooling@workspace:packages/tooling"],
 

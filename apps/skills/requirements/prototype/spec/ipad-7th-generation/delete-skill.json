@@ -1,0 +1,66 @@
+{
+ "screen": "delete-skill",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754160707,
+ "screenshot": "delete-skill.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    337,
+    -79,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Delete “release-check”?",
+   "frame": [
+    503,
+    85.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Agents given this skill earlier keep their copy. You can’t undo this.",
+   "frame": [
+    503,
+    107.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Delete Skill",
+   "frame": [
+    487,
+    166.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

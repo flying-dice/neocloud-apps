@@ -1,0 +1,65 @@
+{
+ "screen": "delete-skill",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754325185,
+ "screenshot": "delete-skill.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Delete “release-check”?",
+   "frame": [
+    24,
+    637.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Agents given this skill earlier keep their copy. You can’t undo this.",
+   "frame": [
+    24,
+    659.33,
+    354,
+    33.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Delete Skill",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

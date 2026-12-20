@@ -1,0 +1,202 @@
+{
+ "screen": "file",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754329686,
+ "screenshot": "file.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "SKILL.md"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "release-check",
+   "frame": [
+    0,
+    56.33,
+    138.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "SKILL.md",
+   "frame": [
+    162.67,
+    68,
+    76.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    293,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Release check",
+   "frame": [
+    20,
+    120.33,
+    148,
+    26.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Confirm the version, the evidence and the published link before a release goes out.",
+   "frame": [
+    20,
+    154.67,
+    322,
+    42.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Before publishing",
+   "frame": [
+    20,
+    209,
+    160.67,
+    24
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "1.",
+   "frame": [
+    20,
+    241,
+    15,
+    20.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Confirm the tag matches the release.",
+   "frame": [
+    43,
+    241,
+    281.33,
+    20.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "2.",
+   "frame": [
+    20,
+    269.33,
+    15,
+    20.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Open each verification link.",
+   "frame": [
+    43,
+    269.33,
+    205.67,
+    20.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "3.",
+   "frame": [
+    20,
+    297.67,
+    15,
+    20.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Read checks.md and tick every check.",
+   "frame": [
+    43,
+    297.67,
+    303.33,
+    20.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "git tag --list 'v1.2.*'",
+   "frame": [
+    32,
+    338,
+    185,
+    15.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "If any check fails, stop and say which one.",
+   "frame": [
+    20,
+    373.67,
+    320,
+    20.33
+   ]
+  }
+ ]
+}

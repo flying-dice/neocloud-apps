@@ -1,0 +1,235 @@
+{
+ "screen": "search",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754284278,
+ "screenshot": "search.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Skills"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Library",
+   "frame": [
+    0,
+    56.33,
+    83.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Skills",
+   "frame": [
+    167.67,
+    68,
+    66.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Skill",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    166.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "release-check, Verify the evidence for a release before it is published, so nothing ships on a broken link.",
+   "frame": [
+    20,
+    166.33,
+    362,
+    66.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "release-check",
+   "frame": [
+    40,
+    179.33,
+    108.33,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Verify the evidence for a release before it is published, so nothing ships on a broken link.",
+   "frame": [
+    40,
+    201.67,
+    321,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    232.67,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "release-notes, Draft release notes from merged changes, grouped by who they matter to, with evidence links.",
+   "frame": [
+    20,
+    232.67,
+    362,
+    66.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "release-notes",
+   "frame": [
+    40,
+    245.67,
+    105,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Draft release notes from merged changes, grouped by who they matter to, with evidence links.",
+   "frame": [
+    40,
+    268,
+    319.33,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    299,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "2 skills",
+   "frame": [
+    20,
+    299,
+    362,
+    33.67
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "value": "evidence",
+   "placeholder": "Search"
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

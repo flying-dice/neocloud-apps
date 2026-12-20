@@ -1,0 +1,129 @@
+{
+ "screen": "editor",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754186450,
+ "screenshot": "editor.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    810,
+    50
+   ],
+   "identifier": "SKILL.md"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    20,
+    31,
+    60.5,
+    28.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "SKILL.md",
+   "frame": [
+    367,
+    35,
+    76.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    743.5,
+    31,
+    46.5,
+    28.5
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    16,
+    80,
+    778,
+    31
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Write",
+   "frame": [
+    16,
+    80,
+    388,
+    32
+   ],
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Preview",
+   "frame": [
+    405,
+    80,
+    389,
+    32
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "SKILL.md",
+   "frame": [
+    15,
+    119,
+    780,
+    929
+   ],
+   "value": "---\nname: release-check\ndescription: Verify the evidence for a release before it is published, so nothing ships on a broken link.\nversion: 1.2.0\ntags: [release, quality]\nauthor: Platform team\n---\n\n# Release check\n\nConfirm the version, the evidence and the published link before a release goes out.\n\n## Before publishing\n\n1. Confirm the tag matches the release.\n2. Open each verification link.\n3. Read `checks.md` and tick every check.\n\n```\ngit tag --list 'v1.2.*'\n```\n\nIf any check fails, **stop** and say which "
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "23 lines · 516 characters",
+   "frame": [
+    330.5,
+    1056,
+    149,
+    16
+   ]
+  }
+ ]
+}

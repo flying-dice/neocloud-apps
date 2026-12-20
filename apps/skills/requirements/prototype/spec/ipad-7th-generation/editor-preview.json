@@ -1,0 +1,194 @@
+{
+ "screen": "editor-preview",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797754190912,
+ "screenshot": "editor-preview.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    810,
+    50
+   ],
+   "identifier": "checks.md"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    20,
+    31,
+    60.5,
+    28.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "checks.md",
+   "frame": [
+    361.5,
+    35,
+    87,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    743.5,
+    31,
+    46.5,
+    28.5
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    16,
+    80,
+    778,
+    31
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Write",
+   "frame": [
+    16,
+    80,
+    388,
+    32
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Preview",
+   "frame": [
+    405,
+    80,
+    389,
+    32
+   ],
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Checks",
+   "frame": [
+    20,
+    135,
+    77,
+    26.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "•",
+   "frame": [
+    20,
+    169.5,
+    8,
+    20.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "The archive is signed.",
+   "frame": [
+    36,
+    169.5,
+    165,
+    20.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "•",
+   "frame": [
+    20,
+    198,
+    8,
+    20.5
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Record https://releases.example.invalid/very/long/verification/path/that/never/breaks/naturally/and/must/wrap/inside/its/box/v1.2.0/evidence.json in the handover.",
+   "frame": [
+    36,
+    198,
+    742,
+    42.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "•",
+   "frame": [
+    20,
+    248.5,
+    8,
+    20.5
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "The changelog names every change.",
+   "frame": [
+    36,
+    248.5,
+    280,
+    20.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "5 lines · 236 characters",
+   "frame": [
+    333.5,
+    1056,
+    143,
+    16
+   ]
+  }
+ ]
+}
