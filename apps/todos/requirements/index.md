@@ -82,7 +82,6 @@ is ticked off in one step, whoever (person or agent) added it.
   offer ⌘Z, but a web page can't use shake without asking for motion access. Story 006 needs a way for a touch-only
   person to undo, decided by the product owner: none (the deletion stands), or a house pattern for Undo that is not a
   toast.
-- **Story 015 needs the backend.** Renaming a list or changing its colour has no route today.
 - **The colour-swatch row and the refused field's sentence are proposed patterns.** Story 007's seven colours need a
   swatch row the shell and kit don't have (the docs' colour well offers any colour), and no house rule says where a
   refused value's sentence goes. Both are built app-locally and proposed for the product owner to decide (design,

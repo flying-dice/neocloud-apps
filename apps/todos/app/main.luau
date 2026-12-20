@@ -201,6 +201,26 @@ local function delete_list(id)
 		then fail(409, "The last list cannot be deleted.") else fail(404, "There is no such list.")
 end
 
+-- Story 015: a list's name and colour change; a name another list has is refused, in any letter case.
+local function change_list(id, input)
+	local name = trim(read(input, "name"))
+	local colour = read(input, "colour")
+	if name == "" then return fail(400, "A list needs a name.") end
+	if unicode.grapheme_count(name) > 60 then return fail(400, "A list name can have at most 60 characters.") end
+	if not colours[colour] then return fail(400, "Choose one of the list colours.") end
+	local same = "id <> $1 AND lower(name COLLATE pg_c_utf8) = lower($2 COLLATE pg_c_utf8)"
+	local result = sql.batch({
+		{ sql = list_lock },
+		{ sql = "SELECT name FROM todo_lists WHERE " .. same, params = { id, name }, rows = true },
+		{ sql = "UPDATE todo_lists SET name = $2, colour = $3 WHERE id = $1 AND NOT EXISTS (SELECT 1 FROM todo_lists WHERE "
+			.. same .. ") RETURNING id", params = { id, name, colour }, rows = true },
+	})
+	if result:get(3):get("rows"):get(1) then return board() end
+	local taken = result:get(2):get("rows"):get(1)
+	if taken then return fail(409, "There’s already a list called " .. taken:get("name") .. ".") end
+	return fail(404, "There is no such list.")
+end
+
 local function update(id, input)
 	local params, problem = values(input)
 	if not params then return fail(400, problem) end
@@ -265,6 +285,7 @@ http.on_request(function(req)
 	if method == "POST" and path == "/api/todos/undo" then return undo(body(req)) end
 	local list = tonumber(path:match("^/api/lists/(%d+)$"))
 	if list and list <= 2147483647 and method == "DELETE" then return delete_list(list) end
+	if list and list <= 2147483647 and method == "PUT" then return change_list(list, body(req)) end
 	local id, action = path:match("^/api/todos/(%d+)/?(%a*)$")
 	id = tonumber(id)
 	if id and id <= 2147483647 then
