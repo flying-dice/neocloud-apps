@@ -1,0 +1,336 @@
+{
+ "screen": "fresh",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797755592596,
+ "screenshot": "fresh.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Sessions"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Sessions",
+   "frame": [
+    124.5,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    -100,
+    70,
+    420,
+    70.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Session 1, 08:33, Running",
+   "frame": [
+    -100,
+    70,
+    420,
+    70.5
+   ],
+   "identifier": "session-1",
+   "selected": true,
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "apple.terminal.fill",
+   "frame": [
+    16,
+    85,
+    40,
+    40
+   ],
+   "identifier": "apple.terminal.fill",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Session 1",
+   "frame": [
+    68,
+    85,
+    74.5,
+    20.5
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "08:33",
+   "frame": [
+    262.5,
+    86.5,
+    41.5,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Running",
+   "frame": [
+    68,
+    107.5,
+    56.5,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 8,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320,
+    20,
+    490,
+    50
+   ],
+   "identifier": "Session 1"
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    332,
+    23,
+    44.5,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Session 1",
+   "frame": [
+    382.5,
+    35,
+    74.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    700.5,
+    23,
+    48,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "New Session",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "textbox",
+   "name": "Terminal input",
+   "frame": [
+    564.5,
+    379,
+    1,
+    22
+   ]
+  },
+  {
+   "id": 14,
+   "role": "toolbar",
+   "name": "Toolbar",
+   "frame": [
+    0,
+    710,
+    810,
+    50
+   ],
+   "identifier": "Toolbar"
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Escape",
+   "frame": [
+    20,
+    721,
+    48,
+    28.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Tab",
+   "frame": [
+    142.5,
+    721,
+    48,
+    28.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Control",
+   "frame": [
+    265,
+    719,
+    70.5,
+    32.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Up Arrow",
+   "frame": [
+    410,
+    719,
+    37.5,
+    32.5
+   ],
+   "identifier": "arrow.up",
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Down Arrow",
+   "frame": [
+    521.5,
+    719,
+    37.5,
+    32.5
+   ],
+   "identifier": "arrow.down",
+   "within": 14
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Left Arrow",
+   "frame": [
+    633.5,
+    721,
+    41,
+    28.5
+   ],
+   "identifier": "arrow.left",
+   "within": 14
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Right Arrow",
+   "frame": [
+    749,
+    721,
+    41,
+    28.5
+   ],
+   "identifier": "arrow.right",
+   "within": 14
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

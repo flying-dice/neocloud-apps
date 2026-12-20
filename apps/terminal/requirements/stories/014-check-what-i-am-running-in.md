@@ -9,7 +9,11 @@ As a person unsure what the terminal is, I want to see the shell, folder, termin
 
 ## Acceptance criteria
 
-- The Session button opens a read-only sheet with the shell, where it started, the terminal type, the size in columns and rows, the scrollback length and the status.
-- The sheet says closing the window ends the session.
-- Done closes the sheet. Nothing in it can be edited. Command-I opens it.
-- The size reads as columns and rows, for example “123 columns, 32 rows”, and the status uses the same words as the bar (Running, Connection away, Shell exited, Session ended, Could not start).
+- For any session the person can read the shell, the folder it started in, the terminal type, the size as columns and rows (for example "123 columns, 32 rows"), how many lines are kept, and its status.
+- The status uses the same words everywhere it appears: Starting, Running, Connection away, Shell exited, Session ended, Could not start.
+- The person is told that closing Terminal ends its sessions.
+- Nothing there can be changed.
+
+## Related
+
+- Design: [Terminal](../designs/001-terminal.md)

@@ -1,0 +1,32 @@
+{
+  "$comment": "The screens the web UI is checked against (packages/tooling/prototype-spec). Each: the prototype's launch arguments (TerminalApp.swift) and steps, and the web's query and steps to reach the same state. The web's ?scenario= mirrors the launch arguments: sample (the three sample sessions, the first open; tests/spec/fixtures.js), fresh (a newly opened Terminal), none; &session=, &state=, &paste=. `Terminal input` is the shell's input field, which has no look of its own and sits where the web terminal's cursor is, so it is not compared.",
+  "bundle": "dev.neocloud.terminal.prototype",
+  "device": "iPhone 16 Pro",
+  "appearance": "dark",
+  "settle": 2,
+  "ignore": ["Terminal input"],
+  "screens": [
+    { "id": "session", "launch": [], "web": { "query": "?scenario=sample", "steps": [] } },
+    { "id": "list", "launch": ["-list"], "web": { "query": "?scenario=sample", "steps": [{ "click": { "testid": "back" } }] } },
+    { "id": "fresh", "launch": ["-fresh", "-typing"], "aboveKeyboard": true,
+      "web": { "query": "?scenario=fresh", "steps": [{ "click": { "testid": "terminal" } }] } },
+    { "id": "starting", "launch": ["-fresh", "-state", "starting"], "web": { "query": "?scenario=fresh&state=starting", "steps": [] } },
+    { "id": "more-menu", "launch": [], "steps": [{ "tap": "More" }],
+      "web": { "query": "?scenario=sample", "steps": [{ "click": { "testid": "more" } }] } },
+    { "id": "info", "launch": ["-info"],
+      "web": { "query": "?scenario=sample", "steps": [{ "click": { "testid": "more" } }, { "click": { "text": "Session Info" } }] } },
+    { "id": "end-alert", "launch": [], "steps": [{ "tap": "More" }, { "tap": "End Session" }],
+      "web": { "query": "?scenario=sample", "steps": [{ "click": { "testid": "more" } }, { "click": { "text": "End Session" } }] } },
+    { "id": "paste-alert", "launch": ["-paste"],
+      "web": { "query": "?scenario=sample&paste=3", "steps": [{ "click": { "testid": "more" } }, { "click": { "text": "Paste" } }] } },
+    { "id": "scrolled", "launch": ["-session", "2", "-scrolled"],
+      "web": { "query": "?scenario=sample&session=2", "steps": [{ "scroll": { "testid": "terminal", "y": -100000 } }] } },
+    { "id": "away", "launch": ["-state", "away"], "web": { "query": "?scenario=sample&state=away", "steps": [] } },
+    { "id": "exited", "launch": ["-session", "3"], "web": { "query": "?scenario=sample&session=3", "steps": [] } },
+    { "id": "ended", "launch": ["-session", "2", "-state", "timedout"], "web": { "query": "?scenario=sample&session=2&state=timedout", "steps": [] } },
+    { "id": "failed", "launch": ["-fresh", "-state", "failed"], "web": { "query": "?scenario=fresh&state=failed", "steps": [] } },
+    { "id": "swipe", "launch": ["-list"], "steps": [{ "swipeLeft": "session-1" }],
+      "web": { "query": "?scenario=sample", "steps": [{ "click": { "testid": "back" } }, { "longPress": { "testid": "session-1" } }] } },
+    { "id": "empty", "launch": ["-none"], "web": { "query": "?scenario=none", "steps": [] } }
+  ]
+}

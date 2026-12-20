@@ -1,0 +1,80 @@
+{
+ "screen": "paste-alert",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797755640252,
+ "screenshot": "paste-alert.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Paste 3 lines?",
+   "frame": [
+    270,
+    480,
+    270,
+    140.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Paste 3 lines?",
+   "frame": [
+    286,
+    500,
+    238,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "The shell runs each line as soon as it arrives.",
+   "frame": [
+    286,
+    523.5,
+    238,
+    32
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    270,
+    576.5,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    405.5,
+    576.5,
+    134.5,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

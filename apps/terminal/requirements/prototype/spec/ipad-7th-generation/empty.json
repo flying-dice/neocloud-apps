@@ -1,0 +1,104 @@
+{
+ "screen": "empty",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797755870260,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Sessions"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Sessions",
+   "frame": [
+    124.5,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320,
+    20,
+    490,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Session",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "apple.terminal",
+   "frame": [
+    537.5,
+    512,
+    55.5,
+    43.5
+   ],
+   "identifier": "apple.terminal",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "No Session Open",
+   "frame": [
+    477.5,
+    512,
+    175,
+    88.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Start a new session to get a shell.",
+   "frame": [
+    450.25,
+    603.5,
+    229.5,
+    18
+   ]
+  }
+ ]
+}

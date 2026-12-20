@@ -9,5 +9,10 @@ As a person who reloads the app, I want a clean, working terminal, so that a sta
 
 ## Acceptance criteria
 
-- Reloading the window starts a new session on an empty screen.
-- The previous session ends when the old page unloads, and at the latest after 3 minutes without word from it.
+- Reloading Terminal starts one new session with no earlier output.
+- The sessions held before the reload end when the old page goes, and at the latest after 3 minutes without word from them.
+
+## Related
+
+- Design: [Terminal](../designs/001-terminal.md)
+- Story: [Leave no shells behind](008-leave-no-shells-behind.md)

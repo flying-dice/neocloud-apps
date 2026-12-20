@@ -1,0 +1,92 @@
+{
+ "screen": "scrolled",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797755495131,
+ "screenshot": "scrolled.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "neocloud@vos-dev: /var/log"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Sessions",
+   "frame": [
+    0,
+    56.33,
+    44,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "neocloud@vos-dev: /var/log",
+   "frame": [
+    90.33,
+    68,
+    221.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "Terminal input",
+   "frame": [
+    200.67,
+    459.33,
+    1,
+    22
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Scroll to Latest",
+   "frame": [
+    342,
+    780,
+    44,
+    44
+   ],
+   "identifier": "arrow.down"
+  }
+ ]
+}

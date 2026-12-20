@@ -1,0 +1,92 @@
+{
+ "screen": "empty",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797755529451,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Sessions"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Sessions",
+   "frame": [
+    165.33,
+    68,
+    71.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Session",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "apple.terminal",
+   "frame": [
+    173.33,
+    407.33,
+    55.33,
+    43.33
+   ],
+   "identifier": "apple.terminal",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Sessions",
+   "frame": [
+    137.83,
+    407.33,
+    126.33,
+    88
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Sessions you start appear here.",
+   "frame": [
+    93,
+    498.33,
+    216,
+    18
+   ]
+  }
+ ]
+}

@@ -5,11 +5,16 @@ importance: "Must have"
 
 # Open a shell
 
-As a person using VOS, I want open Terminal and get a working shell in one window, so that I can start typing commands straight away.
+As a person using VOS, I want to open Terminal and have a working shell straight away, so that I can start typing commands without choosing anything first.
 
 ## Acceptance criteria
 
-- Opening Terminal shows one terminal that fills the window. There is no tab bar, sidebar or list.
-- While the shell starts, a status bar under the terminal shows a spinner and “Starting the shell…”.
-- When the shell is ready, the bar goes away, a prompt and a steady cursor show, and typing goes to the shell.
-- The shell is the host user’s own login shell, started in their home folder, with the terminal type `xterm-256color`.
+- Opening Terminal starts a shell with no question or choice first, and the person can type into it as soon as it is ready.
+- While the shell starts, the person can tell it is starting, and nothing they type is lost (story 007).
+- On a healthy connection the shell is ready within 2 seconds of opening Terminal.
+- The shell is the host user's own login shell, started in their home folder, with the terminal type `xterm-256color`.
+
+## Related
+
+- Design: [Terminal](../designs/001-terminal.md)
+- Decision: [Sessions are listed in one window, as Messages lists conversations](../decisions/001-sessions-listed-in-one-window.md)

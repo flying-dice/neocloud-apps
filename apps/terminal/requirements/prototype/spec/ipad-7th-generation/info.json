@@ -1,0 +1,302 @@
+{
+ "screen": "info",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797755615246,
+ "screenshot": "info.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    70,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    220,
+    580,
+    56
+   ],
+   "identifier": "Session Info"
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Session Info",
+   "frame": [
+    356.5,
+    238,
+    97,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    625,
+    234,
+    50,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Shell",
+   "frame": [
+    147,
+    322.75,
+    37,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Shell, /bin/bash",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Started In",
+   "frame": [
+    147,
+    366.75,
+    74.5,
+    20.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Started In, /var/lib/neocloud",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    399,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Terminal Type",
+   "frame": [
+    147,
+    410.75,
+    106.5,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Terminal Type, xterm-256color",
+   "frame": [
+    131,
+    399,
+    548,
+    44
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    478,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Size",
+   "frame": [
+    147,
+    489.75,
+    32,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Size, 60 columns, 55 rows",
+   "frame": [
+    131,
+    478,
+    548,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    522,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Scrollback",
+   "frame": [
+    147,
+    533.75,
+    79.5,
+    20.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Scrollback, 5,000 lines",
+   "frame": [
+    131,
+    522,
+    548,
+    44
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    566,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Status",
+   "frame": [
+    147,
+    577.75,
+    49,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Status, Running",
+   "frame": [
+    131,
+    566,
+    548,
+    44
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    610,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Closing Terminal ends its sessions.",
+   "frame": [
+    131,
+    610,
+    548,
+    34
+   ],
+   "within": 22
+  }
+ ]
+}
