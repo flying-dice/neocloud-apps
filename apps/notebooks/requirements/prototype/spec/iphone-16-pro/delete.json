@@ -1,0 +1,80 @@
+{
+ "screen": "delete",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749252704,
+ "screenshot": "delete.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Delete “Launch plan”?",
+   "frame": [
+    66,
+    373,
+    270,
+    156.33
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Delete “Launch plan”?",
+   "frame": [
+    82,
+    392.67,
+    238,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Links to it in other notes stay, and lead to a new, empty note. You can’t undo this.",
+   "frame": [
+    82,
+    416.67,
+    238,
+    47.67
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    66,
+    485.33,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Delete",
+   "frame": [
+    201.33,
+    485.33,
+    134.67,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

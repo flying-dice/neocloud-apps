@@ -1,0 +1,121 @@
+{
+ "screen": "new",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749368974,
+ "screenshot": "new.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Notes",
+   "frame": [
+    0,
+    56.33,
+    98.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    227,
+    64.33,
+    57.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "identifier": "note-more",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Saved",
+   "frame": [
+    183.67,
+    108.33,
+    34.67,
+    14.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Title",
+   "frame": [
+    20,
+    128.67,
+    362,
+    34
+   ],
+   "placeholder": "Untitled"
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Markdown",
+   "frame": [
+    15,
+    168.67,
+    372,
+    369.33
+   ]
+  }
+ ]
+}

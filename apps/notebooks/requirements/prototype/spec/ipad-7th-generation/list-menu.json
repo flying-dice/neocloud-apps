@@ -1,0 +1,109 @@
+{
+ "screen": "list-menu",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749472722,
+ "screenshot": "list-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -25,
+    -82.5,
+    550,
+    387.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    67.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Go to Note…",
+   "frame": [
+    125,
+    67.5,
+    250,
+    43.5
+   ],
+   "identifier": "arrow.right.circle",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Arrow Right Circle",
+   "frame": [
+    337,
+    80,
+    20,
+    19
+   ],
+   "identifier": "arrow.right.circle",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    111.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Today’s Note",
+   "frame": [
+    125,
+    111.5,
+    250,
+    43.5
+   ],
+   "identifier": "calendar",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "calendar",
+   "frame": [
+    336.5,
+    124.5,
+    21,
+    17.5
+   ],
+   "identifier": "calendar",
+   "within": 4,
+   "optional": true
+  }
+ ]
+}

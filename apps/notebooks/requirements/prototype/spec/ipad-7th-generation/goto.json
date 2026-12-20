@@ -1,0 +1,504 @@
+{
+ "screen": "goto",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749543533,
+ "screenshot": "goto.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    -90,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    60,
+    580,
+    56
+   ],
+   "identifier": "Go to Note"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    74,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Go to Note",
+   "frame": [
+    362.5,
+    78,
+    85,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    172,
+    548,
+    39
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "RECENT",
+   "frame": [
+    131,
+    172,
+    548,
+    39
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    211,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Launch plan, Return",
+   "frame": [
+    131,
+    211,
+    548,
+    44
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    223,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Launch plan",
+   "frame": [
+    150.5,
+    222.75,
+    133,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Return",
+   "frame": [
+    622.5,
+    225,
+    40.5,
+    16
+   ],
+   "within": 6
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    255,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Navigation map",
+   "frame": [
+    131,
+    255,
+    548,
+    44
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    267,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    299,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "2026-12-19",
+   "frame": [
+    131,
+    299,
+    548,
+    44
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    311,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    343,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Pricing",
+   "frame": [
+    131,
+    343,
+    548,
+    44
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    355,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    387,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Beta feedback",
+   "frame": [
+    131,
+    387,
+    548,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    399,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    431,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Onboarding flow",
+   "frame": [
+    131,
+    431,
+    548,
+    44
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    443,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    475,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 27,
+   "role": "button",
+   "name": "Release checklist",
+   "frame": [
+    131,
+    475,
+    548,
+    44
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    487,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    519,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Press kit",
+   "frame": [
+    131,
+    519,
+    548,
+    44
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    150.5,
+    531,
+    21.5,
+    20
+   ],
+   "identifier": "note.text",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "",
+   "frame": [
+    123,
+    116,
+    564,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "searchbox",
+   "name": "Find or make a note",
+   "frame": [
+    131,
+    126,
+    548,
+    36
+   ],
+   "placeholder": "Find or make a note"
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    137,
+    134.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    654,
+    133,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 37,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "screen": "deleted",
+ "app": "NotebooksPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749566271,
+ "screenshot": "deleted.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "“Pricing” Was Deleted",
+   "frame": [
+    270,
+    449.5,
+    270,
+    201
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "“Pricing” Was Deleted",
+   "frame": [
+    286,
+    469.5,
+    238,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "It was deleted somewhere else. Save what you wrote as a new note, or discard it.",
+   "frame": [
+    286,
+    493,
+    238,
+    48
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Discard",
+   "frame": [
+    270,
+    562,
+    270,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Save as New Note",
+   "frame": [
+    270,
+    606.5,
+    270,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

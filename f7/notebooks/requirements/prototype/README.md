@@ -1,7 +1,0 @@
-# Notebooks design preview
-
-From the repository root, run `npm ci --ignore-scripts` and `npm run preview:design`. Open the printed URL to see Launch plan. Use the browser’s responsive tools to check the prototype sizes: desktop at 1280 × 900, the three panes on a large tablet at 1032 × 1376, the Library overlay on tablet at 834 × 1210, and the navigation stack on phone at 402 × 874. Remove the note query from the preview URL to start at the Library on phone. At 874 × 402, phone landscape shows the notes and reader side by side. The preview starts with sample notes and keeps edits in memory until it exits.
-
-The SwiftUI prototype and approved screenshots set the layout. Large tablets in portrait use the approved iPad pane widths. Desktop follows the iPad card, with its pane widths scaled to the window (the [portfolio decisions](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/blob/c5d9f223de3b5cd17d4798907c8bdef0f9995665/design/2026-12-12-portfolio-decisions.md) of 12 December 2026). To load the four notes from the approved iPhone and iPad captures, run `python requirements/prototype/preview.py --fixture studio` after building. The browser preview serves the same Vite build as NeoCloud, so the navigation bars, icon buttons, search field, and segmented control come from the same Framework7 components in both places.
-
-Notebooks pins `framework7` and `framework7-svelte` 9.4.0 to the Apps launcher's exact versions and uses Framework7's iOS theme. The Framework7 design note records the material differences from this prototype.
