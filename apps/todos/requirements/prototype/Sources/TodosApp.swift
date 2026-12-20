@@ -10,6 +10,9 @@
 //   -newlist       New List     -listinfo <id>   List Info     -deletelist <id>   the question before deleting a list
 //   -failed        the todos didn't load                 -refused         a change the node refused
 //   -nolists       no lists at all                       -selftest        print each story's rules, PASS or FAIL, and exit
+//   -draft <text>  with -adding: what's typed in the new row          -name <text>   with -newlist: the name typed in
+//   -titlerefused  with -todo: its title was left blank, so the old one is back and says why
+//   -sidebar       iPad: Lists shown beside the list, as the list's sidebar button shows it
 import SwiftUI
 
 @main
@@ -60,7 +63,10 @@ struct TodosApp: App {
             if args.contains("-overview") || value("-query") != nil { store.place = nil }
             if let query = value("-query") { store.query = query }
             if let id = value("-todo").flatMap(Int.init) { store.todoID = id; store.calendarShown = args.contains("-calendar") }
+            if let draft = value("-draft") { store.draft = draft }
             if args.contains("-adding") { store.adding = true }
+            if args.contains("-titlerefused") { store.titleRefusedShown = true }
+            if let name = value("-name") { store.pendingListName = name }
             if args.contains("-newtodo") { sheet = .newTodo }
             if args.contains("-newlist") { sheet = .newList }
             if let id = value("-listinfo").flatMap(Int.init) { sheet = .listInfo(id) }
@@ -111,8 +117,15 @@ struct RootView: View {
             .environment(\.expansion, expansion)
         }
         .navigationSplitViewStyle(.balanced)
+        .onAppear {
+            if CommandLine.arguments.contains("-sidebar") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { if windowSize == .regular { columns = .all } }
+            }
+        }
         .onChange(of: store.todoID) { _, id in
             if id != nil { compactColumn = .detail } else if store.place != nil { compactColumn = .content }
+            // The expand arrows go with the todo (rule 19): a todo closed while it filled the window gives the list back.
+            if id == nil && columns == .detailOnly { withAnimation { columns = .doubleColumn } }
         }
         .onChange(of: store.place) { _, place in
             compactColumn = place == nil ? .sidebar : (store.todoID != nil ? .detail : .content)

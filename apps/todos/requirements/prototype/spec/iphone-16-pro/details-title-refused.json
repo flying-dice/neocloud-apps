@@ -1,0 +1,339 @@
+{
+ "screen": "details-title-refused",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738438486,
+ "screenshot": "details-title-refused.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Details"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Work",
+   "frame": [
+    0,
+    56.33,
+    70,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Details",
+   "frame": [
+    173.67,
+    68,
+    55,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    63.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    146.33,
+    322,
+    22
+   ],
+   "value": "Review the rollout checklist",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "A todo needs a title.",
+   "frame": [
+    40,
+    172.33,
+    121.67,
+    15.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    199,
+    362,
+    86.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    210,
+    322,
+    64.33
+   ],
+   "value": "Confirm the release owner and check that the rollback steps are current.",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    320.67,
+    362,
+    59
+   ]
+  },
+  {
+   "id": 9,
+   "role": "switch",
+   "name": "Due Date, Today",
+   "frame": [
+    20,
+    320.67,
+    362,
+    59
+   ],
+   "value": "1",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Due Date, Today",
+   "frame": [
+    39,
+    331.67,
+    116,
+    37
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    39,
+    335.33,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Due Date",
+   "frame": [
+    84,
+    331.67,
+    71,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    84,
+    353,
+    36.33,
+    15.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 14,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    334.67,
+    51,
+    31
+   ],
+   "value": "1",
+   "within": 8
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    379.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "switch",
+   "name": "Flag",
+   "frame": [
+    20,
+    379.67,
+    362,
+    44
+   ],
+   "value": "0",
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Flag",
+   "frame": [
+    39,
+    386.67,
+    30,
+    30
+   ],
+   "identifier": "flag.fill",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Flag",
+   "frame": [
+    39,
+    386.67,
+    77.33,
+    30
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    386.33,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 15
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    459,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    39,
+    466,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "List",
+   "frame": [
+    39,
+    466,
+    72.33,
+    30
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    322.33,
+    470.83,
+    39.67,
+    20.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    538.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Delete Todo",
+   "frame": [
+    20,
+    538.33,
+    362,
+    44
+   ],
+   "within": 24
+  }
+ ]
+}

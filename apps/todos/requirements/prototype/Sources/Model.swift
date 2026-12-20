@@ -87,6 +87,12 @@ final class Store {
     var query = ""
     var calendarShown = false
     var deletingList: Int?
+    /// Launch states for the spec: a New List name typed in already; Details showing its title was refused.
+    var pendingListName = ""
+    var titleRefusedShown = false
+
+    /// The new row's title is refused (over 500 characters): Done is off and Return adds nothing until it is shorter.
+    var draftRefused: Bool { draft.count > Limits.title }
 
     let calendar: Calendar
     private var sequence = 0
@@ -364,6 +370,9 @@ enum SelfTest {
         check("002 500 characters are accepted", s.add(String(repeating: "a", count: 500), in: .list(1)) != nil)
         check("002 501 characters are refused", s.add(String(repeating: "a", count: 501), in: .list(1)) == nil)
         check("002 nothing is added in Completed", s.targetList(.smart(.completed)) == nil)
+        s.adding = true; s.draft = String(repeating: "a", count: 501)
+        check("002 a refused title turns Done off, and Return keeps what was typed", s.draftRefused && s.submitDraft() && s.draft.count == 501)
+        s.adding = false
         s.place = .smart(.today); s.todoID = 2
         s.toggleDone(2)
         check("003 completing leaves the open lists, first in Completed", s.todos(in: .smart(.completed)).first?.id == 2 && !s.todos(in: .smart(.all)).contains { $0.id == 2 })

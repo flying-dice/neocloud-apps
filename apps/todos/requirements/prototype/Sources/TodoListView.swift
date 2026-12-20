@@ -71,7 +71,8 @@ struct TodoListView: View {
             }
             ToolbarItemGroup(placement: .primaryAction) {
                 if store.adding && !wide {
-                    Button("Done") { store.finishAdding() }.fontWeight(.semibold)
+                    // Off while the title is refused, so what was typed is never lost (story 002).
+                    Button("Done") { store.finishAdding() }.fontWeight(.semibold).disabled(store.draftRefused)
                 } else {
                     if case .list(let id) = place {
                         Menu {
@@ -231,8 +232,9 @@ struct NewTodoRow: View {
                     .submitLabel(.next)
                     .onSubmit(submit)
                     .tint(color)
-                if let problem = draft.count > Limits.title ? "A title can have at most 500 characters." : nil {
-                    Text(problem).font(.footnote).foregroundStyle(.red)
+                // Story 002: one sentence under the title, in red, inside the row (the row is the list's last).
+                if draft.count > Limits.title {
+                    Text("A title can have at most 500 characters.").font(.footnote).foregroundStyle(.red)
                 }
             }
             .padding(.vertical, 11)

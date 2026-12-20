@@ -1,0 +1,222 @@
+{
+ "screen": "new-list-refused",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738467410,
+ "screenshot": "new-list-refused.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New List"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New List",
+   "frame": [
+    166.67,
+    89.67,
+    68.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    185.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    172,
+    182,
+    58,
+    58.33
+   ],
+   "identifier": "list.bullet",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    264.33,
+    322,
+    25.67
+   ],
+   "value": "work",
+   "placeholder": "List Name",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "There’s already a list called Work.",
+   "frame": [
+    99.5,
+    313.83,
+    203,
+    15.67
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    384,
+    362,
+    52
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Blue",
+   "frame": [
+    30.67,
+    388,
+    44,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Red",
+   "frame": [
+    80,
+    388,
+    44,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Orange",
+   "frame": [
+    129.67,
+    388,
+    44,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Yellow",
+   "frame": [
+    179,
+    388,
+    44,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Green",
+   "frame": [
+    228.33,
+    388,
+    44,
+    44
+   ],
+   "selected": true,
+   "within": 8
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Purple",
+   "frame": [
+    278,
+    388,
+    44,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Brown",
+   "frame": [
+    327.33,
+    388,
+    44,
+    44
+   ],
+   "within": 8
+  }
+ ]
+}

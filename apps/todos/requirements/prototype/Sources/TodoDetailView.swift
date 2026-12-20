@@ -21,7 +21,8 @@ struct TodoDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if sizeClass == .regular {
-                if let toggle = expansion.toggle {
+                // Only with a todo open, as Chats: expanding an empty state would fill the window with nothing.
+                if let toggle = expansion.toggle, store.todo(store.todoID) != nil {
                     // As iPadOS Notes: expand to fill the window (hiding the list), and collapse back.
                     ToolbarItem(placement: .topBarLeading) {
                         Button(action: toggle) {
@@ -33,7 +34,7 @@ struct TodoDetailView: View {
                 ToolbarItem(placement: .primaryAction) {
                     let place = store.place ?? .smart(.today)
                     if store.adding {
-                        Button("Done") { store.finishAdding() }.fontWeight(.semibold)
+                        Button("Done") { store.finishAdding() }.fontWeight(.semibold).disabled(store.draftRefused)
                     } else {
                         Button { store.adding = true } label: { Label("New Todo", systemImage: "plus") }
                             .disabled(store.failed || store.targetList(place) == nil)
@@ -64,6 +65,7 @@ struct TodoForm: View {
         let list = store.list(todo.listID)
         Form {
             Section {
+                VStack(alignment: .leading, spacing: 4) {
                 TextField("Title", text: $title, axis: .vertical)
                     .focused($titleFocused)
                     .onChange(of: title) { _, new in
@@ -83,13 +85,19 @@ struct TodoForm: View {
                             titleProblem = "A todo needs a title."
                         }
                     }
-                TextField("Notes", text: $notes, axis: .vertical)
-                    .lineLimit(3...12)
-                    .foregroundStyle(.secondary)
-                    .onChange(of: notes) { _, new in store.setNotes(todo.id, new) }
-            } footer: {
-                if let problem = titleProblem ?? (notes.count > Limits.notes ? "Notes can have at most 2,000 characters." : nil) {
-                    Text(problem).foregroundStyle(.red)
+                    // Story 004: one sentence beside the title, in red, inside its row, until the title is changed.
+                    if let titleProblem {
+                        Text(titleProblem).font(.footnote).foregroundStyle(.red)
+                    }
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    TextField("Notes", text: $notes, axis: .vertical)
+                        .lineLimit(3...12)
+                        .foregroundStyle(.secondary)
+                        .onChange(of: notes) { _, new in store.setNotes(todo.id, new) }
+                    if notes.count > Limits.notes {
+                        Text("Notes can have at most 2,000 characters.").font(.footnote).foregroundStyle(.red)
+                    }
                 }
             }
             Section {
@@ -134,6 +142,10 @@ struct TodoForm: View {
                 // One step, asking nothing; Undo with ⌘Z or a shake (decision 005).
                 Button("Delete Todo", role: .destructive) { store.delete(todo.id) }
             }
+        }
+        // The spec's refused state (-titlerefused): the title was left blank, so the one from before is back and says why.
+        .onAppear {
+            if store.titleRefusedShown { store.titleRefusedShown = false; titleProblem = "A todo needs a title." }
         }
     }
 }

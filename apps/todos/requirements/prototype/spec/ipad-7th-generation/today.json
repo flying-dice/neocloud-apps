@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797737259314,
+ "launchedAt": 1797738537158,
  "screenshot": "today.png",
  "problems": [],
  "keyboard": null,
@@ -190,18 +190,6 @@
   {
    "id": 14,
    "role": "button",
-   "name": "Full Screen",
-   "frame": [
-    387,
-    23,
-    44.5,
-    44
-   ],
-   "within": 13
-  },
-  {
-   "id": 15,
-   "role": "button",
    "name": "New Todo",
    "frame": [
     756.5,
@@ -212,7 +200,7 @@
    "within": 13
   },
   {
-   "id": 16,
+   "id": 15,
    "role": "img",
    "name": "Selected",
    "frame": [
@@ -226,7 +214,7 @@
    "optional": true
   },
   {
-   "id": 17,
+   "id": 16,
    "role": "text",
    "name": "No Todo Open",
    "frame": [
@@ -237,7 +225,7 @@
    ]
   },
   {
-   "id": 18,
+   "id": 17,
    "role": "text",
    "name": "Choose a todo from the list.",
    "frame": [

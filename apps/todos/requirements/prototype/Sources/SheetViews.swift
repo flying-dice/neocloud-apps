@@ -1,5 +1,5 @@
 // The sheets: New Todo (from the overview, as iOS 18 Reminders' New Reminder sheet) and a list's New List and List Info
-// (as Reminders' New List: the list's icon in its colour, its name, the seven colours). Cancel leads, the confirming
+// (as Reminders' New List: the list's icon in its colour, its name, the seven colours; the icon is the list's tile). Cancel leads, the confirming
 // action trails and stays off until there is something to keep (measured on iOS 18.6).
 import SwiftUI
 
@@ -63,13 +63,10 @@ struct ListEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    VStack(spacing: 16) {
-                        Image(systemName: "list.bullet")
-                            .font(.system(size: 36, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 88, height: 88)
-                            .background(colour.color, in: Circle())
-                            .accessibilityHidden(true)
+                    VStack(spacing: 12) {
+                        // The list's tile, as Lists and Details' List row show it (one shape per list): the kit's
+                        // rounded-square tile at the size of Settings' header card, not Reminders' round icon.
+                        Tile(symbol: "list.bullet", color: colour.color, size: 58)
                         TextField("List Name", text: $name)
                             .focused($nameFocused)
                             .multilineTextAlignment(.center)
@@ -79,26 +76,34 @@ struct ListEditorView: View {
                             .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                             .submitLabel(.done)
                             .onSubmit { save() }
+                        // A refused name: one sentence under the name, in red, as under every refused field here.
+                        if let problem {
+                            Text(problem.sentence).font(.footnote).foregroundStyle(.red)
+                                .multilineTextAlignment(.center)
+                        }
                     }
                     .padding(.vertical, 8)
-                } footer: {
-                    if let problem { Text(problem.sentence).foregroundStyle(.red) }
                 }
                 Section {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 14) {
+                    // The seven colours in one row (story 007), 44 pt each: app-local until the user decides on a
+                    // swatch row for the kit (the docs' colour well can't keep the choice to seven).
+                    HStack(spacing: 0) {
                         ForEach(ListColour.allCases) { swatch in
                             Button { colour = swatch } label: {
-                                Circle().fill(swatch.color).frame(width: 36, height: 36)
-                                    .padding(4)
+                                Circle().fill(swatch.color).frame(width: 32, height: 32)
+                                    .padding(3)
                                     .overlay { if swatch == colour { Circle().stroke(Color.secondary, lineWidth: 3) } }
                                     .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .frame(maxWidth: .infinity)
                             .accessibilityLabel(swatch.name)
                             .accessibilityAddTraits(swatch == colour ? .isSelected : [])
                         }
                     }
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 4)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
                 }
             }
             .navigationTitle(listID == nil ? "New List" : "List Info")
@@ -112,7 +117,12 @@ struct ListEditorView: View {
         }
         .onAppear {
             if let id = listID, let list = store.list(id) { name = list.name; colour = list.colour }
-            else { colour = store.nextColour; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { nameFocused = true } }
+            else {
+                colour = store.nextColour
+                // A name typed in already (the spec's refused state, launch argument -name).
+                name = store.pendingListName; store.pendingListName = ""
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { nameFocused = true }
+            }
         }
     }
 

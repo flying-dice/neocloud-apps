@@ -49,6 +49,7 @@ is ticked off in one step, whoever (person or agent) added it.
 - [Smart lists are rows, like the person's own lists](decisions/007-smart-lists-are-places.md)
 - [A todo's details are a page, and the iPad's third column](decisions/008-details-are-a-page.md)
 - [A due day is a day, with no time](decisions/009-a-due-day-has-no-time.md)
+- [A refused title or name says why under its field](decisions/010-a-refused-field-says-why-under-it.md)
 
 ## Non-functional requirements
 
@@ -82,6 +83,10 @@ is ticked off in one step, whoever (person or agent) added it.
   person to undo, decided by the product owner: none (the deletion stands), or a house pattern for Undo that is not a
   toast.
 - **Story 015 needs the backend.** Renaming a list or changing its colour has no route today.
+- **The colour-swatch row and the refused field's sentence are proposed patterns.** Story 007's seven colours need a
+  swatch row the shell and kit don't have (the docs' colour well offers any colour), and no house rule says where a
+  refused value's sentence goes. Both are built app-locally and proposed for the product owner to decide (design,
+  Known limits 6 and 7).
 
 ## Reference links
 

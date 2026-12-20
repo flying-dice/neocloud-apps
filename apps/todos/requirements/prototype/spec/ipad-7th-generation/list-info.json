@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797737337033,
+ "launchedAt": 1797738670924,
  "screenshot": "list-info.png",
  "problems": [],
  "keyboard": null,
@@ -85,7 +85,7 @@
     131,
     311,
     548,
-    191.5
+    157.5
    ]
   },
   {
@@ -93,10 +93,10 @@
    "role": "img",
    "name": "List",
    "frame": [
-    361,
+    376,
     330,
-    88,
-    88
+    58,
+    58
    ],
    "identifier": "list.bullet",
    "within": 5,
@@ -110,7 +110,7 @@
     131,
     311,
     548,
-    191.5
+    157.5
    ],
    "value": "Work",
    "placeholder": "List Name",
@@ -122,9 +122,9 @@
    "name": "",
    "frame": [
     131,
-    537.5,
+    503.5,
     548,
-    136
+    52
    ]
   },
   {
@@ -132,10 +132,10 @@
    "role": "button",
    "name": "Blue",
    "frame": [
-    168.5,
-    558.5,
-    36,
-    36
+    155,
+    507.5,
+    44,
+    44
    ],
    "within": 8
   },
@@ -144,10 +144,10 @@
    "role": "button",
    "name": "Red",
    "frame": [
-    256,
-    558.5,
-    36,
-    36
+    231,
+    507.5,
+    44,
+    44
    ],
    "within": 8
   },
@@ -156,10 +156,10 @@
    "role": "button",
    "name": "Orange",
    "frame": [
-    343.5,
-    558.5,
-    36,
-    36
+    307,
+    507.5,
+    44,
+    44
    ],
    "within": 8
   },
@@ -168,10 +168,10 @@
    "role": "button",
    "name": "Yellow",
    "frame": [
-    430.5,
-    558.5,
-    36,
-    36
+    383,
+    507.5,
+    44,
+    44
    ],
    "within": 8
   },
@@ -180,10 +180,10 @@
    "role": "button",
    "name": "Green",
    "frame": [
-    518,
-    558.5,
-    36,
-    36
+    459,
+    507.5,
+    44,
+    44
    ],
    "within": 8
   },
@@ -192,10 +192,10 @@
    "role": "button",
    "name": "Purple",
    "frame": [
-    600,
-    553,
-    47,
-    47
+    535,
+    507.5,
+    44,
+    44
    ],
    "selected": true,
    "within": 8
@@ -205,10 +205,10 @@
    "role": "button",
    "name": "Brown",
    "frame": [
-    168.5,
-    616.5,
-    36,
-    36
+    611,
+    507.5,
+    44,
+    44
    ],
    "within": 8
   }

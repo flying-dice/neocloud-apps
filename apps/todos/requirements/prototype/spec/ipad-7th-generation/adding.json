@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797737323293,
+ "launchedAt": 1797738643668,
  "screenshot": "adding.png",
  "problems": [],
  "keyboard": [
@@ -279,18 +279,6 @@
   {
    "id": 21,
    "role": "button",
-   "name": "Full Screen",
-   "frame": [
-    387,
-    23,
-    44.5,
-    44
-   ],
-   "within": 20
-  },
-  {
-   "id": 22,
-   "role": "button",
    "name": "Done",
    "frame": [
     740,
@@ -301,7 +289,7 @@
    "within": 20
   },
   {
-   "id": 23,
+   "id": 22,
    "role": "img",
    "name": "Selected",
    "frame": [
@@ -315,7 +303,7 @@
    "optional": true
   },
   {
-   "id": 24,
+   "id": 23,
    "role": "text",
    "name": "No Todo Open",
    "frame": [
@@ -326,7 +314,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 24,
    "role": "text",
    "name": "Choose a todo from the list.",
    "frame": [
@@ -337,7 +325,7 @@
    ]
   },
   {
-   "id": 26,
+   "id": 25,
    "role": "button",
    "name": "Undo",
    "frame": [
@@ -350,7 +338,7 @@
    "disabled": true
   },
   {
-   "id": 27,
+   "id": 26,
    "role": "button",
    "name": "Redo",
    "frame": [
@@ -363,7 +351,7 @@
    "disabled": true
   },
   {
-   "id": 28,
+   "id": 27,
    "role": "button",
    "name": "Paste",
    "frame": [
@@ -372,7 +360,8 @@
     40,
     55
    ],
-   "identifier": "assistantPaste:forEvent:"
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
   }
  ]
 }
