@@ -200,8 +200,9 @@ struct PhoneRoot: View {
 }
 
 /// iPad. Names: three columns as iPadOS Notes (STYLE-GUIDE rule 19): the DNS page (hidden at rest), Names, and the open
-/// name. The places column's sidebar button is the split view's own, at the leading edge of Names' bar; in portrait the
-/// places push the list and the name aside (the name keeps its width), as UIKit's displace does, rather than squeezing it.
+/// name. At rest the sidebar button is the split view's own, at the leading edge of Names' bar; while the places are out
+/// it is at the leading edge of the DNS column's bar (HideSidebarItem). In portrait the places push the list and the
+/// name aside (the name keeps its width), as UIKit's displace does, rather than squeezing it.
 /// The log or a setting: two columns as iPadOS Settings: the DNS page with that row highlighted beside the page, since
 /// neither is one of Names' items (decision 005). Choosing Names in the DNS page brings the three columns back.
 struct PadRoot: View {
@@ -226,6 +227,10 @@ struct PadRoot: View {
                     set: { nav.placesShown = $0 == .all; nav.expanded = $0 == .detailOnly })
                 NavigationSplitView(columnVisibility: columns) {
                     ServerView(wide: true)
+                        // While the places are out the column's own button stands in for the system's, which is
+                        // removed there so landscape's tiled layout can't show two.
+                        .toolbar(removing: nav.placesShown ? .sidebarToggle : nil)
+                        .toolbar { if nav.placesShown { HideSidebarItem() } }
                 } content: {
                     NamesView(wide: true)
                 } detail: {
@@ -246,6 +251,27 @@ struct ColumnsStyle: ViewModifier {
     let placesShown: Bool
     func body(content: Content) -> some View {
         if placesShown { content.navigationSplitViewStyle(.automatic) } else { content.navigationSplitViewStyle(.balanced) }
+    }
+}
+
+/// The sidebar button while the places are out (rule 19): at the leading edge of the DNS column's bar, as Chats' Filters
+/// and the kit's nc-split-view-controller put it in the first visible column's bar. SwiftUI's displace layout draws no
+/// button there in portrait, so the column carries its own, with the system's name and identifier and Notes' shortcut
+/// (Control-Command-S). Tapping the dimmed panel is a second way.
+struct HideSidebarItem: ToolbarContent {
+    @Environment(Navigation.self) private var nav
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            // The system button's own box (52.5 × 44 at 5 points in, measured beside it on Names' bar at rest), so the
+            // web's sidebar button is checked against the same frame in either column.
+            Button { withAnimation { nav.placesShown = false } } label: {
+                Image(systemName: "sidebar.left").offset(x: 4).frame(width: 44.5, height: 36)
+            }
+                .offset(x: -11)
+                .accessibilityLabel("Hide Sidebar")
+                .accessibilityIdentifier("ToggleSidebar")
+                .keyboardShortcut("s", modifiers: [.command, .control])
+        }
     }
 }
 

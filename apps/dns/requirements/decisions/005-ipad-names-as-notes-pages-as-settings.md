@@ -11,8 +11,10 @@ rule 19): the DNS page (hidden at rest), Names, and the open name, with New Name
 highlighted, beside the page. Names isn't on screen then, so neither is New Name; the page's own action (Save, Connect)
 is top right. Choosing Names in the DNS page brings back the three columns, with the places put away.
 
-With the places out in portrait, they push Names and the open name aside, and the name keeps its width, dimmed; tapping
-it puts the places away. Nothing is squeezed. In landscape all three sit side by side.
+With the places out in portrait, they push Names and the open name aside, and the name keeps its width, dimmed. Nothing
+is squeezed. The sidebar button then sits at the leading edge of the DNS column's bar and puts the places away (rule 19,
+as Chats' Filters and the kit's split view, which put it in the first visible column's bar); Control-Command-S does the
+same, as in Notes, and tapping the dimmed name is a second way. In landscape all three sit side by side.
 
 On iPhone nothing changes: one stack, DNS › Names › a name, and DNS › Log or a setting.
 
@@ -29,7 +31,8 @@ The earlier design squeezed the rightmost panel to about 115 points when the pla
 Selected" broke a letter at a time). Measured on the same simulator: SwiftUI's own split view, given all three columns
 in portrait, pushes the list and the item aside and dims the item instead (UIKit's displace), which is what the kit's
 `nc-split-view-controller` already does below 1000 points. The prototype uses it while the places are out and keeps
-the list beside the item at rest. Decided by the migration agent after the senior UX designer's review; the product
+the list beside the item at rest. That layout draws no sidebar button while the places are out, so the prototype's
+DNS column carries its own, with the system's name, identifier and frame (a fix from the second review). Decided by the migration agent after the senior UX designer's review; the product
 owner may choose otherwise (the review offered keeping Names in the middle column with the places beside it, which in
 portrait leaves the page no room).
 
