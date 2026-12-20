@@ -1,0 +1,333 @@
+{
+ "screen": "settings",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747879533,
+ "screenshot": "settings.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Settings"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    0,
+    56.33,
+    77,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Settings",
+   "frame": [
+    167.67,
+    68,
+    66.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    100.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "PORT FOR HOSTNAMES",
+   "frame": [
+    20,
+    100.33,
+    362,
+    38.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    139,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    40,
+    150.83,
+    32,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Port",
+   "frame": [
+    144,
+    150,
+    218,
+    22
+   ],
+   "value": "80",
+   "placeholder": "80",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    183,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    20,
+    183,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    227,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Revert to 80",
+   "frame": [
+    20,
+    227,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    271,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Every hostname is served on this port. At 80, addresses are plain names, like blog.home.",
+   "frame": [
+    20,
+    271,
+    362,
+    49.67
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    320.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "DOCKER",
+   "frame": [
+    20,
+    320.67,
+    362,
+    38.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    359.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "This Machine",
+   "frame": [
+    20,
+    359.33,
+    362,
+    44
+   ],
+   "selected": true,
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    345,
+    374,
+    15,
+    14.67
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    403.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Address",
+   "frame": [
+    40,
+    415.17,
+    62.67,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "textbox",
+   "name": "Address",
+   "frame": [
+    144,
+    414.33,
+    218,
+    22
+   ],
+   "placeholder": "tcp://192.168.1.20:2375",
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    447.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Connect",
+   "frame": [
+    20,
+    447.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    491.33,
+    362,
+    81.67
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "The server is one container on this Docker. It’s removed when no site is on, and rebuilt whenever anything changes. Folders are checked only on this machine’s Docker.",
+   "frame": [
+    20,
+    491.33,
+    362,
+    81.67
+   ],
+   "within": 24
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "screen": "empty",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747923289,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Sites"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    0,
+    56.33,
+    77,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    169,
+    68,
+    64.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    354.67,
+    63.33,
+    31.33,
+    30
+   ],
+   "identifier": "plus",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    177,
+    381,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "No Sites",
+   "frame": [
+    158.33,
+    381,
+    85.33,
+    92.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Publish a folder of this machine as a site, and others on your network can read it in a browser.",
+   "frame": [
+    38.67,
+    476.67,
+    324.67,
+    38
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    162.33,
+    534.67,
+    77.67,
+    28
+   ]
+  }
+ ]
+}

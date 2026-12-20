@@ -1,0 +1,254 @@
+{
+ "screen": "filter-missing",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747815910,
+ "screenshot": "filter-missing.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Missing Folder"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    0,
+    56.33,
+    77,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Missing Folder",
+   "frame": [
+    143,
+    68,
+    116,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    354.67,
+    63.33,
+    31.33,
+    30
+   ],
+   "identifier": "plus",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    191.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    44.67,
+    214.67,
+    20,
+    20
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Serving 5 Sites",
+   "frame": [
+    81,
+    204.33,
+    114.33,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Docker on this machine",
+   "frame": [
+    81,
+    226.67,
+    161,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    275.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "1 SITE",
+   "frame": [
+    20,
+    275.33,
+    362,
+    38.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    314,
+    362,
+    64.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    40,
+    331.67,
+    29,
+    29
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Portfolio",
+   "frame": [
+    81,
+    326,
+    64,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "The folder is not there.",
+   "frame": [
+    81,
+    348.33,
+    155.67,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    340.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

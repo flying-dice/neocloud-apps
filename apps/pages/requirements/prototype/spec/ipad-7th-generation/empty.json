@@ -1,0 +1,164 @@
+{
+ "screen": "empty",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748211894,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Sites"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    155.5,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    163.5,
+    476,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Sites",
+   "frame": [
+    144.75,
+    476,
+    85.5,
+    92.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Publish a folder of this machine as a site, and others on your network can read it in a browser.",
+   "frame": [
+    32,
+    571.75,
+    311,
+    58
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    148.5,
+    650,
+    78,
+    28
+   ]
+  },
+  {
+   "id": 7,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    759.5,
+    30.5,
+    30.5,
+    29.5
+   ],
+   "identifier": "plus",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "No Site Open",
+   "frame": [
+    525.5,
+    510,
+    134,
+    92.75
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Sites you add appear here.",
+   "frame": [
+    500.75,
+    605.75,
+    183.5,
+    18
+   ]
+  }
+ ]
+}

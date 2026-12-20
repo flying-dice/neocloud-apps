@@ -1,0 +1,380 @@
+{
+ "screen": "filter-off",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747810035,
+ "screenshot": "filter-off.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Off"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    0,
+    56.33,
+    77,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    188.33,
+    68,
+    25.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    354.67,
+    63.33,
+    31.33,
+    30
+   ],
+   "identifier": "plus",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    191.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    44.67,
+    214.67,
+    20,
+    20
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Serving 5 Sites",
+   "frame": [
+    81,
+    204.33,
+    114.33,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Docker on this machine",
+   "frame": [
+    81,
+    226.67,
+    161,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    275.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "3 SITES",
+   "frame": [
+    20,
+    275.33,
+    362,
+    38.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    314,
+    362,
+    64.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    40,
+    331.67,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Demo",
+   "frame": [
+    81,
+    326,
+    45.33,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    81,
+    348.33,
+    22,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    340.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    378.33,
+    362,
+    64.33
+   ]
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    40,
+    396,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Photos",
+   "frame": [
+    81,
+    390.33,
+    53.33,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    81,
+    412.67,
+    22,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    404.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    442.67,
+    362,
+    64.33
+   ]
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    40,
+    460.33,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Shop",
+   "frame": [
+    81,
+    454.67,
+    39.67,
+    20.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    81,
+    477,
+    22,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    469,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

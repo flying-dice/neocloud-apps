@@ -1,0 +1,446 @@
+{
+ "screen": "places",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747800387,
+ "screenshot": "places.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Pages"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Pages",
+   "frame": [
+    176.67,
+    68,
+    48.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    45.33,
+    149,
+    17,
+    17
+   ],
+   "identifier": "globe",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    80,
+    147.17,
+    60.67,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "9",
+   "frame": [
+    329.67,
+    147.17,
+    10.67,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    151.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    45.33,
+    193,
+    17,
+    17
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "On",
+   "frame": [
+    80,
+    191.17,
+    22.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "6",
+   "frame": [
+    329.67,
+    191.17,
+    10.67,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    195.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    45.67,
+    237,
+    17,
+    17
+   ],
+   "identifier": "circle",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    80,
+    235.17,
+    24.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    330,
+    235.17,
+    10.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    239.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    45,
+    281.33,
+    17.67,
+    16
+   ],
+   "identifier": "exclamationmark.triangle",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Missing Folder",
+   "frame": [
+    80,
+    279.17,
+    110.67,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    332.67,
+    279.17,
+    7.67,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    283.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    329,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "SERVER",
+   "frame": [
+    20,
+    329,
+    362,
+    38.67
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    367.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    47,
+    380.67,
+    14,
+    18
+   ],
+   "identifier": "doc.text",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    80,
+    379.5,
+    28.67,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    384,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    411.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "gearshape",
+   "frame": [
+    45,
+    424.67,
+    18,
+    18
+   ],
+   "identifier": "gearshape",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Settings",
+   "frame": [
+    80,
+    423.5,
+    63,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    428,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    455.67,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "The server runs on this machine’s Docker.",
+   "frame": [
+    20,
+    455.67,
+    362,
+    33.67
+   ],
+   "within": 32
+  }
+ ]
+}

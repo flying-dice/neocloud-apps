@@ -3,23 +3,24 @@ type: story
 importance: "Must have"
 ---
 
-# Open the Pages workspace on NeoCloud
+# Use Pages on any NeoCloud node
 
-As a person using NeoCloud, I want to open Pages and see its site workspace, so that I can tell whether hosting is available on this node.
+As a person using NeoCloud, I want Pages to open on any node and tell me whether it can publish sites there, so that I
+know what I can do before I try.
 
 ## Acceptance criteria
 
-- The app mounts at its usual NeoCloud address and loads its Framework7 controls and icon font from its own archive.
-- The tablet workspace shows a sidebar, site list and site detail. On a phone, Pages opens at a full-width root with Sites, Settings and Server Log above the hosting status. The root has no Back button. Tap Sites to open the list and a row to inspect a site. Returning to Pages and selecting Sites again reopens the list.
-- On a stock node, the server card reports that hosting is unavailable. The workspace starts with no published sites and the Server Log explains why it has no entries.
-- The health endpoint continues to report the health of the Pages app itself.
-- The workspace opens without an access code, lists actual sites when the provider is reachable, and shows an unavailable state when the provider is absent or unreachable.
-- Workspace changes require the same-origin browser request header. Cross-site mutation requests are refused before reaching the provider. Agent routes continue to require their bearer.
-- The person can add an approved folder with its own port and remove a site after confirmation. If add fails, the form keeps the values and shows the provider's reason.
-- Settings and Server Log explain which operations the Alpha provider supports. The workspace keeps the last known list during a failed refresh and offers Try Again.
+- Pages opens at its usual NeoCloud address, with everything it needs from its own package and nothing from another
+  origin.
+- On a node with no way to publish sites, the person is told hosting isn't available here and why, there are no sites,
+  and nothing offers to add one.
+- The person can tell what this node supports before they try something it doesn't.
+- Pages' own health can be checked apart from the server's.
+- Changes are accepted only from Pages itself: a request from another site is refused before anything changes. Agents
+  keep needing their own credential.
 
 ## Related
 
-These are captures of the Fleet UI Kit release, from before the Framework7 migration. They are kept as the record of that release and do not show the Framework7 workspace.
-
-The captures show three synthetic folders served by the real provider on localhost. The installed app retained a draft after the provider refused a missing folder. Submitting a valid folder published the test index, and confirming removal cleared the publication.
+- Story: [Recover from a failed load](015-recover-from-a-failed-load.md)
+- Design: [Pages](../designs/001-pages.md)
+- Design: [Pages API](../designs/002-pages-api.md)

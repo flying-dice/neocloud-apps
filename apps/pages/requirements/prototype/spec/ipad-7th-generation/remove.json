@@ -1,0 +1,55 @@
+{
+ "screen": "remove",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748132050,
+ "screenshot": "remove.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    152,
+    175,
+    604,
+    419.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "“Blog” is no longer served. Its folder is not touched.",
+   "frame": [
+    318,
+    339.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Remove Site",
+   "frame": [
+    302,
+    387.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

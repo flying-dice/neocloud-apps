@@ -5,11 +5,18 @@ importance: "Should have"
 
 # Keep or discard unsaved changes
 
-As a person using VOS, I want to be asked before I lose what I typed, so that Cancel or Escape does not throw away work by accident.
+As a person using NeoCloud, I want to be asked before I lose what I typed, so that cancelling doesn't throw away work by
+accident.
 
 ## Acceptance criteria
 
-- Cancel or Escape on a form with no difference from its start closes it at once.
-- With a difference, a choice appears: "You have unsaved changes." with Discard Changes in red; Keep Editing, an outside click or Escape keeps the form.
-- At a regular width the choice is a popover under Cancel with no Cancel button; on a narrow screen it is an action sheet with Keep Editing.
-- Putting every field back to its start counts as no difference.
+- Cancelling a site with nothing changed from where it started closes it at once.
+- With something changed, the person chooses between discarding the changes and going on editing; going on editing is
+  what an accidental dismissal (Escape, a tap outside) does.
+- Putting every value back as it started counts as nothing changed.
+
+## Related
+
+- Story: [Add a site](004-add-a-site.md)
+- Story: [Edit a site](005-edit-a-site.md)
+- Design: [Pages](../designs/001-pages.md)

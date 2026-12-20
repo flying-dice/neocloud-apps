@@ -5,12 +5,18 @@ importance: "Should have"
 
 # Read the server's log
 
-As a person using VOS, I want to read the end of the server's log, so that I can see whether anyone is reaching a site and why a request failed.
+As a person using NeoCloud, I want to read the end of the server's log, so that I can see whether anyone is reaching a
+site and why a request failed.
 
 ## Acceptance criteria
 
-- Log shows the end of the server's log in a monospaced, selectable card.
-- While the server runs, the log refreshes without action.
-- With no server, Log says "The server has no container. It writes here once a site is on."
-- A failed read shows a warning with Retry, and the last text stays.
-- When Docker is not reachable, Log says so and offers Open Settings.
+- The person can read the end of the server's log, line for line as the server wrote it, and select and copy it.
+- While the server runs, new lines appear by themselves within about five seconds.
+- With no server, the person is told it has no container and writes there once a site is on.
+- When reading the log fails, the person is told and can try again, and the last text read stays.
+- When Docker doesn't answer, the person is told so and can go to where they choose the Docker.
+
+## Related
+
+- Story: [Choose which Docker](012-choose-which-docker.md)
+- Design: [Pages](../designs/001-pages.md)

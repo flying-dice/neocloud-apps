@@ -1,0 +1,153 @@
+{
+ "screen": "log-empty",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748180485,
+ "screenshot": "log-empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Log"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    173,
+    35,
+    29.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    168,
+    498.5,
+    39.5,
+    50.5
+   ],
+   "identifier": "doc.text",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Log",
+   "frame": [
+    151.5,
+    498.5,
+    72,
+    95.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The server has no container. It writes here once a site is on.",
+   "frame": [
+    42,
+    597,
+    291,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    759.5,
+    30.5,
+    30.5,
+    29.5
+   ],
+   "identifier": "plus",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "No Site Open",
+   "frame": [
+    525.5,
+    510,
+    134,
+    92.75
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Choose a site from the list.",
+   "frame": [
+    501,
+    605.75,
+    183,
+    18
+   ]
+  }
+ ]
+}

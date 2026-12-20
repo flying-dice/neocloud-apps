@@ -1,0 +1,702 @@
+{
+ "screen": "stale",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797748205414,
+ "screenshot": "stale.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Sites"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    155.5,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    161,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    36.5,
+    195,
+    20.5,
+    19
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "These sites may be out of date",
+   "frame": [
+    73,
+    174,
+    234,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Pages couldn’t refresh them: the node didn’t answer.",
+   "frame": [
+    73,
+    196.5,
+    266,
+    38
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    247.5,
+    343,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    16,
+    247.5,
+    343,
+    44
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    309,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "9 SITES",
+   "frame": [
+    16,
+    309,
+    343,
+    39
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    348,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    366,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Blog",
+   "frame": [
+    73,
+    360,
+    34.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "studio.local:8081 · blog.home",
+   "frame": [
+    73,
+    382.5,
+    202.5,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    412.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    430.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Demo",
+   "frame": [
+    73,
+    424.5,
+    45.5,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    73,
+    447,
+    22,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    477,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    495,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Docs",
+   "frame": [
+    73,
+    489,
+    39.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "docs.home · handbook.home",
+   "frame": [
+    73,
+    511.5,
+    199.5,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    541.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    559.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Photos",
+   "frame": [
+    73,
+    553.5,
+    53.5,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    73,
+    576,
+    22,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    606,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    32,
+    624,
+    29,
+    29
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Portfolio",
+   "frame": [
+    73,
+    618,
+    64,
+    20.5
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "The folder is not there.",
+   "frame": [
+    73,
+    640.5,
+    155.5,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    670.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    688.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 31,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Recipes and Kitchen Notes from the Allotment",
+   "frame": [
+    73,
+    682.5,
+    243.5,
+    20.5
+   ],
+   "within": 31
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "studio.local:8087",
+   "frame": [
+    73,
+    705,
+    119,
+    18
+   ],
+   "within": 31
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    735,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    753,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Shop",
+   "frame": [
+    73,
+    747,
+    40,
+    20.5
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    73,
+    769.5,
+    22,
+    18
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    799.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    817.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Status",
+   "frame": [
+    73,
+    811.5,
+    49,
+    20.5
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "studio.local:8084 · status.home",
+   "frame": [
+    73,
+    834,
+    217,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    864,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    882,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 43,
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Wiki",
+   "frame": [
+    73,
+    876,
+    32.5,
+    20.5
+   ],
+   "within": 43
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "studio.local:8086 · wiki.home",
+   "frame": [
+    73,
+    898.5,
+    201,
+    18
+   ],
+   "within": 43
+  },
+  {
+   "id": 47,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 48,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 49,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 50,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 51,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 52,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    759.5,
+    30.5,
+    30.5,
+    29.5
+   ],
+   "identifier": "plus",
+   "within": 51
+  },
+  {
+   "id": 53,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "No Site Open",
+   "frame": [
+    525.5,
+    510,
+    134,
+    92.75
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Choose a site from the list.",
+   "frame": [
+    501,
+    605.75,
+    183,
+    18
+   ]
+  }
+ ]
+}

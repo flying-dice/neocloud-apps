@@ -1,0 +1,68 @@
+{
+ "screen": "log",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747884055,
+ "screenshot": "log.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Log"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    0,
+    56.33,
+    77,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    186.33,
+    68,
+    29.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "192.168.1.24 - - [30/Nov/2026:09:14:02 +0000] \"GET / HTTP/1.1\" 200 5120 \"-\" \"Safari/18\"\n192.168.1.24 - - [30/Nov/2026:09:14:02 +0000] \"GET /style.css HTTP/1.1\" 200 2210 \"-\" \"Safari/18\"\n192.168.1.31 - - [30/Nov/2026:09:15:40 +0000] \"GET /favicon.ico HTTP/1.1\" 404 153 \"-\" \"Chrome/131\"\n192.168.1.24 - - [30/Nov/2026:09:16:11 +0000] \"GET /posts/hello/ HTTP/1.1\" 200 3894 \"-\" \"Safari/18\"\n192.168.1.40 - - [30/Nov/2026:09:18:57 +0000] \"GET /recipes/bread/ HTTP/1.1\" 200 6120 \"-\" \"Firefox/133\"\n2026/11/30 09:19:03 [error] 29#29: *14 open() \"/srv/status/missing.html\" failed (2: No such file or directory)",
+   "frame": [
+    16,
+    116.33,
+    369.67,
+    303.67
+   ]
+  }
+ ]
+}
