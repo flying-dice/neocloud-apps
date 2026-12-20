@@ -17,7 +17,8 @@ import { panel, screen, screenStory, screenGlobals, appearanceOf } from '../fram
  * A section's last row draws no separator, whatever rows your framework adds or takes away.
  *
  * **Swipe actions**: give a row `<nc-action swipe="trailing">` (or `"leading"`) children, each with `title`, `symbol`,
- * `destructive` or `color`; each fires `select` when chosen. Trailing actions read outermost first, and a full swipe
+ * `destructive` or `color`; each fires `select` on itself when chosen (it doesn't bubble, so the row isn't opened too:
+ * listen on the action). Trailing actions read outermost first, and a full swipe
  * performs the first, as iOS 18 does (Mail: Delete; Reminders: Delete, Flag, Details). Works on `nc-row` and
  * `nc-message-row`.
  *

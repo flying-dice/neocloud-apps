@@ -11,6 +11,6 @@ checks the web UI against it screen by screen. The stories are in `requirements/
 ## On iPad
 
 Chats lays out as iPadOS Notes: Filters, the Chats list and the conversation. Filters is hidden at rest (the list's
-sidebar button shows it), and the conversation's expand button hides the list so the conversation fills the window
+sidebar button shows it), and the conversation's expand button hides the list so the conversation fills the window.
 New Chat sits top right of the rightmost panel, the conversation or "No Chat
 Open" (`requirements/stories/001-hide-the-chat-list.md`; style guide rules 19 and 20).

@@ -18,9 +18,11 @@ declare module 'svelte/elements' {
     'nc-window': NCViewAttributes & {
       'user-interface-idiom'?: 'unspecified' | 'phone' | 'pad' | 'tv' | 'carPlay' | 'mac' | 'vision' | null;
     };
-    /** NCImageView: an SF Symbol by name. */
+    /** NCImageView: an SF Symbol by name, at a point size and weight. */
     'nc-image-view': NCViewAttributes & {
       image?: string | null;
+      'point-size'?: number | string | null;
+      'symbol-weight'?: 'ultraLight' | 'thin' | 'light' | 'regular' | 'medium' | 'semibold' | 'bold' | 'heavy' | 'black' | null;
     };
     /** NCButton: its title, configuration size and corner style, and NCControl's primaryActionTriggered event (a
      *  bubbling CustomEvent). */

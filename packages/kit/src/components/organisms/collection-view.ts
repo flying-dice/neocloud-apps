@@ -714,11 +714,12 @@ export class NCListSection extends NCView {
     super.updated(changed);
     this.setAttribute('appearance', this.sectionEnvironment.appearance);
     this.toggleAttribute('has-header', (!!this.header && this.headerMode !== 'none') || !!this.querySelector(':scope > [slot=header]'));
-    const prev = this.previousElementSibling as (NCListSection | null);
-    this.toggleAttribute('after-footer', !!prev && (prev.localName !== 'nc-list-section' || !!prev.footer || !!prev.querySelector(':scope > [slot=footer]')));
+    // By class, not tag name: a subclass under its own tag (the shell's <nc-section>) is still a list section.
+    const prev = this.previousElementSibling;
+    this.toggleAttribute('after-footer', !!prev && (!(prev instanceof NCListSection) || !!prev.footer || !!prev.querySelector(':scope > [slot=footer]')));
     // A previous list section whose bottom contentInset the app set (`section.contentInsets.bottom = 0`): that inset is
     // the space before this section's header, in place of the default section spacing.
-    const prevLayout = prev?.localName === 'nc-list-section' ? prev.layoutSection : null;
+    const prevLayout = prev instanceof NCListSection ? prev.layoutSection : null;
     if (prevLayout?.contentInsetsSetByApp && this.hasAttribute('has-header')) this.style.paddingTop = `${prevLayout.contentInsets.bottom}px`;
     else this.style.removeProperty('padding-top');
     const controller = closestKind(this, 'viewController') as (HTMLElement & { showsLargeTitle?: boolean; navigationSearchController?: unknown }) | null;

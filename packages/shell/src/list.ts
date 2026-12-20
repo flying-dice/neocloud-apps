@@ -43,7 +43,9 @@ export class NCSection extends NCListSection {
       if (!actions.length) return null;
       return new NCSwipeActionsConfiguration(actions.map((item) => {
         const contextual = new NCContextualAction(item.hasAttribute('destructive') ? 'destructive' : 'normal', item.getAttribute('title'),
-          (_action, _view, done) => { item.dispatchEvent(new CustomEvent('select', { bubbles: true, composed: true })); done(true); });
+          // On the action alone: it sits inside its row, whose own `select` means "open it", so a bubbling event would
+          // open the row too (a menu's actions, in a bar item, still bubble).
+          (_action, _view, done) => { item.dispatchEvent(new CustomEvent('select')); done(true); });
         if (item.getAttribute('symbol')) contextual.image = item.getAttribute('symbol');
         if (item.getAttribute('color')) contextual.backgroundColor = item.getAttribute('color');
         return contextual;
@@ -98,7 +100,8 @@ class ChoosableRow extends NCCollectionViewListCell {
  * icon), or `image` (a URL); `accessory`: chevron, checkmark, detail, switch (with `on`; fires `change` { on }) or none;
  * `action` (the title in the tint: a button row), `destructive` (red), `disabled`, `current` (the open row).
  * A tap fires `select`. Swipe actions: <nc-action swipe="trailing"> (or "leading") children, each with `title`, `symbol`,
- * `destructive` or `color`, firing `select`; a full swipe performs the first (outermost) one, as iOS does.
+ * `destructive` or `color`, firing `select` on the action itself (it doesn't bubble, so the row's own `select` stays
+ * quiet: listen on the action); a full swipe performs the first (outermost) one, as iOS does.
  */
 export class NCRow extends ChoosableRow {
   static override properties = {
@@ -123,8 +126,16 @@ export class NCRow extends ChoosableRow {
     this.imageTintColor = this.symbol && !this.tile ? 'tintColor' : null;
     this.secondaryTextColor = this.subtitle ? 'secondaryLabel' : null;
     this.textColor = this.destructive ? 'systemRed' : this.disabled ? 'tertiaryLabel' : this.action ? 'tintColor' : null;
-    if (changed.has('accessory')) this.accessories = parseAccessories(ACCESSORIES[this.accessory ?? ''] ?? null);
+    // Only when the app uses `accessory`: a row without one keeps accessories set on it directly (a labelled ⊖).
+    if (changed.has('accessory') && (this.accessory != null || changed.get('accessory') != null)) {
+      this.accessories = parseAccessories(ACCESSORIES[this.accessory ?? ''] ?? null);
+    }
     this.isSelectable = !this.disabled && this.accessory !== 'switch';
+    // A disabled row says so to assistive technology, as a disabled button does.
+    if (changed.has('disabled')) {
+      if (this.disabled) this.setAttribute('aria-disabled', 'true');
+      else this.removeAttribute('aria-disabled');
+    }
     this.#syncSwitch();
     super.willUpdate(changed);
   }
