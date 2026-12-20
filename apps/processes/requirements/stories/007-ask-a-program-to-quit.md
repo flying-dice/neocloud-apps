@@ -5,12 +5,20 @@ importance: "Must have"
 
 # Ask a program to quit
 
-As a person with a program that has hung or is no longer wanted, I want to ask it to quit politely, so that it can save its work first.
+As a person with a program that has hung or is no longer wanted, I want to ask it to quit politely, so that it can save
+its work first.
 
 ## Acceptance criteria
 
-- Terminate is offered under the inspector's header with a line that says it asks the program to quit and that it may save or ignore the request.
-- Choosing Terminate asks for confirmation, naming the program; Cancel, or Escape, sends nothing.
-- On confirmation exactly one request to quit is sent, and the result is stated, for example "Asked postgres to quit."
+- Before asking, the person can read that the program is asked to quit and may save its work or ignore the request.
+- Nothing is sent until the person confirms, in a question that names the program; backing out (Cancel, or Escape on a
+  keyboard) sends nothing.
+- On confirmation exactly one request to quit is sent, and the person can read what happened where they asked, for
+  example "Asked postgres to quit."
 - A program that ignores the request stays running and stays listed.
-- A Terminate that cannot be delivered is never turned into Force Terminate.
+- A request that can't be delivered is never turned into a forced stop.
+
+## Related
+
+- Design: [Processes](../designs/001-processes.md)
+- Decision: [End only the exact program chosen](../decisions/003-end-the-exact-program.md)

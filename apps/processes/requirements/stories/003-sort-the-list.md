@@ -3,13 +3,19 @@ type: story
 importance: "Must have"
 ---
 
-# Sort the list
+# Sort the programs
 
-As a person looking for the heaviest or a particular program, I want to sort by CPU, memory, PID or name, so that the list answers the question I have.
+As a person looking for the heaviest or a particular program, I want to order the programs by processor use, memory,
+PID or name, so that the order answers the question I have.
 
 ## Acceptance criteria
 
-- The list can be sorted by CPU (busiest first, the default), Memory (largest first), PID (lowest first) or Name (A to Z, ignoring case).
-- The chosen sort is marked in the menu.
-- Processes that tie on the sort key are ordered by lower PID, so rows do not jump between readings.
-- Sorting never changes which process is chosen.
+- The orders are processor use (busiest first, the default), memory (largest first), PID (lowest first) and name (A to
+  Z, ignoring case).
+- The person can tell which order is in use.
+- Programs that tie keep the lower PID first, so they do not swap places between readings.
+- Changing the order never changes which program is open.
+
+## Related
+
+- Design: [Processes](../designs/001-processes.md)

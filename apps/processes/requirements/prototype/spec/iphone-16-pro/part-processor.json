@@ -1,0 +1,626 @@
+{
+ "screen": "part-processor",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744776597,
+ "screenshot": "part-processor.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Processor"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "This Machine",
+   "frame": [
+    0,
+    56.33,
+    131.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Processor",
+   "frame": [
+    161,
+    68,
+    80.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "All Cores",
+   "frame": [
+    40,
+    147.17,
+    68,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "All Cores, 40.6%",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "CORES",
+   "frame": [
+    20,
+    197,
+    362,
+    38.67
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    235.67,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Core 1",
+   "frame": [
+    40,
+    250.67,
+    48.33,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Core 1, 72%",
+   "frame": [
+    40,
+    250.67,
+    322,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "progressbar",
+   "name": "Core 1",
+   "frame": [
+    40,
+    277,
+    322,
+    4
+   ],
+   "value": "72%",
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    267,
+    322,
+    24
+   ],
+   "value": "72%",
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    296,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Core 2",
+   "frame": [
+    40,
+    311,
+    50.67,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Core 2, 64%",
+   "frame": [
+    40,
+    311,
+    322,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "progressbar",
+   "name": "Core 2",
+   "frame": [
+    40,
+    337.33,
+    322,
+    4
+   ],
+   "value": "64%",
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    327.33,
+    322,
+    24
+   ],
+   "value": "64%",
+   "within": 13
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    356.33,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Core 3",
+   "frame": [
+    40,
+    371.33,
+    51,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Core 3, 58%",
+   "frame": [
+    40,
+    371.33,
+    322,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "progressbar",
+   "name": "Core 3",
+   "frame": [
+    40,
+    397.67,
+    322,
+    4
+   ],
+   "value": "58%",
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    387.67,
+    322,
+    24
+   ],
+   "value": "58%",
+   "within": 18
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    416.67,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Core 4",
+   "frame": [
+    40,
+    431.67,
+    51.33,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Core 4, 41%",
+   "frame": [
+    40,
+    431.67,
+    322,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "progressbar",
+   "name": "Core 4",
+   "frame": [
+    40,
+    458,
+    322,
+    4
+   ],
+   "value": "41%",
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    448,
+    322,
+    24
+   ],
+   "value": "41%",
+   "within": 23
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    477,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Core 5",
+   "frame": [
+    40,
+    492,
+    51,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Core 5, 33%",
+   "frame": [
+    40,
+    492,
+    322,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "progressbar",
+   "name": "Core 5",
+   "frame": [
+    40,
+    518.33,
+    322,
+    4
+   ],
+   "value": "33%",
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    508.33,
+    322,
+    24
+   ],
+   "value": "33%",
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    537.33,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Core 6",
+   "frame": [
+    40,
+    552.33,
+    51.33,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Core 6, 27%",
+   "frame": [
+    40,
+    552.33,
+    322,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "progressbar",
+   "name": "Core 6",
+   "frame": [
+    40,
+    578.67,
+    322,
+    4
+   ],
+   "value": "27%",
+   "within": 33
+  },
+  {
+   "id": 37,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    568.67,
+    322,
+    24
+   ],
+   "value": "27%",
+   "within": 33
+  },
+  {
+   "id": 38,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    597.67,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Core 7",
+   "frame": [
+    40,
+    612.67,
+    50.33,
+    20.33
+   ],
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Core 7, 18%",
+   "frame": [
+    40,
+    612.67,
+    322,
+    20.33
+   ],
+   "within": 38
+  },
+  {
+   "id": 41,
+   "role": "progressbar",
+   "name": "Core 7",
+   "frame": [
+    40,
+    639,
+    322,
+    4
+   ],
+   "value": "18%",
+   "within": 38
+  },
+  {
+   "id": 42,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    629,
+    322,
+    24
+   ],
+   "value": "18%",
+   "within": 38
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    658,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Core 8",
+   "frame": [
+    40,
+    673,
+    51.33,
+    20.33
+   ],
+   "within": 43
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Core 8, 12%",
+   "frame": [
+    40,
+    673,
+    322,
+    20.33
+   ],
+   "within": 43
+  },
+  {
+   "id": 46,
+   "role": "progressbar",
+   "name": "Core 8",
+   "frame": [
+    40,
+    699.33,
+    322,
+    4
+   ],
+   "value": "12%",
+   "within": 43
+  },
+  {
+   "id": 47,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    689.33,
+    322,
+    24
+   ],
+   "value": "12%",
+   "within": 43
+  },
+  {
+   "id": 48,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    718.33,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "A share of each core, measured since the last reading.",
+   "frame": [
+    20,
+    718.33,
+    362,
+    49.67
+   ],
+   "within": 48
+  }
+ ]
+}

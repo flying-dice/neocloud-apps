@@ -1,0 +1,1525 @@
+{
+ "screen": "released",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744574369,
+ "screenshot": "released.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Processes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Processes",
+   "frame": [
+    134,
+    35,
+    107,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "distributed-telemetry-aggregation-worker-shard3",
+   "frame": [
+    16,
+    139,
+    264.5,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "PID 20416 · neo",
+   "frame": [
+    16,
+    161.5,
+    109,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "119%",
+   "frame": [
+    312.5,
+    139,
+    46.5,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "506 MB",
+   "frame": [
+    304.5,
+    161.5,
+    54.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "indexer",
+   "frame": [
+    16,
+    205.5,
+    56,
+    20.5
+   ],
+   "selected": true,
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "PID 18442 · neo",
+   "frame": [
+    16,
+    228,
+    109.5,
+    18
+   ],
+   "selected": true,
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "64%",
+   "frame": [
+    323,
+    205.5,
+    36,
+    20.5
+   ],
+   "selected": true,
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "1.2 GB",
+   "frame": [
+    311.5,
+    228,
+    47.5,
+    18
+   ],
+   "selected": true,
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    16,
+    272,
+    67.5,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "PID 1748 · postgres",
+   "frame": [
+    16,
+    294.5,
+    133.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "12.4%",
+   "frame": [
+    308,
+    272,
+    51,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "402 MB",
+   "frame": [
+    304.5,
+    294.5,
+    54.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "neoc",
+   "frame": [
+    16,
+    338.5,
+    37.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "PID 388 · neocloud",
+   "frame": [
+    16,
+    361,
+    131.5,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "3.2%",
+   "frame": [
+    318.5,
+    338.5,
+    40.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "186 MB",
+   "frame": [
+    304.5,
+    361,
+    54.5,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    392,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    16,
+    405,
+    41.5,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "PID 919 · www-data",
+   "frame": [
+    16,
+    427.5,
+    136.5,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "2.1%",
+   "frame": [
+    318.5,
+    405,
+    40.5,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "21.9 MB",
+   "frame": [
+    300.5,
+    427.5,
+    58.5,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    458.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    16,
+    471.5,
+    41.5,
+    20.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "PID 920 · www-data",
+   "frame": [
+    16,
+    494,
+    138.5,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "1.9%",
+   "frame": [
+    318.5,
+    471.5,
+    40.5,
+    20.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "21.4 MB",
+   "frame": [
+    300.5,
+    494,
+    58.5,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    525,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "dockerd",
+   "frame": [
+    16,
+    538,
+    62.5,
+    20.5
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "PID 640 · root",
+   "frame": [
+    16,
+    560.5,
+    96,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "1.8%",
+   "frame": [
+    318.5,
+    538,
+    40.5,
+    20.5
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "96.3 MB",
+   "frame": [
+    300.5,
+    560.5,
+    58.5,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    591.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "htop",
+   "frame": [
+    16,
+    604.5,
+    35,
+    20.5
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "PID 21102 · neo",
+   "frame": [
+    16,
+    627,
+    106,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "0.9%",
+   "frame": [
+    318.5,
+    604.5,
+    40.5,
+    20.5
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "6.1 MB",
+   "frame": [
+    309.5,
+    627,
+    49.5,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    658,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "containerd",
+   "frame": [
+    16,
+    671,
+    81.5,
+    20.5
+   ],
+   "within": 44
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "PID 702 · root",
+   "frame": [
+    16,
+    693.5,
+    94,
+    18
+   ],
+   "within": 44
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "0.6%",
+   "frame": [
+    318.5,
+    671,
+    40.5,
+    20.5
+   ],
+   "within": 44
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "52.8 MB",
+   "frame": [
+    300.5,
+    693.5,
+    58.5,
+    18
+   ],
+   "within": 44
+  },
+  {
+   "id": 49,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    724.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "sync-worker",
+   "frame": [
+    16,
+    737.5,
+    95,
+    20.5
+   ],
+   "within": 49
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "PID 20703 · neo",
+   "frame": [
+    16,
+    760,
+    110,
+    18
+   ],
+   "within": 49
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "0.4%",
+   "frame": [
+    318.5,
+    737.5,
+    40.5,
+    20.5
+   ],
+   "within": 49
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "148 MB",
+   "frame": [
+    304.5,
+    760,
+    54.5,
+    18
+   ],
+   "within": 49
+  },
+  {
+   "id": 54,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    791,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "postgres: checkpointer",
+   "frame": [
+    16,
+    804,
+    176,
+    20.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "PID 1801 · postgres",
+   "frame": [
+    16,
+    826.5,
+    132.5,
+    18
+   ],
+   "within": 54
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "0.3%",
+   "frame": [
+    318.5,
+    804,
+    40.5,
+    20.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "18.2 MB",
+   "frame": [
+    300.5,
+    826.5,
+    58.5,
+    18
+   ],
+   "within": 54
+  },
+  {
+   "id": 59,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    857.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "systemd-journald",
+   "frame": [
+    16,
+    870.5,
+    133.5,
+    20.5
+   ],
+   "within": 59
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "PID 331 · root",
+   "frame": [
+    16,
+    893,
+    93,
+    18
+   ],
+   "within": 59
+  },
+  {
+   "id": 62,
+   "role": "text",
+   "name": "0.2%",
+   "frame": [
+    318.5,
+    870.5,
+    40.5,
+    20.5
+   ],
+   "within": 59
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "38.1 MB",
+   "frame": [
+    300.5,
+    893,
+    58.5,
+    18
+   ],
+   "within": 59
+  },
+  {
+   "id": 64,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    924,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "postgres: walwriter",
+   "frame": [
+    16,
+    937,
+    145,
+    20.5
+   ],
+   "within": 64
+  },
+  {
+   "id": 66,
+   "role": "text",
+   "name": "PID 1802 · postgres",
+   "frame": [
+    16,
+    959.5,
+    134.5,
+    18
+   ],
+   "within": 64
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "0.2%",
+   "frame": [
+    318.5,
+    937,
+    40.5,
+    20.5
+   ],
+   "within": 64
+  },
+  {
+   "id": 68,
+   "role": "text",
+   "name": "9.1 MB",
+   "frame": [
+    309.5,
+    959.5,
+    49.5,
+    18
+   ],
+   "within": 64
+  },
+  {
+   "id": 69,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    990.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 70,
+   "role": "text",
+   "name": "systemd",
+   "frame": [
+    16,
+    1003.5,
+    64.5,
+    20.5
+   ],
+   "within": 69
+  },
+  {
+   "id": 71,
+   "role": "text",
+   "name": "PID 1 · root",
+   "frame": [
+    16,
+    1026,
+    74.5,
+    18
+   ],
+   "within": 69
+  },
+  {
+   "id": 72,
+   "role": "text",
+   "name": "0.1%",
+   "frame": [
+    318.5,
+    1003.5,
+    40.5,
+    20.5
+   ],
+   "within": 69
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "12.4 MB",
+   "frame": [
+    300.5,
+    1026,
+    58.5,
+    18
+   ],
+   "within": 69
+  },
+  {
+   "id": 74,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    1057,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 75,
+   "role": "text",
+   "name": "postgres: autovacuum launcher",
+   "frame": [
+    16,
+    1070,
+    239.5,
+    20.5
+   ],
+   "within": 74
+  },
+  {
+   "id": 76,
+   "role": "text",
+   "name": "0.1%",
+   "frame": [
+    318.5,
+    1070,
+    40.5,
+    20.5
+   ],
+   "within": 74
+  },
+  {
+   "id": 77,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 78,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 79,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 80,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 81,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "indexer"
+  },
+  {
+   "id": 82,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 81
+  },
+  {
+   "id": 83,
+   "role": "text",
+   "name": "indexer",
+   "frame": [
+    563,
+    35,
+    59,
+    20.5
+   ],
+   "within": 81
+  },
+  {
+   "id": 84,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    105,
+    403,
+    76
+   ]
+  },
+  {
+   "id": 85,
+   "role": "text",
+   "name": "indexer, PID 18442 · Running",
+   "frame": [
+    391,
+    105,
+    403,
+    76
+   ],
+   "within": 84
+  },
+  {
+   "id": 86,
+   "role": "text",
+   "name": "indexer",
+   "frame": [
+    407,
+    120,
+    68,
+    24
+   ],
+   "within": 84
+  },
+  {
+   "id": 87,
+   "role": "text",
+   "name": "PID 18442 · Running",
+   "frame": [
+    407,
+    148,
+    140,
+    18
+   ],
+   "within": 84
+  },
+  {
+   "id": 88,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    216,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 89,
+   "role": "text",
+   "name": "CPU",
+   "frame": [
+    407,
+    227.75,
+    34.5,
+    20.5
+   ],
+   "within": 88
+  },
+  {
+   "id": 90,
+   "role": "text",
+   "name": "CPU, 64%",
+   "frame": [
+    391,
+    216,
+    403,
+    44
+   ],
+   "within": 88
+  },
+  {
+   "id": 91,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    260,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 92,
+   "role": "text",
+   "name": "Memory",
+   "frame": [
+    407,
+    271.75,
+    63,
+    20.5
+   ],
+   "within": 91
+  },
+  {
+   "id": 93,
+   "role": "text",
+   "name": "Memory, 1.2 GB",
+   "frame": [
+    391,
+    260,
+    403,
+    44
+   ],
+   "within": 91
+  },
+  {
+   "id": 94,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    304,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 95,
+   "role": "text",
+   "name": "Virtual Memory",
+   "frame": [
+    407,
+    315.75,
+    116.5,
+    20.5
+   ],
+   "within": 94
+  },
+  {
+   "id": 96,
+   "role": "text",
+   "name": "Virtual Memory, 3.3 GB",
+   "frame": [
+    391,
+    304,
+    403,
+    44
+   ],
+   "within": 94
+  },
+  {
+   "id": 97,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    348,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 98,
+   "role": "text",
+   "name": "Threads",
+   "frame": [
+    407,
+    359.75,
+    62.5,
+    20.5
+   ],
+   "within": 97
+  },
+  {
+   "id": 99,
+   "role": "text",
+   "name": "Threads, 24",
+   "frame": [
+    391,
+    348,
+    403,
+    44
+   ],
+   "within": 97
+  },
+  {
+   "id": 100,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    427,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 101,
+   "role": "text",
+   "name": "User",
+   "frame": [
+    407,
+    438.75,
+    36,
+    20.5
+   ],
+   "within": 100
+  },
+  {
+   "id": 102,
+   "role": "text",
+   "name": "User, neo",
+   "frame": [
+    391,
+    427,
+    403,
+    44
+   ],
+   "within": 100
+  },
+  {
+   "id": 103,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    471,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 104,
+   "role": "text",
+   "name": "Running Time",
+   "frame": [
+    407,
+    482.75,
+    104.5,
+    20.5
+   ],
+   "within": 103
+  },
+  {
+   "id": 105,
+   "role": "text",
+   "name": "Running Time, 1 hour, 30 minutes",
+   "frame": [
+    391,
+    471,
+    403,
+    44
+   ],
+   "within": 103
+  },
+  {
+   "id": 106,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    532.5,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 107,
+   "role": "text",
+   "name": "COMMAND",
+   "frame": [
+    391,
+    532.5,
+    403,
+    39
+   ],
+   "within": 106
+  },
+  {
+   "id": 108,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    571.5,
+    403,
+    62.5
+   ]
+  },
+  {
+   "id": 109,
+   "role": "text",
+   "name": "/home/neo/bin/indexer --watch /srv/data --threads 8",
+   "frame": [
+    391,
+    571.5,
+    403,
+    62.5
+   ],
+   "within": 108
+  },
+  {
+   "id": 110,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    651.5,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 111,
+   "role": "text",
+   "name": "EXECUTABLE",
+   "frame": [
+    391,
+    651.5,
+    403,
+    39
+   ],
+   "within": 110
+  },
+  {
+   "id": 112,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    690.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 113,
+   "role": "text",
+   "name": "/home/neo/bin/indexer",
+   "frame": [
+    391,
+    690.5,
+    403,
+    44
+   ],
+   "within": 112
+  },
+  {
+   "id": 114,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    752,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 115,
+   "role": "text",
+   "name": "PARENT",
+   "frame": [
+    391,
+    752,
+    403,
+    39
+   ],
+   "within": 114
+  },
+  {
+   "id": 116,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    791,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 117,
+   "role": "button",
+   "name": "systemd, PID 1",
+   "frame": [
+    391,
+    791,
+    403,
+    44
+   ],
+   "within": 116
+  },
+  {
+   "id": 118,
+   "role": "text",
+   "name": "systemd",
+   "frame": [
+    407,
+    802.75,
+    64.5,
+    20.5
+   ],
+   "within": 116
+  },
+  {
+   "id": 119,
+   "role": "text",
+   "name": "PID 1",
+   "frame": [
+    718,
+    802.75,
+    41.5,
+    20.5
+   ],
+   "within": 116
+  },
+  {
+   "id": 120,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    770,
+    807.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 116,
+   "optional": true
+  },
+  {
+   "id": 121,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    870,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 122,
+   "role": "button",
+   "name": "Terminate",
+   "frame": [
+    391,
+    870,
+    403,
+    44
+   ],
+   "disabled": true,
+   "within": 121
+  },
+  {
+   "id": 123,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    914,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 124,
+   "role": "button",
+   "name": "Force Terminate",
+   "frame": [
+    391,
+    914,
+    403,
+    44
+   ],
+   "disabled": true,
+   "within": 123
+  },
+  {
+   "id": 125,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    958,
+    403,
+    50
+   ]
+  },
+  {
+   "id": 126,
+   "role": "text",
+   "name": "Processes let go of this choice. Choose the program again to end it.",
+   "frame": [
+    391,
+    958,
+    403,
+    50
+   ],
+   "within": 125
+  }
+ ]
+}

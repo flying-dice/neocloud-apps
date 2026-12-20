@@ -1,0 +1,437 @@
+{
+ "screen": "search",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744519701,
+ "screenshot": "search.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Processes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Processes",
+   "frame": [
+    134,
+    35,
+    107,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    16,
+    139,
+    67.5,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "PID 1748 · postgres",
+   "frame": [
+    16,
+    161.5,
+    133.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "12.4%",
+   "frame": [
+    308,
+    139,
+    51,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "402 MB",
+   "frame": [
+    304.5,
+    161.5,
+    54.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "postgres: checkpointer",
+   "frame": [
+    16,
+    205.5,
+    176,
+    20.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "PID 1801 · postgres",
+   "frame": [
+    16,
+    228,
+    132.5,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "0.3%",
+   "frame": [
+    318.5,
+    205.5,
+    40.5,
+    20.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "18.2 MB",
+   "frame": [
+    300.5,
+    228,
+    58.5,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "postgres: walwriter",
+   "frame": [
+    16,
+    272,
+    145,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "PID 1802 · postgres",
+   "frame": [
+    16,
+    294.5,
+    134.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "0.2%",
+   "frame": [
+    318.5,
+    272,
+    40.5,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "9.1 MB",
+   "frame": [
+    309.5,
+    294.5,
+    49.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "postgres: autovacuum launcher",
+   "frame": [
+    16,
+    338.5,
+    239.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "PID 1803 · postgres",
+   "frame": [
+    16,
+    361,
+    135,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "0.1%",
+   "frame": [
+    318.5,
+    338.5,
+    40.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "7.7 MB",
+   "frame": [
+    309.5,
+    361,
+    49.5,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    392,
+    375,
+    80
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "4 of 22 Processes",
+   "frame": [
+    132.75,
+    415,
+    109.5,
+    16
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Updates every 2 seconds",
+   "frame": [
+    110.5,
+    433,
+    154,
+    16
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "value": "post",
+   "placeholder": "Search"
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 31,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    569,
+    516.5,
+    47.5,
+    34.5
+   ],
+   "identifier": "list.bullet",
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "No Process Selected",
+   "frame": [
+    486.5,
+    516.5,
+    212,
+    79.5
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Choose a process to see its details and end it.",
+   "frame": [
+    435.25,
+    599,
+    314.5,
+    18
+   ]
+  }
+ ]
+}

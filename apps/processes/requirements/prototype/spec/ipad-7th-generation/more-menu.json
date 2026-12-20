@@ -1,0 +1,285 @@
+{
+ "screen": "more-menu",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744507078,
+ "screenshot": "more-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -25,
+    -82.5,
+    550,
+    710.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    67.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Refresh Now",
+   "frame": [
+    125,
+    67.5,
+    250,
+    43.5
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "refresh",
+   "frame": [
+    338,
+    78.5,
+    18,
+    20
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    119,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "CPU",
+   "frame": [
+    125,
+    119,
+    250,
+    43.5
+   ],
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    136,
+    134,
+    15,
+    14
+   ],
+   "identifier": "checkmark",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    163,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Memory",
+   "frame": [
+    125,
+    163,
+    250,
+    43.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    207,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "PID",
+   "frame": [
+    125,
+    207,
+    250,
+    43.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    251,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Name",
+   "frame": [
+    125,
+    251,
+    250,
+    43.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    302.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Every Second",
+   "frame": [
+    125,
+    302.5,
+    250,
+    43.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    346.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Every 2 Seconds",
+   "frame": [
+    125,
+    346.5,
+    250,
+    43.5
+   ],
+   "selected": true,
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    136,
+    361.5,
+    15,
+    14
+   ],
+   "identifier": "checkmark",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    390.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Every 5 Seconds",
+   "frame": [
+    125,
+    390.5,
+    250,
+    43.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    125,
+    434.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Never",
+   "frame": [
+    125,
+    434.5,
+    250,
+    43.5
+   ],
+   "within": 20
+  }
+ ]
+}

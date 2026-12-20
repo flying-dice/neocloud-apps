@@ -5,13 +5,22 @@ importance: "Must have"
 
 # See what is running
 
-As a person using this machine, I want to see the programs running on it with how much processor and memory each uses, so that I can tell what is keeping the machine busy.
+As a person using this machine, I want to see the programs running on it with how much processor and memory each uses,
+so that I can tell what is keeping the machine busy.
 
 ## Acceptance criteria
 
-- The list shows, for each process: name, PID, user, CPU and memory.
-- The list is ordered busiest first by default (CPU), and a count of processes is shown.
-- CPU is a percentage of one core and can exceed 100 on a multi-core machine.
-- A process whose CPU has not been read twice shows "No CPU yet", and sorts after processes with a reading.
-- Before the first reading the list shows "Reading the Machine"; a machine that reports no processes shows "No Processes".
-- Memory is shown in plain units (B, KB, MB, GB), at most one decimal.
+- For each running program the person can read its name, its PID, the user it runs as, its processor use and its memory.
+- The busiest programs come first unless the person asks for another order, and the person can tell how many programs
+  are running.
+- Processor use is a share of one core, so a program using several cores can read above 100%.
+- A program whose processor use has not been measured twice yet says so, rather than showing zero, and comes after the
+  programs that have a reading.
+- Before the first reading arrives, the person can tell the machine is being read; a machine that reports no programs
+  says so, in words distinct from a search that matches nothing.
+- Memory is given in plain units (B, KB, MB, GB) with at most one decimal.
+
+## Related
+
+- Design: [Processes](../designs/001-processes.md)
+- Decision: [Nearest iOS 18 app](../decisions/001-nearest-ios-app.md)

@@ -5,13 +5,19 @@ importance: "Must have"
 
 # Find a process
 
-As a person looking for one program, I want to search the list by name or PID, so that I can reach it without scrolling.
+As a person looking for one program, I want to find it by its name or its PID, so that I can reach it without
+scrolling through every program.
 
 ## Acceptance criteria
 
-- A name search matches when the process name contains the text, ignoring case.
-- A PID search matches when the PID starts with the digits typed.
-- A blank search shows the whole list.
-- A search with no match shows "No Results" and names the text searched; it is distinct from "No Processes".
-- The list order stays as sorted while a search is active.
-- A chosen process that the search hides stays shown above the results, so the open process is always in the list.
+- Text matches a program when its name contains the text, ignoring case.
+- Digits match a program when its PID starts with them.
+- Clearing the search brings every program back.
+- A search that matches nothing says so and repeats the text searched for; it reads differently from a machine with no
+  programs.
+- The matches keep the order the person chose.
+- The program the person has open stays in view while a search would hide it, so what is open is never lost.
+
+## Related
+
+- Design: [Processes](../designs/001-processes.md)

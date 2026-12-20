@@ -5,8 +5,14 @@ importance: "Won't have"
 
 # Remember my view settings
 
-As a person who always sorts by memory, I want the window to remember my sort and interval, so that I do not set them every time.
+As a person who always orders by memory, I want the window to remember my order and refresh rate, so that I don't set
+them every time.
 
 ## Acceptance criteria
 
-- Not planned: sort, interval, search and view are per window and start at their defaults each time (see the decision).
+- Not planned: order, refresh rate, search and what is open belong to one window and start at their defaults each
+  time.
+
+## Related
+
+- Decision: [View settings belong to the window](../decisions/002-view-settings-belong-to-the-window.md)

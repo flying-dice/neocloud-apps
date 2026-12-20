@@ -1,0 +1,563 @@
+{
+ "screen": "own",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744767681,
+ "screenshot": "own.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "neoc"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Processes",
+   "frame": [
+    0,
+    56.33,
+    132.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "neoc",
+   "frame": [
+    181.67,
+    68,
+    39,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    -8,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Memory",
+   "frame": [
+    40,
+    3.83,
+    62.67,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Memory, 186 MB",
+   "frame": [
+    20,
+    -8,
+    362,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    36,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Virtual Memory",
+   "frame": [
+    40,
+    47.83,
+    116.33,
+    20.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Virtual Memory, 2.3 GB",
+   "frame": [
+    20,
+    36,
+    362,
+    44
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    80,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Threads",
+   "frame": [
+    40,
+    91.83,
+    62.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Threads, 14",
+   "frame": [
+    20,
+    80,
+    362,
+    44
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    159.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "User",
+   "frame": [
+    40,
+    171.17,
+    36,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "User, neocloud",
+   "frame": [
+    20,
+    159.33,
+    362,
+    44
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    203.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Running Time",
+   "frame": [
+    40,
+    215.17,
+    104.33,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Running Time, 3 days, 4 hours",
+   "frame": [
+    20,
+    203.33,
+    362,
+    44
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    265,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "COMMAND",
+   "frame": [
+    20,
+    265,
+    362,
+    38.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    303.67,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "/opt/neocloud/bin/neoc serve --config /etc/neocloud/node.toml",
+   "frame": [
+    20,
+    303.67,
+    362,
+    62.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    383.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "EXECUTABLE",
+   "frame": [
+    20,
+    383.67,
+    362,
+    38.67
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    422.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "/opt/neocloud/bin/neoc",
+   "frame": [
+    20,
+    422.33,
+    362,
+    44
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    484,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "PARENT",
+   "frame": [
+    20,
+    484,
+    362,
+    38.67
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    522.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "systemd, PID 1",
+   "frame": [
+    20,
+    522.67,
+    362,
+    44
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "systemd",
+   "frame": [
+    40,
+    534.5,
+    64.67,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "PID 1",
+   "frame": [
+    303,
+    534.5,
+    41.33,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    539,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    584.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "CHILDREN",
+   "frame": [
+    20,
+    584.33,
+    362,
+    38.67
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    623,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "distributed-telemetry-aggregation-worker-shard3, PID 20416",
+   "frame": [
+    20,
+    623,
+    362,
+    44
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "distributed-telemetry-aggregation-worker-shard3",
+   "frame": [
+    40,
+    634.83,
+    211.33,
+    20.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "PID 20416",
+   "frame": [
+    262,
+    634.83,
+    82.33,
+    20.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    639.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    702.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 41,
+   "role": "button",
+   "name": "Terminate",
+   "frame": [
+    20,
+    702.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 40
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    746.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 43,
+   "role": "button",
+   "name": "Force Terminate",
+   "frame": [
+    20,
+    746.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 42
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    790.33,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Processes runs inside this program, so it can’t stop it.",
+   "frame": [
+    20,
+    790.33,
+    362,
+    49.67
+   ],
+   "within": 44
+  }
+ ]
+}

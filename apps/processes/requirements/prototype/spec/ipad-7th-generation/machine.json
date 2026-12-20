@@ -1,0 +1,564 @@
+{
+ "screen": "machine",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744601220,
+ "screenshot": "machine.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "This Machine"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "This Machine",
+   "frame": [
+    135,
+    35,
+    105.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    343,
+    60.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "cpu",
+   "frame": [
+    32,
+    121,
+    29,
+    29
+   ],
+   "identifier": "cpu",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Processor",
+   "frame": [
+    73,
+    120,
+    77,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "40.6%",
+   "frame": [
+    292,
+    120,
+    51,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "progressbar",
+   "name": "Processor",
+   "frame": [
+    73,
+    146.5,
+    270,
+    4
+   ],
+   "value": "41%",
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    73,
+    136.5,
+    270,
+    24
+   ],
+   "value": "41%",
+   "within": 4
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    165.5,
+    343,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Chart Column",
+   "frame": [
+    32,
+    173,
+    29,
+    29
+   ],
+   "identifier": "chart.bar",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Load Average",
+   "frame": [
+    73,
+    177.25,
+    104,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "2.41",
+   "frame": [
+    307.5,
+    177.25,
+    35.5,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    209.5,
+    343,
+    60.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Column View",
+   "frame": [
+    32,
+    225.5,
+    29,
+    29
+   ],
+   "identifier": "rectangle.split.3x1",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Memory",
+   "frame": [
+    73,
+    224.5,
+    63,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "9.1 GB of 16 GB",
+   "frame": [
+    218.5,
+    224.5,
+    124.5,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "progressbar",
+   "name": "Memory",
+   "frame": [
+    73,
+    251,
+    270,
+    4
+   ],
+   "value": "57%",
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    73,
+    241,
+    270,
+    24
+   ],
+   "value": "57%",
+   "within": 14
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    270,
+    343,
+    60.5
+   ]
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "arrow.2.circlepath",
+   "frame": [
+    32,
+    286,
+    29,
+    29
+   ],
+   "identifier": "arrow.2.circlepath",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Swap",
+   "frame": [
+    73,
+    285,
+    42,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "312 MB of 2 GB",
+   "frame": [
+    220.5,
+    285,
+    122.5,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "progressbar",
+   "name": "Swap",
+   "frame": [
+    73,
+    311.5,
+    270,
+    4
+   ],
+   "value": "15%",
+   "within": 20
+  },
+  {
+   "id": 25,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    73,
+    301.5,
+    270,
+    24
+   ],
+   "value": "15%",
+   "within": 20
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    330.5,
+    343,
+    60.5
+   ]
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    32,
+    346.5,
+    29,
+    29
+   ],
+   "identifier": "archivebox",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Disks",
+   "frame": [
+    73,
+    345.5,
+    41.5,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "214 GB of 512 GB",
+   "frame": [
+    202.5,
+    345.5,
+    140.5,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 30,
+   "role": "progressbar",
+   "name": "Disks",
+   "frame": [
+    73,
+    372,
+    270,
+    4
+   ],
+   "value": "42%",
+   "within": 26
+  },
+  {
+   "id": 31,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    73,
+    362,
+    270,
+    24
+   ],
+   "value": "42%",
+   "within": 26
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    391,
+    343,
+    74.5
+   ]
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    414,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Network",
+   "frame": [
+    73,
+    406,
+    64.5,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "1.2 MB/s received · 340 KB/s sent",
+   "frame": [
+    73,
+    432.5,
+    232.5,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    500.5,
+    343,
+    44
+   ]
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Info",
+   "frame": [
+    32,
+    508,
+    29,
+    29
+   ],
+   "identifier": "info.circle",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "About This Machine",
+   "frame": [
+    73,
+    512.25,
+    151.5,
+    20.5
+   ],
+   "within": 36
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "node-01",
+   "frame": [
+    276,
+    512.25,
+    67,
+    20.5
+   ],
+   "within": 36
+  },
+  {
+   "id": 40,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    565,
+    512,
+    55.5,
+    43.5
+   ],
+   "identifier": "server.rack",
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "No Part Selected",
+   "frame": [
+    506.75,
+    512,
+    171.5,
+    88.5
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Choose a part of the machine to see its detail.",
+   "frame": [
+    435.5,
+    603.5,
+    314,
+    18
+   ]
+  }
+ ]
+}

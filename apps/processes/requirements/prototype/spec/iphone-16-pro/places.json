@@ -1,0 +1,147 @@
+{
+ "screen": "places",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744677062,
+ "screenshot": "places.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Processes"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Processes",
+   "frame": [
+    160,
+    68,
+    82.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    43,
+    149.67,
+    21.67,
+    15.67
+   ],
+   "value": "22",
+   "identifier": "list.bullet",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "All Processes",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "value": "22",
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "22",
+   "frame": [
+    342.33,
+    147.17,
+    19.67,
+    20.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    214.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    41.33,
+    226.67,
+    25.33,
+    19.67
+   ],
+   "value": "node-01",
+   "identifier": "server.rack",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "This Machine",
+   "frame": [
+    20,
+    214.67,
+    362,
+    44
+   ],
+   "value": "node-01",
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "node-01",
+   "frame": [
+    298,
+    226.5,
+    64,
+    20.33
+   ],
+   "within": 6
+  }
+ ]
+}

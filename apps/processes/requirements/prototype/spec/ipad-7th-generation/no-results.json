@@ -1,0 +1,201 @@
+{
+ "screen": "no-results",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744524863,
+ "screenshot": "no-results.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Processes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Processes",
+   "frame": [
+    134,
+    35,
+    107,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Magnifying glass",
+   "frame": [
+    164.5,
+    538.5,
+    46,
+    46.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "No Results for “zzz”",
+   "frame": [
+    85.5,
+    538.5,
+    204,
+    91.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Check the spelling or try a new search.",
+   "frame": [
+    54.5,
+    633,
+    266,
+    18
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "value": "zzz",
+   "placeholder": "Search"
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 11,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    569,
+    516.5,
+    47.5,
+    34.5
+   ],
+   "identifier": "list.bullet",
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "No Process Selected",
+   "frame": [
+    486.5,
+    516.5,
+    212,
+    79.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Choose a process to see its details and end it.",
+   "frame": [
+    435.25,
+    599,
+    314.5,
+    18
+   ]
+  }
+ ]
+}

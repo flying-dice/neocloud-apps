@@ -3,14 +3,21 @@ type: story
 importance: "Must have"
 ---
 
-# Use a narrow window
+# Use any size of window
 
-As a person with a small window, I want every function to stay available, so that I can end a program from a phone-sized window.
+As a person with a phone or a small window, I want every function to stay available, so that I can end a program from
+a phone.
 
 ## Acceptance criteria
 
-- Below 700 points wide the window shows one column at a time: sidebar, list, inspector, with a back button named for where it goes.
-- From 700 to 899 points the sidebar hides behind a button and the list and inspector share the width.
-- From 900 points all three columns show.
-- A narrow window opens on the list, as a wide one does, with the sidebar one back-step away.
-- Every function (search, sort, interval, inspect, follow, end) is reachable at 360 by 420 points, and the two end buttons stack when they do not fit side by side.
+- Every function (search, order, refresh, inspect, follow, end, the machine's summary and its parts) works on a phone
+  in portrait, 402 by 874 points, and in a window 360 by 420 points.
+- A window wide enough for two (an iPad) shows the programs and the open program together, and the open program can be
+  given the whole window and given back in one step each.
+- A window opens on the programs, wherever it is; the machine's summary is one step away.
+- Nothing is cut off or overlaps in either appearance (light and dark).
+
+## Related
+
+- Design: [Processes](../designs/001-processes.md)
+- Decision: [Nearest iOS 18 app](../decisions/001-nearest-ios-app.md)

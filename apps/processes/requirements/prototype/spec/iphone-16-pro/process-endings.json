@@ -1,0 +1,554 @@
+{
+ "screen": "process-endings",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744715138,
+ "screenshot": "process-endings.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "postgres"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Processes",
+   "frame": [
+    0,
+    56.33,
+    132.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    165.67,
+    68,
+    70.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    -33.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Running Time, 1 day, 6 hours",
+   "frame": [
+    20,
+    -33.33,
+    362,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    28.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "COMMAND",
+   "frame": [
+    20,
+    28.33,
+    362,
+    38.67
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    67,
+    362,
+    125.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "/usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf",
+   "frame": [
+    20,
+    67,
+    362,
+    125.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    210,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "EXECUTABLE",
+   "frame": [
+    20,
+    210,
+    362,
+    38.67
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    248.67,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "/usr/lib/postgresql/16/bin/postgres",
+   "frame": [
+    20,
+    248.67,
+    362,
+    62.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    328.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "PARENT",
+   "frame": [
+    20,
+    328.67,
+    362,
+    38.67
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    367.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "systemd, PID 1",
+   "frame": [
+    20,
+    367.33,
+    362,
+    44
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "systemd",
+   "frame": [
+    40,
+    379.17,
+    64.67,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "PID 1",
+   "frame": [
+    303,
+    379.17,
+    41.33,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    383.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    429,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "CHILDREN",
+   "frame": [
+    20,
+    429,
+    362,
+    38.67
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    467.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "postgres: checkpointer, PID 1801",
+   "frame": [
+    20,
+    467.67,
+    362,
+    44
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "postgres: checkpointer",
+   "frame": [
+    40,
+    479.5,
+    175.67,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "PID 1801",
+   "frame": [
+    272.33,
+    479.5,
+    72,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    484,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    511.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "postgres: walwriter, PID 1802",
+   "frame": [
+    20,
+    511.67,
+    362,
+    44
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "postgres: walwriter",
+   "frame": [
+    40,
+    523.5,
+    145,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "PID 1802",
+   "frame": [
+    272.33,
+    523.5,
+    72,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    528,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    555.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 33,
+   "role": "button",
+   "name": "postgres: autovacuum launcher, PID 1803",
+   "frame": [
+    20,
+    555.67,
+    362,
+    44
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "postgres: autovacuum launcher",
+   "frame": [
+    40,
+    567.5,
+    218.67,
+    20.33
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "PID 1803",
+   "frame": [
+    272.33,
+    567.5,
+    72,
+    20.33
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    572,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    635,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Terminate",
+   "frame": [
+    20,
+    635,
+    362,
+    44
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    679,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Asks postgres to quit. It can save its work first, or ignore the request.",
+   "frame": [
+    20,
+    679,
+    362,
+    49.67
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    746.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 42,
+   "role": "button",
+   "name": "Force Terminate",
+   "frame": [
+    20,
+    746.33,
+    362,
+    44
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    790.33,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Stops postgres at once. It can’t save its work, and you can’t undo this.",
+   "frame": [
+    20,
+    790.33,
+    362,
+    49.67
+   ],
+   "within": 43
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "screen": "confirm-terminate",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797744540064,
+ "screenshot": "confirm-terminate.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    143,
+    567,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Terminate indexer?",
+   "frame": [
+    309,
+    731.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "PID 18442 is asked to quit. It can save its work first, or ignore the request.",
+   "frame": [
+    309,
+    753.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Terminate",
+   "frame": [
+    293,
+    812.5,
+    304,
+    57
+   ]
+  }
+ ]
+}
