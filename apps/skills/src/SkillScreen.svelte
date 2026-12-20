@@ -1,14 +1,49 @@
 <script lang="ts">
+  import { NCListContentConfiguration } from '@neocloud/kit';
   import { details, fileSummary, isMarkdown, orderedFiles } from './model.ts';
   import { app, openForm, showFile } from './store.svelte.ts';
   import ExpandButton from './ExpandButton.svelte';
-  import TwoLines from './TwoLines.svelte';
+  import type { SkillFile } from './types.ts';
 
   // The open skill, as iOS 18 Files shows a folder's Info and its contents together: what it's for, its details from
   // SKILL.md's front matter, then its files, SKILL.md first. Each file opens one step in, to be read.
   const skill = $derived(app.skill);
   const summary = $derived(app.skills.find(entry => entry.id === app.selected));
   const description = $derived(skill?.metadata?.description ?? '');
+
+  /** A file's row, as the prototype's Label in a List: its symbol in a 28 pt column (text at 84 pt), the path on one
+   *  line cut in the middle over one line of grey subheadline. The kit lays it out as UIKit's cell, so its separator
+   *  starts at the text. */
+  function fileRow(file: SkillFile) {
+    const content = NCListContentConfiguration.cell();
+    content.text = file.path;
+    content.secondaryText = fileSummary(file);
+    content.image = isMarkdown(file) ? 'doc.text' : 'doc.plaintext';
+    content.textProperties.numberOfLines = 1;
+    content.textProperties.lineBreakMode = 'byTruncatingMiddle';
+    content.secondaryTextProperties.numberOfLines = 1;
+    content.imageProperties.reservedLayoutWidth = 28;
+    // The prototype's 61.33 pt row: the 20.33 pt title 1 pt over the subtitle; the kit's one-line title is 20 pt.
+    content.textToSecondaryTextVerticalPadding = 4 / 3;
+    return content;
+  }
+
+  /** LabeledContent's stacked value is as wide as its widest line, its lines aligned to that block's end. CSS sizes a
+   *  wrapped line box to the row instead, so the value gives up the rest of the row as end padding. */
+  function fitLines(value: HTMLElement) {
+    const fit = () => {
+      value.style.paddingInlineEnd = '';
+      const range = document.createRange();
+      range.selectNodeContents(value);
+      const lines = [...range.getClientRects()];
+      if (lines.length < 2) return;
+      const widest = Math.ceil(Math.max(...lines.map(line => line.width)));
+      value.style.paddingInlineEnd = `${Math.max(0, value.clientWidth - widest)}px`;
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(value.parentElement!);
+    return () => observer.disconnect();
+  }
 </script>
 
 {#if app.selected === null}
@@ -45,19 +80,18 @@
         </nc-section>
         <nc-section header="Details">
           {#each details(skill) as field (field.label)}
-            <!-- Label and value; a long value wraps in full, as SwiftUI's LabeledContent. -->
+            <!-- Label and value side by side, as SwiftUI's LabeledContent; a value that doesn't fit beside its label goes
+                 under it, wrapping across the row. -->
             <nc-row aria-label={`${field.label}, ${field.value}`}>
-              <span class="detail"><span class="label">{field.label}</span><span class="value">{field.value}</span></span>
+              <span class="detail"><span class="label">{field.label}</span><span class="value" {@attach fitLines}>{field.value}</span></span>
             </nc-row>
           {/each}
         </nc-section>
         <nc-section header="Files" footer={skill.metadata?.is_front_matter === false
           ? 'SKILL.md has no front matter. Add a description between two --- lines at its top, so agents know when to use this skill.' : undefined}>
           {#each orderedFiles(skill) as file (file.id)}
-            <nc-row accessory="chevron"
-              aria-label={`${file.path}, ${fileSummary(file)}`} data-testid={'file-' + file.path} onselect={() => showFile(file.id)}>
-              <TwoLines title={file.path} subtitle={fileSummary(file)} symbol={isMarkdown(file) ? 'doc.text' : 'doc.plaintext'} middle />
-            </nc-row>
+            <nc-row accessory="chevron" contentConfiguration={fileRow(file)}
+              aria-label={`${file.path}, ${fileSummary(file)}`} data-testid={'file-' + file.path} onselect={() => showFile(file.id)}></nc-row>
           {/each}
           <nc-row text="Add File" action data-testid="add-file" onselect={() => openForm({ kind: 'new-file', skill: skill.id })}></nc-row>
         </nc-section>
@@ -71,8 +105,10 @@
 <style>
   .description { display: block; padding: 12px 0; font: var(--nc-font-body); color: var(--nc-color-label); overflow-wrap: anywhere; }
   .description.none { color: var(--nc-color-secondary-label); }
-  .detail { display: flex; align-items: first baseline; gap: 16px; width: 100%; padding: 11px 0; font: var(--nc-font-body); }
+  /* Side by side while the value fits unbroken beside its label; otherwise it wraps to its own line under the label. */
+  .detail { display: flex; flex-wrap: wrap; align-items: first baseline; justify-content: space-between; column-gap: 16px;
+    width: 100%; padding: 11px 0; font: var(--nc-font-body); line-height: 22px; }
   .label { flex: none; color: var(--nc-color-label); }
-  .value { flex: 1; min-width: 0; text-align: end; color: var(--nc-color-secondary-label); overflow-wrap: anywhere; }
+  .value { flex: 0 1 auto; min-width: 0; box-sizing: border-box; text-align: end; color: var(--nc-color-secondary-label); overflow-wrap: anywhere; }
   .centered { box-sizing: border-box; min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px)); }
 </style>

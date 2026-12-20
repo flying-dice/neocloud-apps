@@ -29,12 +29,18 @@ and Rename File are one kit `nc-sheet` (`FormSheet`), the editor a full-screen `
 
 The shell has no rows of the prototype's shape, nor a Markdown or source reader, so these are Skills' own, from kit atoms:
 
-- `TwoLines`: a row's title over one line of grey subheadline, each cut to its line (rule 11), with an optional symbol
-  as a Label's; a path is cut in the middle so its start and its file name both show. The shell's `subtitle` row draws a
-  caption under the title and wraps it.
+- `TwoLines`: a skill's row, its name over one line of grey subheadline, each cut to its line (rule 11). The shell's
+  `subtitle` row draws a caption under the title and wraps it.
+- A file's row is an `nc-row` given the kit's `NCListContentConfiguration.cell()` (`contentConfiguration`): the symbol
+  in a 28 pt column, the path on one line cut in the middle over its kind and length, so the kit aligns the separator
+  to the text (84 pt), as UIKit does.
 - `SourceView`: a file's exact text with line numbers; a long line wraps after slashes and keeps its number.
 - `Markdown`: Chats' renderer (the kit's `renderMarkdown`), with links breakable after each slash and not underlined.
-- The skill's Details rows: label and value, a long value wrapping in full, as SwiftUI's `LabeledContent`.
+- The skill's Details rows: label and value side by side, as SwiftUI's `LabeledContent`; a value that doesn't fit beside
+  its label goes under it, as wide as its widest line with its lines aligned to its end.
+- `App.svelte` draws every row's separator as the kit's hairline at the foot of a 1 pt box: the kit's own, a box a
+  hairline tall, vanishes in Chromium at a 3x scale wherever a row ends less than half a point past a whole point. To
+  move into the kit's list cell.
 
 ## Where the design overrides the style guide
 

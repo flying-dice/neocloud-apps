@@ -110,3 +110,13 @@
     </nc-alert-controller>
   {/if}
 </nc-app>
+
+<style>
+  /* A row's separator, drawn as the kit's hairline at the foot of a 1 pt box rather than as a box a hairline tall: a box
+     that thin vanishes when the browser snaps it to whole points at a row's fractional position (Chromium at a 3x device
+     scale drew it for rows ending .5–.83 pt past a point, not for the others). Belongs in the kit's list cell (reported). */
+  :global(nc-row::part(separator)) {
+    height: 1px;
+    background: linear-gradient(to top, var(--nc-color-separator) var(--nc-hairline), transparent var(--nc-hairline));
+  }
+</style>
