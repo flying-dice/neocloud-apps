@@ -18,3 +18,6 @@ App id `keychain`. Rules and commands are in the [root AGENTS.md](../../AGENTS.m
   rows). The places rows carry a count and a chevron and the item rows none, on iPhone and iPad, as the style guide
   (rule 11) and Assistants. Where it differs from the style guide: the search field sits closer under the bar than the
   shell puts it, as Chats and Assistants (the guide's open question).
+- The item page's bar has no title, as every house detail page: the service is named beside its tile and the back button
+  keeps "All Items". On iPad, an item panel narrower than 240 points (the places shown in portrait) shows the item, or
+  "No Item Open", in brief rather than breaking words (`requirements/decisions/008` and `009`).

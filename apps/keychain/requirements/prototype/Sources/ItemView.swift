@@ -10,16 +10,22 @@ struct ItemView: View {
     @Environment(\.expansion) private var expansion
     @Binding var adding: Bool
     @State private var confirmingDelete = false
+    /// The panel's width. On iPad portrait the places shown beside the list leave this panel about 115 points with no
+    /// item open and 73 with one (measured on the iPad 7th generation), where the page's rows and the system's empty
+    /// state would break their words. Below `NarrowPanel.width` the panel says what is open in brief instead.
+    @State private var width: CGFloat = .infinity
+    private var narrow: Bool { width < NarrowPanel.width }
 
     var body: some View {
         Group {
             if let item = store.selectedItem {
-                page(item)
+                if narrow { NarrowItem(item: item) } else { page(item) }
             } else {
-                ContentUnavailableView("No Item Open", systemImage: "key",
-                                       description: Text(store.phase == .ready && !store.items.isEmpty ? "Choose an item from the list." : ""))
+                NoItemOpen(description: store.phase == .ready && !store.items.isEmpty ? "Choose an item from the list." : nil,
+                           narrow: narrow)
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .toolbar {
             // iPad: Add Item top right of the rightmost panel, with or without an item open (STYLE-GUIDE rule 20);
             // the expand button at the leading edge hides the list so the item fills the window (rule 19).
@@ -93,10 +99,59 @@ struct ItemView: View {
                 else if let why = store.deleteError { Text(why).foregroundStyle(.red) }
             }
         }
-        .navigationTitle(item.service)
+        // The bar's title is empty, as every house detail page (Patterns/Detail page, the Assistants card): the service
+        // is named in full beside its tile just below, and the back button says where the person came from. A long
+        // service in the bar would push "All Items" out of the back button.
         .navigationBarTitleDisplayMode(.inline)
         // -delete: the confirmation, once the page has slid in.
         .onAppear { if Launch.has("-delete") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { confirmingDelete = true } } }
+    }
+}
+
+enum NarrowPanel {
+    /// Below this width (points) the item panel can't hold a grouped row's label and value without breaking words.
+    static let width: CGFloat = 240
+}
+
+/// The item panel with nothing open (iPad). The system's empty state where it has room; in a narrow panel its insets
+/// break "Open" and "Choose" inside the word, so there it is the symbol and the title alone, in the headline face,
+/// wrapping only between words.
+struct NoItemOpen: View {
+    let description: String?
+    let narrow: Bool
+
+    var body: some View {
+        if narrow {
+            VStack(spacing: 8) {
+                Image(systemName: "key").font(.largeTitle).foregroundStyle(.secondary).accessibilityHidden(true)
+                Text("No Item Open").font(.headline).multilineTextAlignment(.center)
+            }
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            ContentUnavailableView("No Item Open", systemImage: "key", description: description.map { Text($0) })
+        }
+    }
+}
+
+/// An open item in a narrow panel (iPad portrait with the places shown): its tile, service and account, each on one
+/// line shortened in the middle with an ellipsis (a sign that more is there), never broken inside a word. The expand
+/// button in the panel's bar gives the item the window, and hiding the places gives it its column back.
+struct NarrowItem: View {
+    let item: Item
+
+    var body: some View {
+        VStack(spacing: 6) {
+            ServiceTile(service: item.service, size: 44)
+            Text(item.service).font(.headline).lineLimit(1).truncationMode(.middle)
+            Text(item.account).font(.subheadline).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Color(.systemGroupedBackground))   // the item page's grey ground
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(item.service), \(item.account)")
     }
 }
 

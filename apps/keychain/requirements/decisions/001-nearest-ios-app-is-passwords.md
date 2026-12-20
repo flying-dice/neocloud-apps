@@ -19,7 +19,7 @@ read each screen's accessibility tree):
 | Passwords on iOS 18.6 | Keychain |
 | --- | --- |
 | Opens on its places; All lists every password; back returns to the places | Opens on All Items; Keychain (the accounts) is one step back |
-| Item page: grouped rows on grey; a 56 pt grey rounded tile with the first letter, the title beside it | The same tile and title |
+| Item page: grouped rows on grey; a 56 pt grey rounded tile with the first letter, the title beside it | The same tile and title; the bar's title left empty, as every house detail page ([decision 008](008-item-bar-title-empty.md)) |
 | Rows put label and value side by side | Label over value, as Contacts' card, because an account may be 200 characters and a password 4,000 |
 | Password: tapping its row offers Copy Password in a callout | A Show/Hide button in the row, and Copy rows beneath (no hidden gesture; the web has no callout) |
 | Delete: in Edit, a red Delete row; an action sheet with a message and "Delete Password" | A red Delete Item row (there is nothing else to edit); an action sheet naming the item, with "Delete Item" |

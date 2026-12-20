@@ -46,6 +46,8 @@ allow can use it without it being typed into each of them.
 - [Delete asks first, as iOS 18 Passwords](decisions/005-delete-asks-first.md)
 - [Leaving a new item with something typed asks first, as Contacts](decisions/006-discard-asks-as-contacts.md)
 - [Items are not edited](decisions/007-items-are-not-edited.md)
+- [The item page's bar has no title](decisions/008-item-bar-title-empty.md)
+- [A narrow item panel says what is open, in brief](decisions/009-a-narrow-item-panel-says-what-is-open.md)
 
 ## Non-functional requirements
 
@@ -76,9 +78,13 @@ allow can use it without it being typed into each of them.
 
 - **Change Password.** Should the person be able to replace a password from here (Passwords' Change Password…), given that
   other apps may depend on it? Today: no ([decision](decisions/007-items-are-not-edited.md)).
-- **The places in iPad portrait.** With the accounts shown beside the list and an item open, a 768-point portrait window
-  leaves the item about 73 points (measured on the iPad 7th generation). Chats does the same. Should the places overlay
-  the item in portrait, as iPadOS Notes may (Notes isn't on the simulator to check)?
+- **The places in iPad portrait.** With the accounts shown beside the list, an 810-point portrait window leaves the item
+  panel about 115 points with nothing open and 73 with an item open (measured on the iPad 7th generation). There the
+  panel says what is open in brief, and the expand button gives the item the window
+  ([decision](decisions/009-a-narrow-item-panel-says-what-is-open.md)). Chats has the same three columns. iOS 18 Contacts
+  in portrait never shows them side by side: its list lies over the dimmed card, with Lists behind its back button
+  (measured on the 18.6 simulator). Should the house's places and list lie over the item in portrait too (STYLE-GUIDE
+  rule 19)?
 - **Which apps may take a password.** Agents and Chats today ([story 015](stories/015-give-another-app-a-password.md));
   whether the person should see or choose that list in Keychain.
 

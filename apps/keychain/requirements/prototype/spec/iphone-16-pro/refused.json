@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797734768494,
+ "launchedAt": 1797735997045,
  "screenshot": "refused.png",
  "problems": [],
  "keyboard": null,
@@ -27,7 +27,7 @@
     402,
     44
    ],
-   "identifier": "mail.example.com"
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
    "id": 1,
@@ -43,18 +43,6 @@
   },
   {
    "id": 2,
-   "role": "text",
-   "name": "mail.example.com",
-   "frame": [
-    129,
-    68,
-    144,
-    20.33
-   ],
-   "within": 0
-  },
-  {
-   "id": 3,
    "role": "row",
    "name": "",
    "frame": [
@@ -65,7 +53,7 @@
    ]
   },
   {
-   "id": 4,
+   "id": 3,
    "role": "text",
    "name": "mail.example.com",
    "frame": [
@@ -74,10 +62,10 @@
     362,
     86
    ],
-   "within": 3
+   "within": 2
   },
   {
-   "id": 5,
+   "id": 4,
    "role": "row",
    "name": "",
    "frame": [
@@ -88,7 +76,7 @@
    ]
   },
   {
-   "id": 6,
+   "id": 5,
    "role": "text",
    "name": "Account, alex@example.com",
    "frame": [
@@ -97,10 +85,10 @@
     362,
     66.33
    ],
-   "within": 5
+   "within": 4
   },
   {
-   "id": 7,
+   "id": 6,
    "role": "text",
    "name": "Account",
    "frame": [
@@ -109,10 +97,10 @@
     56.67,
     18
    ],
-   "within": 5
+   "within": 4
   },
   {
-   "id": 8,
+   "id": 7,
    "role": "text",
    "name": "alex@example.com",
    "frame": [
@@ -121,10 +109,10 @@
     146.67,
     20.33
    ],
-   "within": 5
+   "within": 4
   },
   {
-   "id": 9,
+   "id": 8,
    "role": "row",
    "name": "",
    "frame": [
@@ -135,7 +123,7 @@
    ]
   },
   {
-   "id": 10,
+   "id": 9,
    "role": "text",
    "name": "Password, Hidden",
    "frame": [
@@ -144,10 +132,10 @@
     66,
     40.33
    ],
-   "within": 9
+   "within": 8
   },
   {
-   "id": 11,
+   "id": 10,
    "role": "text",
    "name": "Password",
    "frame": [
@@ -156,10 +144,10 @@
     66,
     18
    ],
-   "within": 9
+   "within": 8
   },
   {
-   "id": 12,
+   "id": 11,
    "role": "text",
    "name": "Hidden",
    "frame": [
@@ -168,10 +156,10 @@
     61,
     20.33
    ],
-   "within": 9
+   "within": 8
   },
   {
-   "id": 13,
+   "id": 12,
    "role": "button",
    "name": "Show",
    "frame": [
@@ -180,10 +168,10 @@
     44,
     44
    ],
-   "within": 9
+   "within": 8
   },
   {
-   "id": 14,
+   "id": 13,
    "role": "row",
    "name": "",
    "frame": [
@@ -194,7 +182,7 @@
    ]
   },
   {
-   "id": 15,
+   "id": 14,
    "role": "text",
    "name": "The keychain is locked or said no. Unlock it, then try again.",
    "frame": [
@@ -203,10 +191,10 @@
     362,
     49.67
    ],
-   "within": 14
+   "within": 13
   },
   {
-   "id": 16,
+   "id": 15,
    "role": "row",
    "name": "",
    "frame": [
@@ -217,7 +205,7 @@
    ]
   },
   {
-   "id": 17,
+   "id": 16,
    "role": "button",
    "name": "Copy Account",
    "frame": [
@@ -226,10 +214,10 @@
     362,
     44
    ],
-   "within": 16
+   "within": 15
   },
   {
-   "id": 18,
+   "id": 17,
    "role": "row",
    "name": "",
    "frame": [
@@ -240,7 +228,7 @@
    ]
   },
   {
-   "id": 19,
+   "id": 18,
    "role": "button",
    "name": "Delete Item",
    "frame": [
@@ -249,7 +237,7 @@
     362,
     44
    ],
-   "within": 18
+   "within": 17
   }
  ]
 }

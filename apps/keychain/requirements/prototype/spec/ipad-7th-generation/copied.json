@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797735065241,
+ "launchedAt": 1797736123634,
  "screenshot": "copied.png",
  "problems": [],
  "keyboard": null,
@@ -654,7 +654,7 @@
     435,
     50
    ],
-   "identifier": "github.com"
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
    "id": 54,
@@ -671,18 +671,6 @@
   },
   {
    "id": 55,
-   "role": "text",
-   "name": "github.com",
-   "frame": [
-    547.5,
-    35,
-    90.5,
-    20.5
-   ],
-   "within": 53
-  },
-  {
-   "id": 56,
    "role": "button",
    "name": "Add Item",
    "frame": [
@@ -694,7 +682,7 @@
    "within": 53
   },
   {
-   "id": 57,
+   "id": 56,
    "role": "row",
    "name": "",
    "frame": [
@@ -705,7 +693,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 57,
    "role": "text",
    "name": "github.com",
    "frame": [
@@ -714,10 +702,10 @@
     403,
     86
    ],
-   "within": 57
+   "within": 56
   },
   {
-   "id": 59,
+   "id": 58,
    "role": "row",
    "name": "",
    "frame": [
@@ -728,7 +716,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 59,
    "role": "text",
    "name": "Account, alex@example.com",
    "frame": [
@@ -737,10 +725,10 @@
     403,
     66.5
    ],
-   "within": 59
+   "within": 58
   },
   {
-   "id": 61,
+   "id": 60,
    "role": "text",
    "name": "Account",
    "frame": [
@@ -749,10 +737,10 @@
     57,
     18
    ],
-   "within": 59
+   "within": 58
   },
   {
-   "id": 62,
+   "id": 61,
    "role": "text",
    "name": "alex@example.com",
    "frame": [
@@ -761,10 +749,10 @@
     147,
     20.5
    ],
-   "within": 59
+   "within": 58
   },
   {
-   "id": 63,
+   "id": 62,
    "role": "row",
    "name": "",
    "frame": [
@@ -775,7 +763,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 63,
    "role": "text",
    "name": "Password, sample-Il1O0-correct-horse",
    "frame": [
@@ -784,10 +772,10 @@
     273.5,
     40.5
    ],
-   "within": 63
+   "within": 62
   },
   {
-   "id": 65,
+   "id": 64,
    "role": "text",
    "name": "Password",
    "frame": [
@@ -796,10 +784,10 @@
     66,
     18
    ],
-   "within": 63
+   "within": 62
   },
   {
-   "id": 66,
+   "id": 65,
    "role": "text",
    "name": "sample-Il1O0-correct-horse",
    "frame": [
@@ -808,10 +796,10 @@
     273.5,
     20.5
    ],
-   "within": 63
+   "within": 62
   },
   {
-   "id": 67,
+   "id": 66,
    "role": "button",
    "name": "Hide",
    "frame": [
@@ -820,10 +808,10 @@
     44,
     44
    ],
-   "within": 63
+   "within": 62
   },
   {
-   "id": 68,
+   "id": 67,
    "role": "row",
    "name": "",
    "frame": [
@@ -834,7 +822,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 68,
    "role": "button",
    "name": "Copy Account",
    "frame": [
@@ -843,10 +831,10 @@
     403,
     44
    ],
-   "within": 68
+   "within": 67
   },
   {
-   "id": 70,
+   "id": 69,
    "role": "row",
    "name": "",
    "frame": [
@@ -857,7 +845,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "role": "button",
    "name": "Copy Password, Copied",
    "frame": [
@@ -866,10 +854,10 @@
     403,
     44
    ],
-   "within": 70
+   "within": 69
   },
   {
-   "id": 72,
+   "id": 71,
    "role": "text",
    "name": "Copy Password",
    "frame": [
@@ -878,10 +866,10 @@
     117.5,
     20.5
    ],
-   "within": 70
+   "within": 69
   },
   {
-   "id": 73,
+   "id": 72,
    "role": "img",
    "name": "Selected",
    "frame": [
@@ -892,11 +880,11 @@
    ],
    "identifier": "checkmark",
    "selected": true,
-   "within": 70,
+   "within": 69,
    "optional": true
   },
   {
-   "id": 74,
+   "id": 73,
    "role": "text",
    "name": "Copied",
    "frame": [
@@ -905,10 +893,10 @@
     72,
     18
    ],
-   "within": 70
+   "within": 69
   },
   {
-   "id": 75,
+   "id": 74,
    "role": "row",
    "name": "",
    "frame": [
@@ -919,7 +907,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "role": "button",
    "name": "Delete Item",
    "frame": [
@@ -928,7 +916,7 @@
     403,
     44
    ],
-   "within": 75
+   "within": 74
   }
  ]
 }

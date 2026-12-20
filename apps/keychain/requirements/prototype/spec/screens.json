@@ -9,6 +9,8 @@
     { "id": "list", "launch": [], "web": { "steps": [] } },
     { "id": "places", "launch": ["-places"],
       "web": { "steps": [{ "click": { "testid": "places" } }] } },
+    { "id": "places-item", "launch": ["-places", "-item", "1"],
+      "web": { "steps": [{ "click": { "testid": "places" } }, { "click": { "testid": "all-items" } }, { "click": { "testid": "item-1" } }] } },
     { "id": "account", "launch": ["-account", "admin"],
       "web": { "steps": [{ "click": { "testid": "places" } }, { "click": { "testid": "account-admin" } }] } },
     { "id": "search-none", "launch": ["-search", "zzz"],

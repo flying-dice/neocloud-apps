@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797735004477,
+ "launchedAt": 1797736076381,
  "screenshot": "places.png",
  "problems": [],
  "keyboard": null,
@@ -1038,10 +1038,10 @@
    "role": "img",
    "name": "Passwords",
    "frame": [
-    737,
-    423,
-    31.5,
-    59
+    741.5,
+    529,
+    22.5,
+    42
    ],
    "identifier": "key",
    "optional": true
@@ -1051,21 +1051,10 @@
    "role": "text",
    "name": "No Item Open",
    "frame": [
-    727.5,
-    423,
-    50.5,
-    186.5
-   ]
-  },
-  {
-   "id": 86,
-   "role": "text",
-   "name": "Choose an item from the list.",
-   "frame": [
-    727.5,
-    612.5,
-    50.5,
-    98
+    719.5,
+    581.25,
+    66.5,
+    42.5
    ]
   }
  ]
