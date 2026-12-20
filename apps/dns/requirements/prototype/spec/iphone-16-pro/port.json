@@ -1,0 +1,118 @@
+{
+ "screen": "port",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797740009110,
+ "screenshot": "port.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Port"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "DNS",
+   "frame": [
+    0,
+    56.33,
+    65,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    184.33,
+    68,
+    33.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    339.67,
+    64.33,
+    46.33,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "value": "53",
+   "placeholder": "53",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "The port your machines ask on. Most networks use 53.",
+   "frame": [
+    20,
+    179.33,
+    362,
+    49.67
+   ],
+   "within": 6
+  }
+ ]
+}

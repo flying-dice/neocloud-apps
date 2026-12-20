@@ -1,0 +1,270 @@
+{
+ "screen": "new",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797740066207,
+ "screenshot": "new.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    -90,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    60,
+    580,
+    56
+   ],
+   "identifier": "New Name"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    74,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Name",
+   "frame": [
+    362,
+    78,
+    86.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    635,
+    74,
+    40,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    151,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Name",
+   "frame": [
+    147,
+    162.75,
+    45,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    131,
+    151,
+    548,
+    44
+   ],
+   "placeholder": "nas.home",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    195,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Address",
+   "frame": [
+    147,
+    206.75,
+    62.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "textbox",
+   "name": "Address",
+   "frame": [
+    131,
+    195,
+    548,
+    44
+   ],
+   "placeholder": "192.168.1.10",
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    274,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "switch",
+   "name": "Every Name Under It",
+   "frame": [
+    131,
+    274,
+    548,
+    44
+   ],
+   "value": "0",
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Every Name Under It",
+   "frame": [
+    147,
+    285.75,
+    157,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    614,
+    280.5,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    318,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Also answers for names under it, like files.nas.home.",
+   "frame": [
+    131,
+    318,
+    548,
+    34
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

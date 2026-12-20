@@ -1,0 +1,551 @@
+{
+ "screen": "log-off",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797740113045,
+ "screenshot": "log-off.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Names"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    160,
+    35,
+    55.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "host2.home",
+   "frame": [
+    16,
+    139,
+    90.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "192.168.1.52",
+   "frame": [
+    16,
+    161.5,
+    85.5,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "host10.home",
+   "frame": [
+    16,
+    205.5,
+    98,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "192.168.1.60",
+   "frame": [
+    16,
+    228,
+    86,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "lab.home",
+   "frame": [
+    16,
+    272,
+    70.5,
+    20.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "10.0.0.5 · Also *.lab.home",
+   "frame": [
+    16,
+    294.5,
+    171,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "media-server-livingroom.home",
+   "frame": [
+    16,
+    338.5,
+    235,
+    20.5
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "192.168.1.40",
+   "frame": [
+    16,
+    361,
+    86,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    392,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    16,
+    405,
+    74.5,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "192.168.1.10",
+   "frame": [
+    16,
+    427.5,
+    83.5,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    458.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    16,
+    471.5,
+    74.5,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "fd00::10",
+   "frame": [
+    16,
+    494,
+    57,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    525,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    16,
+    538,
+    79,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "192.168.1.20",
+   "frame": [
+    16,
+    560.5,
+    85.5,
+    18
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    591.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    16,
+    604.5,
+    79,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "192.168.1.21",
+   "frame": [
+    16,
+    627,
+    83,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    658,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    16,
+    671,
+    79,
+    20.5
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "fd00::20",
+   "frame": [
+    16,
+    693.5,
+    59,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    724.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "printer.home",
+   "frame": [
+    16,
+    737.5,
+    97,
+    20.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "192.168.1.30",
+   "frame": [
+    16,
+    760,
+    86,
+    18
+   ],
+   "within": 30
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    791,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "7 Names, 10 Addresses",
+   "frame": [
+    0,
+    791,
+    375,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 39,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "Log"
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    578,
+    35,
+    29.5,
+    20.5
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    573,
+    508.5,
+    39.5,
+    50.5
+   ],
+   "identifier": "doc.text",
+   "optional": true
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "No Log Yet",
+   "frame": [
+    537.75,
+    508.5,
+    109.5,
+    95.5
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "The server writes here once it’s turned on.",
+   "frame": [
+    448,
+    607,
+    289,
+    18
+   ]
+  }
+ ]
+}

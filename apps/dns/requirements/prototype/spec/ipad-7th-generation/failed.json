@@ -1,0 +1,177 @@
+{
+ "screen": "failed",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797740089008,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Names"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    160,
+    35,
+    55.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    163,
+    487.5,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Names Didn’t Load",
+   "frame": [
+    90.75,
+    487.5,
+    193.5,
+    89.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    62.5,
+    580.25,
+    250,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    145.5,
+    638.5,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 7,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "New Name",
+   "frame": [
+    759.5,
+    30.5,
+    30.5,
+    29.5
+   ],
+   "identifier": "plus",
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "No Name Selected",
+   "frame": [
+    498,
+    510,
+    189,
+    92.75
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Choose a name to see what the server answers for it.",
+   "frame": [
+    411.25,
+    605.75,
+    362.5,
+    18
+   ]
+  }
+ ]
+}

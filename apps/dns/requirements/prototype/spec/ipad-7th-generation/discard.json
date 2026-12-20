@@ -1,0 +1,55 @@
+{
+ "screen": "discard",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797740075334,
+ "screenshot": "discard.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -131,
+    -48,
+    604,
+    419.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Are you sure you want to discard this new name?",
+   "frame": [
+    35,
+    116.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Discard Changes",
+   "frame": [
+    19,
+    164.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

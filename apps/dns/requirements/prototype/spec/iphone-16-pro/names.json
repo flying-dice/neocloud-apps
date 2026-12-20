@@ -1,0 +1,631 @@
+{
+ "screen": "names",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797739937634,
+ "screenshot": "names.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Names"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "DNS",
+   "frame": [
+    0,
+    56.33,
+    65,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    173.33,
+    68,
+    55.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Name",
+   "frame": [
+    354.67,
+    63.33,
+    31.33,
+    30
+   ],
+   "identifier": "plus",
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "host2.home",
+   "frame": [
+    20,
+    169.33,
+    90.33,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "192.168.1.52",
+   "frame": [
+    20,
+    191.67,
+    85.33,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    183.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "host10.home",
+   "frame": [
+    20,
+    235.67,
+    98,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "192.168.1.60",
+   "frame": [
+    20,
+    258,
+    85.67,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    250,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "lab.home",
+   "frame": [
+    20,
+    302,
+    70.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "10.0.0.5 · Also *.lab.home",
+   "frame": [
+    20,
+    324.33,
+    170.67,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    316.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "media-server-livingroom.home",
+   "frame": [
+    20,
+    368.33,
+    235,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "192.168.1.40",
+   "frame": [
+    20,
+    390.67,
+    86,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    382.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    20,
+    434.67,
+    74.67,
+    20.33
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "192.168.1.10",
+   "frame": [
+    20,
+    457,
+    83.33,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    449,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    20,
+    501,
+    74.67,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "fd00::10",
+   "frame": [
+    20,
+    523.33,
+    56.67,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    515.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    20,
+    567.33,
+    79,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "192.168.1.20",
+   "frame": [
+    20,
+    589.67,
+    85.67,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    581.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    20,
+    633.67,
+    79,
+    20.33
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "192.168.1.21",
+   "frame": [
+    20,
+    656,
+    83,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    648,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    20,
+    700,
+    79,
+    20.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "fd00::20",
+   "frame": [
+    20,
+    722.33,
+    59,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 39,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    714.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "printer.home",
+   "frame": [
+    20,
+    766.33,
+    96.67,
+    20.33
+   ],
+   "within": 40
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "192.168.1.30",
+   "frame": [
+    20,
+    788.67,
+    85.67,
+    18
+   ],
+   "within": 40
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    780.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 40,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    819.67,
+    402,
+    44
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "7 Names, 10 Addresses",
+   "frame": [
+    0,
+    819.67,
+    402,
+    44
+   ],
+   "within": 44
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

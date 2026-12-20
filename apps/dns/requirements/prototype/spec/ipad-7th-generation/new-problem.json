@@ -1,0 +1,250 @@
+{
+ "screen": "new-problem",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797740070767,
+ "screenshot": "new-problem.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    70,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    220,
+    580,
+    56
+   ],
+   "identifier": "New Name"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    234,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Name",
+   "frame": [
+    362,
+    238,
+    86.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    635,
+    234,
+    40,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Name",
+   "frame": [
+    147,
+    322.75,
+    45,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ],
+   "value": "192.168.1.5",
+   "placeholder": "nas.home",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Address",
+   "frame": [
+    147,
+    366.75,
+    62.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "textbox",
+   "name": "Address",
+   "frame": [
+    131,
+    355,
+    548,
+    44
+   ],
+   "placeholder": "192.168.1.10",
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    399,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "That’s an address. Put it in Address, and a name here, like nas.home.",
+   "frame": [
+    131,
+    399,
+    548,
+    34
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    450.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "switch",
+   "name": "Every Name Under It",
+   "frame": [
+    131,
+    450.5,
+    548,
+    44
+   ],
+   "value": "0",
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Every Name Under It",
+   "frame": [
+    147,
+    462.25,
+    157,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    614,
+    457,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    494.5,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Also answers for names under it, like files.nas.home.",
+   "frame": [
+    131,
+    494.5,
+    548,
+    34
+   ],
+   "within": 17
+  }
+ ]
+}

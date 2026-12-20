@@ -1,0 +1,196 @@
+{
+ "screen": "name-wildcard",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797739951286,
+ "screenshot": "name-wildcard.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "lab.home"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Names",
+   "frame": [
+    0,
+    56.33,
+    83.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "lab.home",
+   "frame": [
+    164.33,
+    68,
+    73.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    100.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "ANSWERS",
+   "frame": [
+    20,
+    100.33,
+    362,
+    38.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    139,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "lab.home",
+   "frame": [
+    40,
+    150.83,
+    70.33,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "10.0.0.5",
+   "frame": [
+    303.33,
+    150.83,
+    58.67,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    183,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "*.lab.home",
+   "frame": [
+    40,
+    194.83,
+    80,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "10.0.0.5",
+   "frame": [
+    303.33,
+    194.83,
+    58.67,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    227,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "To change the address, delete this name and add it again.",
+   "frame": [
+    20,
+    227,
+    362,
+    49.67
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    294.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Delete Name",
+   "frame": [
+    20,
+    294.33,
+    362,
+    44
+   ],
+   "within": 13
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "screen": "delete",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797740061661,
+ "screenshot": "delete.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    181,
+    46,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Delete plex.home at 192.168.1.20?",
+   "frame": [
+    347,
+    210.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "The server stops answering plex.home with this address. Its other addresses stay.",
+   "frame": [
+    347,
+    232.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Delete This Address",
+   "frame": [
+    331,
+    291.5,
+    304,
+    57
+   ]
+  }
+ ]
+}
