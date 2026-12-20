@@ -68,6 +68,25 @@ local function pair(body)
     return service, account
 end
 
+-- The sentences the person reads (the design's, requirements/prototype/Sources/Model.swift), each with a next step.
+local LOCKED = "The keychain is locked or said no. Unlock it, then try again."
+local GONE = "The keychain no longer has this password. Delete the item, then add it again if you still need it."
+local MISSING = "The keychain has no password for this service and account. Type one to keep it."
+local HELD = "The keychain already has a password for this service and account. Leave the password empty to list it here."
+local DELETE_REFUSED = "The keychain didn't delete this item. Unlock it, then try again."
+
+local NOT_TEXT = "This password isn't text, so it can't be shown."
+
+-- An entry's password: the text, nil when the keychain has none, or false and the refusal when it is locked, said no,
+-- or holds something that isn't text.
+local function read(entry)
+    local ok, password = pcall(entry.get_password, entry)
+    if ok then return password end
+    local why = tostring(password):lower()
+    if why:find("utf") or why:find("encod") then return false, 422, NOT_TEXT end
+    return false, 423, LOCKED
+end
+
 local function availability()
     local opened, problem = open()
     if opened then
@@ -99,18 +118,32 @@ http.on_request(function(req)
     local entry = opened:entry(service, account)
 
     if path == "/api/items" then
+        -- With a password, a new item (the keychain never replaces one it holds); with none, an item the keychain
+        -- already holds, listed here (story 007).
         local password = field(body, "password")
-        if not text(password, 4000) then return fail(400, "Give a secret of at most 4,000 characters.") end
-        if entry:get_password() ~= nil then return fail(409, "Already stored.") end
-        local stored, why = entry:set_password(password)
-        if not stored then return fail(500, why and why.message or "The secret could not be stored.") end
+        local held, status, why = read(entry)
+        if password == nil or password == "" then
+            if held == nil then return fail(404, MISSING) end
+            if held == false and status ~= 422 then return fail(status, why) end
+        else
+            if not text(password, 4000) then return fail(400, "Use 4,000 characters or fewer for the password.") end
+            if held == false and status ~= 422 then return fail(status, why) end
+            if held ~= nil then return fail(409, HELD) end
+            local stored, refused = entry:set_password(password)
+            if not stored then return fail(423, refused and refused.message or LOCKED) end
+        end
         sql.exec("INSERT INTO items (service, account) VALUES ($1, $2) ON CONFLICT DO NOTHING", { service, account })
     elseif path == "/api/items/reveal" then
-        local password = entry:get_password()
-        if password == nil then return fail(404, "There is no such credential.") end
+        local password, status, why = read(entry)
+        if password == nil then return fail(404, GONE) end
+        if password == false then return fail(status, why) end
         return reply(200, { password = password })
     else
-        entry:delete_credential()
+        -- An item the keychain no longer holds is only taken off the list.
+        if read(entry) ~= nil then
+            local ok, result = pcall(entry.delete_credential, entry)
+            if not ok or result == false then return fail(423, DELETE_REFUSED) end
+        end
         sql.exec("DELETE FROM items WHERE service = $1 AND account = $2", { service, account })
     end
     return reply(200, { items = list() })

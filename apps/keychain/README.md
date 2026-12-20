@@ -6,18 +6,52 @@ Passwords ([requirements](requirements/index.md), [design](requirements/designs/
 App id `keychain`. Rules and commands are in the [root AGENTS.md](../../AGENTS.md).
 
 - `requirements/stories/`: what the app must do.
-- `requirements/prototype/`: the SwiftUI prototype of the design.
+- `requirements/prototype/`: the SwiftUI prototype (XcodeGen, `-selftest` checks the stories' rules), which is the
+  design; its spec (`requirements/prototype/spec/`) is what the web UI is checked against.
 - `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`).
-- `src/`: the Svelte UI. `bun run dev` serves it.
+- `src/`: the web UI, Svelte on `@neocloud/shell` (laid out as `apps/notes-svelte`). `bun run dev` serves it.
+- `tests/spec/`: the UI spec. `bun run test:spec` builds the app and checks every screen against the prototype, with the
+  API answered by `tests/spec/fixtures.js` (the prototype's sample keychain); reports and the web's screenshots go to
+  `build/spec/`.
 
-## Design notes
+## The web UI
 
-- The prototype (`requirements/prototype/`, XcodeGen, `-selftest` checks the stories' rules) is the design; its spec
-  (`requirements/prototype/spec/`) is what the web UI is checked against.
-- Where it differs from iOS 18 Passwords, the house style wins (small titles in a solid bar, Add Item top right, places as
-  rows). The places rows carry a count and a chevron and the item rows none, on iPhone and iPad, as the style guide
-  (rule 11) and Assistants. Where it differs from the style guide: the search field sits closer under the bar than the
-  shell puts it, as Chats and Assistants (the guide's open question).
-- The item page's bar has no title, as every house detail page: the service is named beside its tile and the back button
-  keeps "All Items". On iPad, an item panel narrower than 240 points (the places shown in portrait) shows the item, or
-  "No Item Open", in brief rather than breaking words (`requirements/decisions/008` and `009`).
+| File | What it holds |
+| --- | --- |
+| `src/keychain.ts` | The rules, with no DOM: order (host2 before host10), places, search, the add form's refusals, the sentences. |
+| `src/store.svelte.ts` | The state and what changes it: opening, the open place and item, Show (late answers change nothing), copy, delete, New Item. |
+| `src/api.ts` | The backend's routes: `health`, `items`, `items/reveal`, `items/remove`. |
+| `src/App.svelte` | The window: the kit's split view (three columns on iPad, one stack on a phone), the action sheets. |
+| `src/PlacesScreen.svelte`, `ItemsScreen.svelte`, `ItemScreen.svelte`, `ItemPanel.svelte`, `NewItemSheet.svelte` | The screens. |
+
+Rows are numbered in the order the window first sees them (the backend knows an item by its service and account), so
+the spec's `item-<n>` are the prototype's numbers.
+
+## The backend
+
+`POST /api/items` with no password lists an item the keychain already holds (story 007), and refuses with 404 when it
+has none; with a password it adds one, and refuses with 409 when the keychain already holds that service and account. A
+refusal from the keychain itself is 423 (locked or said no) or 422 (not text); each reply carries the design's sentence.
+Deleting an item the keychain no longer holds only takes it off the list.
+
+## Where the design departs from iOS 18 Passwords and the style guide
+
+- Where it differs from Passwords, the house style wins: small titles in a solid bar, Add Item top right, places as rows
+  with a count and a chevron, item rows without one (rule 11).
+- The search field sits closer under the bar than the shell puts it (`--nc-search-after: -1px`), as Chats and Assistants.
+- The place rows and the item rows are drawn in the row (not with its `text`), so a long service or account stays on one
+  line shortened in its middle, with the count beside it. Their separators start at the row's margin, not at the text as
+  the prototype's do (a row with its own content has no way to say where its separator starts: reported).
+- The opening state is the prototype's spinner over a subheadline line, not the kit's loading state (body text).
+- Empty states without a button sit 12 pt higher than the kit centres them, as SwiftUI's ContentUnavailableView does
+  (measured on the prototype).
+- The item's bar has no title, as every house detail page: the service is named beside its tile and the back button
+  keeps "All Items". On iPad an item panel narrower than 240 pt (the places shown in portrait) shows the item, or "No
+  Item Open", in brief rather than breaking words (`requirements/decisions/008` and `009`).
+
+## Not built yet, or not verified
+
+- Story 015 (giving another app a password) is the backend's `secrets_get` export; Keychain shows no list of which apps
+  may take one (an open question in the index).
+- The iPad layout is checked by eye in Chromium (three columns, the brief panel, expand), not by the spec, which covers
+  the iPhone; it hasn't been run on the iPad simulator.
