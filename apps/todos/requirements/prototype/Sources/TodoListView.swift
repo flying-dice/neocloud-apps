@@ -19,35 +19,39 @@ struct TodoListView: View {
         let canAdd = !store.failed && store.targetList(place) != nil
         let smart = if case .smart = place { true } else { false }
         List(selection: $store.todoID) {
-            ForEach(todos) { todo in
-                TodoRow(todo: todo, showList: smart)
-                    .tag(todo.id)
-                    // Swipe left: Delete (a full swipe deletes, asking nothing; decision 005) and Flag, as Reminders.
-                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                        Button(role: .destructive) { store.delete(todo.id) } label: { Label("Delete", systemImage: "trash") }
-                        if !todo.done {
-                            Button { store.setFlag(todo.id, !todo.flagged) } label: {
-                                Label(todo.flagged ? "Unflag" : "Flag", systemImage: "flag.fill")
-                            }
-                            .tint(.orange)
-                        }
-                    }
-                    // A long press: Reminders' row menu, for what this app does.
-                    .contextMenu {
-                        Button { store.toggleDone(todo.id) } label: {
-                            Label(todo.done ? "Restore" : "Mark as Completed", systemImage: todo.done ? "circle" : "checkmark.circle")
-                        }
-                        if !todo.done {
-                            Button { store.setFlag(todo.id, !todo.flagged) } label: {
-                                Label(todo.flagged ? "Unflag" : "Flag", systemImage: "flag")
+            // One section, so the bar ends cleanly (rule 2): no hairline above the first row.
+            Section {
+                ForEach(todos) { todo in
+                    TodoRow(todo: todo, showList: smart)
+                        .tag(todo.id)
+                        // Swipe left: Delete (a full swipe deletes, asking nothing; decision 005) and Flag, as Reminders.
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button(role: .destructive) { store.delete(todo.id) } label: { Label("Delete", systemImage: "trash") }
+                            if !todo.done {
+                                Button { store.setFlag(todo.id, !todo.flagged) } label: {
+                                    Label(todo.flagged ? "Unflag" : "Flag", systemImage: "flag.fill")
+                                }
+                                .tint(.orange)
                             }
                         }
-                        Button(role: .destructive) { store.delete(todo.id) } label: { Label("Delete", systemImage: "trash") }
-                    }
+                        // A long press: Reminders' row menu, for what this app does.
+                        .contextMenu {
+                            Button { store.toggleDone(todo.id) } label: {
+                                Label(todo.done ? "Restore" : "Mark as Completed", systemImage: todo.done ? "circle" : "checkmark.circle")
+                            }
+                            if !todo.done {
+                                Button { store.setFlag(todo.id, !todo.flagged) } label: {
+                                    Label(todo.flagged ? "Unflag" : "Flag", systemImage: "flag")
+                                }
+                            }
+                            Button(role: .destructive) { store.delete(todo.id) } label: { Label("Delete", systemImage: "trash") }
+                        }
+                }
+                if store.adding && canAdd {
+                    NewTodoRow(draft: $store.draft, focused: $focused, color: store.color(place), submit: submit)
+                }
             }
-            if store.adding && canAdd {
-                NewTodoRow(draft: $store.draft, focused: $focused, color: store.color(place), submit: submit)
-            }
+            .listSectionSeparator(.hidden, edges: .top)
         }
         .listStyle(.plain)
         .overlay { unavailable(place, empty: todos.isEmpty) }
