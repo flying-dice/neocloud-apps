@@ -111,6 +111,7 @@ A senior UX designer reviewed the vault, the prototype and its captures against 
 | --- | --- | --- |
 | Major: on iPad the session's title sat at the leading edge (rule 1; Chats centres it) | `ipad-expanded`: the title started at x 127; `session`: x 765–1210 px in a column centred at 1130 px | Fixed: the editor role on iPhone only. Title now x 453.5–676.5 pt in the column 320–810, centred at 565 (decision 008) |
 | Major: the iPad list cut titles at the end, hiding the folder that tells two running sessions apart (story 013, rule 11) | `list`: `neocloud@vos-dev:...` and `neocloud@vos-dev: /...` | Fixed: titles cut in the middle in the list and the bar (`neocloud…ev: ~/notes`, `neocloud…dev: /var/log`), the time at its own width (decision 008) |
+| Major: on iPhone the list drew the first row's top separator flush under the bar, so the bar ended in a hairline (rule 2; Messages and Mail hide it) | `list`, `swipe`, `iphone-list`, `iphone-list-dark`: a 1-px line at y 301 px from x 212 px, (50,50,53) in dark | Fixed: the first row hides its top separator. Row 301 at x 600 now (0,0,0) dark and (255,255,255) light, the page itself; the bar ends at 300 (**Measured**) |
 
 ## Handoff to the web UI
 
@@ -118,7 +119,7 @@ A senior UX designer reviewed the vault, the prototype and its captures against 
 | --- | --- | --- | --- |
 | App frame, iPhone stack | `nc-app`, `nc-stack` | Patterns/Detail | 1, 2, 5, 8, 13, 14, 15 |
 | iPad columns | kit `nc-split-view-controller`, two columns (sessions, session), `compact` on iPhone | Patterns/iPad split view | 19 (without places), 20 |
-| Sessions list | `nc-screen ground="plain"`, `nc-list` plain, rows app-local (picture tile, title + time, monospaced second line): the shell's `nc-message-row` is Mail's | Patterns/Lists | 10, 11 |
+| Sessions list | `nc-screen ground="plain"`, `nc-list` plain, no separator above the first row (rule 2), rows app-local (picture tile, title + time, monospaced second line): the shell's `nc-message-row` is Mail's | Patterns/Lists | 10, 11 |
 | New Session | `nc-bar-item` (+), list's bar on iPhone, session's bar (outermost) on iPad, also on "No Session Open" | — | 4, 20 |
 | Session bar | `nc-bar-item` ⋯ menu (kit menu), expand button leading on iPad; the title centred and cut in the middle (app-local until the shell's title can: decision 008) | Patterns/Menus | 4, 19 |
 | Output | `@xterm/xterm` in an `nc-screen`; theme from the prototype's `Palette` (light and dark), cursor block steady, 13 px on 18 px lines scaled by the root text size; output from the top | — | 8, 9, 15 |
@@ -139,7 +140,7 @@ The web checks names `testid`s in `spec/screens.json`: `back`, `terminal`, `more
 - The list's grey second line is the system's secondary label colour, about 3.4:1 on white: iOS's own choice, below 4.5:1 for that line.
 - Selecting output on a touch screen in the web terminal is the build's open problem; the prototype uses the system's text selection.
 - The back to newest button is not from iOS 18 (Judgement).
-- No independent review yet; the untested items under Verify.
+- The untested items under Verify.
 
 ## Related
 

@@ -18,6 +18,8 @@ struct SessionListView: View {
                 SessionRow(session: session)
                     .tag(session.id)
                     .accessibilityIdentifier("session-\(session.id)")
+                    // The bar ends cleanly (rule 2): no separator over the first row, as Messages and Mail.
+                    .listRowSeparator(session.id == store.sessions.first?.id ? .hidden : .automatic, edges: .top)
                     // Messages' trailing swipe, named for what it does here (story 019).
                     .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                         Button { end(session) } label: { Label("End", systemImage: "xmark.circle") }.tint(.red)
