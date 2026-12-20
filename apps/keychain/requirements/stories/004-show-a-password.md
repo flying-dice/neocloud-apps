@@ -5,13 +5,26 @@ importance: "Must have"
 
 # Show a password
 
-As a person using VOS, I want to see an item's password only when I ask, so that it is not on screen otherwise.
+As a person using NeoCloud, I want to see an item's password only when I ask for it, so that it is never on screen
+otherwise.
 
 ## Acceptance criteria
 
-- An item's detail shows its password as dots with a Show button; nothing reads the password before Show is pressed.
-- While the keychain answers, a spinner and "Asking the keychain…" replace the dots, because the machine may prompt the person to allow it.
-- Once shown, the password is selectable monospace text that wraps on any character, and the button reads Hide.
-- Hide, choosing another item, going back to the list, a search that hides the open item, and closing the window each forget the password again.
-- A keychain answer that arrives after any of those is discarded and shows nothing; a second Show makes the first answer stale.
-- A refusal is one red sentence in the password section with a next step: locked or refused ("Unlock it, then press Show."), item no longer there ("Delete it here, then add it again if you still need it."), or a secret that is not text.
+- Opening an item shows its service and account, and that it has a password, without reading the password.
+- Asking to see the password reads it from the keychain then, and not before.
+- While the keychain answers, the person can tell it is waiting and may ask them to allow it
+  ([Know when the keychain is waiting](013-know-when-the-keychain-is-waiting.md)).
+- The password is shown in full in a fixed-width face, so `l`, `1` and `I` can be told apart; a long password wraps
+  rather than running off, and the person can select it.
+- Hiding it, opening another item, going back, finding text that hides the open item, and leaving the app each forget
+  the password at once; it has to be asked for again.
+- An answer that arrives after any of those shows nothing. Asking twice shows only the second answer.
+- When the keychain refuses, the person reads one sentence next to the password saying why and what to do: the keychain
+  is locked or said no ("Unlock it, then try again."), the password is no longer there ("Delete the item, then add it
+  again if you still need it."), or it isn't text and can't be shown.
+
+## Related
+
+- [Copy a password](005-copy-a-password.md)
+- [Know when the keychain is waiting](013-know-when-the-keychain-is-waiting.md)
+- Decision: [A password is shown only on request, where it lives](../decisions/003-show-in-place-on-request.md)

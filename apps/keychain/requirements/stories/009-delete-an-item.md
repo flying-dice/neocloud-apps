@@ -5,13 +5,18 @@ importance: "Must have"
 
 # Delete an item
 
-As a person retiring a login, I want to delete an item and its password, so that the machine no longer keeps it.
+As a person retiring a login, I want to delete an item and its password, so that the node no longer keeps it.
 
 ## Acceptance criteria
 
-- Delete Item is a red row in the item's detail and an item in its More menu; both open a confirmation.
-- The alert is titled with the service, says the password of the account is deleted from this machine's keychain for every program that uses it, and offers Cancel (leading) and Delete (trailing, red).
-- Confirming removes the item from the keychain and the list, forgets any shown password, and returns to the list.
-- While the keychain answers, the Delete Item row becomes "Deleting…" with a spinner and cannot be used again.
-- A refused delete keeps the item and shows one red sentence under the Delete Item row.
-- Cancelling deletes nothing.
+- Deleting asks first, naming the service and saying the password of that account is deleted from this node's keychain
+  for every app that uses it. Cancelling deletes nothing.
+- Confirming removes the item from the keychain and the list, forgets any password shown, and leaves the person on the
+  list.
+- While the keychain answers, the person can tell the delete is under way and can't start it again.
+- A refused delete keeps the item and says why, next to the item.
+
+## Related
+
+- [Know when the keychain is waiting](013-know-when-the-keychain-is-waiting.md)
+- Decision: [Delete asks first, as iOS 18 Passwords](../decisions/005-delete-asks-first.md)
