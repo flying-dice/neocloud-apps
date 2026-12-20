@@ -1,0 +1,305 @@
+{
+ "screen": "new",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737856474,
+ "screenshot": "new.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Container"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Container",
+   "frame": [
+    142.33,
+    89.67,
+    117.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Create",
+   "frame": [
+    324.67,
+    86,
+    61.33,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    40,
+    176,
+    41.67,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Image",
+   "frame": [
+    40,
+    196,
+    298.67,
+    22
+   ],
+   "placeholder": "postgres:17",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Choose Image",
+   "frame": [
+    346.67,
+    198,
+    15.33,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Up And Down Chevrons",
+   "frame": [
+    346.67,
+    198,
+    15.33,
+    18
+   ],
+   "identifier": "chevron.up.chevron.down",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    231,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "name",
+   "frame": [
+    40,
+    244,
+    38,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    40,
+    264,
+    322,
+    22
+   ],
+   "placeholder": "Docker makes one up",
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    334.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    347.33,
+    68,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "textbox",
+   "name": "Command",
+   "frame": [
+    40,
+    367.33,
+    322,
+    22
+   ],
+   "placeholder": "As the image says",
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    402.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "entrypoint",
+   "frame": [
+    40,
+    415.33,
+    70.33,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "textbox",
+   "name": "Entrypoint",
+   "frame": [
+    40,
+    435.33,
+    322,
+    22
+   ],
+   "placeholder": "As the image says",
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    488,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Environment",
+   "frame": [
+    20,
+    488,
+    362,
+    38.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    526.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "add variable",
+   "frame": [
+    20,
+    526.67,
+    362,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    538.67,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 20,
+   "optional": true
+  }
+ ]
+}

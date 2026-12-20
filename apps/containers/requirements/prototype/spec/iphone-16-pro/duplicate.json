@@ -1,0 +1,600 @@
+{
+ "screen": "duplicate",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737879357,
+ "screenshot": "duplicate.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "Duplicate Container"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Duplicate Container",
+   "frame": [
+    122.33,
+    89.67,
+    157.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Create",
+   "frame": [
+    324.67,
+    86,
+    61.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    40,
+    176,
+    41.67,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Image",
+   "frame": [
+    40,
+    196,
+    298.67,
+    22
+   ],
+   "value": "neocloud/notes:2.4",
+   "placeholder": "postgres:17",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Choose Image",
+   "frame": [
+    346.67,
+    198,
+    15.33,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Up And Down Chevrons",
+   "frame": [
+    346.67,
+    198,
+    15.33,
+    18
+   ],
+   "identifier": "chevron.up.chevron.down",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    231,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "name",
+   "frame": [
+    40,
+    244,
+    38,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    40,
+    264,
+    322,
+    22
+   ],
+   "value": "notes-web-copy",
+   "placeholder": "Docker makes one up",
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    334.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    347.33,
+    68,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "textbox",
+   "name": "Command",
+   "frame": [
+    40,
+    367.33,
+    322,
+    22
+   ],
+   "value": "node server.js",
+   "placeholder": "As the image says",
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    402.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "entrypoint",
+   "frame": [
+    40,
+    415.33,
+    70.33,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "textbox",
+   "name": "Entrypoint",
+   "frame": [
+    40,
+    435.33,
+    322,
+    22
+   ],
+   "placeholder": "As the image says",
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    488,
+    362,
+    41
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Environment",
+   "frame": [
+    40,
+    506.17,
+    94,
+    15.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Show Values",
+   "frame": [
+    275,
+    505,
+    87,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    529,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Remove variable",
+   "frame": [
+    40,
+    539.67,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "textbox",
+   "name": "Variable name",
+   "frame": [
+    75.33,
+    540,
+    137.33,
+    22
+   ],
+   "value": "DATABASE_URL",
+   "placeholder": "NAME",
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "textbox",
+   "name": "Variable value",
+   "frame": [
+    224.67,
+    541,
+    137.33,
+    20
+   ],
+   "value": "•••••••••••••••••••••••••••••••",
+   "placeholder": "value",
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    573,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "add variable",
+   "frame": [
+    20,
+    573,
+    362,
+    44
+   ],
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    585,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 25,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    634.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "PORTS",
+   "frame": [
+    20,
+    634.67,
+    362,
+    38.67
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    673.33,
+    362,
+    82
+   ]
+  },
+  {
+   "id": 31,
+   "role": "button",
+   "name": "Remove port",
+   "frame": [
+    40,
+    684.33,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "textbox",
+   "name": "Host port",
+   "frame": [
+    75.33,
+    690.67,
+    80,
+    22
+   ],
+   "placeholder": "Host",
+   "within": 30
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Right",
+   "frame": [
+    165,
+    696.67,
+    12,
+    9.67
+   ],
+   "identifier": "arrow.right",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "textbox",
+   "name": "Container port",
+   "frame": [
+    186.67,
+    690.67,
+    107,
+    22
+   ],
+   "value": "80",
+   "placeholder": "Container",
+   "within": 30
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "Protocol, TCP",
+   "frame": [
+    301.67,
+    684.33,
+    60.33,
+    34.33
+   ],
+   "within": 30
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "TCP",
+   "frame": [
+    313.33,
+    691.33,
+    32,
+    20.33
+   ],
+   "within": 30
+  },
+  {
+   "id": 37,
+   "role": "textbox",
+   "name": "Host address",
+   "frame": [
+    75.33,
+    724.67,
+    286.67,
+    19.67
+   ],
+   "placeholder": "Every host address",
+   "within": 30
+  },
+  {
+   "id": 38,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    755.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "add port",
+   "frame": [
+    20,
+    755.33,
+    362,
+    44
+   ],
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    767.33,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 38,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    799.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 42,
+   "role": "switch",
+   "name": "Publish Every Exposed Port",
+   "frame": [
+    20,
+    799.33,
+    362,
+    44
+   ],
+   "value": "0",
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Publish Every Exposed Port",
+   "frame": [
+    40,
+    811.17,
+    208.33,
+    20.33
+   ],
+   "within": 41
+  },
+  {
+   "id": 44,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    806,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 41
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    861,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "MOUNTS",
+   "frame": [
+    20,
+    861,
+    362,
+    38.67
+   ],
+   "within": 45
+  }
+ ]
+}

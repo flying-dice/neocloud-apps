@@ -1,0 +1,822 @@
+{
+ "screen": "busy-list",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737807720,
+ "screenshot": "busy-list.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Containers"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    0,
+    56.33,
+    84.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    145.33,
+    68,
+    111.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    30.33,
+    183.33,
+    11,
+    12.33
+   ],
+   "identifier": "play.fill",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "app-gateway",
+   "frame": [
+    62,
+    169.33,
+    100.33,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "caddy:2.9 · Up 3 hours",
+   "frame": [
+    62,
+    191.67,
+    156,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    183.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    30.33,
+    249.67,
+    11,
+    12.33
+   ],
+   "identifier": "play.fill",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "cache",
+   "frame": [
+    62,
+    235.67,
+    46,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "valkey:8.1 · Up 3 hours",
+   "frame": [
+    62,
+    258,
+    154.33,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    250,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    29,
+    315,
+    12,
+    14.67
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "index-worker",
+   "frame": [
+    62,
+    302,
+    99.67,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "atlas-indexer:1.6 · Restarting (1) 12 seconds ago",
+   "frame": [
+    62,
+    324.33,
+    285.33,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    316.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    30.33,
+    382.67,
+    9.33,
+    12
+   ],
+   "identifier": "pause.fill",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "metrics",
+   "frame": [
+    62,
+    368.33,
+    57,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "otel-collector:0.145 · Up 2 days (Paused)",
+   "frame": [
+    62,
+    390.67,
+    280.33,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    382.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    30.33,
+    448.67,
+    11,
+    12.33
+   ],
+   "identifier": "play.fill",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    62,
+    434.67,
+    70.33,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "postgres:17 · Up 3 hours (healthy)",
+   "frame": [
+    62,
+    457,
+    232.33,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    449,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    30.33,
+    515,
+    11,
+    12.33
+   ],
+   "identifier": "play.fill",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "notes-web",
+   "frame": [
+    62,
+    501,
+    81.67,
+    20.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "neocloud/notes:2.4 · Up 3 hours",
+   "frame": [
+    62,
+    523.33,
+    220,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    515.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    28.67,
+    581.33,
+    12.67,
+    12.67
+   ],
+   "identifier": "square.fill",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "object-store",
+   "frame": [
+    62,
+    567.33,
+    93.67,
+    20.33
+   ],
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "minio:2026.10 · Exited (0) 2 days ago",
+   "frame": [
+    62,
+    589.67,
+    253.67,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    581.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 40,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    28,
+    647,
+    14,
+    13.67
+   ],
+   "value": "1",
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    28,
+    647,
+    14,
+    13.67
+   ],
+   "value": "1",
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "redis-dev",
+   "frame": [
+    62,
+    633.67,
+    73,
+    20.33
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Starting…",
+   "frame": [
+    62,
+    656,
+    66.33,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    648,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    30.33,
+    714,
+    11,
+    12.33
+   ],
+   "identifier": "play.fill",
+   "within": 45,
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "web-2",
+   "frame": [
+    62,
+    700,
+    49.33,
+    20.33
+   ],
+   "within": 45
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "nginx:1.27 · Up 20 minutes",
+   "frame": [
+    62,
+    722.33,
+    181,
+    18
+   ],
+   "within": 45
+  },
+  {
+   "id": 49,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    714.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 45,
+   "optional": true
+  },
+  {
+   "id": 50,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 51,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    28,
+    779.67,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 50,
+   "optional": true
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "web-10",
+   "frame": [
+    62,
+    766.33,
+    57.33,
+    20.33
+   ],
+   "within": 50
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "nginx:1.27 · Created",
+   "frame": [
+    62,
+    788.67,
+    135.67,
+    18
+   ],
+   "within": 50
+  },
+  {
+   "id": 54,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    780.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 50,
+   "optional": true
+  },
+  {
+   "id": 55,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    819.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    28,
+    846,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 55,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "workspace-preview-renderer-for-long-running-branch-builds",
+   "frame": [
+    62,
+    832.67,
+    283.33,
+    20.33
+   ],
+   "within": 55
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3 · Created",
+   "frame": [
+    62,
+    855,
+    281.67,
+    18
+   ],
+   "within": 55
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    847,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 55,
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 61,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

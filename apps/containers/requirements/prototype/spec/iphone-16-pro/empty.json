@@ -1,0 +1,163 @@
+{
+ "screen": "empty",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738029249,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Containers"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    0,
+    56.33,
+    84.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    145.33,
+    68,
+    111.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Grid View",
+   "frame": [
+    179.33,
+    411.33,
+    43.33,
+    43.33
+   ],
+   "identifier": "square.grid.2x2",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "No Containers",
+   "frame": [
+    127.83,
+    411.33,
+    146.33,
+    88
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Containers you create, or start with Compose, appear here.",
+   "frame": [
+    41.67,
+    502.33,
+    318.67,
+    38
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    140.33,
+    560.33,
+    121.33,
+    28
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "screen": "search-none",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738362688,
+ "screenshot": "search-none.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Containers"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    132,
+    35,
+    111.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Magnifying glass",
+   "frame": [
+    164.5,
+    378.5,
+    46,
+    46.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Results for “zzz”",
+   "frame": [
+    85.5,
+    378.5,
+    204,
+    91.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Check the spelling or try a new search.",
+   "frame": [
+    54.5,
+    473,
+    266,
+    18
+   ]
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "value": "zzz",
+   "placeholder": "Search"
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Clear text",
+   "frame": [
+    333.5,
+    88.5,
+    20,
+    19
+   ]
+  },
+  {
+   "id": 10,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Grid View",
+   "frame": [
+    571,
+    371,
+    43.5,
+    43.5
+   ],
+   "identifier": "square.grid.2x2",
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "No Container Open",
+   "frame": [
+    495,
+    371,
+    195,
+    88.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo"
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:"
+  }
+ ]
+}

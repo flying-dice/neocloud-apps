@@ -1,0 +1,174 @@
+{
+ "screen": "hold",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738408869,
+ "screenshot": "hold.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    386,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Start",
+   "frame": [
+    20,
+    386,
+    250,
+    43.5
+   ],
+   "identifier": "play.fill",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "play",
+   "frame": [
+    234.5,
+    400,
+    15,
+    16
+   ],
+   "identifier": "play.fill",
+   "within": 0,
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    430,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Restart",
+   "frame": [
+    20,
+    430,
+    250,
+    43.5
+   ],
+   "identifier": "arrow.clockwise",
+   "disabled": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "refresh",
+   "frame": [
+    233,
+    441,
+    18,
+    20
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    474,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Duplicate",
+   "frame": [
+    20,
+    474,
+    250,
+    43.5
+   ],
+   "identifier": "plus.square.on.square",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "duplicate",
+   "frame": [
+    231,
+    486,
+    22,
+    19.5
+   ],
+   "identifier": "plus.square.on.square",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    525.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Remove…",
+   "frame": [
+    20,
+    525.5,
+    250,
+    43.5
+   ],
+   "identifier": "trash",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    232.5,
+    536.5,
+    19.5,
+    20.5
+   ],
+   "identifier": "trash",
+   "within": 9,
+   "optional": true
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "screen": "unreachable",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738024825,
+ "screenshot": "unreachable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Docker"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Docker",
+   "frame": [
+    172.67,
+    68,
+    56.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    351.33,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Can’t Reach Docker",
+   "frame": [
+    100,
+    351.33,
+    202,
+    89.17
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?",
+   "frame": [
+    35.17,
+    443.5,
+    331.67,
+    58
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    159,
+    521.67,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Connect to Another Docker…",
+   "frame": [
+    102,
+    569.67,
+    198.33,
+    18
+   ]
+  }
+ ]
+}

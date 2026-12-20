@@ -1,0 +1,466 @@
+{
+ "screen": "new-network-invalid",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738659646,
+ "screenshot": "new-network-invalid.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    70,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    220,
+    580,
+    56
+   ],
+   "identifier": "New Network"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    234,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Network",
+   "frame": [
+    351.5,
+    238,
+    107.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Create",
+   "frame": [
+    613.5,
+    234,
+    61.5,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Name",
+   "frame": [
+    147,
+    322.75,
+    45,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    131,
+    311,
+    548,
+    44
+   ],
+   "placeholder": "backend",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    390,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Driver",
+   "frame": [
+    147,
+    401.75,
+    46,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Driver, bridge",
+   "frame": [
+    131,
+    390,
+    548,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "bridge",
+   "frame": [
+    597.5,
+    402,
+    49.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    451.5,
+    548,
+    39
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "ADDRESSES",
+   "frame": [
+    131,
+    451.5,
+    548,
+    39
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    490.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Subnet",
+   "frame": [
+    147,
+    502.25,
+    54.5,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "textbox",
+   "name": "Subnet, Subnet",
+   "frame": [
+    131,
+    490.5,
+    548,
+    44
+   ],
+   "value": "10.20.0.0",
+   "placeholder": "10.20.0.0/16",
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    534.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Gateway",
+   "frame": [
+    147,
+    546.25,
+    66.5,
+    20.5
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "textbox",
+   "name": "Gateway, Gateway",
+   "frame": [
+    131,
+    534.5,
+    548,
+    44
+   ],
+   "value": "10.30.0.1",
+   "placeholder": "10.20.0.1",
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    578.5,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "A subnet looks like 10.20.0.0/16.",
+   "frame": [
+    131,
+    578.5,
+    548,
+    34
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    630,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 23,
+   "role": "switch",
+   "name": "Internal",
+   "frame": [
+    131,
+    630,
+    548,
+    44
+   ],
+   "value": "0",
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Internal",
+   "frame": [
+    147,
+    641.75,
+    57.5,
+    20.5
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    614,
+    636.5,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    674,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 27,
+   "role": "switch",
+   "name": "Attachable",
+   "frame": [
+    131,
+    674,
+    548,
+    44
+   ],
+   "value": "0",
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Attachable",
+   "frame": [
+    147,
+    685.75,
+    82,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    614,
+    680.5,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 26
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    718,
+    548,
+    50
+   ]
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "An internal network has no way out to other networks. Any container can join an attachable one.",
+   "frame": [
+    131,
+    718,
+    548,
+    50
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    768,
+    548,
+    39
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "LABELS",
+   "frame": [
+    131,
+    768,
+    548,
+    39
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    807,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "add label",
+   "frame": [
+    131,
+    807,
+    548,
+    44
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    148.5,
+    819,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 34,
+   "optional": true
+  }
+ ]
+}

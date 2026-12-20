@@ -1,0 +1,574 @@
+{
+ "screen": "limited-container",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738059856,
+ "screenshot": "limited-container.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "notes-db"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Containers",
+   "frame": [
+    0,
+    56.33,
+    136,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    135.33,
+    370,
+    281
+   ]
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    191,
+    171.33,
+    23.33,
+    26
+   ],
+   "identifier": "play.fill",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    158,
+    230.17,
+    86,
+    25.67
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Running · Up 3 hours (healthy)",
+   "frame": [
+    96.5,
+    259.83,
+    209,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Stop",
+   "frame": [
+    16,
+    296,
+    86.67,
+    58
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    50.33,
+    306.67,
+    18,
+    18
+   ],
+   "identifier": "square.fill",
+   "disabled": true,
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "stop",
+   "frame": [
+    46.75,
+    331.67,
+    25,
+    14.33
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Restart",
+   "frame": [
+    110.67,
+    296,
+    86.33,
+    58
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    143.67,
+    305.67,
+    20,
+    20
+   ],
+   "identifier": "arrow.clockwise.circle.fill",
+   "disabled": true,
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    134.92,
+    331.67,
+    37.67,
+    14.33
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Logs",
+   "frame": [
+    205,
+    296,
+    86.67,
+    58
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    240,
+    305.33,
+    16.67,
+    21
+   ],
+   "identifier": "doc.text.fill",
+   "disabled": true,
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "logs",
+   "frame": [
+    236.25,
+    331.67,
+    24,
+    14.33
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Duplicate",
+   "frame": [
+    299.67,
+    296,
+    86.33,
+    58
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Duplicate",
+   "frame": [
+    332.33,
+    304.67,
+    22.33,
+    22
+   ],
+   "identifier": "plus.square.fill.on.square.fill",
+   "disabled": true,
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "duplicate",
+   "frame": [
+    316.58,
+    331.67,
+    52.33,
+    14.33
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "This node’s Docker doesn’t share starting and stopping, logs or changes with Containers.",
+   "frame": [
+    60,
+    373.83,
+    282,
+    33.67
+   ],
+   "within": 2
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    436.33,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "image, postgres:17",
+   "frame": [
+    16,
+    436.33,
+    370,
+    60.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    36,
+    446.33,
+    41.67,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "postgres:17",
+   "frame": [
+    36,
+    466.33,
+    88.67,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    496.67,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "command, postgres",
+   "frame": [
+    16,
+    496.67,
+    370,
+    60.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    36,
+    506.67,
+    68,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    36,
+    526.67,
+    84.33,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    557,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "restart, Unless stopped",
+   "frame": [
+    16,
+    557,
+    370,
+    60.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    36,
+    567,
+    45.33,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Unless stopped",
+   "frame": [
+    36,
+    587,
+    118.67,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    617.33,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "health, Healthy",
+   "frame": [
+    16,
+    617.33,
+    370,
+    60.33
+   ],
+   "within": 31
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "health",
+   "frame": [
+    36,
+    627.33,
+    42.67,
+    18
+   ],
+   "within": 31
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Healthy",
+   "frame": [
+    36,
+    647.33,
+    58.33,
+    20.33
+   ],
+   "within": 31
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    677.67,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "stack, notes",
+   "frame": [
+    16,
+    677.67,
+    370,
+    60.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "stack",
+   "frame": [
+    36,
+    687.67,
+    37,
+    18
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "notes",
+   "frame": [
+    36,
+    707.67,
+    42.67,
+    20.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    758,
+    370,
+    38.67
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "PORTS",
+   "frame": [
+    16,
+    758,
+    370,
+    38.67
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    796.67,
+    370,
+    44
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "5432/tcp",
+   "frame": [
+    16,
+    796.67,
+    370,
+    44
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    860.67,
+    370,
+    38.67
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "MOUNTS",
+   "frame": [
+    16,
+    860.67,
+    370,
+    38.67
+   ],
+   "within": 43
+  }
+ ]
+}

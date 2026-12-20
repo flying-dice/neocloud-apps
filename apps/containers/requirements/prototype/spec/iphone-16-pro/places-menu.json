@@ -1,0 +1,71 @@
+{
+ "screen": "places-menu",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737739873,
+ "screenshot": "places-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -6,
+    -49.33,
+    550,
+    343.67
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Connect to Docker…",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "server.rack",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    354.33,
+    114,
+    23.67,
+    17.33
+   ],
+   "identifier": "server.rack",
+   "within": 1,
+   "optional": true
+  }
+ ]
+}

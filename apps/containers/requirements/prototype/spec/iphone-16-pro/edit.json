@@ -1,0 +1,634 @@
+{
+ "screen": "edit",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737870200,
+ "screenshot": "edit.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "Edit Container"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Edit Container",
+   "frame": [
+    144.67,
+    89.67,
+    113,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    339.67,
+    86,
+    46.33,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    40,
+    176,
+    41.67,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Image",
+   "frame": [
+    40,
+    196,
+    298.67,
+    22
+   ],
+   "value": "postgres:17",
+   "placeholder": "postgres:17",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Choose Image",
+   "frame": [
+    346.67,
+    198,
+    15.33,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Up And Down Chevrons",
+   "frame": [
+    346.67,
+    198,
+    15.33,
+    18
+   ],
+   "identifier": "chevron.up.chevron.down",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    231,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "name",
+   "frame": [
+    40,
+    244,
+    38,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    40,
+    264,
+    322,
+    22
+   ],
+   "value": "notes-db",
+   "placeholder": "notes-db",
+   "disabled": true,
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    334.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    347.33,
+    68,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "textbox",
+   "name": "Command",
+   "frame": [
+    40,
+    367.33,
+    322,
+    22
+   ],
+   "value": "postgres",
+   "placeholder": "As the image says",
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    402.33,
+    362,
+    68
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "entrypoint",
+   "frame": [
+    40,
+    415.33,
+    70.33,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "textbox",
+   "name": "Entrypoint",
+   "frame": [
+    40,
+    435.33,
+    322,
+    22
+   ],
+   "placeholder": "As the image says",
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    488,
+    362,
+    41
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Environment",
+   "frame": [
+    40,
+    506.17,
+    94,
+    15.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Show Values",
+   "frame": [
+    275,
+    505,
+    87,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    529,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Remove variable",
+   "frame": [
+    40,
+    539.67,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "textbox",
+   "name": "Variable name",
+   "frame": [
+    75.33,
+    540,
+    137.33,
+    22
+   ],
+   "value": "POSTGRES_USER",
+   "placeholder": "NAME",
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "textbox",
+   "name": "Variable value",
+   "frame": [
+    224.67,
+    541,
+    137.33,
+    20
+   ],
+   "value": "•••••",
+   "placeholder": "value",
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    573,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Remove variable",
+   "frame": [
+    40,
+    583.67,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "textbox",
+   "name": "Variable name",
+   "frame": [
+    75.33,
+    584,
+    137.33,
+    22
+   ],
+   "value": "POSTGRES_PASSWORD",
+   "placeholder": "NAME",
+   "within": 25
+  },
+  {
+   "id": 28,
+   "role": "textbox",
+   "name": "Variable value",
+   "frame": [
+    224.67,
+    585,
+    137.33,
+    20
+   ],
+   "value": "•••••••••••",
+   "placeholder": "value",
+   "within": 25
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    617,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Remove variable",
+   "frame": [
+    40,
+    627.67,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "textbox",
+   "name": "Variable name",
+   "frame": [
+    75.33,
+    628,
+    137.33,
+    22
+   ],
+   "value": "POSTGRES_DB",
+   "placeholder": "NAME",
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "textbox",
+   "name": "Variable value",
+   "frame": [
+    224.67,
+    629,
+    137.33,
+    20
+   ],
+   "value": "•••••",
+   "placeholder": "value",
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    661,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 34,
+   "role": "button",
+   "name": "add variable",
+   "frame": [
+    20,
+    661,
+    362,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    673,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 33,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    722.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "PORTS",
+   "frame": [
+    20,
+    722.67,
+    362,
+    38.67
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    761.33,
+    362,
+    82
+   ]
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "Remove port",
+   "frame": [
+    40,
+    772.33,
+    23.33,
+    22.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "textbox",
+   "name": "Host port",
+   "frame": [
+    75.33,
+    778.67,
+    80,
+    22
+   ],
+   "placeholder": "Host",
+   "within": 38
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "Right",
+   "frame": [
+    165,
+    784.67,
+    12,
+    9.67
+   ],
+   "identifier": "arrow.right",
+   "within": 38,
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "textbox",
+   "name": "Container port",
+   "frame": [
+    186.67,
+    778.67,
+    107,
+    22
+   ],
+   "value": "5432",
+   "placeholder": "Container",
+   "within": 38
+  },
+  {
+   "id": 43,
+   "role": "button",
+   "name": "Protocol, TCP",
+   "frame": [
+    301.67,
+    772.33,
+    60.33,
+    34.33
+   ],
+   "within": 38
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "TCP",
+   "frame": [
+    313.33,
+    779.33,
+    32,
+    20.33
+   ],
+   "within": 38
+  },
+  {
+   "id": 45,
+   "role": "textbox",
+   "name": "Host address",
+   "frame": [
+    75.33,
+    812.67,
+    286.67,
+    19.67
+   ],
+   "placeholder": "Every host address",
+   "within": 38
+  },
+  {
+   "id": 46,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    843.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 47,
+   "role": "button",
+   "name": "add port",
+   "frame": [
+    20,
+    843.33,
+    362,
+    44
+   ],
+   "within": 46
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    855.33,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 46,
+   "optional": true
+  }
+ ]
+}

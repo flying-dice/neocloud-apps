@@ -1,0 +1,66 @@
+{
+ "screen": "stack-remove",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738384210,
+ "screenshot": "stack-remove.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    238,
+    349,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Remove “notes”?",
+   "frame": [
+    404,
+    513.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "This removes its 2 containers and its network. Its volumes stay.",
+   "frame": [
+    404,
+    535.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Remove Stack",
+   "frame": [
+    388,
+    594.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "screen": "pruned-volumes",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737951886,
+ "screenshot": "pruned-volumes.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Volumes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    0,
+    56.33,
+    84.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Volumes",
+   "frame": [
+    166.67,
+    68,
+    68.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    296.33,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Volume",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "caddy-config, local · 2 months ago · 1 container",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    20,
+    174.67,
+    30,
+    30
+   ],
+   "identifier": "archivebox",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "caddy-config",
+   "frame": [
+    62,
+    169.33,
+    102,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "local · 2 months ago · 1 container",
+   "frame": [
+    62,
+    191.67,
+    225.33,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    183.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "minio-data, local · 2 months ago · 1 container",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    20,
+    241,
+    30,
+    30
+   ],
+   "identifier": "archivebox",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "minio-data",
+   "frame": [
+    62,
+    235.67,
+    82.33,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "local · 2 months ago · 1 container",
+   "frame": [
+    62,
+    258,
+    225.33,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    250,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "notes-data, local · 3 weeks ago · 1 container",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    20,
+    307.33,
+    30,
+    30
+   ],
+   "identifier": "archivebox",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "notes-data",
+   "frame": [
+    62,
+    302,
+    84,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "local · 3 weeks ago · 1 container",
+   "frame": [
+    62,
+    324.33,
+    217.33,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    316.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    355.33,
+    402,
+    67.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "3 volumes, Removed 2 volumes",
+   "frame": [
+    0,
+    355.33,
+    402,
+    67.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "3 volumes",
+   "frame": [
+    169.83,
+    372.33,
+    62.33,
+    15.67
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Removed 2 volumes",
+   "frame": [
+    140.17,
+    390,
+    121.67,
+    15.67
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

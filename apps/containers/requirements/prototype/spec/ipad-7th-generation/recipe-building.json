@@ -1,0 +1,622 @@
+{
+ "screen": "recipe-building",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738692504,
+ "screenshot": "recipe-building.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Recipes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Recipes",
+   "frame": [
+    156,
+    35,
+    63,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "atlas-indexer:1.7, Build failed yesterday",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    16,
+    144.5,
+    30,
+    30
+   ],
+   "identifier": "hammer",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "atlas-indexer:1.7",
+   "frame": [
+    58,
+    139,
+    124.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Build failed yesterday",
+   "frame": [
+    58,
+    161.5,
+    146.5,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 9,
+   "role": "progressbar",
+   "name": "neocloud/notes:dev, Building…",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ],
+   "value": "1",
+   "selected": true,
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    16,
+    211,
+    30,
+    30
+   ],
+   "identifier": "hammer",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "neocloud/notes:dev",
+   "frame": [
+    58,
+    205.5,
+    150.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    58,
+    230,
+    14,
+    14
+   ],
+   "value": "1",
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    58,
+    230,
+    14,
+    14
+   ],
+   "value": "1",
+   "within": 8
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Building…",
+   "frame": [
+    78,
+    228,
+    67,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "preview-renderer:local, Not built yet",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    16,
+    277.5,
+    30,
+    30
+   ],
+   "identifier": "hammer",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "preview-renderer:local",
+   "frame": [
+    58,
+    272,
+    172,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Not built yet",
+   "frame": [
+    58,
+    294.5,
+    84,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "3 recipes",
+   "frame": [
+    0,
+    325.5,
+    375,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 26,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "neocloud/notes:dev"
+  },
+  {
+   "id": 27,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    703,
+    31,
+    45.5,
+    28.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "New Recipe",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 26
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    105,
+    403,
+    227
+   ]
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    560.5,
+    113,
+    64,
+    64
+   ],
+   "identifier": "hammer",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "neocloud/notes:dev",
+   "frame": [
+    441,
+    191,
+    303,
+    43
+   ],
+   "within": 30
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Building…",
+   "frame": [
+    559,
+    238,
+    67,
+    18
+   ],
+   "within": 30
+  },
+  {
+   "id": 34,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    391,
+    274,
+    129,
+    58
+   ],
+   "within": 30
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Close",
+   "frame": [
+    445.5,
+    284,
+    20,
+    20
+   ],
+   "identifier": "xmark.circle.fill",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "cancel",
+   "frame": [
+    437,
+    309.75,
+    37,
+    14.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 37,
+   "role": "button",
+   "name": "Output",
+   "frame": [
+    528,
+    274,
+    129,
+    58
+   ],
+   "within": 30
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    584.5,
+    283.5,
+    16.5,
+    21
+   ],
+   "identifier": "doc.text.fill",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "output",
+   "frame": [
+    573.75,
+    309.75,
+    37.5,
+    14.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    665,
+    274,
+    129,
+    58
+   ],
+   "within": 30
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    719.5,
+    284,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "new container",
+   "frame": [
+    689.5,
+    309.75,
+    80,
+    14.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    352,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "DOCKERFILE",
+   "frame": [
+    391,
+    352,
+    403,
+    39
+   ],
+   "within": 43
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    391,
+    403,
+    154
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nEXPOSE 80\nCMD [\"node\", \"server.js\"]",
+   "frame": [
+    391,
+    391,
+    403,
+    154
+   ],
+   "within": 45
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    565,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 48,
+   "role": "button",
+   "name": "Remove Recipe",
+   "frame": [
+    391,
+    565,
+    403,
+    44
+   ],
+   "within": 47
+  }
+ ]
+}

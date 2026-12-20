@@ -1,0 +1,79 @@
+{
+ "screen": "logs-stopped",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737834819,
+ "screenshot": "logs-stopped.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Logs"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "redis-dev",
+   "frame": [
+    0,
+    56.33,
+    103.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Logs",
+   "frame": [
+    182,
+    68,
+    38.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "redis-dev is stopped. These are its last lines.",
+   "frame": [
+    17,
+    112.33,
+    292.67,
+    15.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "# Fatal error, can't open config file '/usr/local/etc/redis/redis.conf': No such file or directory",
+   "frame": [
+    16,
+    140,
+    334,
+    43
+   ]
+  }
+ ]
+}

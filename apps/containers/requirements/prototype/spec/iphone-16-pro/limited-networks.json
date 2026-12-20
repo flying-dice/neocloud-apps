@@ -1,0 +1,92 @@
+{
+ "screen": "limited-networks",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738073107,
+ "screenshot": "limited-networks.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Networks"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    0,
+    56.33,
+    84.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Networks",
+   "frame": [
+    163,
+    68,
+    76.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    177,
+    385,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Networks Aren’t Shared",
+   "frame": [
+    78.5,
+    385,
+    245,
+    92.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "This node’s Docker doesn’t share its networks with Containers. The node’s operator decides what it shares.",
+   "frame": [
+    41.33,
+    480.67,
+    319.33,
+    58
+   ]
+  }
+ ]
+}

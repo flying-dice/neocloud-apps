@@ -1,0 +1,66 @@
+{
+ "screen": "volume-remove",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738615439,
+ "screenshot": "volume-remove.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -92,
+    358,
+    604,
+    434.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Remove “build-cache”?",
+   "frame": [
+    74,
+    522.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Its data is deleted. You can’t undo this.",
+   "frame": [
+    74,
+    544.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Remove Volume",
+   "frame": [
+    58,
+    585.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

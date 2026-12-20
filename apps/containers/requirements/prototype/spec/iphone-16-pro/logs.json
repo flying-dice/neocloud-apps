@@ -1,0 +1,68 @@
+{
+ "screen": "logs",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737830356,
+ "screenshot": "logs.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Logs"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "notes-db",
+   "frame": [
+    0,
+    56.33,
+    100.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Logs",
+   "frame": [
+    182,
+    68,
+    38.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "PostgreSQL Database directory appears to contain a database; Skipping initialization\n2026-12-20 06:41:03.512 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\n2026-12-20 06:41:03.513 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\n2026-12-20 06:41:03.513 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\n2026-12-20 06:41:03.520 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\n2026-12-20 06:41:03.531 UTC [29] LOG:  database system was shut down at 2026-12-20 06:40:58 UTC\n2026-12-20 06:41:03.540 UTC [1] LOG:  database system is ready to accept connections\n2026-12-20 07:46:03.611 UTC [27] LOG:  checkpoint starting: time\n2026-12-20 07:46:07.902 UTC [27] LOG:  checkpoint complete: wrote 43 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.215 s, sync=0.021 s, total=4.292 s",
+   "frame": [
+    16,
+    112.33,
+    370,
+    329.67
+   ]
+  }
+ ]
+}

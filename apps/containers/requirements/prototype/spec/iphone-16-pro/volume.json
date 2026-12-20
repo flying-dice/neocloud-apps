@@ -1,0 +1,257 @@
+{
+ "screen": "volume",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737929300,
+ "screenshot": "volume.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "notes-data"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Volumes",
+   "frame": [
+    0,
+    56.33,
+    95.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    135.33,
+    370,
+    173
+   ]
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    169,
+    154.33,
+    64,
+    64
+   ],
+   "identifier": "archivebox",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "notes-data",
+   "frame": [
+    116.33,
+    232.33,
+    169.33,
+    43
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "local · created 3 weeks ago",
+   "frame": [
+    107.83,
+    279.33,
+    186.33,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    328.33,
+    370,
+    82.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "data, /var/lib/docker/volumes/notes-data/_data",
+   "frame": [
+    16,
+    328.33,
+    370,
+    82.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "data",
+   "frame": [
+    36,
+    338.33,
+    30.33,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "/var/lib/docker/volumes/notes-data/_data",
+   "frame": [
+    36,
+    358.33,
+    315.33,
+    42.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    410.67,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "driver, local",
+   "frame": [
+    16,
+    410.67,
+    370,
+    60.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "driver",
+   "frame": [
+    36,
+    420.67,
+    39.67,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "local",
+   "frame": [
+    36,
+    440.67,
+    35.67,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    491,
+    370,
+    38.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "USED BY",
+   "frame": [
+    16,
+    491,
+    370,
+    38.67
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    529.67,
+    370,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    16,
+    529.67,
+    370,
+    44
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    593.67,
+    370,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Remove Volume",
+   "frame": [
+    16,
+    593.67,
+    370,
+    44
+   ],
+   "within": 18
+  }
+ ]
+}

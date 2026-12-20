@@ -1,0 +1,134 @@
+{
+ "screen": "pull",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737893055,
+ "screenshot": "pull.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "Pull Image"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Pull Image",
+   "frame": [
+    159.67,
+    89.67,
+    82.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Pull",
+   "frame": [
+    348.33,
+    86,
+    37.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Image",
+   "frame": [
+    40,
+    174.83,
+    46.67,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Image",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "placeholder": "postgres:17",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "From Docker Hub, unless the reference names another registry. Without a tag, Docker pulls “latest”.",
+   "frame": [
+    20,
+    207,
+    362,
+    49.67
+   ],
+   "within": 7
+  }
+ ]
+}

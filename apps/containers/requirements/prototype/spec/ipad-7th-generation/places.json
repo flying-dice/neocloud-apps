@@ -1,0 +1,1361 @@
+{
+ "screen": "places",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738339134,
+ "screenshot": "places.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Docker"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Docker",
+   "frame": [
+    131.5,
+    35,
+    57,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    267,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "All Containers, 11",
+   "frame": [
+    16,
+    105,
+    288,
+    44
+   ],
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Grid View",
+   "frame": [
+    38.5,
+    119.5,
+    15.5,
+    15.5
+   ],
+   "identifier": "square.grid.2x2",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    72,
+    116.75,
+    106,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "11",
+   "frame": [
+    250.5,
+    116.75,
+    15,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    121.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    166.5,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "STACKS",
+   "frame": [
+    16,
+    166.5,
+    288,
+    39
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    205.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "notes, 2",
+   "frame": [
+    16,
+    205.5,
+    288,
+    44
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Hdr",
+   "frame": [
+    35.5,
+    217.5,
+    21,
+    20.5
+   ],
+   "identifier": "square.stack.3d.up",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "notes",
+   "frame": [
+    72,
+    217.25,
+    42.5,
+    20.5
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    255.5,
+    217.25,
+    10,
+    20.5
+   ],
+   "within": 12
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    222,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    249.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "web, 2",
+   "frame": [
+    16,
+    249.5,
+    288,
+    44
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Hdr",
+   "frame": [
+    35.5,
+    261.5,
+    21,
+    20.5
+   ],
+   "identifier": "square.stack.3d.up",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "web",
+   "frame": [
+    72,
+    261.25,
+    32,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    255.5,
+    261.25,
+    10,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    266,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    311,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "RESOURCES",
+   "frame": [
+    16,
+    311,
+    288,
+    39
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    350,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Images, 13",
+   "frame": [
+    16,
+    350,
+    288,
+    44
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    37.5,
+    363.5,
+    17,
+    17
+   ],
+   "identifier": "opticaldisc",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Images",
+   "frame": [
+    72,
+    361.75,
+    55.5,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "13",
+   "frame": [
+    247.5,
+    361.75,
+    18,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    366.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    394,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Volumes, 5",
+   "frame": [
+    16,
+    394,
+    288,
+    44
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    37.5,
+    408.5,
+    17,
+    15.5
+   ],
+   "identifier": "archivebox",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Volumes",
+   "frame": [
+    72,
+    405.75,
+    65.5,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    255,
+    405.75,
+    10.5,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    410.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    438,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Networks, 6",
+   "frame": [
+    16,
+    438,
+    288,
+    44
+   ],
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    37.5,
+    451.5,
+    17,
+    17
+   ],
+   "identifier": "globe",
+   "within": 38,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Networks",
+   "frame": [
+    72,
+    449.75,
+    72.5,
+    20.5
+   ],
+   "within": 38
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "6",
+   "frame": [
+    255,
+    449.75,
+    10.5,
+    20.5
+   ],
+   "within": 38
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    454.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 38,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    482,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Recipes, 3",
+   "frame": [
+    16,
+    482,
+    288,
+    44
+   ],
+   "within": 44
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    35.5,
+    494,
+    21,
+    20.5
+   ],
+   "identifier": "hammer",
+   "within": 44,
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "Recipes",
+   "frame": [
+    72,
+    493.75,
+    60.5,
+    20.5
+   ],
+   "within": 44
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    255,
+    493.75,
+    10.5,
+    20.5
+   ],
+   "within": 44
+  },
+  {
+   "id": 49,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    498.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 44,
+   "optional": true
+  },
+  {
+   "id": 50,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    526,
+    288,
+    34
+   ]
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "Docker 27.4.1 on this node",
+   "frame": [
+    16,
+    526,
+    288,
+    34
+   ],
+   "within": 50
+  },
+  {
+   "id": 52,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Containers"
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    452.5,
+    35,
+    111.5,
+    20.5
+   ],
+   "within": 52
+  },
+  {
+   "id": 54,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 55,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    347,
+    153,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 54,
+   "optional": true
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "app-gateway",
+   "frame": [
+    378.5,
+    139,
+    100.5,
+    20.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "caddy:2.9 · Up 3 hours",
+   "frame": [
+    378.5,
+    161.5,
+    156,
+    18
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    347,
+    219.5,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 58,
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "cache",
+   "frame": [
+    378.5,
+    205.5,
+    46,
+    20.5
+   ],
+   "within": 58
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "valkey:8.1 · Up 3 hours",
+   "frame": [
+    378.5,
+    228,
+    154.5,
+    18
+   ],
+   "within": 58
+  },
+  {
+   "id": 62,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 63,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    345.5,
+    285,
+    12,
+    15
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 62,
+   "optional": true
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "index-worker",
+   "frame": [
+    378.5,
+    272,
+    100,
+    20.5
+   ],
+   "within": 62
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "atlas-indexer:1.6 · Restarting (1) 12 seconds ago",
+   "frame": [
+    378.5,
+    294.5,
+    285.5,
+    18
+   ],
+   "within": 62
+  },
+  {
+   "id": 66,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 67,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    347,
+    353,
+    9.5,
+    12
+   ],
+   "identifier": "pause.fill",
+   "within": 66,
+   "optional": true
+  },
+  {
+   "id": 68,
+   "role": "text",
+   "name": "metrics",
+   "frame": [
+    378.5,
+    338.5,
+    57,
+    20.5
+   ],
+   "within": 66
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "otel-collector:0.145 · Up 2 days (Paused)",
+   "frame": [
+    378.5,
+    361,
+    280.5,
+    18
+   ],
+   "within": 66
+  },
+  {
+   "id": 70,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    392,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 71,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    347,
+    419,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 70,
+   "optional": true
+  },
+  {
+   "id": 72,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    378.5,
+    405,
+    70.5,
+    20.5
+   ],
+   "within": 70
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "postgres:17 · Up 3 hours (healthy)",
+   "frame": [
+    378.5,
+    427.5,
+    232.5,
+    18
+   ],
+   "within": 70
+  },
+  {
+   "id": 74,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    458.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 75,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    347,
+    485.5,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 74,
+   "optional": true
+  },
+  {
+   "id": 76,
+   "role": "text",
+   "name": "notes-web",
+   "frame": [
+    378.5,
+    471.5,
+    82,
+    20.5
+   ],
+   "within": 74
+  },
+  {
+   "id": 77,
+   "role": "text",
+   "name": "neocloud/notes:2.4 · Up 3 hours",
+   "frame": [
+    378.5,
+    494,
+    220,
+    18
+   ],
+   "within": 74
+  },
+  {
+   "id": 78,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    525,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 79,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    345,
+    552,
+    13,
+    13
+   ],
+   "identifier": "square.fill",
+   "within": 78,
+   "optional": true
+  },
+  {
+   "id": 80,
+   "role": "text",
+   "name": "object-store",
+   "frame": [
+    378.5,
+    538,
+    94,
+    20.5
+   ],
+   "within": 78
+  },
+  {
+   "id": 81,
+   "role": "text",
+   "name": "minio:2026.10 · Exited (0) 2 days ago",
+   "frame": [
+    378.5,
+    560.5,
+    254,
+    18
+   ],
+   "within": 78
+  },
+  {
+   "id": 82,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    591.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 83,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    345,
+    618.5,
+    13,
+    13
+   ],
+   "identifier": "square.fill",
+   "within": 82,
+   "optional": true
+  },
+  {
+   "id": 84,
+   "role": "text",
+   "name": "redis-dev",
+   "frame": [
+    378.5,
+    604.5,
+    73,
+    20.5
+   ],
+   "within": 82
+  },
+  {
+   "id": 85,
+   "role": "text",
+   "name": "redis:7.4 · Exited (1) 5 minutes ago",
+   "frame": [
+    378.5,
+    627,
+    235,
+    18
+   ],
+   "within": 82
+  },
+  {
+   "id": 86,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    658,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 87,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    347,
+    685,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 86,
+   "optional": true
+  },
+  {
+   "id": 88,
+   "role": "text",
+   "name": "web-2",
+   "frame": [
+    378.5,
+    671,
+    49.5,
+    20.5
+   ],
+   "within": 86
+  },
+  {
+   "id": 89,
+   "role": "text",
+   "name": "nginx:1.27 · Up 20 minutes",
+   "frame": [
+    378.5,
+    693.5,
+    181,
+    18
+   ],
+   "within": 86
+  },
+  {
+   "id": 90,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    724.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 91,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    344.5,
+    751,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 90,
+   "optional": true
+  },
+  {
+   "id": 92,
+   "role": "text",
+   "name": "web-10",
+   "frame": [
+    378.5,
+    737.5,
+    57.5,
+    20.5
+   ],
+   "within": 90
+  },
+  {
+   "id": 93,
+   "role": "text",
+   "name": "nginx:1.27 · Created",
+   "frame": [
+    378.5,
+    760,
+    135.5,
+    18
+   ],
+   "within": 90
+  },
+  {
+   "id": 94,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    791,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 95,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    344.5,
+    817.5,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 94,
+   "optional": true
+  },
+  {
+   "id": 96,
+   "role": "text",
+   "name": "workspace-preview-renderer-for-long-running-branch-builds",
+   "frame": [
+    378.5,
+    804,
+    287,
+    20.5
+   ],
+   "within": 94
+  },
+  {
+   "id": 97,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3 · Created",
+   "frame": [
+    378.5,
+    826.5,
+    282,
+    18
+   ],
+   "within": 94
+  },
+  {
+   "id": 98,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    857.5,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 99,
+   "role": "text",
+   "name": "11 containers, 5 running",
+   "frame": [
+    320.5,
+    857.5,
+    375,
+    44
+   ],
+   "within": 98
+  },
+  {
+   "id": 100,
+   "role": "img",
+   "name": "",
+   "frame": [
+    328.5,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 101,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    336.5,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 102,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    342.5,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 103,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    654.5,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 104,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    695.5,
+    20,
+    114.5,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 105,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    711.5,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 104
+  },
+  {
+   "id": 106,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    760.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 104
+  },
+  {
+   "id": 107,
+   "role": "img",
+   "name": "Grid View",
+   "frame": [
+    731,
+    475,
+    43.5,
+    43.5
+   ],
+   "identifier": "square.grid.2x2",
+   "optional": true
+  },
+  {
+   "id": 108,
+   "role": "text",
+   "name": "No Container Open",
+   "frame": [
+    725,
+    475,
+    55.5,
+    200.5
+   ]
+  }
+ ]
+}

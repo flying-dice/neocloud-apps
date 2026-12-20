@@ -1,0 +1,185 @@
+{
+ "screen": "stack-menu",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737768748,
+ "screenshot": "stack-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -6,
+    -49.33,
+    550,
+    483.33
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Start Stack",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "play.fill",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "play",
+   "frame": [
+    358.67,
+    114.67,
+    15,
+    16
+   ],
+   "identifier": "play.fill",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    144.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Stop Stack",
+   "frame": [
+    144,
+    144.67,
+    250,
+    43.67
+   ],
+   "identifier": "square.fill",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "square",
+   "frame": [
+    356.33,
+    158,
+    19.33,
+    17.33
+   ],
+   "identifier": "square.fill",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    188.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Restart Stack",
+   "frame": [
+    144,
+    188.67,
+    250,
+    43.67
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "refresh",
+   "frame": [
+    357.33,
+    199.67,
+    17.33,
+    20
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    240.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Remove Stack…",
+   "frame": [
+    144,
+    240.33,
+    250,
+    43.67
+   ],
+   "identifier": "trash",
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    356.67,
+    251.33,
+    19,
+    20.67
+   ],
+   "identifier": "trash",
+   "within": 10,
+   "optional": true
+  }
+ ]
+}

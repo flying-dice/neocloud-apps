@@ -1,0 +1,597 @@
+{
+ "screen": "container",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797737812285,
+ "screenshot": "container.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "notes-db"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Containers",
+   "frame": [
+    0,
+    56.33,
+    136,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    135.33,
+    370,
+    227
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    191,
+    162.33,
+    23.33,
+    26
+   ],
+   "identifier": "play.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    130,
+    221.33,
+    142,
+    43
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Running · Up 3 hours (healthy)",
+   "frame": [
+    96.5,
+    268.33,
+    209,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Stop",
+   "frame": [
+    16,
+    304.33,
+    86.67,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    50.33,
+    315.33,
+    18,
+    18
+   ],
+   "identifier": "square.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "stop",
+   "frame": [
+    46.75,
+    340.17,
+    25,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Restart",
+   "frame": [
+    110.67,
+    304.33,
+    86.33,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    143.67,
+    314.33,
+    20,
+    20
+   ],
+   "identifier": "arrow.clockwise.circle.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    134.92,
+    340.17,
+    37.67,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Logs",
+   "frame": [
+    205,
+    304.33,
+    86.67,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    240,
+    313.67,
+    16.67,
+    21
+   ],
+   "identifier": "doc.text.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "logs",
+   "frame": [
+    236.25,
+    340.17,
+    24,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Duplicate",
+   "frame": [
+    299.67,
+    304.33,
+    86.33,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Duplicate",
+   "frame": [
+    332.33,
+    313.33,
+    22.33,
+    22
+   ],
+   "identifier": "plus.square.fill.on.square.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "duplicate",
+   "frame": [
+    316.58,
+    340.17,
+    52.33,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    382.33,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "image, postgres:17",
+   "frame": [
+    16,
+    382.33,
+    370,
+    60.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    36,
+    392.33,
+    41.67,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "postgres:17",
+   "frame": [
+    36,
+    412.33,
+    88.67,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    442.67,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "command, postgres",
+   "frame": [
+    16,
+    442.67,
+    370,
+    60.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    36,
+    452.67,
+    68,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    36,
+    472.67,
+    84.33,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    503,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "restart, Unless stopped",
+   "frame": [
+    16,
+    503,
+    370,
+    60.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    36,
+    513,
+    45.33,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Unless stopped",
+   "frame": [
+    36,
+    533,
+    118.67,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    563.33,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "health, Healthy",
+   "frame": [
+    16,
+    563.33,
+    370,
+    60.33
+   ],
+   "within": 31
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "health",
+   "frame": [
+    36,
+    573.33,
+    42.67,
+    18
+   ],
+   "within": 31
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Healthy",
+   "frame": [
+    36,
+    593.33,
+    58.33,
+    20.33
+   ],
+   "within": 31
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    623.67,
+    370,
+    60.33
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "stack, notes",
+   "frame": [
+    16,
+    623.67,
+    370,
+    60.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "stack",
+   "frame": [
+    36,
+    633.67,
+    37,
+    18
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "notes",
+   "frame": [
+    36,
+    653.67,
+    42.67,
+    20.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    704,
+    370,
+    38.67
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "PORTS",
+   "frame": [
+    16,
+    704,
+    370,
+    38.67
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    742.67,
+    370,
+    44
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "5432/tcp",
+   "frame": [
+    16,
+    742.67,
+    370,
+    44
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    806.67,
+    370,
+    38.67
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "MOUNTS",
+   "frame": [
+    16,
+    806.67,
+    370,
+    38.67
+   ],
+   "within": 43
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    845.33,
+    370,
+    82.33
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "volume, notes-data → /var/lib/postgresql/data",
+   "frame": [
+    16,
+    845.33,
+    370,
+    82.33
+   ],
+   "within": 45
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "volume",
+   "frame": [
+    36,
+    855.33,
+    49.67,
+    18
+   ],
+   "within": 45
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "screen": "failure",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738459447,
+ "screenshot": "failure.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Couldn’t Start “object-store”",
+   "frame": [
+    270,
+    456,
+    270,
+    188.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Couldn’t Start “object-store”",
+   "frame": [
+    286,
+    476,
+    238,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Error response from daemon: driver failed programming external connectivity on endpoint object-store: Bind for 0.0.0.0:9000 failed: port is already allocated",
+   "frame": [
+    286,
+    499.5,
+    238,
+    80
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Copy",
+   "frame": [
+    270,
+    600.5,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    405.5,
+    600.5,
+    134.5,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

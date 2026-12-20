@@ -12,7 +12,7 @@
 import type { NCImage } from '../../foundation/image.js';
 import { html, css, nothing, type PropertyValues } from 'lit';
 import { ContextConsumer } from '@lit/context';
-import { NCView, define, closestKind } from '../../foundation/view.js';
+import { NCView, define, closestKind, ncKitKind, type NCKitKind } from '../../foundation/view.js';
 import { cssColor, type NCColor } from '../../foundation/color.js';
 import { listContext, defaultListEnvironment, cellBackgroundColor, type ListEnvironment } from './list-context.js';
 import { parseAccessories, renderAccessory, isAccessoryVisible, accessoryDefaults, type NCCellAccessory } from './cell-accessory.js';
@@ -33,6 +33,8 @@ type SwipeProviders = {
 };
 
 export class NCCollectionViewListCell extends NCView {
+  /** A list cell, or a subclass with its own tag name (the shell's nc-row): what a context menu lifts as a card. */
+  static [ncKitKind]: NCKitKind = 'listCell';
   static override properties = {
     ...NCView.properties,
     configuration: {},

@@ -1,0 +1,409 @@
+{
+ "screen": "pruned-volumes",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797738635561,
+ "screenshot": "pruned-volumes.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Volumes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Volumes",
+   "frame": [
+    153.5,
+    35,
+    68.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "caddy-config, local · 2 months ago · 1 container",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    16,
+    144.5,
+    30,
+    30
+   ],
+   "identifier": "archivebox",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "caddy-config",
+   "frame": [
+    58,
+    139,
+    102,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "local · 2 months ago · 1 container",
+   "frame": [
+    58,
+    161.5,
+    225.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "minio-data, local · 2 months ago · 1 container",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    16,
+    211,
+    30,
+    30
+   ],
+   "identifier": "archivebox",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "minio-data",
+   "frame": [
+    58,
+    205.5,
+    82.5,
+    20.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "local · 2 months ago · 1 container",
+   "frame": [
+    58,
+    228,
+    225.5,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "notes-data, local · 3 weeks ago · 1 container",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    16,
+    277.5,
+    30,
+    30
+   ],
+   "identifier": "archivebox",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "notes-data",
+   "frame": [
+    58,
+    272,
+    84,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "local · 3 weeks ago · 1 container",
+   "frame": [
+    58,
+    294.5,
+    217.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    68
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "3 volumes, Removed 2 volumes",
+   "frame": [
+    0,
+    325.5,
+    375,
+    68
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "3 volumes",
+   "frame": [
+    156.25,
+    342.5,
+    62.5,
+    16
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Removed 2 volumes",
+   "frame": [
+    126.75,
+    360.5,
+    121.5,
+    16
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 27,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "New Volume",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    569,
+    531,
+    47,
+    43.5
+   ],
+   "identifier": "archivebox",
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "No Volume Open",
+   "frame": [
+    507,
+    531,
+    171,
+    88.5
+   ]
+  }
+ ]
+}
