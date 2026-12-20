@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797747895452,
+ "launchedAt": 1797749200498,
  "screenshot": "search.png",
  "problems": [],
  "keyboard": null,
@@ -127,11 +127,11 @@
   {
    "id": 9,
    "role": "text",
-   "name": "05:54",
+   "name": "06:16",
    "frame": [
     40,
     230.33,
-    41.33,
+    39,
     18
    ],
    "within": 7
@@ -141,7 +141,7 @@
    "role": "text",
    "name": "Launch plan",
    "frame": [
-    87.33,
+    85,
     230.33,
     83.33,
     18
@@ -197,11 +197,11 @@
   {
    "id": 15,
    "role": "text",
-   "name": "05:12",
+   "name": "05:34",
    "frame": [
     40,
     353,
-    38.33,
+    41,
     18
    ],
    "within": 13
@@ -211,9 +211,9 @@
    "role": "text",
    "name": "Back to the Launch plan. See also Onboarding flow.",
    "frame": [
-    84.33,
+    87,
     353,
-    275.67,
+    266.67,
     18
    ],
    "within": 13

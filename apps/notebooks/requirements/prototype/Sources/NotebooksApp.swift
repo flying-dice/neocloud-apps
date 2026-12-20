@@ -9,6 +9,7 @@
 //   -new               New Note                 -today      Today's note
 //   -search <text>     search the notebook      -goto [text] Go to Note
 //   -title <text>      the open note's title being changed to <text> (while writing)
+//   -rename <text>     the open note renamed to <text> (its links and its leading heading follow), then read
 //   -newnotebook [name]  New Notebook           -delete     the open note's delete question
 //   -conflict          an agent changed the open note while the person had unsaved text
 //   -deleted           the open note was deleted elsewhere        -unsaved   its last save failed
@@ -47,7 +48,7 @@ struct NotebooksApp: App {
         .commands {
             // Go to Note from a hardware keyboard without leaving the keys (stories/008).
             CommandMenu("Go") {
-                Button("Go to Note…") { sheet = .goto("") }.keyboardShortcut("o")
+                Button("Go to Note…") { sheet = .goto("") }.keyboardShortcut("o").disabled(store.locked)
             }
         }
     }
@@ -74,6 +75,7 @@ struct NotebooksApp: App {
             if args.contains("-today") { store.openToday() }
             if args.contains("-write") { store.writing = true }
             if let title = value("-title") { store.writing = true; store.draftTitle = title }
+            if let title = value("-rename"), let id = store.selection { store.rename(id, to: title) }
             if args.contains("-unsaved") { store.writing = true; store.draft += "\nOne more line."; store.save = .failed }
             if args.contains("-conflict") { store.writing = true; store.draft += "\nMy unsaved line." }
             if args.contains("-delete"), let id = store.selection { store.asking = .deleteNote(id) }
@@ -113,10 +115,17 @@ struct RootView: View {
         @Bindable var store = store
         NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
             PlacesView(sheet: $sheet, wide: windowSize == .regular)
+                .disabled(store.locked)
+                // The split view's sidebar button belongs to this column, wherever it shows.
+                .toolbar(removing: store.locked && windowSize == .regular ? .sidebarToggle : nil)
         } content: {
             Group {
                 if store.place == .graph { GraphView(wide: windowSize == .regular) } else { NoteListView(sheet: $sheet, wide: windowSize == .regular) }
             }
+            // Held with the note (decisions/006): the notes, their search, ⋯ and the sidebar button are off and dimmed,
+            // so nothing looks choosable that isn't.
+            .disabled(store.locked)
+            .modifier(HeldSidebarButton(held: store.locked && windowSize == .regular))
         } detail: {
             NavigationStack {
                 NoteView(sheet: $sheet)
@@ -159,7 +168,7 @@ struct RootView: View {
             // Both answers keep the person in charge of their text; neither is a plain Cancel.
             Button("Save as New Note", role: .cancel) {
                 let title = store.freeTitle(store.deletedElsewhere ?? "Untitled")
-                let body = store.draft
+                let body = store.draftBody(titled: title)
                 if let id = store.selection { store.delete(id) }
                 store.deletedElsewhere = nil
                 store.newNote(titled: title, body: body)
@@ -178,6 +187,24 @@ extension RootView {
     var deleteNoteTitle: String {
         guard case .deleteNote(let id) = store.asking, let note = store.note(id) else { return "" }
         return "Delete “\(note.title)”?"
+    }
+}
+
+/// iPad, held with the note (decisions/006): the split view's own sidebar button can't be turned off, only removed (from
+/// the places column), so while the person is held it gives way to the same button, off, in the same place.
+struct HeldSidebarButton: ViewModifier {
+    let held: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .toolbar {
+                if held {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button {} label: { Label("Show Sidebar", systemImage: "sidebar.left") }
+                            .disabled(true)
+                    }
+                }
+            }
     }
 }
 

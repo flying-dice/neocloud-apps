@@ -12,96 +12,177 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797747954746,
+ "launchedAt": 1797749274484,
  "screenshot": "unsaved.png",
  "problems": [],
  "keyboard": null,
  "tokens": [
   {
    "id": 0,
-   "role": "navigation",
+   "role": "img",
    "name": "",
    "frame": [
-    0,
-    56.33,
-    402,
-    44
+    -54.67,
+    -49.33,
+    550,
+    483.33
    ],
-   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+   "optional": true
   },
   {
    "id": 1,
-   "role": "button",
-   "name": "Done",
+   "role": "row",
+   "name": "",
    "frame": [
-    227,
-    64.33,
-    57.67,
-    28.33
-   ],
-   "disabled": true,
-   "within": 0
+    95.33,
+    100.67,
+    250,
+    43.67
+   ]
   },
   {
    "id": 2,
    "role": "button",
-   "name": "More",
+   "name": "Remove Bookmark",
    "frame": [
-    292.67,
-    56.33,
-    47.67,
-    44
+    95.33,
+    100.67,
+    250,
+    43.67
    ],
-   "identifier": "note-more",
-   "within": 0
+   "identifier": "bookmark.fill",
+   "within": 1
   },
   {
    "id": 3,
-   "role": "button",
-   "name": "New Note",
+   "role": "img",
+   "name": "bookmark",
    "frame": [
-    348.33,
-    56.33,
-    45.67,
-    44
+    308.67,
+    112.67,
+    17.33,
+    20
    ],
-   "disabled": true,
-   "within": 0
+   "identifier": "bookmark.fill",
+   "within": 1,
+   "optional": true
   },
   {
    "id": 4,
-   "role": "text",
-   "name": "Not Saved. VOS didn’t answer; keep typing to try again.",
+   "role": "row",
+   "name": "",
    "frame": [
-    44.17,
-    108.33,
-    313.67,
-    14.33
+    95.33,
+    144.67,
+    250,
+    43.67
    ]
   },
   {
    "id": 5,
-   "role": "textbox",
-   "name": "Title",
+   "role": "button",
+   "name": "Rename",
    "frame": [
-    20,
-    128.67,
-    362,
-    34
+    95.33,
+    144.67,
+    250,
+    43.67
    ],
-   "value": "Pricing"
+   "identifier": "pencil",
+   "disabled": true,
+   "within": 4
   },
   {
    "id": 6,
-   "role": "textbox",
-   "name": "Markdown",
+   "role": "img",
+   "name": "edit",
    "frame": [
-    15,
-    168.67,
-    372,
-    671.33
+    308.67,
+    159,
+    17.33,
+    15.33
    ],
-   "value": "Two tiers for the beta: *Personal* and *Team*. Team adds shared notebooks.\n\nNumbers wait for [[Beta feedback]].\n\n#launch #business\nOne more line."
+   "identifier": "pencil",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    188.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Go to Note…",
+   "frame": [
+    95.33,
+    188.67,
+    250,
+    43.67
+   ],
+   "identifier": "arrow.right.circle",
+   "disabled": true,
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Arrow Right Circle",
+   "frame": [
+    307.67,
+    201,
+    19.67,
+    19
+   ],
+   "identifier": "arrow.right.circle",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    240.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Delete Note",
+   "frame": [
+    95.33,
+    240.33,
+    250,
+    43.67
+   ],
+   "identifier": "trash",
+   "disabled": true,
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    308,
+    251.33,
+    19,
+    20.67
+   ],
+   "identifier": "trash",
+   "within": 10,
+   "optional": true
   }
  ]
 }

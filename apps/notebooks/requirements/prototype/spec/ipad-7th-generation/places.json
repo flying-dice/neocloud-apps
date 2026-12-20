@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797748033423,
+ "launchedAt": 1797749427785,
  "screenshot": "places.png",
  "problems": [],
  "keyboard": null,
@@ -1072,11 +1072,11 @@
   {
    "id": 85,
    "role": "text",
-   "name": "05:57",
+   "name": "06:20",
    "frame": [
     352.5,
     200.5,
-    40.5,
+    41,
     18
    ],
    "within": 83
@@ -1086,7 +1086,7 @@
    "role": "text",
    "name": "The public beta opens on 12 January. Everything here leads up to that day; Beta feedback decides what slips.",
    "frame": [
-    399,
+    399.5,
     200.5,
     262.5,
     18
@@ -1189,11 +1189,11 @@
   {
    "id": 95,
    "role": "text",
-   "name": "05:15",
+   "name": "05:38",
    "frame": [
     352.5,
     390,
-    38.5,
+    41,
     18
    ],
    "within": 93
@@ -1203,7 +1203,7 @@
    "role": "text",
    "name": "Three columns on iPad: places, the notes, the note. One stack on iPhone.",
    "frame": [
-    397,
+    399.5,
     390,
     264,
     18

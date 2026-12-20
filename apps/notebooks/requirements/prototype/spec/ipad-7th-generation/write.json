@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797748118447,
+ "launchedAt": 1797749503597,
  "screenshot": "write.png",
  "problems": [],
  "keyboard": null,
@@ -118,11 +118,11 @@
   {
    "id": 8,
    "role": "text",
-   "name": "05:58",
+   "name": "06:21",
    "frame": [
     32,
     200.5,
-    41.5,
+    38.5,
     18
    ],
    "selected": true,
@@ -133,9 +133,9 @@
    "role": "text",
    "name": "The public beta opens on 12 January. Everything here leads up to that day; Beta feedback decides what slips.",
    "frame": [
-    79.5,
+    76.5,
     200.5,
-    262.5,
+    266.5,
     18
    ],
    "selected": true,
@@ -237,11 +237,11 @@
   {
    "id": 18,
    "role": "text",
-   "name": "05:16",
+   "name": "05:39",
    "frame": [
     32,
     390,
-    39,
+    41,
     18
    ],
    "within": 16
@@ -251,7 +251,7 @@
    "role": "text",
    "name": "Three columns on iPad: places, the notes, the note. One stack on iPhone.",
    "frame": [
-    77,
+    79,
     390,
     264,
     18
@@ -798,7 +798,7 @@
     405,
     941.5
    ],
-   "value": "# Launch plan\n\nThe public beta opens on **12 January**. Everything here leads up to that day; [[Beta feedback]] decides what slips.\n\n## This week\n\n- [x] Freeze the [[Navigation map]]\n- [ ] Agree the [[Pricing]] tiers\n- [ ] Draft the [[Support playbook]]\n  - [ ] Ask the agents for common questions\n\n## Milestones\n\n| Date | Milestone |\n| --- | --- |\n| 5 Jan | Release candidate |\n| 12 Jan | Public beta |\n\n> Ship the smallest thing that answers the question.\n\n```\nneoc deploy notebooks --namespace dev\n```\n\n#launc"
+   "value": "The public beta opens on **12 January**. Everything here leads up to that day; [[Beta feedback]] decides what slips.\n\n## This week\n\n- [x] Freeze the [[Navigation map]]\n- [ ] Agree the [[Pricing]] tiers\n- [ ] Draft the [[Support playbook]]\n  - [ ] Ask the agents for common questions\n\n## Milestones\n\n| Date | Milestone |\n| --- | --- |\n| 5 Jan | Release candidate |\n| 12 Jan | Public beta |\n\n> Ship the smallest thing that answers the question.\n\n```\nneoc deploy notebooks --namespace dev\n```\n\n#launch #planning"
   }
  ]
 }

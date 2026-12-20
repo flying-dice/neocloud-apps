@@ -11,6 +11,7 @@ As a person keeping notes on VOS, I want to write Markdown and trust that it is 
 
 - Making a new note takes one step from anywhere in a notebook, and the new note is ready for its title and text at once, with nothing else to dismiss.
 - A note the person leaves without a title is called `Untitled`, then `Untitled 2`, `Untitled 3`, and so on.
+- The note's title shows once while it is written: a heading at the start of the text that repeats the title is the title, not a second copy of it, and stays in the Markdown.
 - The person writes the note's Markdown as plain text, in a fixed-width face, and every line wraps, a long unbroken run or URL included, so nothing needs scrolling sideways.
 - What is written is kept without the person saving it: about 0.8 seconds after typing stops, and whenever they stop writing, leave the note or change notebook.
 - The person can always tell whether what they wrote is kept: being saved, saved, or not saved.

@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797747943202,
+ "launchedAt": 1797749258395,
  "screenshot": "write.png",
  "problems": [],
  "keyboard": null,
@@ -111,7 +111,7 @@
     372,
     671.33
    ],
-   "value": "# Launch plan\n\nThe public beta opens on **12 January**. Everything here leads up to that day; [[Beta feedback]] decides what slips.\n\n## This week\n\n- [x] Freeze the [[Navigation map]]\n- [ ] Agree the [[Pricing]] tiers\n- [ ] Draft the [[Support playbook]]\n  - [ ] Ask the agents for common questions\n\n## Milestones\n\n| Date | Milestone |\n| --- | --- |\n| 5 Jan | Release candidate |\n| 12 Jan | Public beta |\n\n> Ship the smallest thing that answers the question.\n\n```\nneoc deploy notebooks --namespace dev\n```\n\n#launc"
+   "value": "The public beta opens on **12 January**. Everything here leads up to that day; [[Beta feedback]] decides what slips.\n\n## This week\n\n- [x] Freeze the [[Navigation map]]\n- [ ] Agree the [[Pricing]] tiers\n- [ ] Draft the [[Support playbook]]\n  - [ ] Ask the agents for common questions\n\n## Milestones\n\n| Date | Milestone |\n| --- | --- |\n| 5 Jan | Release candidate |\n| 12 Jan | Public beta |\n\n> Ship the smallest thing that answers the question.\n\n```\nneoc deploy notebooks --namespace dev\n```\n\n#launch #planning"
   }
  ]
 }

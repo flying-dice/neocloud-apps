@@ -1,7 +1,10 @@
 // The note, on the white ground of a page of text (STYLE-GUIDE rule 10). It rests ready to read, as a Contacts card
 // does (decisions/003): when it last changed, centred, as iOS 18 Notes shows it; the title; its tags; the text
 // formatted; and the notes that link here. Edit writes it: the title at the top (renaming it, decisions/004) over the
-// Markdown in a fixed-width face, with whether it is kept where the date was. Done goes back to reading.
+// Markdown in a fixed-width face, with whether it is kept where the date was. A leading `# Title` that repeats the title
+// is the title line, not a second title in the text. Done goes back to reading. While a save is failing or a question
+// waits, the person is held with the note (decisions/006): what would leave it is shown off, and the status line says
+// why.
 import SwiftUI
 
 struct NoteView: View {
@@ -27,7 +30,7 @@ struct NoteView: View {
         .toolbar { toolbar }
         .alert("“\(store.openNote?.title ?? "")” Changed Elsewhere", isPresented: Binding(get: { store.conflict }, set: { store.conflict = $0 })) {
             Button("Keep Mine") { keepMine() }
-            Button("Use Theirs") { store.draft = store.openNote?.body ?? ""; store.conflict = false; store.save = .saved }
+            Button("Use Theirs") { if let note = store.openNote { store.beginDraft(note) }; store.conflict = false; store.save = .saved }
         } message: {
             Text("An agent changed this note while you were writing. Keep your text and replace theirs, or use theirs and lose your unsaved changes.")
         }
@@ -37,12 +40,28 @@ struct NoteView: View {
         // New things open ready to use (STYLE-GUIDE rule 16): a note made with its title opens with its text focused.
         .onAppear { if store.ready != nil && store.writing { focusSoon(.text) } }
         .onChange(of: store.ready) { _, ready in if ready != nil { focusSoon(.text) } }
-        .navigationBarBackButtonHidden(store.locked)
+        // iPhone: held with the note, the back button stays where it was but is off, so the leading edge isn't empty
+        // and the status line says why (decisions/006). The system back button can't be turned off, only hidden.
+        .navigationBarBackButtonHidden(store.locked && sizeClass == .compact)
     }
 
     // MARK: The bar
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        if sizeClass == .compact, store.locked {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {} label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "chevron.backward").fontWeight(.semibold)
+                        Text((store.place ?? .all).title)
+                    }
+                    .padding(.leading, -8)
+                }
+                .disabled(true)
+                .accessibilityLabel((store.place ?? .all).title)
+                .accessibilityIdentifier("back")
+            }
+        }
         // iPad, as iPadOS Notes: expand to fill the window (hiding the notes), and collapse back (STYLE-GUIDE rule 19).
         if sizeClass == .regular, store.openNote != nil, let toggle = expansion.toggle {
             ToolbarItem(placement: .topBarLeading) {
@@ -60,16 +79,19 @@ struct NoteView: View {
                     Button("Done") { finish() }.fontWeight(.semibold)
                         .disabled(store.save == .failed || store.conflict)
                 } else {
-                    Button("Edit") { store.writing = true; store.draft = note.body; store.draftTitle = note.title }
+                    Button("Edit") { store.beginDraft(note); store.writing = true }
                 }
                 Menu {
                     Button { store.toggleBookmark(note.id) } label: {
                         Label(note.bookmarked ? "Remove Bookmark" : "Bookmark", systemImage: "bookmark.fill")
                     }
                     Button { rename(note) } label: { Label("Rename", systemImage: "pencil") }.disabled(store.locked)
+                    // Held with the note (stories/016): what would rename it or leave it is off.
                     Button { sheet = .goto("") } label: { Label("Go to Note…", systemImage: "arrow.right.circle") }
+                        .disabled(store.locked)
                     Section {
                         Button(role: .destructive) { store.asking = .deleteNote(note.id) } label: { Label("Delete Note", systemImage: "trash") }
+                            .disabled(store.locked)
                     }
                 } label: { Label("More", systemImage: "ellipsis.circle") }
                 .accessibilityIdentifier("note-more")
@@ -157,7 +179,8 @@ struct NoteView: View {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                         guard store.draft == text, store.save == .saving, let id = store.selection,
                               let i = store.notes.firstIndex(where: { $0.id == id }) else { return }
-                        if text.count <= Rules.maxBody { store.notes[i].body = text; store.notes[i].updated = Date() }
+                        let body = store.draftHead + text
+                        if body.count <= Rules.maxBody { store.notes[i].body = body; store.notes[i].updated = Date() }
                         store.save = .saved
                     }
                 }
@@ -170,14 +193,15 @@ struct NoteView: View {
 
     /// Whether what is written is kept, where reading shows the date (stories/002 and 016).
     @ViewBuilder private var status: some View {
-        let count = store.draft.count
+        let count = store.draftBody().count
         let counted = count >= Rules.warnBody ? " · \(count.formatted()) of \(Rules.maxBody.formatted()) characters" : ""
         switch store.conflict ? .failed : store.save {
         case .failed where store.conflict:
-            Text("Not Saved. This note changed somewhere else.").font(.caption).foregroundStyle(.red)
+            Text("Not Saved. This note changed somewhere else. Choose whose text to keep before you leave it.")
+                .font(.caption).foregroundStyle(.red).multilineTextAlignment(.center)
         case .failed:
-            Text("Not Saved. VOS didn’t answer; keep typing to try again.").font(.caption).foregroundStyle(.red)
-                .multilineTextAlignment(.center)
+            Text("Not Saved. VOS didn’t answer. Keep typing to try again; you can leave this note once it’s saved.")
+                .font(.caption).foregroundStyle(.red).multilineTextAlignment(.center)
         case .saving:
             Text("Saving…" + counted).font(.caption).foregroundStyle(.secondary)
         case .saved:
@@ -199,8 +223,7 @@ struct NoteView: View {
     }
 
     private func rename(_ note: Note) {
-        store.draft = note.body
-        store.draftTitle = note.title
+        if !store.writing { store.beginDraft(note) }
         store.writing = true
         focusSoon(.title)
     }
@@ -211,7 +234,7 @@ struct NoteView: View {
     }
 
     private func keepMine() {
-        if let id = store.selection, let i = store.notes.firstIndex(where: { $0.id == id }) { store.notes[i].body = store.draft }
+        if let id = store.selection, let i = store.notes.firstIndex(where: { $0.id == id }) { store.notes[i].body = store.draftBody() }
         store.conflict = false
         store.save = .saved
     }

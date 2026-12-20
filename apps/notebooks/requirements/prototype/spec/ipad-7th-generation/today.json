@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797748140566,
+ "launchedAt": 1797749532622,
  "screenshot": "today.png",
  "problems": [],
  "keyboard": [
@@ -121,11 +121,11 @@
   {
    "id": 8,
    "role": "text",
-   "name": "05:58",
+   "name": "06:22",
    "frame": [
     32,
     200.5,
-    41.5,
+    40.5,
     18
    ],
    "within": 6
@@ -135,7 +135,7 @@
    "role": "text",
    "name": "The public beta opens on 12 January. Everything here leads up to that day; Beta feedback decides what slips.",
    "frame": [
-    79.5,
+    78.5,
     200.5,
     262.5,
     18
@@ -240,7 +240,7 @@
   {
    "id": 18,
    "role": "text",
-   "name": "06:28",
+   "name": "06:52",
    "frame": [
     32,
     390,
@@ -289,11 +289,11 @@
   {
    "id": 22,
    "role": "text",
-   "name": "05:16",
+   "name": "05:40",
    "frame": [
     32,
     456.5,
-    39,
+    41.5,
     18
    ],
    "within": 20
@@ -303,9 +303,9 @@
    "role": "text",
    "name": "Three columns on iPad: places, the notes, the note. One stack on iPhone.",
    "frame": [
-    77,
+    79.5,
     456.5,
-    264,
+    251.5,
     18
    ],
    "within": 20

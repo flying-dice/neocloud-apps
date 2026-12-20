@@ -64,6 +64,22 @@ enum SelfTest {
         check("010 rename rewrites links and the heading", store.note(2)!.body.contains("[[Beta launch]]") && store.note(1)!.body.hasPrefix("# Beta launch"))
         check("010 rename keeps shown text and heading", Rules.rewrite("[[Old|x]] [[old#h]] `[[Old]]`", from: "Old", to: "New") == "[[New|x]] [[New#h]] `[[Old]]`")
 
+        // 002, 003, 010 The title shows once while writing (decisions/004)
+        let titled = Store(now: now)
+        titled.open(1); titled.writing = true
+        check("002 a leading # Title is the title line, not text", !titled.draft.hasPrefix("#") && titled.draft.hasPrefix("The public beta")
+              && titled.draftBody() == titled.note(1)!.body)
+        check("002 text without one has none", Rules.head("Two tiers", title: "Pricing").isEmpty && Rules.head("# Other\n", title: "Pricing").isEmpty)
+        titled.draft += "\nMore."
+        titled.rename(1, to: "Beta launch plan")
+        check("010 renaming while writing keeps the text and the heading follows", titled.note(1)!.body.hasPrefix("# Beta launch plan\n")
+              && titled.note(1)!.body.hasSuffix("More.") && !titled.draft.hasPrefix("#") && titled.draftTitle == "Beta launch plan")
+        titled.save = .failed
+        titled.rename(1, to: "Held")
+        check("016 no rename while a save is failing", titled.note(1)!.title == "Beta launch plan")
+        titled.chooseNotebook(2)
+        check("016 no other notebook while a save is failing", titled.notebook == 1)
+
         // 012 Delete, 013 Notebooks
         store.place = .tag("marketing"); store.delete(7)
         check("012 a tag nobody carries returns to All Notes", store.place == .all)

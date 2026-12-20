@@ -135,6 +135,18 @@ enum Rules {
         a.trimmingCharacters(in: .whitespaces).lowercased() == b.trimmingCharacters(in: .whitespaces).lowercased()
     }
 
+    /// A leading `# Title` that repeats the note's title, with the blank lines around it: the part of the Markdown the
+    /// title line stands for while writing, so the title shows once (decisions/004). Empty when the text has none.
+    static func head(_ body: String, title: String) -> String {
+        let lines = body.components(separatedBy: "\n")
+        var n = 0
+        while n < lines.count && lines[n].trimmingCharacters(in: .whitespaces).isEmpty { n += 1 }
+        guard n < lines.count, same(lines[n], "# " + title) else { return "" }
+        n += 1
+        while n < lines.count && lines[n].trimmingCharacters(in: .whitespaces).isEmpty { n += 1 }
+        return lines[..<n].joined(separator: "\n") + (n < lines.count ? "\n" : "")
+    }
+
     // MARK: Excerpts and times (stories/001)
 
     /// The first line that isn't a heading, Markdown marks removed, cut at 160 characters; else the first heading.
@@ -317,8 +329,12 @@ final class Store {
     var ready: Int?
     var save = SaveState.saved
     var failed = false
-    /// The open note's text, as the person has it while writing (the store's copy is the saved one).
+    /// The open note's text, as the person has it while writing (the store's copy is the saved one), without the leading
+    /// `# Title` the title line stands for (draftHead, decisions/004).
     var draft = ""
+    /// The leading `# Title` of the open note's Markdown, folded into the title line while writing: kept in the text as
+    /// it is stored, not shown twice.
+    var draftHead = ""
     /// The title while writing it (stories/010): renamed when committed.
     var draftTitle = ""
     /// An agent changed the open note while the person had unsaved text (stories/016).
@@ -446,10 +462,27 @@ final class Store {
     func open(_ id: Int) {
         guard let note = note(id) else { return }
         selection = id
-        draft = note.body
+        beginDraft(note)
         draftTitle = fresh == id ? "" : note.title
         writing = note.body.isEmpty
         save = .saved
+    }
+
+    /// The note's Markdown as the writer shows it: a leading `# Title` folded into the title line (decisions/004).
+    func beginDraft(_ note: Note) {
+        draftHead = Rules.head(note.body, title: note.title)
+        draft = String(note.body.dropFirst(draftHead.count))
+        draftTitle = note.title
+    }
+
+    /// The Markdown as written: the folded heading (naming `title` when given) and the text under it.
+    func draftBody(titled title: String? = nil) -> String {
+        guard let title, !draftHead.isEmpty else { return draftHead + draft }
+        let lines = draftHead.components(separatedBy: "\n")
+        let at = lines.firstIndex { !$0.trimmingCharacters(in: .whitespaces).isEmpty } ?? 0
+        var renamed = lines
+        renamed[at] = "# " + title
+        return renamed.joined(separator: "\n") + draft
     }
 
     /// Today's note: made if missing (ready to write), else opened.
@@ -502,19 +535,29 @@ final class Store {
         Rules.titleProblem(title, others: notebookNotes.filter { $0.id != id }.map(\.title))
     }
 
+    /// Rename: unsaved text is kept first, then every link to the note and its own leading `# Old` take the new title
+    /// (stories/010), so the title line and the heading it stands for never part (decisions/004).
     func rename(_ id: Int, to title: String) {
-        guard let old = note(id)?.title, titleProblem(title, for: id) == nil else { return }
+        guard let old = note(id)?.title, titleProblem(title, for: id) == nil, !locked else { return }
         let new = title.trimmingCharacters(in: .whitespaces)
+        if selection == id, writing, let i = notes.firstIndex(where: { $0.id == id }), draftBody().count <= Rules.maxBody {
+            notes[i].body = draftBody()
+        }
         for i in notes.indices where notes[i].notebook == notebook {
             notes[i].body = Rules.rewrite(notes[i].body, from: old, to: new)
             if notes[i].id == id {
                 notes[i].title = new
-                if let first = notes[i].body.components(separatedBy: "\n").first, Rules.same(first, "# " + old) {
-                    notes[i].body = "# " + new + notes[i].body.dropFirst(first.count)
+                let head = Rules.head(notes[i].body, title: old)
+                if !head.isEmpty {
+                    let lines = head.components(separatedBy: "\n")
+                    let at = lines.firstIndex { !$0.trimmingCharacters(in: .whitespaces).isEmpty } ?? 0
+                    var renamed = lines
+                    renamed[at] = "# " + new
+                    notes[i].body = renamed.joined(separator: "\n") + notes[i].body.dropFirst(head.count)
                 }
             }
         }
-        if selection == id { draft = note(id)?.body ?? draft }
+        if selection == id, let note = note(id) { beginDraft(note) }
     }
 
     /// Done: the title committed (when it is valid and changed), the text kept, back to reading.
@@ -522,8 +565,8 @@ final class Store {
         guard let id = selection else { return }
         let title = draftTitle.trimmingCharacters(in: .whitespaces)
         if !title.isEmpty, title != note(id)?.title, titleProblem(title, for: id) == nil { rename(id, to: title) }
-        if let i = notes.firstIndex(where: { $0.id == id }), draft.count <= Rules.maxBody { notes[i].body = draft }
-        draftTitle = note(id)?.title ?? ""
+        if let i = notes.firstIndex(where: { $0.id == id }), draftBody().count <= Rules.maxBody { notes[i].body = draftBody() }
+        if let note = note(id) { beginDraft(note) }
         fresh = nil
         writing = false
     }
@@ -535,7 +578,7 @@ final class Store {
         if lines[index].contains("[ ]") { lines[index] = lines[index].replacingOccurrences(of: "[ ]", with: "[x]") }
         else { lines[index] = lines[index].replacingOccurrences(of: "[x]", with: "[ ]").replacingOccurrences(of: "[X]", with: "[ ]") }
         notes[i].body = lines.joined(separator: "\n")
-        draft = notes[i].body
+        beginDraft(notes[i])
     }
 
     func addNotebook(_ name: String) {

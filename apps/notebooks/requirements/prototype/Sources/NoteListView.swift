@@ -98,17 +98,19 @@ struct NoteListView: View {
 
 /// A note as iOS 18 Notes lists one: the title in bold, and beneath it in grey the time it changed and the start of
 /// its text, each one line.
+/// Off (while the person is held with a note, decisions/006), it greys as a disabled row does in Settings.
 struct NoteRow: View {
+    @Environment(\.isEnabled) private var enabled
     let note: Note
     let line: String
     let now: Date
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(note.title).font(.headline).lineLimit(1)
+            Text(note.title).font(.headline).lineLimit(1).foregroundStyle(enabled ? .primary : .tertiary)
             HStack(spacing: 6) {
-                Text(Rules.time(note.updated, now: now)).foregroundStyle(.primary.opacity(0.8))
-                Text(line.isEmpty ? "No additional text" : line).foregroundStyle(.secondary).lineLimit(1)
+                Text(Rules.time(note.updated, now: now)).foregroundStyle(enabled ? AnyShapeStyle(.primary.opacity(0.8)) : AnyShapeStyle(.tertiary))
+                Text(line.isEmpty ? "No additional text" : line).foregroundStyle(enabled ? .secondary : .tertiary).lineLimit(1)
             }
             .font(.subheadline)
         }
@@ -145,6 +147,10 @@ struct PageSearchBar: UIViewRepresentable {
 
     func updateUIView(_ bar: UISearchBar, context: Context) {
         if bar.text != text { bar.text = text }
+        // Off while the person is held with a note (decisions/006), dimmed as UIKit dims a disabled control.
+        let enabled = context.environment.isEnabled
+        bar.isUserInteractionEnabled = enabled
+        bar.alpha = enabled ? 1 : 0.4
     }
 
     /// The mic button's name, for VoiceOver and the spec ("Dictate", as the web's).

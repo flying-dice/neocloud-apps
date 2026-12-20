@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797748059892,
+ "launchedAt": 1797749445565,
  "screenshot": "bookmarked.png",
  "problems": [],
  "keyboard": null,
@@ -116,11 +116,11 @@
   {
    "id": 8,
    "role": "text",
-   "name": "05:57",
+   "name": "06:20",
    "frame": [
     32,
     200.5,
-    40.5,
+    41,
     18
    ],
    "within": 6
@@ -130,7 +130,7 @@
    "role": "text",
    "name": "The public beta opens on 12 January. Everything here leads up to that day; Beta feedback decides what slips.",
    "frame": [
-    78.5,
+    79,
     200.5,
     262.5,
     18
