@@ -1,0 +1,549 @@
+{
+ "screen": "stopped",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797745998444,
+ "screenshot": "stopped.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "indexer"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Processes",
+   "frame": [
+    0,
+    56.33,
+    132.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "indexer",
+   "frame": [
+    171.67,
+    68,
+    58.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    -47,
+    362,
+    76
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "indexer, PID 18442 · Has Quit",
+   "frame": [
+    20,
+    -47,
+    362,
+    76
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "PID 18442 · Has Quit",
+   "frame": [
+    40,
+    -4,
+    143,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    64.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "CPU",
+   "frame": [
+    40,
+    76.17,
+    34.33,
+    20.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "CPU, 0%",
+   "frame": [
+    20,
+    64.33,
+    362,
+    44
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    108.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Memory",
+   "frame": [
+    40,
+    120.17,
+    62.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Memory, 1.2 GB",
+   "frame": [
+    20,
+    108.33,
+    362,
+    44
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    152.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Virtual Memory",
+   "frame": [
+    40,
+    164.17,
+    116.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Virtual Memory, 3.3 GB",
+   "frame": [
+    20,
+    152.33,
+    362,
+    44
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    196.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Threads",
+   "frame": [
+    40,
+    208.17,
+    62.67,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Threads, 24",
+   "frame": [
+    20,
+    196.33,
+    362,
+    44
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    275.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "User",
+   "frame": [
+    40,
+    287.5,
+    36,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "User, neo",
+   "frame": [
+    20,
+    275.67,
+    362,
+    44
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    319.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Running Time",
+   "frame": [
+    40,
+    331.5,
+    104.33,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Running Time, 1 hour, 30 minutes",
+   "frame": [
+    20,
+    319.67,
+    362,
+    44
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    381.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "COMMAND",
+   "frame": [
+    20,
+    381.33,
+    362,
+    38.67
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    420,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "/home/neo/bin/indexer --watch /srv/data --threads 8",
+   "frame": [
+    20,
+    420,
+    362,
+    62.33
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    500,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "EXECUTABLE",
+   "frame": [
+    20,
+    500,
+    362,
+    38.67
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    538.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "/home/neo/bin/indexer",
+   "frame": [
+    20,
+    538.67,
+    362,
+    44
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    600.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "PARENT",
+   "frame": [
+    20,
+    600.33,
+    362,
+    38.67
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    639,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "systemd, PID 1",
+   "frame": [
+    20,
+    639,
+    362,
+    44
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "systemd",
+   "frame": [
+    40,
+    650.83,
+    64.67,
+    20.33
+   ],
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "PID 1",
+   "frame": [
+    303,
+    650.83,
+    41.33,
+    20.33
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    655.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    718.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "Terminate",
+   "frame": [
+    20,
+    718.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    762.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 42,
+   "role": "button",
+   "name": "Force Terminate",
+   "frame": [
+    20,
+    762.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    806.33,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Stopped indexer. That program has quit.",
+   "frame": [
+    20,
+    806.33,
+    362,
+    33.67
+   ],
+   "within": 43
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+# Processes prototype: a SwiftUI app for iOS and iPadOS 18.6, the design Processes' web UI is built to match.
+# Generate and build:  xcodegen && xcodebuild -scheme ProcessesPrototype -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' -derivedDataPath build build
+# The model's rules:   launch with -selftest (prints PASS or FAIL for each story criterion it covers, then exits).
+name: ProcessesPrototype
+options:
+  bundleIdPrefix: dev.neocloud
+  deploymentTarget:
+    iOS: "18.6"
+targets:
+  ProcessesPrototype:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.processes.prototype
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Processes
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGNING_ALLOWED: NO
+  # The prototype as data for the web UI's checks: packages/tooling/prototype-spec (bun run spec:extract).
+  ProcessesPrototypeSpec:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+    dependencies:
+      - target: ProcessesPrototype
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: ProcessesPrototype
+schemes:
+  ProcessesPrototype:
+    build:
+      targets:
+        ProcessesPrototype: all
+    test:
+      targets: [ProcessesPrototypeSpec]

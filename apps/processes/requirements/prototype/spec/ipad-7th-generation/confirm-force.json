@@ -1,0 +1,66 @@
+{
+ "screen": "confirm-force",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746283920,
+ "screenshot": "confirm-force.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    166,
+    678,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Force Terminate indexer?",
+   "frame": [
+    332,
+    842.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "PID 18442 stops at once. It can’t save its work, and you can’t undo this.",
+   "frame": [
+    332,
+    864.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Force Terminate",
+   "frame": [
+    316,
+    923.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "screen": "loading",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746364005,
+ "screenshot": "loading.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Processes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Processes",
+   "frame": [
+    134,
+    35,
+    107,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "progressbar",
+   "name": "Reading the Machine…",
+   "frame": [
+    101,
+    579.5,
+    173,
+    47.05
+   ],
+   "value": "1"
+  },
+  {
+   "id": 5,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    177.5,
+    579.5,
+    20,
+    20
+   ],
+   "value": "1"
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 10,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    569,
+    516.5,
+    47.5,
+    34.5
+   ],
+   "identifier": "list.bullet",
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "No Process Selected",
+   "frame": [
+    486.5,
+    516.5,
+    212,
+    79.5
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Choose a process to see its details and end it.",
+   "frame": [
+    435.25,
+    599,
+    314.5,
+    18
+   ]
+  }
+ ]
+}

@@ -1,0 +1,611 @@
+{
+ "screen": "first-reading-machine",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746071346,
+ "screenshot": "first-reading-machine.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "This Machine"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Processes",
+   "frame": [
+    0,
+    56.33,
+    109,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "This Machine",
+   "frame": [
+    148.33,
+    68,
+    105.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "cpu",
+   "frame": [
+    40,
+    143,
+    29,
+    29
+   ],
+   "identifier": "cpu",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Processor",
+   "frame": [
+    81,
+    147.17,
+    76.67,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Needs two readings",
+   "frame": [
+    188.67,
+    147.17,
+    151.67,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    151.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Chart Column",
+   "frame": [
+    40,
+    187,
+    29,
+    29
+   ],
+   "identifier": "chart.bar",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Load Average",
+   "frame": [
+    81,
+    191.17,
+    103.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "2.41",
+   "frame": [
+    304.67,
+    191.17,
+    35.67,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    195.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    223.33,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Column View",
+   "frame": [
+    40,
+    239,
+    29,
+    29
+   ],
+   "identifier": "rectangle.split.3x1",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Memory",
+   "frame": [
+    81,
+    238.33,
+    62.67,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "9.1 GB of 16 GB",
+   "frame": [
+    215.67,
+    238.33,
+    124.67,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "progressbar",
+   "name": "Memory",
+   "frame": [
+    81,
+    264.67,
+    259.33,
+    4
+   ],
+   "value": "57%",
+   "within": 14
+  },
+  {
+   "id": 19,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    81,
+    254.67,
+    259.33,
+    24
+   ],
+   "value": "57%",
+   "within": 14
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    247.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    283.67,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "arrow.2.circlepath",
+   "frame": [
+    40,
+    299.33,
+    29,
+    29
+   ],
+   "identifier": "arrow.2.circlepath",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Swap",
+   "frame": [
+    81,
+    298.67,
+    42,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "312 MB of 2 GB",
+   "frame": [
+    218,
+    298.67,
+    122.33,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "progressbar",
+   "name": "Swap",
+   "frame": [
+    81,
+    325,
+    259.33,
+    4
+   ],
+   "value": "15%",
+   "within": 21
+  },
+  {
+   "id": 26,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    81,
+    315,
+    259.33,
+    24
+   ],
+   "value": "15%",
+   "within": 21
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    308,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    344,
+    362,
+    60.33
+   ]
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Archive",
+   "frame": [
+    40,
+    359.67,
+    29,
+    29
+   ],
+   "identifier": "archivebox",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Disks",
+   "frame": [
+    81,
+    359,
+    41.33,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "214 GB of 512 GB",
+   "frame": [
+    199.67,
+    359,
+    140.67,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "progressbar",
+   "name": "Disks",
+   "frame": [
+    81,
+    385.33,
+    259.33,
+    4
+   ],
+   "value": "42%",
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    81,
+    375.33,
+    259.33,
+    24
+   ],
+   "value": "42%",
+   "within": 28
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    368.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    404.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    40,
+    412,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Network",
+   "frame": [
+    81,
+    416.17,
+    64.33,
+    20.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Not measured yet",
+   "frame": [
+    204.67,
+    416.17,
+    135.67,
+    20.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    420.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    448.33,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "CPU needs two readings. It appears after the next refresh.",
+   "frame": [
+    20,
+    448.33,
+    362,
+    49.67
+   ],
+   "within": 40
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    515.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Info",
+   "frame": [
+    40,
+    523.33,
+    29,
+    29
+   ],
+   "identifier": "info.circle",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "About This Machine",
+   "frame": [
+    81,
+    527.5,
+    151.33,
+    20.33
+   ],
+   "within": 42
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "node-01",
+   "frame": [
+    273.67,
+    527.5,
+    66.67,
+    20.33
+   ],
+   "within": 42
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    532,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 42,
+   "optional": true
+  }
+ ]
+}

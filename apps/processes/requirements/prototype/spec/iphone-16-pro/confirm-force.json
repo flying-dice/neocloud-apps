@@ -1,0 +1,65 @@
+{
+ "screen": "confirm-force",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797745984849,
+ "screenshot": "confirm-force.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Force Terminate indexer?",
+   "frame": [
+    24,
+    637.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "PID 18442 stops at once. It can’t save its work, and you can’t undo this.",
+   "frame": [
+    24,
+    659.33,
+    354,
+    33.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Force Terminate",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

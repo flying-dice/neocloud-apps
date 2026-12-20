@@ -1,0 +1,395 @@
+{
+ "screen": "part-about",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746054733,
+ "screenshot": "part-about.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "About This Machine"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "This Machine",
+   "frame": [
+    0,
+    56.33,
+    68,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "About This Machine",
+   "frame": [
+    122.33,
+    68,
+    157.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Name",
+   "frame": [
+    40,
+    147.17,
+    45,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Name, node-01",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "System",
+   "frame": [
+    40,
+    191.17,
+    56.67,
+    20.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "System, Ubuntu 24.04.1 LTS",
+   "frame": [
+    20,
+    179.33,
+    362,
+    44
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Kernel",
+   "frame": [
+    40,
+    235.17,
+    48.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Kernel, 6.12.9",
+   "frame": [
+    20,
+    223.33,
+    362,
+    44
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Architecture",
+   "frame": [
+    40,
+    279.17,
+    94,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Architecture, x86_64",
+   "frame": [
+    20,
+    267.33,
+    362,
+    44
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    311.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Processors",
+   "frame": [
+    40,
+    323.17,
+    85,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Processors, 8",
+   "frame": [
+    20,
+    311.33,
+    362,
+    44
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    355.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Uptime",
+   "frame": [
+    40,
+    367.17,
+    55.33,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Uptime, 3 days, 4 hours",
+   "frame": [
+    20,
+    355.33,
+    362,
+    44
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    399.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Processes",
+   "frame": [
+    40,
+    411.17,
+    78.67,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Processes, 22",
+   "frame": [
+    20,
+    399.33,
+    362,
+    44
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    461,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "WAYS TO END A PROGRAM",
+   "frame": [
+    20,
+    461,
+    362,
+    38.67
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    499.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Terminate",
+   "frame": [
+    40,
+    511.5,
+    75.67,
+    20.33
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Terminate, Offered",
+   "frame": [
+    20,
+    499.67,
+    362,
+    44
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    543.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Force Terminate",
+   "frame": [
+    40,
+    555.5,
+    123.33,
+    20.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Force Terminate, Offered",
+   "frame": [
+    20,
+    543.67,
+    362,
+    44
+   ],
+   "within": 29
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "screen": "refresh-menu",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746235141,
+ "screenshot": "refresh-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    204.32,
+    27.23,
+    544.5,
+    470.75
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    175.73,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Every Second",
+   "frame": [
+    352.82,
+    175.73,
+    247.5,
+    43.07
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    219.29,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Every 2 Seconds",
+   "frame": [
+    352.82,
+    219.29,
+    247.5,
+    43.07
+   ],
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    363.71,
+    234.14,
+    14.85,
+    13.86
+   ],
+   "identifier": "checkmark",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    262.85,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Every 5 Seconds",
+   "frame": [
+    352.82,
+    262.85,
+    247.5,
+    43.07
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    306.41,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Never",
+   "frame": [
+    352.82,
+    306.41,
+    247.5,
+    43.07
+   ],
+   "within": 8
+  }
+ ]
+}

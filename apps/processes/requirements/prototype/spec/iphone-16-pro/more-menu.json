@@ -1,0 +1,175 @@
+{
+ "screen": "more-menu",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797745906175,
+ "screenshot": "more-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -6,
+    -49.33,
+    550,
+    471.67
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Refresh Now",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "refresh",
+   "frame": [
+    357.33,
+    111.67,
+    17.33,
+    20
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    144.67,
+    250,
+    63.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Sort By, CPU",
+   "frame": [
+    144,
+    144.67,
+    250,
+    63.67
+   ],
+   "identifier": "arrow.up.arrow.down",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    157.67,
+    169.67,
+    10.33,
+    14
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "sort",
+   "frame": [
+    354.33,
+    167.67,
+    23.67,
+    18
+   ],
+   "identifier": "arrow.up.arrow.down",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    208.67,
+    250,
+    63.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Refresh, Every 2 Seconds",
+   "frame": [
+    144,
+    208.67,
+    250,
+    63.67
+   ],
+   "identifier": "timer",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    157.67,
+    233.67,
+    10.33,
+    14
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Timer",
+   "frame": [
+    356.33,
+    231,
+    19.67,
+    19
+   ],
+   "identifier": "timer",
+   "within": 8,
+   "optional": true
+  }
+ ]
+}

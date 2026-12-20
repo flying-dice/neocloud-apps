@@ -1,0 +1,853 @@
+{
+ "screen": "system",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746012338,
+ "screenshot": "system.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "systemd"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Processes",
+   "frame": [
+    0,
+    56.33,
+    132.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "systemd",
+   "frame": [
+    167,
+    68,
+    68,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    -12.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "EXECUTABLE",
+   "frame": [
+    20,
+    -12.33,
+    362,
+    38.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    26.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "/usr/lib/systemd/systemd",
+   "frame": [
+    20,
+    26.33,
+    362,
+    44
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    88,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "PARENT",
+   "frame": [
+    20,
+    88,
+    362,
+    38.67
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    126.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "None",
+   "frame": [
+    20,
+    126.67,
+    362,
+    44
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    188.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "CHILDREN",
+   "frame": [
+    20,
+    188.33,
+    362,
+    38.67
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    227,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "systemd-journald, PID 331",
+   "frame": [
+    20,
+    227,
+    362,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "systemd-journald",
+   "frame": [
+    40,
+    238.83,
+    133.67,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "PID 331",
+   "frame": [
+    282.67,
+    238.83,
+    61.67,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    243.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    271,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "neoc, PID 388",
+   "frame": [
+    20,
+    271,
+    362,
+    44
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "neoc",
+   "frame": [
+    40,
+    282.83,
+    37.67,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "PID 388",
+   "frame": [
+    282.67,
+    282.83,
+    61.67,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    287.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    315,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "dockerd, PID 640",
+   "frame": [
+    20,
+    315,
+    362,
+    44
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "dockerd",
+   "frame": [
+    40,
+    326.83,
+    62.33,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "PID 640",
+   "frame": [
+    282.67,
+    326.83,
+    61.67,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    331.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    359,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "containerd, PID 702",
+   "frame": [
+    20,
+    359,
+    362,
+    44
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "containerd",
+   "frame": [
+    40,
+    370.83,
+    81.33,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "PID 702",
+   "frame": [
+    282.67,
+    370.83,
+    61.67,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    375.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    403,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 34,
+   "role": "button",
+   "name": "cron, PID 760",
+   "frame": [
+    20,
+    403,
+    362,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "cron",
+   "frame": [
+    40,
+    414.83,
+    34,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "PID 760",
+   "frame": [
+    282.67,
+    414.83,
+    61.67,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    419.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 33,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    447,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "sshd, PID 820",
+   "frame": [
+    20,
+    447,
+    362,
+    44
+   ],
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "sshd",
+   "frame": [
+    40,
+    458.83,
+    36.67,
+    20.33
+   ],
+   "within": 38
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "PID 820",
+   "frame": [
+    282.67,
+    458.83,
+    61.67,
+    20.33
+   ],
+   "within": 38
+  },
+  {
+   "id": 42,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    463.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 38,
+   "optional": true
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    491,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 44,
+   "role": "button",
+   "name": "nginx, PID 918",
+   "frame": [
+    20,
+    491,
+    362,
+    44
+   ],
+   "within": 43
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    40,
+    502.83,
+    41.33,
+    20.33
+   ],
+   "within": 43
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "PID 918",
+   "frame": [
+    282.67,
+    502.83,
+    61.67,
+    20.33
+   ],
+   "within": 43
+  },
+  {
+   "id": 47,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    507.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 43,
+   "optional": true
+  },
+  {
+   "id": 48,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    535,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 49,
+   "role": "button",
+   "name": "postgres, PID 1748",
+   "frame": [
+    20,
+    535,
+    362,
+    44
+   ],
+   "within": 48
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    40,
+    546.83,
+    67.33,
+    20.33
+   ],
+   "within": 48
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "PID 1748",
+   "frame": [
+    272.33,
+    546.83,
+    72,
+    20.33
+   ],
+   "within": 48
+  },
+  {
+   "id": 52,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    551.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 48,
+   "optional": true
+  },
+  {
+   "id": 53,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    579,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 54,
+   "role": "button",
+   "name": "indexer, PID 18442",
+   "frame": [
+    20,
+    579,
+    362,
+    44
+   ],
+   "within": 53
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "indexer",
+   "frame": [
+    40,
+    590.83,
+    55.67,
+    20.33
+   ],
+   "within": 53
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "PID 18442",
+   "frame": [
+    262,
+    590.83,
+    82.33,
+    20.33
+   ],
+   "within": 53
+  },
+  {
+   "id": 57,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    595.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 53,
+   "optional": true
+  },
+  {
+   "id": 58,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    623,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 59,
+   "role": "button",
+   "name": "sync-worker, PID 20703",
+   "frame": [
+    20,
+    623,
+    362,
+    44
+   ],
+   "within": 58
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "sync-worker",
+   "frame": [
+    40,
+    634.83,
+    95,
+    20.33
+   ],
+   "within": 58
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "PID 20703",
+   "frame": [
+    262,
+    634.83,
+    82.33,
+    20.33
+   ],
+   "within": 58
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    639.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 58,
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    702.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 64,
+   "role": "button",
+   "name": "Terminate",
+   "frame": [
+    20,
+    702.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 63
+  },
+  {
+   "id": 65,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    746.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 66,
+   "role": "button",
+   "name": "Force Terminate",
+   "frame": [
+    20,
+    746.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 65
+  },
+  {
+   "id": 67,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    790.33,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 68,
+   "role": "text",
+   "name": "This program belongs to a user with more rights than Processes. Ask an administrator to end it.",
+   "frame": [
+    20,
+    790.33,
+    362,
+    49.67
+   ],
+   "within": 67
+  }
+ ]
+}

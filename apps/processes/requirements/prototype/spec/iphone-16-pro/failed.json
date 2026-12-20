@@ -1,0 +1,884 @@
+{
+ "screen": "failed",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746085788,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Processes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Processes",
+   "frame": [
+    0,
+    56.33,
+    109,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Processes",
+   "frame": [
+    147.67,
+    68,
+    107,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    88
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    22,
+    191,
+    20.67,
+    18.67
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "This machine couldn’t be measured.",
+   "frame": [
+    56.67,
+    171.33,
+    161.33,
+    38
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Showing the last reading.",
+   "frame": [
+    56.67,
+    211.33,
+    173,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    298,
+    186.33,
+    84,
+    28
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    244.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "distributed-telemetry-aggregation-worker-shard3",
+   "frame": [
+    20,
+    257.33,
+    264.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "PID 20416 · neo",
+   "frame": [
+    20,
+    279.67,
+    109,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "119%",
+   "frame": [
+    318,
+    257.33,
+    46.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "506 MB",
+   "frame": [
+    310,
+    279.67,
+    54.33,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    271.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    310.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "indexer",
+   "frame": [
+    20,
+    323.67,
+    55.67,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "PID 18442 · neo",
+   "frame": [
+    20,
+    346,
+    109.33,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "64%",
+   "frame": [
+    328.33,
+    323.67,
+    36,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "1.2 GB",
+   "frame": [
+    317,
+    346,
+    47.33,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    338,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    377,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    20,
+    390,
+    67.33,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "PID 1748 · postgres",
+   "frame": [
+    20,
+    412.33,
+    133.33,
+    18
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "12.4%",
+   "frame": [
+    313.33,
+    390,
+    51,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "402 MB",
+   "frame": [
+    310,
+    412.33,
+    54.33,
+    18
+   ],
+   "within": 21
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    404.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    443.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "neoc",
+   "frame": [
+    20,
+    456.33,
+    37.67,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "PID 388 · neocloud",
+   "frame": [
+    20,
+    478.67,
+    131.33,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "3.2%",
+   "frame": [
+    323.67,
+    456.33,
+    40.67,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "186 MB",
+   "frame": [
+    310,
+    478.67,
+    54.33,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    470.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    509.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    20,
+    522.67,
+    41.33,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "PID 919 · www-data",
+   "frame": [
+    20,
+    545,
+    136.67,
+    18
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "2.1%",
+   "frame": [
+    323.67,
+    522.67,
+    40.67,
+    20.33
+   ],
+   "within": 33
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "21.9 MB",
+   "frame": [
+    305.67,
+    545,
+    58.67,
+    18
+   ],
+   "within": 33
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    537,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 33,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    576,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "nginx",
+   "frame": [
+    20,
+    589,
+    41.33,
+    20.33
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "PID 920 · www-data",
+   "frame": [
+    20,
+    611.33,
+    138.67,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "1.9%",
+   "frame": [
+    323.67,
+    589,
+    40.67,
+    20.33
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "21.4 MB",
+   "frame": [
+    305.67,
+    611.33,
+    58.67,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    603.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    642.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "dockerd",
+   "frame": [
+    20,
+    655.33,
+    62.33,
+    20.33
+   ],
+   "within": 45
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "PID 640 · root",
+   "frame": [
+    20,
+    677.67,
+    95.67,
+    18
+   ],
+   "within": 45
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "1.8%",
+   "frame": [
+    323.67,
+    655.33,
+    40.67,
+    20.33
+   ],
+   "within": 45
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "96.3 MB",
+   "frame": [
+    305.67,
+    677.67,
+    58.67,
+    18
+   ],
+   "within": 45
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    669.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 45,
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    708.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "htop",
+   "frame": [
+    20,
+    721.67,
+    35,
+    20.33
+   ],
+   "within": 51
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "PID 21102 · neo",
+   "frame": [
+    20,
+    744,
+    106,
+    18
+   ],
+   "within": 51
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "0.9%",
+   "frame": [
+    323.67,
+    721.67,
+    40.67,
+    20.33
+   ],
+   "within": 51
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "6.1 MB",
+   "frame": [
+    315,
+    744,
+    49.33,
+    18
+   ],
+   "within": 51
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    736,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 51,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    775,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "containerd",
+   "frame": [
+    20,
+    788,
+    81.33,
+    20.33
+   ],
+   "within": 57
+  },
+  {
+   "id": 59,
+   "role": "text",
+   "name": "PID 702 · root",
+   "frame": [
+    20,
+    810.33,
+    94,
+    18
+   ],
+   "within": 57
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "0.6%",
+   "frame": [
+    323.67,
+    788,
+    40.67,
+    20.33
+   ],
+   "within": 57
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "52.8 MB",
+   "frame": [
+    305.67,
+    810.33,
+    58.67,
+    18
+   ],
+   "within": 57
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    802.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 57,
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    841.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "sync-worker",
+   "frame": [
+    20,
+    854.33,
+    95,
+    20.33
+   ],
+   "within": 63
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "0.4%",
+   "frame": [
+    323.67,
+    854.33,
+    40.67,
+    20.33
+   ],
+   "within": 63
+  },
+  {
+   "id": 66,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    868.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 63,
+   "optional": true
+  },
+  {
+   "id": 67,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 68,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 69,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 70,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}
