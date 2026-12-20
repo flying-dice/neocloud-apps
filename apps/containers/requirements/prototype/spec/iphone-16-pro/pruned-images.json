@@ -1,0 +1,914 @@
+{
+ "screen": "pruned-images",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736145048,
+ "screenshot": "pruned-images.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Images"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    0,
+    56.33,
+    84.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Images",
+   "frame": [
+    172,
+    68,
+    58,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    296.33,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Pull Image",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "atlas-indexer:1.6, 212 MB · 3 weeks ago · 1 container",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    174.67,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "atlas-indexer:1.6",
+   "frame": [
+    62,
+    169.33,
+    125.33,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "212 MB · 3 weeks ago · 1 container",
+   "frame": [
+    62,
+    191.67,
+    236.33,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    183.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "caddy:2.9, 48 MB · 2 months ago · 1 container",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    241,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "caddy:2.9",
+   "frame": [
+    62,
+    235.67,
+    75.67,
+    20.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "48 MB · 2 months ago · 1 container",
+   "frame": [
+    62,
+    258,
+    238.67,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    250,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "minio:2026.10, 175 MB · 2 months ago · 1 container",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    307.33,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "minio:2026.10",
+   "frame": [
+    62,
+    302,
+    107.33,
+    20.33
+   ],
+   "within": 17
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "175 MB · 2 months ago · 1 container",
+   "frame": [
+    62,
+    324.33,
+    243.67,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    316.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "neocloud/notes:2.4, 156 MB · 2 hours ago · 1 container",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    373.67,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "neocloud/notes:2.4",
+   "frame": [
+    62,
+    368.33,
+    146.67,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "156 MB · 2 hours ago · 1 container",
+   "frame": [
+    62,
+    390.67,
+    232.33,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    382.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "nginx:1.27, 192 MB · 1 month ago · 2 containers",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    440,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "nginx:1.27",
+   "frame": [
+    62,
+    434.67,
+    76.33,
+    20.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "192 MB · 1 month ago · 2 containers",
+   "frame": [
+    62,
+    457,
+    244.67,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    449,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "otel-collector:0.145, 96 MB · 1 month ago · 1 container",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    506.33,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "otel-collector:0.145",
+   "frame": [
+    62,
+    501,
+    148.67,
+    20.33
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "96 MB · 1 month ago · 1 container",
+   "frame": [
+    62,
+    523.33,
+    228.67,
+    18
+   ],
+   "within": 35
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    515.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "postgres:17, 438 MB · 3 weeks ago · 1 container",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    572.67,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 41,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "postgres:17",
+   "frame": [
+    62,
+    567.33,
+    88.67,
+    20.33
+   ],
+   "within": 41
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "438 MB · 3 weeks ago · 1 container",
+   "frame": [
+    62,
+    589.67,
+    239.67,
+    18
+   ],
+   "within": 41
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    581.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 41,
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "redis:7.4, 117 MB · 5 weeks ago · 1 container",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ],
+   "within": 47
+  },
+  {
+   "id": 49,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    639,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 47,
+   "optional": true
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "redis:7.4",
+   "frame": [
+    62,
+    633.67,
+    64,
+    20.33
+   ],
+   "within": 47
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "117 MB · 5 weeks ago · 1 container",
+   "frame": [
+    62,
+    656,
+    233.33,
+    18
+   ],
+   "within": 47
+  },
+  {
+   "id": 52,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    648,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 47,
+   "optional": true
+  },
+  {
+   "id": 53,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3, 1.2 GB · 4 days ago · 1 container",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ],
+   "within": 53
+  },
+  {
+   "id": 55,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    705.33,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 53,
+   "optional": true
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3",
+   "frame": [
+    62,
+    700,
+    281.33,
+    20.33
+   ],
+   "within": 53
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "1.2 GB · 4 days ago · 1 container",
+   "frame": [
+    62,
+    722.33,
+    218.33,
+    18
+   ],
+   "within": 53
+  },
+  {
+   "id": 58,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    714.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 53,
+   "optional": true
+  },
+  {
+   "id": 59,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "valkey:8.1, 41 MB · 6 weeks ago · 1 container",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ],
+   "within": 59
+  },
+  {
+   "id": 61,
+   "role": "img",
+   "name": "opticaldisc",
+   "frame": [
+    20,
+    771.67,
+    30,
+    30
+   ],
+   "identifier": "opticaldisc",
+   "within": 59,
+   "optional": true
+  },
+  {
+   "id": 62,
+   "role": "text",
+   "name": "valkey:8.1",
+   "frame": [
+    62,
+    766.33,
+    73.67,
+    20.33
+   ],
+   "within": 59
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "41 MB · 6 weeks ago · 1 container",
+   "frame": [
+    62,
+    788.67,
+    228,
+    18
+   ],
+   "within": 59
+  },
+  {
+   "id": 64,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    780.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 59,
+   "optional": true
+  },
+  {
+   "id": 65,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    819.67,
+    402,
+    67.33
+   ]
+  },
+  {
+   "id": 66,
+   "role": "text",
+   "name": "10 images, 2.7 GB",
+   "frame": [
+    146.83,
+    836.67,
+    108.33,
+    15.67
+   ],
+   "within": 65
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "Freed 410 MB",
+   "frame": [
+    159,
+    854.33,
+    84,
+    15.67
+   ],
+   "within": 65
+  },
+  {
+   "id": 68,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 69,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 70,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 71,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

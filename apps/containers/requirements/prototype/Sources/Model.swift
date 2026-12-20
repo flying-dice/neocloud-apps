@@ -78,7 +78,7 @@ enum Place: Hashable, Identifiable {
         switch self {
         case .all: "square.grid.2x2"
         case .stack: "square.stack.3d.up"
-        case .images: "square.2.layers.3d.top.filled"
+        case .images: "opticaldisc"   // a disk image; not yet in the kit's bundled set (a shared need)
         case .volumes: "archivebox"
         case .networks: "globe"
         case .recipes: "hammer"
@@ -94,6 +94,9 @@ enum Place: Hashable, Identifiable {
         case .recipes: "New Recipe"
         }
     }
+    /// Whether the place has a primary action. A stack has none: what Compose made can't be added to here (out of scope:
+    /// no Compose authoring), so its list keeps only ⋯ with the stack's actions (rules 4 and 20; story 007).
+    var canAdd: Bool { if case .stack = self { return false }; return true }
     var holdsContainers: Bool { self == .all || { if case .stack = self { return true }; return false }() }
 }
 
@@ -149,6 +152,8 @@ struct Recipe: Identifiable, Hashable {
     var dockerfile: String
     var last: BuildResult = .never
     var building = false
+    /// The last build was cancelled (story 023): said on the recipe, with no failure recorded.
+    var cancelled = false
     var output: [String] = []
 }
 
@@ -185,6 +190,8 @@ final class Store {
     var busy: Set<Int> = []
     /// The image being pulled and how far along (story 012).
     var pulling: (reference: String, progress: Double)?
+    /// A pull the person cancelled (story 023): its row stays, saying so, until they leave Images or pull again.
+    var cancelledPull: String?
 
     var dockerName: String { address.isEmpty ? "this node" : address }
 

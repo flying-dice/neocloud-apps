@@ -60,6 +60,7 @@ guessing when Docker refuses or can't be reached.
 - [Logs are a page of their own](decisions/006-logs-page.md)
 - [Agents observe and restart, nothing more](decisions/007-agents-observe-and-restart.md)
 - [A container reads as a card](decisions/008-container-card.md)
+- [Results show where they happened](decisions/009-results-where-they-happen.md)
 
 ## Non-functional requirements
 

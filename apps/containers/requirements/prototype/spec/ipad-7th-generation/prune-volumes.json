@@ -1,0 +1,66 @@
+{
+ "screen": "prune-volumes",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736435195,
+ "screenshot": "prune-volumes.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    238,
+    349,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Remove 2 unused volumes?",
+   "frame": [
+    404,
+    513.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Their data is deleted: build-cache, 9f2c6a01d3e84b7c.",
+   "frame": [
+    404,
+    535.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Remove Unused Volumes",
+   "frame": [
+    388,
+    594.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

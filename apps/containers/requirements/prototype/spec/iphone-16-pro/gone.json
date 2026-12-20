@@ -1,0 +1,80 @@
+{
+ "screen": "gone",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736054963,
+ "screenshot": "gone.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Containers",
+   "frame": [
+    0,
+    56.33,
+    68,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    406.67,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "This Container Is Gone",
+   "frame": [
+    85.33,
+    406.67,
+    231.33,
+    89.33
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "It was removed outside Containers.",
+   "frame": [
+    80.67,
+    499,
+    240.67,
+    18
+   ]
+  }
+ ]
+}

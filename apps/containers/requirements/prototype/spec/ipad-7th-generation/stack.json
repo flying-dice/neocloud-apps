@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733052208,
+ "launchedAt": 1797736293678,
  "screenshot": "stack.png",
  "problems": [],
  "keyboard": null,
@@ -262,38 +262,26 @@
   },
   {
    "id": 20,
-   "role": "button",
-   "name": "New Container",
-   "frame": [
-    756.5,
-    23,
-    41.5,
-    44
-   ],
-   "within": 18
-  },
-  {
-   "id": 21,
    "role": "img",
-   "name": "Hdr",
+   "name": "Grid View",
    "frame": [
-    563,
-    524.5,
-    59,
-    57
+    571,
+    531,
+    43.5,
+    43.5
    ],
-   "identifier": "square.stack.3d.up",
+   "identifier": "square.grid.2x2",
    "optional": true
   },
   {
-   "id": 22,
+   "id": 21,
    "role": "text",
    "name": "No Container Open",
    "frame": [
     495,
-    524.5,
+    531,
     195,
-    101.75
+    88.5
    ]
   }
  ]

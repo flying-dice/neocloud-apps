@@ -1,0 +1,1416 @@
+{
+ "screen": "busy",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736336349,
+ "screenshot": "busy.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Containers"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    132,
+    35,
+    111.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    153,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "app-gateway",
+   "frame": [
+    58,
+    139,
+    100.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "caddy:2.9 · Up 3 hours",
+   "frame": [
+    58,
+    161.5,
+    156,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    219.5,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "cache",
+   "frame": [
+    58,
+    205.5,
+    46,
+    20.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "valkey:8.1 · Up 3 hours",
+   "frame": [
+    58,
+    228,
+    154.5,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    25,
+    285,
+    12,
+    15
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "index-worker",
+   "frame": [
+    58,
+    272,
+    100,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "atlas-indexer:1.6 · Restarting (1) 12 seconds ago",
+   "frame": [
+    58,
+    294.5,
+    285.5,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    26.5,
+    353,
+    9.5,
+    12
+   ],
+   "identifier": "pause.fill",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "metrics",
+   "frame": [
+    58,
+    338.5,
+    57,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "otel-collector:0.145 · Up 2 days (Paused)",
+   "frame": [
+    58,
+    361,
+    280.5,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    392,
+    375,
+    66.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 20,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    24,
+    418.5,
+    14,
+    14
+   ],
+   "value": "1",
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    24,
+    418.5,
+    14,
+    14
+   ],
+   "value": "1",
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    58,
+    405,
+    70.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Stopping…",
+   "frame": [
+    58,
+    427.5,
+    74,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    458.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    485.5,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "notes-web",
+   "frame": [
+    58,
+    471.5,
+    82,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "neocloud/notes:2.4 · Up 3 hours",
+   "frame": [
+    58,
+    494,
+    220,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    525,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    24.5,
+    552,
+    13,
+    13
+   ],
+   "identifier": "square.fill",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "object-store",
+   "frame": [
+    58,
+    538,
+    94,
+    20.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "minio:2026.10 · Exited (0) 2 days ago",
+   "frame": [
+    58,
+    560.5,
+    254,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    591.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    24.5,
+    618.5,
+    13,
+    13
+   ],
+   "identifier": "square.fill",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "redis-dev",
+   "frame": [
+    58,
+    604.5,
+    73,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "redis:7.4 · Exited (1) 5 minutes ago",
+   "frame": [
+    58,
+    627,
+    235,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    658,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    685,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "web-2",
+   "frame": [
+    58,
+    671,
+    49.5,
+    20.5
+   ],
+   "within": 36
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "nginx:1.27 · Up 20 minutes",
+   "frame": [
+    58,
+    693.5,
+    181,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    724.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    24,
+    751,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 40,
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "web-10",
+   "frame": [
+    58,
+    737.5,
+    57.5,
+    20.5
+   ],
+   "within": 40
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "nginx:1.27 · Created",
+   "frame": [
+    58,
+    760,
+    135.5,
+    18
+   ],
+   "within": 40
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    791,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 45,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    24,
+    817.5,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 44,
+   "optional": true
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "workspace-preview-renderer-for-long-running-branch-builds",
+   "frame": [
+    58,
+    804,
+    287,
+    20.5
+   ],
+   "within": 44
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3 · Created",
+   "frame": [
+    58,
+    826.5,
+    282,
+    18
+   ],
+   "within": 44
+  },
+  {
+   "id": 48,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    857.5,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "11 containers, 5 running",
+   "frame": [
+    0,
+    857.5,
+    375,
+    44
+   ],
+   "within": 48
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 52,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 53,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 54,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "notes-db"
+  },
+  {
+   "id": 55,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    703,
+    31,
+    45.5,
+    28.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 57,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    105,
+    403,
+    227
+   ]
+  },
+  {
+   "id": 59,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    582.5,
+    135,
+    20,
+    20
+   ],
+   "value": "1",
+   "within": 58
+  },
+  {
+   "id": 60,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    582.5,
+    135,
+    20,
+    20
+   ],
+   "value": "1",
+   "within": 58
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    521.5,
+    191,
+    142,
+    43
+   ],
+   "within": 58
+  },
+  {
+   "id": 62,
+   "role": "text",
+   "name": "Stopping…",
+   "frame": [
+    555.5,
+    238,
+    74,
+    18
+   ],
+   "within": 58
+  },
+  {
+   "id": 63,
+   "role": "button",
+   "name": "Stop",
+   "frame": [
+    391,
+    274,
+    95,
+    58
+   ],
+   "disabled": true,
+   "within": 58
+  },
+  {
+   "id": 64,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    429.5,
+    285,
+    18,
+    18
+   ],
+   "identifier": "square.fill",
+   "disabled": true,
+   "within": 58,
+   "optional": true
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "stop",
+   "frame": [
+    425.88,
+    309.75,
+    25,
+    14.5
+   ],
+   "disabled": true,
+   "within": 58
+  },
+  {
+   "id": 66,
+   "role": "button",
+   "name": "Restart",
+   "frame": [
+    494,
+    274,
+    94.5,
+    58
+   ],
+   "disabled": true,
+   "within": 58
+  },
+  {
+   "id": 67,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    531,
+    284,
+    20,
+    20
+   ],
+   "identifier": "arrow.clockwise.circle.fill",
+   "disabled": true,
+   "within": 58,
+   "optional": true
+  },
+  {
+   "id": 68,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    522.38,
+    309.75,
+    37.5,
+    14.5
+   ],
+   "disabled": true,
+   "within": 58
+  },
+  {
+   "id": 69,
+   "role": "button",
+   "name": "Logs",
+   "frame": [
+    596.5,
+    274,
+    95,
+    58
+   ],
+   "within": 58
+  },
+  {
+   "id": 70,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    635.5,
+    283.5,
+    16.5,
+    21
+   ],
+   "identifier": "doc.text.fill",
+   "within": 58,
+   "optional": true
+  },
+  {
+   "id": 71,
+   "role": "text",
+   "name": "logs",
+   "frame": [
+    631.88,
+    309.75,
+    24,
+    14.5
+   ],
+   "within": 58
+  },
+  {
+   "id": 72,
+   "role": "button",
+   "name": "Duplicate",
+   "frame": [
+    699.5,
+    274,
+    94.5,
+    58
+   ],
+   "within": 58
+  },
+  {
+   "id": 73,
+   "role": "img",
+   "name": "Duplicate",
+   "frame": [
+    736,
+    283,
+    22.5,
+    22
+   ],
+   "identifier": "plus.square.fill.on.square.fill",
+   "within": 58,
+   "optional": true
+  },
+  {
+   "id": 74,
+   "role": "text",
+   "name": "duplicate",
+   "frame": [
+    720.38,
+    309.75,
+    52.5,
+    14.5
+   ],
+   "within": 58
+  },
+  {
+   "id": 75,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    352,
+    403,
+    60.5
+   ]
+  },
+  {
+   "id": 76,
+   "role": "text",
+   "name": "image, postgres:17",
+   "frame": [
+    391,
+    352,
+    403,
+    60.5
+   ],
+   "within": 75
+  },
+  {
+   "id": 77,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    411,
+    362,
+    42,
+    18
+   ],
+   "within": 75
+  },
+  {
+   "id": 78,
+   "role": "text",
+   "name": "postgres:17",
+   "frame": [
+    411,
+    382,
+    88.5,
+    20.5
+   ],
+   "within": 75
+  },
+  {
+   "id": 79,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    412.5,
+    403,
+    60.5
+   ]
+  },
+  {
+   "id": 80,
+   "role": "text",
+   "name": "command, postgres",
+   "frame": [
+    391,
+    412.5,
+    403,
+    60.5
+   ],
+   "within": 79
+  },
+  {
+   "id": 81,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    411,
+    422.5,
+    68,
+    18
+   ],
+   "within": 79
+  },
+  {
+   "id": 82,
+   "role": "text",
+   "name": "postgres",
+   "frame": [
+    411,
+    442.5,
+    84.5,
+    20.5
+   ],
+   "within": 79
+  },
+  {
+   "id": 83,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    473,
+    403,
+    60.5
+   ]
+  },
+  {
+   "id": 84,
+   "role": "text",
+   "name": "restart, Unless stopped",
+   "frame": [
+    391,
+    473,
+    403,
+    60.5
+   ],
+   "within": 83
+  },
+  {
+   "id": 85,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    411,
+    483,
+    45.5,
+    18
+   ],
+   "within": 83
+  },
+  {
+   "id": 86,
+   "role": "text",
+   "name": "Unless stopped",
+   "frame": [
+    411,
+    503,
+    119,
+    20.5
+   ],
+   "within": 83
+  },
+  {
+   "id": 87,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    533.5,
+    403,
+    60.5
+   ]
+  },
+  {
+   "id": 88,
+   "role": "text",
+   "name": "health, Healthy",
+   "frame": [
+    391,
+    533.5,
+    403,
+    60.5
+   ],
+   "within": 87
+  },
+  {
+   "id": 89,
+   "role": "text",
+   "name": "health",
+   "frame": [
+    411,
+    543.5,
+    42.5,
+    18
+   ],
+   "within": 87
+  },
+  {
+   "id": 90,
+   "role": "text",
+   "name": "Healthy",
+   "frame": [
+    411,
+    563.5,
+    58.5,
+    20.5
+   ],
+   "within": 87
+  },
+  {
+   "id": 91,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    594,
+    403,
+    60.5
+   ]
+  },
+  {
+   "id": 92,
+   "role": "text",
+   "name": "stack, notes",
+   "frame": [
+    391,
+    594,
+    403,
+    60.5
+   ],
+   "within": 91
+  },
+  {
+   "id": 93,
+   "role": "text",
+   "name": "stack",
+   "frame": [
+    411,
+    604,
+    37,
+    18
+   ],
+   "within": 91
+  },
+  {
+   "id": 94,
+   "role": "text",
+   "name": "notes",
+   "frame": [
+    411,
+    624,
+    42.5,
+    20.5
+   ],
+   "within": 91
+  },
+  {
+   "id": 95,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    674.5,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 96,
+   "role": "text",
+   "name": "PORTS",
+   "frame": [
+    391,
+    674.5,
+    403,
+    39
+   ],
+   "within": 95
+  },
+  {
+   "id": 97,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    713.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 98,
+   "role": "text",
+   "name": "5432/tcp",
+   "frame": [
+    391,
+    713.5,
+    403,
+    44
+   ],
+   "within": 97
+  },
+  {
+   "id": 99,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    777.5,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 100,
+   "role": "text",
+   "name": "MOUNTS",
+   "frame": [
+    391,
+    777.5,
+    403,
+    39
+   ],
+   "within": 99
+  },
+  {
+   "id": 101,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    816.5,
+    403,
+    82.5
+   ]
+  },
+  {
+   "id": 102,
+   "role": "text",
+   "name": "volume, notes-data → /var/lib/postgresql/data",
+   "frame": [
+    391,
+    816.5,
+    403,
+    82.5
+   ],
+   "within": 101
+  },
+  {
+   "id": 103,
+   "role": "text",
+   "name": "volume",
+   "frame": [
+    411,
+    826.5,
+    49.5,
+    18
+   ],
+   "within": 101
+  },
+  {
+   "id": 104,
+   "role": "text",
+   "name": "notes-data → /var/lib/postgresql/data",
+   "frame": [
+    411,
+    846.5,
+    231.5,
+    42.5
+   ],
+   "within": 101
+  },
+  {
+   "id": 105,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    919,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 106,
+   "role": "text",
+   "name": "NETWORKS",
+   "frame": [
+    391,
+    919,
+    403,
+    39
+   ],
+   "within": 105
+  },
+  {
+   "id": 107,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    958,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 108,
+   "role": "text",
+   "name": "notes_default",
+   "frame": [
+    391,
+    958,
+    403,
+    44
+   ],
+   "within": 107
+  },
+  {
+   "id": 109,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    1022,
+    403,
+    41
+   ]
+  },
+  {
+   "id": 110,
+   "role": "text",
+   "name": "ENVIRONMENT",
+   "frame": [
+    407,
+    1040,
+    94,
+    16
+   ],
+   "within": 109
+  },
+  {
+   "id": 111,
+   "role": "button",
+   "name": "Show Values",
+   "frame": [
+    691,
+    1039,
+    87,
+    18
+   ],
+   "within": 109
+  },
+  {
+   "id": 112,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    1063,
+    403,
+    60.5
+   ]
+  },
+  {
+   "id": 113,
+   "role": "text",
+   "name": "POSTGRES_USER, ••••••••",
+   "frame": [
+    391,
+    1063,
+    403,
+    60.5
+   ],
+   "within": 112
+  },
+  {
+   "id": 114,
+   "role": "text",
+   "name": "POSTGRES_USER",
+   "frame": [
+    411,
+    1073,
+    124,
+    18
+   ],
+   "within": 112
+  }
+ ]
+}

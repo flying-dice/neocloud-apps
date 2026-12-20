@@ -38,14 +38,10 @@ struct ImageCardView: View {
                 Button("New Container") { sheet = .newContainer(image.reference) }.disabled(image.reference == nil)
             }
             Section {
-                Button("Remove Image", role: .destructive) {
-                    // Never while a running container uses it, even by force (story 013): say which, with only OK.
-                    if let running = store.runningUser(of: image) { refused = running } else { removing = true }
-                }
+                Button("Remove Image", role: .destructive, action: remove)
             }
         }
-        .listStyle(.insetGrouped)
-        .scrollBounceBehavior(.basedOnSize)
+        .cardList()
         .cardTitle(image.reference ?? "Dangling image")
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Remove “\(image.reference ?? "dangling image")”?", isPresented: $removing, titleVisibility: .visible) {
@@ -59,7 +55,12 @@ struct ImageCardView: View {
         .alert("Can’t Remove “\(image.reference ?? "")”", isPresented: Binding(get: { refused != nil }, set: { if !$0 { refused = nil } })) {
             Button("OK") {}
         } message: { Text("“\(refused ?? "")” is running and uses it. Stop the container first.") }
-        .onAppear { if ProcessInfo.processInfo.arguments.contains("-remove") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { removing = true } } }
+        .onAppear { if ProcessInfo.processInfo.arguments.contains("-remove") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.8, execute: remove) } }
+    }
+
+    /// Never while a running container uses it, even by force (story 013): say which, with only OK. Otherwise ask.
+    private func remove() {
+        if let running = store.runningUser(of: image) { refused = running } else { removing = true }
     }
 }
 
@@ -89,7 +90,7 @@ struct PullImageView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Pull") { store.pulling = (reference, 0.05); store.place = .images; dismiss() }
+                    Button("Pull") { store.cancelledPull = nil; store.pulling = (reference, 0.05); store.place = .images; dismiss() }
                         .fontWeight(.semibold).disabled(reference.isEmpty || invalid || store.pulling?.reference == reference)
                 }
             }
@@ -125,8 +126,7 @@ struct VolumeCardView: View {
                 Button("Remove Volume", role: .destructive) { if volume.users.isEmpty { removing = true } else { refused = true } }
             }
         }
-        .listStyle(.insetGrouped)
-        .scrollBounceBehavior(.basedOnSize)
+        .cardList()
         .cardTitle(volume.name)
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Remove “\(volume.name)”?", isPresented: $removing, titleVisibility: .visible) {
@@ -218,8 +218,7 @@ struct NetworkCardView: View {
                 }
             }
         }
-        .listStyle(.insetGrouped)
-        .scrollBounceBehavior(.basedOnSize)
+        .cardList()
         .cardTitle(network.name)
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Remove “\(network.name)”?", isPresented: $removing, titleVisibility: .visible) {
@@ -236,8 +235,9 @@ struct NewNetworkView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
     @State private var driver = "bridge"
-    @State private var subnet = ProcessInfo.processInfo.arguments.contains("-invalid") ? "10.20.0.0" : ""
-    @State private var gateway = ProcessInfo.processInfo.arguments.contains("-invalid") ? "10.30.0.1" : ""
+    @State private var subnet = ProcessInfo.processInfo.arguments.contains("-invalid") ? "10.20.0.0"
+        : ProcessInfo.processInfo.arguments.contains("-bad-gateway") ? "10.20.0.0/16" : ""
+    @State private var gateway = ProcessInfo.processInfo.arguments.contains("-invalid") || ProcessInfo.processInfo.arguments.contains("-bad-gateway") ? "10.30.0.1" : ""
     @State private var isInternal = false
     @State private var attachable = false
     @State private var labels: [Pair] = []
@@ -245,7 +245,8 @@ struct NewNetworkView: View {
     var body: some View {
         let badName = !name.isEmpty && !Rules.validName(name)
         let badSubnet = !subnet.isEmpty && !Rules.validSubnet(subnet)
-        let badGateway = !gateway.isEmpty && (subnet.isEmpty || badSubnet || !Rules.gateway(gateway, isInside: subnet))
+        // Only the setting at fault is marked (story 011): a gateway is judged only against a valid subnet.
+        let badGateway = !gateway.isEmpty && !badSubnet && (subnet.isEmpty || !Rules.gateway(gateway, isInside: subnet))
         NavigationStack {
             Form {
                 Section {
@@ -275,7 +276,7 @@ struct NewNetworkView: View {
                 LabelsSection(labels: $labels)
             }
             .textInputAutocapitalization(.never).autocorrectionDisabled()
-            .onAppear { if !ProcessInfo.processInfo.arguments.contains("-invalid") { focused = true } }
+            .onAppear { if !["-invalid", "-bad-gateway"].contains(where: ProcessInfo.processInfo.arguments.contains) { focused = true } }
             .navigationTitle("New Network")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -328,21 +329,25 @@ struct RecipeCardView: View {
             let recipe = store.recipes[i]
             List {
                 Section {
-                    VStack(spacing: 16) {
-                        CardHeader(title: recipe.name, subtitle: recipe.summary) {
-                            PlaceTile(symbol: Place.recipes.symbol, tint: .recipeTile, size: 64)
-                        }
-                        HStack(spacing: 8) {
-                            // One build per recipe at a time; while it runs, build becomes cancel (story 023).
+                    CardHeader(title: recipe.name, subtitle: recipe.summary) {
+                        PlaceTile(symbol: Place.recipes.symbol, tint: .recipeTile, size: 64)
+                    } tiles: {
+                        ActionTiles {
+                            // One build per recipe at a time; while it runs, build becomes cancel (story 023). A cancelled
+                            // build says so and records no failure.
                             if recipe.building {
-                                ActionTile(title: "cancel", symbol: "xmark") { store.recipes[i].building = false }
+                                ActionTile(title: "cancel", symbol: "xmark.circle.fill") {
+                                    store.recipes[i].building = false; store.recipes[i].cancelled = true
+                                    store.recipes[i].output.append("Cancelled.")
+                                }
                             } else {
                                 ActionTile(title: "build", symbol: "hammer.fill") {
-                                    store.recipes[i].building = true; store.recipes[i].output = ["#1 [internal] load build definition from Dockerfile"]
+                                    store.recipes[i].building = true; store.recipes[i].cancelled = false
+                                    store.recipes[i].output = ["#1 [internal] load build definition from Dockerfile"]
                                 }
                             }
-                            ActionTile(title: "output", symbol: "text.page", enabled: !recipe.output.isEmpty) { store.path.append(.output(recipe.id)) }
-                            ActionTile(title: "new container", symbol: "plus", enabled: recipe.last != .never) { sheet = .newContainer(recipe.name) }
+                            ActionTile(title: "output", symbol: "doc.text.fill", enabled: !recipe.output.isEmpty) { store.path.append(.output(recipe.id)) }
+                            ActionTile(title: "new container", symbol: "plus.circle.fill", enabled: recipe.last != .never) { sheet = .newContainer(recipe.name) }
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -361,9 +366,7 @@ struct RecipeCardView: View {
                     Button("Remove Recipe", role: .destructive) { removing = true }
                 }
             }
-            .listStyle(.insetGrouped)
-            .listSectionSpacing(20)
-            .scrollBounceBehavior(.basedOnSize)
+            .cardList()
             .cardTitle(recipe.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Edit") { sheet = .recipe(recipe.id) } } }
@@ -412,7 +415,8 @@ struct RecipeFormView: View {
         self.original = original
         let invalid = ProcessInfo.processInfo.arguments.contains("-invalid")
         _name = State(initialValue: invalid ? "neocloud/notes:dev" : original?.name ?? "")
-        _dockerfile = State(initialValue: original?.dockerfile ?? (invalid ? "FROM node:22-alpine\n" : ""))
+        let discard = ProcessInfo.processInfo.arguments.contains("-discard")
+        _dockerfile = State(initialValue: (original?.dockerfile ?? (invalid ? "FROM node:22-alpine\n" : "")) + (discard ? "\nUSER node" : ""))
     }
 
     var body: some View {
@@ -447,6 +451,11 @@ struct RecipeFormView: View {
                     }
                     .fontWeight(.semibold)
                     .disabled(name.isEmpty || dockerfile.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || problem != nil || !changed)
+                }
+            }
+            .onAppear {
+                if ProcessInfo.processInfo.arguments.contains("-discard") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { confirmingDiscard = true }
                 }
             }
             .confirmationDialog("", isPresented: $confirmingDiscard) {

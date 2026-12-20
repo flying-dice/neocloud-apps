@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733474461,
+ "launchedAt": 1797735970862,
  "screenshot": "places.png",
  "problems": [],
  "keyboard": null,
@@ -350,14 +350,14 @@
   {
    "id": 27,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     45.67,
-    393.33,
+    393.67,
     17,
-    17.33
+    17
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 25,
    "optional": true
   },

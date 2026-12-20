@@ -48,26 +48,54 @@ struct PlaceTile: View {
     }
 }
 
-/// The top of an item's card (decision 008): its picture, its name and a grey line beneath, centred on the grouped
-/// ground, as Contacts' card in the house's solid bar.
-struct CardHeader<Picture: View>: View {
+/// The top of an item's card (decision 008), as Assistants' card (iOS 18 Contacts'): its picture, its name in
+/// Contacts' large regular type, a grey line beneath, then its action tiles 4 pt lower, on the grouped ground (no
+/// gradient: the bar stays the house's one colour).
+struct CardHeader<Picture: View, Tiles: View>: View {
     let title: String
     let subtitle: String
     @ViewBuilder var picture: Picture
+    @ViewBuilder var tiles: Tiles
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 14) {
             picture
-            Text(title).font(.title2.weight(.semibold)).multilineTextAlignment(.center).lineLimit(3)
-                .textSelection(.enabled)
-            Text(subtitle).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            VStack(spacing: 4) {
+                Text(title).font(.system(size: 36, weight: .regular)).multilineTextAlignment(.center)
+                    .lineLimit(2).minimumScaleFactor(0.6).textSelection(.enabled)
+                Text(subtitle).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            }
+            tiles.padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 4)
+        .padding(.top, 8)
     }
 }
 
-/// One of a card's actions, as Contacts' message, call and mail tiles: a symbol over a word on a white tile, dimmed
-/// when it doesn't apply.
+extension CardHeader where Tiles == EmptyView {
+    init(title: String, subtitle: String, @ViewBuilder picture: () -> Picture) {
+        self.init(title: title, subtitle: subtitle, picture: picture, tiles: { EmptyView() })
+    }
+}
+
+/// The house card's row of action tiles: Assistants' spacing.
+struct ActionTiles<Content: View>: View {
+    @ViewBuilder var content: Content
+    var body: some View { HStack(spacing: 8) { content } }
+}
+
+extension View {
+    /// A card's grouped list with Assistants' geometry: groups 16 pt from the window's edges, 20 pt apart.
+    func cardList() -> some View {
+        listStyle(.insetGrouped)
+            .listSectionSpacing(20)
+            .contentMargins(.horizontal, 16, for: .scrollContent)
+            .scrollBounceBehavior(.basedOnSize)
+    }
+}
+
+/// One of a card's actions, as Assistants' (Contacts' message, call and mail) tiles: a filled symbol over a word, 58 pt
+/// tall with 12 pt corners, dimmed when it doesn't apply. White tiles with accent glyphs, as there is no gradient under
+/// them (decision 008).
 struct ActionTile: View {
     let title: String
     let symbol: String
@@ -76,7 +104,7 @@ struct ActionTile: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 4) {
-                Image(systemName: symbol).font(.system(size: 19, weight: .medium)).frame(height: 24)
+                Image(systemName: symbol).font(.system(size: 20)).frame(height: 24)
                 Text(title).font(.caption)
             }
             .frame(maxWidth: .infinity, minHeight: 58)
@@ -89,17 +117,19 @@ struct ActionTile: View {
     }
 }
 
-/// A setting as Contacts shows a field: a small label over its value, selectable so it can be copied (story 004).
+/// A setting as Contacts (and Assistants' card) shows a field: a small label in the primary colour over its value,
+/// selectable so it can be copied (story 004).
 struct FieldRow: View {
     let label: String
     let value: String
     var mono = false
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.subheadline).foregroundStyle(.secondary)
+            Text(label).font(.subheadline)
             Text(value).font(mono ? .body.monospaced() : .body).textSelection(.enabled)
         }
-        .padding(.vertical, 2)
+        // Assistants' field: 10 pt above and below, 20 pt in from the card's edge.
+        .listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 16))
         .accessibilityElement(children: .combine)
     }
 }

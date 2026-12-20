@@ -1,0 +1,54 @@
+{
+ "screen": "recipe-discard",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736220653,
+ "screenshot": "recipe-discard.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Are you sure you want to discard your changes?",
+   "frame": [
+    24,
+    688.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Discard Changes",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Keep Editing",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

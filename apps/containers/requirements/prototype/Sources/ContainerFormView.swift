@@ -141,7 +141,14 @@ struct ContainerFormView: View {
         c.state = draft.start ? .running : .created
         c.status = draft.start ? "Up less than a second" : "Created"
         store.save(c)
-        store.selection = .container(c.id)
+        // The new container is the one in front (story 007), in a list that holds it: a copy made in a stack isn't part
+        // of the Compose project, so the person is taken to All Containers with it open.
+        if let place = store.place, !store.containers(in: place).contains(where: { $0.id == c.id }) {
+            store.place = .all
+            DispatchQueue.main.async { store.selection = .container(c.id) }   // after the list has moved
+        } else {
+            store.selection = .container(c.id)
+        }
         dismiss()
     }
 

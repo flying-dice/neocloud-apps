@@ -1,0 +1,66 @@
+{
+ "screen": "image-remove",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736411420,
+ "screenshot": "image-remove.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -92,
+    349,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Remove “redis:7.4”?",
+   "frame": [
+    74,
+    513.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Stopped containers use it: redis-dev. They can’t start again until it’s back.",
+   "frame": [
+    74,
+    535.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Remove Anyway",
+   "frame": [
+    58,
+    594.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

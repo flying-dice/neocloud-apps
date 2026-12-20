@@ -9,7 +9,10 @@
 //   -logs  -output          push the container's logs, the recipe's build output
 //   -new  -edit  -duplicate  -invalid   the container's settings (new, of the open one, a copy; with problems)
 //   -pull  -pulling  -new-volume  -new-network  -new-recipe  -edit-recipe  -connect   the other sheets and states
-//   -remove  -failure  -busy  -building  -show-values   a confirmation, an alert, work in progress, revealed values
+//   -remove  -failure  -busy [<id>]  -building  -show-values   a confirmation, an alert, work in progress, revealed values
+//   -prune  -pruned         a place's prune, asked and done (Images, Volumes); -cancelled-pull  -cancelled-build
+//   -gone                   the open container removed outside the app; -discard  a recipe's unsaved changes, closing
+//   -bad-gateway            New Network with a valid subnet and a gateway outside it
 //   -unreachable  -failed  -empty  -remote   Docker can't be reached; the node didn't answer; Docker holds nothing;
 //                           another Docker is in use
 //   -selftest               run the model's rules, print PASS/FAIL per criterion and exit
@@ -78,10 +81,19 @@ struct ContainersApp: App {
                     store.recipes[i].output = Array(store.recipes[i].output.prefix(3))
                 }
             }
-            if args.contains("-busy"), let id = value("-container").flatMap(Int.init) { store.busy = [id] }
+            // -busy <id> marks a container in the list as changing; -busy alone, the open one.
+            if args.contains("-busy"), let id = value("-busy").flatMap(Int.init) ?? value("-container").flatMap(Int.init) { store.busy = [id] }
+            if args.contains("-cancelled-build"), let id = value("-recipe").flatMap(Int.init), let i = store.recipes.firstIndex(where: { $0.id == id }) {
+                store.recipes[i].cancelled = true
+                store.recipes[i].output = Array(store.recipes[i].output.prefix(3)) + ["Cancelled."]
+            }
             if args.contains("-pulling") { store.place = .images; store.pulling = ("postgres:17.2", 0.42) }
+            if args.contains("-cancelled-pull") { store.place = .images }
             if args.contains("-failure") { store.failure = Failure(title: "Couldn’t Start “object-store”", words: Samples.portInUse) }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                if args.contains("-cancelled-pull") { store.cancelledPull = "postgres:17.2" }
+                // The open container is removed outside the app (story 020).
+                if args.contains("-gone"), let id = value("-container").flatMap(Int.init) { store.containers.removeAll { $0.id == id } }
                 if args.contains("-logs"), let id = value("-container").flatMap(Int.init) { store.path = [.logs(id)] }
                 if args.contains("-output"), let id = value("-recipe").flatMap(Int.init) { store.path = [.output(id)] }
                 if args.contains("-new") { sheet = .newContainer(nil) }

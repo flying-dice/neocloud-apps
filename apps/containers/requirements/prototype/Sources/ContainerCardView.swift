@@ -15,18 +15,18 @@ struct ContainerCardView: View {
             let busy = store.busy.contains(c.id)
             List {
                 Section {
-                    VStack(spacing: 16) {
-                        CardHeader(title: c.name, subtitle: busy ? (c.state.isUp ? "Stopping…" : "Starting…") : "\(c.state.title) · \(c.status)") {
-                            StateTile(state: c.state, busy: busy, size: 64)
-                        }
+                    CardHeader(title: c.name, subtitle: busy ? (c.state.isUp ? "Stopping…" : "Starting…") : "\(c.state.title) · \(c.status)") {
+                        StateTile(state: c.state, busy: busy, size: 64)
+                    } tiles: {
                         // One step each, nothing asked (story 005): start or stop, restart (only while up), logs, duplicate.
-                        HStack(spacing: 8) {
+                        // Filled glyphs throughout, as Assistants' and Contacts' tiles.
+                        ActionTiles {
                             ActionTile(title: c.state.isUp ? "stop" : "start", symbol: c.state.isUp ? "square.fill" : "play.fill", enabled: !busy) {
                                 store.toggle(c.id)
                             }
-                            ActionTile(title: "restart", symbol: "arrow.clockwise", enabled: c.state.isUp && !busy) { store.restart(c.id) }
-                            ActionTile(title: "logs", symbol: "text.page") { store.path.append(.logs(c.id)) }
-                            ActionTile(title: "duplicate", symbol: "plus.square.on.square") { sheet = .duplicate(c.id) }
+                            ActionTile(title: "restart", symbol: "arrow.clockwise.circle.fill", enabled: c.state.isUp && !busy) { store.restart(c.id) }
+                            ActionTile(title: "logs", symbol: "doc.text.fill") { store.path.append(.logs(c.id)) }
+                            ActionTile(title: "duplicate", symbol: "plus.square.fill.on.square.fill") { sheet = .duplicate(c.id) }
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -76,9 +76,7 @@ struct ContainerCardView: View {
                     Button("Remove Container", role: .destructive) { removing = c.id }
                 }
             }
-            .listStyle(.insetGrouped)
-            .listSectionSpacing(20)
-            .scrollBounceBehavior(.basedOnSize)
+            .cardList()
             .cardTitle(c.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

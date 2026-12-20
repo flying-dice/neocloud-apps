@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733190974,
+ "launchedAt": 1797736391355,
  "screenshot": "pulling.png",
  "problems": [],
  "keyboard": null,
@@ -80,14 +80,14 @@
   {
    "id": 5,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     141.5,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 4,
    "optional": true
   },
@@ -180,14 +180,14 @@
   {
    "id": 13,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     205,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 11,
    "optional": true
   },
@@ -241,14 +241,14 @@
   {
    "id": 18,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     271.5,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 16,
    "optional": true
   },
@@ -302,14 +302,14 @@
   {
    "id": 23,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     338,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 21,
    "optional": true
   },
@@ -363,14 +363,14 @@
   {
    "id": 28,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     404.5,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 26,
    "optional": true
   },
@@ -424,14 +424,14 @@
   {
    "id": 33,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     471,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 31,
    "optional": true
   },
@@ -485,14 +485,14 @@
   {
    "id": 38,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     537.5,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 36,
    "optional": true
   },
@@ -546,14 +546,14 @@
   {
    "id": 43,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     604,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 41,
    "optional": true
   },
@@ -607,14 +607,14 @@
   {
    "id": 48,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     670.5,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 46,
    "optional": true
   },
@@ -668,14 +668,14 @@
   {
    "id": 53,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     737,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 51,
    "optional": true
   },
@@ -729,14 +729,14 @@
   {
    "id": 58,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     803.5,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 56,
    "optional": true
   },
@@ -790,14 +790,14 @@
   {
    "id": 63,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     870,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 61,
    "optional": true
   },
@@ -851,14 +851,14 @@
   {
    "id": 68,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     936.5,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 66,
    "optional": true
   },
@@ -912,14 +912,14 @@
   {
    "id": 73,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     16,
     1003,
     30,
     30
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "within": 71,
    "optional": true
   },
@@ -1058,14 +1058,14 @@
   {
    "id": 85,
    "role": "img",
-   "name": "square.2.layers.3d.top.filled",
+   "name": "opticaldisc",
    "frame": [
     568.5,
-    528.5,
+    529,
     48,
-    49
+    48
    ],
-   "identifier": "square.2.layers.3d.top.filled",
+   "identifier": "opticaldisc",
    "optional": true
   },
   {
@@ -1074,9 +1074,9 @@
    "name": "No Image Open",
    "frame": [
     513.75,
-    528.5,
+    529,
     157.5,
-    93.75
+    92.75
    ]
   }
  ]

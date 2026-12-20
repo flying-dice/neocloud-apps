@@ -13,6 +13,8 @@ struct PlaceListView: View {
     @State private var removingStack: String?
     @State private var pruningImages = false
     @State private var pruningVolumes = false
+    /// What a prune removed (stories 013, 015), said at the foot of the list where it happened (rule 18), until the person
+    /// leaves the place.
     @State private var freed: String?
 
     private func matches(_ texts: String?...) -> Bool {
@@ -41,7 +43,8 @@ struct PlaceListView: View {
             ToolbarItemGroup(placement: .primaryAction) {
                 moreMenu(place)
                 // iPhone: the place's primary action is the outermost item of the list's bar (rule 4).
-                if !wide { AddButton(place: place, sheet: $sheet) }
+                // A stack has none: nothing can be added to what Compose made.
+                if !wide && place.canAdd { AddButton(place: place, sheet: $sheet) }
             }
         }
         .removeContainerDialog($removing)
@@ -53,16 +56,17 @@ struct PlaceListView: View {
             Text("This removes its \(n) containers and its network. Its volumes stay.")
         }
         .confirmationDialog("Remove \(store.dangling.count) dangling images?", isPresented: $pruningImages, titleVisibility: .visible) {
-            Button("Remove Dangling Images", role: .destructive) { freed = "Freed \(store.pruneImages()) MB" }
+            Button("Remove Dangling Images", role: .destructive) { freed = "Freed \(megabytes(store.pruneImages()))" }
         } message: { Text("They free about \(store.dangling.reduce(0) { $0 + $1.size }) MB. Images with a name or a container stay.") }
         .confirmationDialog("Remove \(store.unusedVolumes.count) unused volumes?", isPresented: $pruningVolumes, titleVisibility: .visible) {
             Button("Remove Unused Volumes", role: .destructive) {
                 let n = store.unusedVolumes.count
                 store.volumes.removeAll(where: \.users.isEmpty)
-                freed = "Removed \(n) Volumes"
+                freed = "Removed \(count(n, "volume"))"
             }
         } message: { Text("Their data is deleted: \(store.unusedVolumes.map(\.name).joined(separator: ", ")).") }
-        .alert(freed ?? "", isPresented: Binding(get: { freed != nil }, set: { if !$0 { freed = nil } })) { Button("OK") {} }
+        .onChange(of: store.place) { _, _ in freed = nil; store.cancelledPull = nil }
+        .onAppear(perform: applyLaunchArguments)
     }
 
     // MARK: Containers
@@ -73,6 +77,7 @@ struct PlaceListView: View {
         ForEach(shown) { container in
             ContainerRow(container: container, busy: store.busy.contains(container.id), chevron: !wide)
                 .tag(Selection.container(container.id))
+                .accessibilityIdentifier("container-\(container.id)")
                 // One step, nothing asked (story 005, decision 004): a full swipe from the leading edge starts or stops.
                 .swipeActions(edge: .leading, allowsFullSwipe: true) {
                     Button { store.toggle(container.id) } label: {
@@ -102,11 +107,16 @@ struct PlaceListView: View {
                     ProgressView(value: pull.progress).accessibilityLabel("Pull progress")
                 }
                 Text("\(Int(pull.progress * 100))%").font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
-                Button { store.pulling = nil } label: { Image(systemName: "xmark.circle.fill").font(.title3).foregroundStyle(.secondary) }
+                Button { store.cancelledPull = pull.reference; store.pulling = nil } label: { Image(systemName: "xmark.circle.fill").font(.title3).foregroundStyle(.secondary) }
                     .buttonStyle(.borderless).accessibilityLabel("Cancel Pull")
             }
             .padding(.vertical, 4)
             .selectionDisabled()
+        }
+        if let cancelled = store.cancelledPull, store.pulling == nil {
+            // A cancelled pull says so where it was (story 023, rule 18); what Docker already held stays.
+            ItemRow(symbol: Place.images.symbol, tint: .danglingTile, title: cancelled, dim: true, detail: "Pull cancelled", chevron: false)
+                .selectionDisabled()
         }
         let shown = store.images.filter { matches($0.reference, $0.digest) }
         ForEach(shown) { image in
@@ -116,7 +126,7 @@ struct PlaceListView: View {
                 .tag(Selection.image(image.id))
         }
         if !shown.isEmpty && query.isEmpty {
-            footer("\(store.images.count) images, \(megabytes(store.images.reduce(0) { $0 + $1.size }))")
+            footer("\(store.images.count) images, \(megabytes(store.images.reduce(0) { $0 + $1.size }))", note: freed)
         }
     }
 
@@ -127,7 +137,7 @@ struct PlaceListView: View {
                     detail: "\(volume.driver) · \(volume.created) · \(uses(volume.users.count))", chevron: !wide)
                 .tag(Selection.volume(volume.name))
         }
-        if !shown.isEmpty && query.isEmpty { footer("\(store.volumes.count) volumes") }
+        if !shown.isEmpty && query.isEmpty { footer("\(store.volumes.count) volumes", note: freed) }
     }
 
     @ViewBuilder private var networkRows: some View {
@@ -178,10 +188,30 @@ struct PlaceListView: View {
         }
     }
 
-    /// The count at the foot of the list, as Files' "12 items".
-    private func footer(_ text: String) -> some View {
-        Text(text).font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
-            .listRowSeparator(.hidden).selectionDisabled().padding(.vertical, 6)
+    /// The count at the foot of the list, as Files' "12 items", and under it what a prune just removed.
+    private func footer(_ text: String, note: String? = nil) -> some View {
+        VStack(spacing: 2) {
+            Text(text)
+            if let note { Text(note) }
+        }
+        .font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
+        .listRowSeparator(.hidden).selectionDisabled().padding(.vertical, 6)
+    }
+
+    /// -prune asks to remove the place's unused things; -pruned shows the list after they went.
+    private func applyLaunchArguments() {
+        let args = ProcessInfo.processInfo.arguments
+        guard args.contains("-prune") || args.contains("-pruned") else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            let images = store.place == .images
+            if args.contains("-prune") { if images { pruningImages = true } else { pruningVolumes = true } }
+            else if images { freed = "Freed \(megabytes(store.pruneImages()))" }
+            else {
+                let n = store.unusedVolumes.count
+                store.volumes.removeAll(where: \.users.isEmpty)
+                freed = "Removed \(count(n, "volume"))"
+            }
+        }
     }
 
     @ViewBuilder private func emptyState(_ place: Place) -> some View {
@@ -212,7 +242,7 @@ struct PlaceListView: View {
         if empty {
             if !query.isEmpty {
                 ContentUnavailableView.search(text: query)
-            } else if place.holdsContainers {
+            } else if place == .all {
                 // No containers: say so, and offer to make one (story 001).
                 ContentUnavailableView {
                     Label("No Containers", systemImage: Place.all.symbol)
@@ -236,6 +266,7 @@ func megabytes(_ mb: Int) -> String { mb >= 1000 ? String(format: "%.1f GB", Dou
 extension Recipe {
     var summary: String {
         if building { return "Building…" }
+        if cancelled { return "Build cancelled" }
         switch last {
         case .never: return "Not built yet"
         case .succeeded(let when): return "Built \(when)"
@@ -251,7 +282,8 @@ struct AddButton: View {
     var body: some View {
         Button {
             switch place {
-            case .all, .stack: sheet = .newContainer(nil)
+            case .all: sheet = .newContainer(nil)
+            case .stack: break
             case .images: sheet = .pull
             case .volumes: sheet = .newVolume
             case .networks: sheet = .newNetwork

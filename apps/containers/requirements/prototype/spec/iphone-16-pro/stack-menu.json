@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733520236,
+ "launchedAt": 1797736009306,
  "screenshot": "stack-menu.png",
  "problems": [],
  "keyboard": null,
@@ -22,7 +22,7 @@
    "role": "img",
    "name": "",
    "frame": [
-    -51,
+    -6,
     -49.33,
     550,
     483.33
@@ -34,7 +34,7 @@
    "role": "row",
    "name": "",
    "frame": [
-    99,
+    144,
     100.67,
     250,
     43.67
@@ -45,7 +45,7 @@
    "role": "button",
    "name": "Start Stack",
    "frame": [
-    99,
+    144,
     100.67,
     250,
     43.67
@@ -58,7 +58,7 @@
    "role": "img",
    "name": "play",
    "frame": [
-    313.67,
+    358.67,
     114.67,
     15,
     16
@@ -72,7 +72,7 @@
    "role": "row",
    "name": "",
    "frame": [
-    99,
+    144,
     144.67,
     250,
     43.67
@@ -83,7 +83,7 @@
    "role": "button",
    "name": "Stop Stack",
    "frame": [
-    99,
+    144,
     144.67,
     250,
     43.67
@@ -96,7 +96,7 @@
    "role": "img",
    "name": "square",
    "frame": [
-    311.33,
+    356.33,
     158,
     19.33,
     17.33
@@ -110,7 +110,7 @@
    "role": "row",
    "name": "",
    "frame": [
-    99,
+    144,
     188.67,
     250,
     43.67
@@ -121,7 +121,7 @@
    "role": "button",
    "name": "Restart Stack",
    "frame": [
-    99,
+    144,
     188.67,
     250,
     43.67
@@ -134,7 +134,7 @@
    "role": "img",
    "name": "refresh",
    "frame": [
-    312.33,
+    357.33,
     199.67,
     17.33,
     20
@@ -148,7 +148,7 @@
    "role": "row",
    "name": "",
    "frame": [
-    99,
+    144,
     240.33,
     250,
     43.67
@@ -159,7 +159,7 @@
    "role": "button",
    "name": "Remove Stack…",
    "frame": [
-    99,
+    144,
     240.33,
     250,
     43.67
@@ -172,7 +172,7 @@
    "role": "img",
    "name": "trash",
    "frame": [
-    311.67,
+    356.67,
     251.33,
     19,
     20.67

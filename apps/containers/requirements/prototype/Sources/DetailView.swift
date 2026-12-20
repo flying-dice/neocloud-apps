@@ -12,7 +12,8 @@ struct DetailView: View {
             switch store.selection {
             case .none:
                 let noun = place.holdsContainers ? "Container" : String(place.title.dropLast())
-                ContentUnavailableView("No \(noun) Open", systemImage: place.symbol)
+                // A container place's empty panel carries the containers' symbol, in a stack as in All Containers.
+                ContentUnavailableView("No \(noun) Open", systemImage: place.holdsContainers ? Place.all.symbol : place.symbol)
             case .container(let id):
                 if store.container(id) != nil { ContainerCardView(containerID: id, sheet: $sheet) } else { GoneView(noun: "container") }
             case .image(let id):
@@ -30,7 +31,8 @@ struct DetailView: View {
             // iPad: the place's + is the outermost item of the item's bar, open or not (STYLE-GUIDE rule 20), and the
             // expand button leads it (rule 19).
             if wide {
-                ToolbarItem(placement: .primaryAction) { AddButton(place: place, sheet: $sheet) }
+                // A stack has none (nothing can be added to what Compose made); its list keeps ⋯.
+                if place.canAdd { ToolbarItem(placement: .primaryAction) { AddButton(place: place, sheet: $sheet) } }
                 ToolbarItem(placement: .topBarLeading) { ExpandButton() }
             }
         }

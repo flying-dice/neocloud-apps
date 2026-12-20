@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733514903,
+ "launchedAt": 1797736003578,
  "screenshot": "stack.png",
  "problems": [],
  "keyboard": null,
@@ -58,27 +58,15 @@
    "role": "button",
    "name": "More",
    "frame": [
-    296.33,
+    349.33,
     56.33,
-    47.67,
+    44.67,
     44
    ],
    "within": 0
   },
   {
    "id": 4,
-   "role": "button",
-   "name": "New Container",
-   "frame": [
-    352,
-    56.33,
-    42,
-    44
-   ],
-   "within": 0
-  },
-  {
-   "id": 5,
    "role": "row",
    "name": "",
    "frame": [
@@ -89,7 +77,7 @@
    ]
   },
   {
-   "id": 6,
+   "id": 5,
    "role": "img",
    "name": "Play",
    "frame": [
@@ -99,11 +87,11 @@
     12.33
    ],
    "identifier": "play.fill",
-   "within": 5,
+   "within": 4,
    "optional": true
   },
   {
-   "id": 7,
+   "id": 6,
    "role": "text",
    "name": "notes-db",
    "frame": [
@@ -112,10 +100,10 @@
     70.33,
     20.33
    ],
-   "within": 5
+   "within": 4
   },
   {
-   "id": 8,
+   "id": 7,
    "role": "text",
    "name": "postgres:17 · Up 3 hours (healthy)",
    "frame": [
@@ -124,10 +112,10 @@
     232.33,
     18
    ],
-   "within": 5
+   "within": 4
   },
   {
-   "id": 9,
+   "id": 8,
    "role": "img",
    "name": "Forward",
    "frame": [
@@ -137,11 +125,11 @@
     11.67
    ],
    "identifier": "chevron.forward",
-   "within": 5,
+   "within": 4,
    "optional": true
   },
   {
-   "id": 10,
+   "id": 9,
    "role": "row",
    "name": "",
    "frame": [
@@ -152,7 +140,7 @@
    ]
   },
   {
-   "id": 11,
+   "id": 10,
    "role": "img",
    "name": "Play",
    "frame": [
@@ -162,11 +150,11 @@
     12.33
    ],
    "identifier": "play.fill",
-   "within": 10,
+   "within": 9,
    "optional": true
   },
   {
-   "id": 12,
+   "id": 11,
    "role": "text",
    "name": "notes-web",
    "frame": [
@@ -175,10 +163,10 @@
     81.67,
     20.33
    ],
-   "within": 10
+   "within": 9
   },
   {
-   "id": 13,
+   "id": 12,
    "role": "text",
    "name": "neocloud/notes:2.4 · Up 3 hours",
    "frame": [
@@ -187,10 +175,10 @@
     220,
     18
    ],
-   "within": 10
+   "within": 9
   },
   {
-   "id": 14,
+   "id": 13,
    "role": "img",
    "name": "Forward",
    "frame": [
@@ -200,11 +188,11 @@
     11.67
    ],
    "identifier": "chevron.forward",
-   "within": 10,
+   "within": 9,
    "optional": true
   },
   {
-   "id": 15,
+   "id": 14,
    "role": "row",
    "name": "",
    "frame": [
@@ -215,7 +203,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 15,
    "role": "text",
    "name": "2 containers, 2 running",
    "frame": [
@@ -224,10 +212,10 @@
     402,
     44
    ],
-   "within": 15
+   "within": 14
   },
   {
-   "id": 17,
+   "id": 16,
    "role": "img",
    "name": "",
    "frame": [
@@ -239,7 +227,7 @@
    "optional": true
   },
   {
-   "id": 18,
+   "id": 17,
    "role": "searchbox",
    "name": "Search",
    "frame": [
@@ -251,7 +239,7 @@
    "placeholder": "Search"
   },
   {
-   "id": 19,
+   "id": 18,
    "role": "img",
    "name": "Search",
    "frame": [
@@ -264,7 +252,7 @@
    "optional": true
   },
   {
-   "id": 20,
+   "id": 19,
    "role": "button",
    "name": "Dictate",
    "frame": [

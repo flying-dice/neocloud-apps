@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733242901,
+ "launchedAt": 1797736467677,
  "screenshot": "recipe.png",
  "problems": [],
  "keyboard": null,
@@ -367,7 +367,7 @@
     391,
     105,
     403,
-    202.5
+    227
    ]
   },
   {
@@ -376,7 +376,7 @@
    "name": "Build",
    "frame": [
     560.5,
-    109,
+    113,
     64,
     64
    ],
@@ -389,10 +389,10 @@
    "role": "text",
    "name": "atlas-indexer:1.7",
    "frame": [
-    509.75,
-    181,
-    165.5,
-    26.5
+    466.25,
+    191,
+    252.5,
+    43
    ],
    "within": 28
   },
@@ -402,7 +402,7 @@
    "name": "Build failed yesterday",
    "frame": [
     519.25,
-    215.5,
+    238,
     146.5,
     18
    ],
@@ -414,7 +414,7 @@
    "name": "Build",
    "frame": [
     391,
-    249.5,
+    274,
     129,
     58
    ],
@@ -426,9 +426,9 @@
    "name": "Build",
    "frame": [
     443.5,
-    258,
-    24,
-    23
+    282,
+    24.5,
+    24
    ],
    "identifier": "hammer.fill",
    "within": 28,
@@ -440,7 +440,7 @@
    "name": "build",
    "frame": [
     441.5,
-    285.25,
+    309.75,
     28,
     14.5
    ],
@@ -452,7 +452,7 @@
    "name": "Output",
    "frame": [
     528,
-    249.5,
+    274,
     129,
     58
    ],
@@ -461,14 +461,14 @@
   {
    "id": 36,
    "role": "img",
-   "name": "text.page",
+   "name": "Plain Text Document",
    "frame": [
     584.5,
-    259,
-    16,
-    20.5
+    283.5,
+    16.5,
+    21
    ],
-   "identifier": "text.page",
+   "identifier": "doc.text.fill",
    "within": 28,
    "optional": true
   },
@@ -478,7 +478,7 @@
    "name": "output",
    "frame": [
     573.75,
-    285.25,
+    309.75,
     37.5,
     14.5
    ],
@@ -490,7 +490,7 @@
    "name": "New Container",
    "frame": [
     665,
-    249.5,
+    274,
     129,
     58
    ],
@@ -501,12 +501,12 @@
    "role": "img",
    "name": "Add",
    "frame": [
-    721.5,
-    261.5,
-    16,
-    16
+    719.5,
+    284,
+    20,
+    20
    ],
-   "identifier": "plus",
+   "identifier": "plus.circle.fill",
    "within": 28,
    "optional": true
   },
@@ -516,7 +516,7 @@
    "name": "new container",
    "frame": [
     689.5,
-    285.25,
+    309.75,
     80,
     14.5
    ],
@@ -528,7 +528,7 @@
    "name": "",
    "frame": [
     391,
-    327.5,
+    352,
     403,
     39
    ]
@@ -539,7 +539,7 @@
    "name": "LAST BUILD FAILED",
    "frame": [
     391,
-    327.5,
+    352,
     403,
     39
    ],
@@ -551,7 +551,7 @@
    "name": "",
    "frame": [
     391,
-    366.5,
+    391,
     403,
     74
    ]
@@ -562,7 +562,7 @@
    "name": "failed to solve: process \"/bin/sh -c cargo build --release\" did not complete successfully: exit code: 101",
    "frame": [
     391,
-    366.5,
+    391,
     403,
     74
    ],
@@ -574,7 +574,7 @@
    "name": "",
    "frame": [
     391,
-    460.5,
+    485,
     403,
     39
    ]
@@ -585,7 +585,7 @@
    "name": "DOCKERFILE",
    "frame": [
     391,
-    460.5,
+    485,
     403,
     39
    ],
@@ -597,7 +597,7 @@
    "name": "",
    "frame": [
     391,
-    499.5,
+    524,
     403,
     190
    ]
@@ -608,7 +608,7 @@
    "name": "FROM rust:1.83 AS build\nWORKDIR /src\nCOPY . .\nRUN cargo build --release\n\nFROM debian:12-slim\nCOPY --from=build /src/target/release/atlas /usr/local/bin/\nENTRYPOINT [\"atlas\"]",
    "frame": [
     391,
-    499.5,
+    524,
     403,
     190
    ],
@@ -620,7 +620,7 @@
    "name": "",
    "frame": [
     391,
-    709.5,
+    734,
     403,
     44
    ]
@@ -631,7 +631,7 @@
    "name": "Remove Recipe",
    "frame": [
     391,
-    709.5,
+    734,
     403,
     44
    ],
