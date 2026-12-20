@@ -1,11 +1,20 @@
-# DNS on NeoCloud Fleet
+---
+type: story
+importance: "Should have"
+---
 
-The Fleet window manages saved address records and DNS settings in the app's Postgres schema. Without a host adapter, Overview and Log display the unavailable service state. Port, upstream addresses and logging remain editable as saved preferences. The server lifecycle, Docker connection, live query log and actual DNS answers require an adapter and are outside this release.
+# Keep names and settings where no server can run
+
+As the person who runs my home network, I want to keep my names and settings on a host that can't run the DNS server, so that they are ready when it can, and so that I am never misled into thinking it is answering.
 
 ## Acceptance criteria
 
-- Opening the window reads the saved board immediately, including at the bare app URL. No app credential is needed. A failed read reports the reason and offers Retry.
-- Names opens in a sidebar/list/detail layout on iPad and a navigable stack on phone. The list shows counts, filters by name or address, shows each address separately, and opens exact and wildcard answers in the detail. Keyboard focus follows navigation.
-- Add retains refused input, identifies the field or duplicate that needs attention, and lets the operator discard a nonempty draft or keep editing. Successful add selects the saved record. Delete targets only the selected address and offers Undo.
-- Port, upstream addresses and logging save independently. Saving or reverting one field preserves other field drafts. The unavailable state remains visible in Overview and Log.
-- The scoped agent route can list, add and remove records. It returns records, server status and upstream addresses. Only the settings route changes operator settings.
+- On a host with no DNS server to run, the person is told plainly that the server isn't available here, wherever its state or its log would be.
+- The names and the port, upstream servers and logging can still be read and changed, and are kept.
+- Opening the app at its bare address shows the names straight away, with no sign-in of its own.
+- Agents can still list, add and remove names (stories 011 to 013); only a person changes the settings.
+
+## Related
+
+- Design: [DNS](../designs/001-dns.md)
+- Design: [DNS API](../designs/002-dns-api.md)

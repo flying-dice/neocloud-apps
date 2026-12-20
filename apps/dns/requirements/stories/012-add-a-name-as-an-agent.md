@@ -9,7 +9,12 @@ As an agent, I want to add a name with an address, so that a machine I have just
 
 ## Acceptance criteria
 
-- Add takes a name, an address and, optionally, whether to answer for everything under the name (default no). It returns the stored record and the server's state, including whether the server is current and whether Docker is reachable.
-- The same rules as the window apply: normalised name, IPv4 or IPv6 address, no repeat of a name and address, at most 500 records; a refusal is a plain sentence naming the problem.
+- Adding takes a name, an address and, optionally, whether to answer for every name under it (no, unless asked). The answer holds the stored name and address and the server's state, including whether the server runs on the current settings and whether Docker can be reached.
+- The same rules as for a person apply (story 004): one spelling of the name and address, IPv4 or IPv6, no repeat of a name and address, at most 500; a refusal is a plain sentence naming the problem.
 - The name is added even when the server is off; a running server answers for it afterwards.
-- A window that is open shows the new name without a reload.
+- A person with the app open sees the new name within 2 seconds, without reloading (story 015).
+
+## Related
+
+- Design: [DNS API](../designs/002-dns-api.md)
+- Decision: [Names and addresses have one spelling](../decisions/004-names-and-addresses-have-one-spelling.md)

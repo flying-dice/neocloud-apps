@@ -9,11 +9,20 @@ As the person who runs my home network, I want to choose the port, the upstream 
 
 ## Acceptance criteria
 
-- Settings lists Port, Upstream Servers and Log Every Question, and Docker with the image.
-- Port accepts digits only, 1 to 65535; anything else gives "A number from 1 to 65535." and Save stays unavailable.
-- Upstream Servers accepts IPv4 and IPv6 addresses separated by commas or spaces; repeats collapse and order is kept; at most 8; an entry that is not an address is named in the sentence that refuses it.
-- An empty list is allowed and the screen says that then only the person's own names are answered.
-- Each of Port and Upstream Servers is saved on its own with Save, which is unavailable until the value is valid and different; Revert returns to the saved value.
-- Log Every Question changes at once, with no Save, and is off by default.
-- A change made while the server is on makes the server run on the new settings: the status reads Running with older settings until Docker has made it again, then Answering.
-- Saving shows a short confirmation; no time limit is set for the remake (open question).
+- The person can see the port, the upstream servers, whether every question is logged, and the Docker in use, each with its current value.
+- The port is a whole number from 1 to 65535; anything else is answered with "A number from 1 to 65535." and can't be saved.
+- Upstream servers are IPv4 and IPv6 addresses, at most 8, kept in the order given, a repeat counted once; an entry that is not an address is named in the sentence that refuses it ("Not an IP address: dns.google.").
+- No upstream servers is allowed, and the person is told that then only their own names are answered.
+- The port and the upstream servers are each saved on their own, only when the person saves, and only once the value is valid and different. Leaving without saving keeps the saved value.
+- Whether every question is logged changes at once, with nothing to save, and is off at first.
+- A change made while the server is on makes the server run on the new settings: its state reads "running with older settings" until Docker has made it again, then "answering".
+- The new value shows where the setting is listed once saved; nothing else confirms it.
+
+## Open questions
+
+- How long the server may take to be made again before the person is told it failed.
+
+## Related
+
+- Design: [DNS](../designs/001-dns.md)
+- Decision: [Each setting is kept only when saved](../decisions/003-each-setting-is-kept-only-when-saved.md)

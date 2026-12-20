@@ -9,7 +9,11 @@ As the person who runs my home network, I want to search the names, so that I ca
 
 ## Acceptance criteria
 
-- A search field above the list narrows it to names or addresses that contain the text, ignoring case.
-- No match says so and quotes the text.
-- Clearing the text shows every name again.
-- The count above the list counts what is shown.
+- Typing narrows the names to those whose name or address contains the text, ignoring case, as each letter is typed.
+- When nothing matches, the person is told so, with the text quoted.
+- Clearing the text brings every name back.
+- The count of names and addresses counts what is shown.
+
+## Related
+
+- Design: [DNS](../designs/001-dns.md)
