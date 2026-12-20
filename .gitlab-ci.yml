@@ -1,5 +1,5 @@
-# NeoCloud apps monorepo: one install, then the build of every app in apps/*, the UI spec checks (each app with a SwiftUI
-# prototype spec, checked against it), the developer docs on Pages (packages/docs), and dev previews on vos-dev.
+# NeoCloud apps monorepo: one install, then the build of every app in apps/*, the type check and UI spec of each app with
+# a SwiftUI prototype spec (checked against it), the developer docs on Pages (packages/docs), and dev previews on vos-dev.
 # Barricade (the pinned component below) reviews every merge request with Claude in the .pre stage, and approves the
 # merge request at its current commit or asks for changes; each new push is reviewed again.
 
@@ -38,7 +38,7 @@ build:
     - when: on_success
 
 # Each app with a prototype spec (requirements/prototype/spec), one job per app.
-.each-app:
+.spec-apps:
   parallel:
     matrix:
       - APP: [assistants, chats, containers, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
@@ -49,7 +49,7 @@ build:
 
 # The type check (svelte-check, TypeScript) of each app. It blocks: the build doesn't type-check.
 check:
-  extends: .each-app
+  extends: .spec-apps
   stage: test
   script:
     - cd apps/$APP
@@ -59,7 +59,7 @@ check:
 # (packages/tooling/prototype-spec). This is the check that the product matches the design. It reports but doesn't
 # block until the Linux runner measures text the same as macOS (flying-dice/nc/neocloud-apps#9).
 spec:
-  extends: .each-app
+  extends: .spec-apps
   stage: test
   needs: [build]
   allow_failure: true
