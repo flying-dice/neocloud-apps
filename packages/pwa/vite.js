@@ -50,6 +50,9 @@ export function pwa({ name, shortName = name, color, background, icons }) {
   };
 }
 
+// The first releases with CSS light-dark(); see neocloudApp().
+const CSS_TARGET = ['chrome123', 'edge123', 'firefox120', 'safari17.5'];
+
 const REGISTER = `<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>`;
 
 /** The service worker: the build's hashed files from the cache, once fetched; everything else from the network. */
@@ -87,6 +90,10 @@ self.addEventListener('fetch', event => {
  *   export default neocloudApp({ name: 'Mail', icons: new URL('./app-icon/', import.meta.url), plugins: [react()] });
  *
  * Anything else given is passed to Vite as it is (`build` is merged into the shared one).
+ *
+ * The stylesheet targets the browsers that have CSS light-dark(), which every browser NeoCloud supports has, so the
+ * build keeps light-dark() as written. Vite's default CSS target follows `target` (es2022), which makes lightningcss
+ * lower light-dark() to variables that only a `color-scheme` declaration defines, and the colour is dropped.
  */
 export function neocloudApp({ name, shortName, color, background, icons, plugins = [], build = {}, ...config }) {
   return {
@@ -98,6 +105,7 @@ export function neocloudApp({ name, shortName, color, background, icons, plugins
       outDir: 'build/public',
       emptyOutDir: true,
       target: 'es2022',
+      cssTarget: CSS_TARGET,
       chunkSizeWarningLimit: 2000,
       rolldownOptions: { output: { codeSplitting: false } },
       ...build,
