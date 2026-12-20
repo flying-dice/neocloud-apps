@@ -160,16 +160,25 @@ route("GET", "/api/health", function()
 	return { status = "ok" }
 end)
 
-route("GET", "/api/workspace", function(req)
-	local notebook = tonumber(req:param("notebook")) or 0
+-- The notebooks, and the given notebook's notes (the first notebook's when it is gone or not given).
+local function workspace(notebook)
 	return doc([[WITH selected AS (
 		SELECT coalesce((SELECT id FROM notebooks WHERE id = $1), (SELECT min(id) FROM notebooks)) AS notebook
 	)
 	SELECT json_build_object(
 		'notebook', selected.notebook,
-		'notebooks', (SELECT coalesce(json_agg(b ORDER BY id), '[]') FROM notebooks b),
+		'notebooks', (SELECT coalesce(json_agg(json_build_object('id', b.id, 'name', b.name,
+			'count', (SELECT count(*) FROM notes WHERE notes.notebook_id = b.id)) ORDER BY b.id), '[]') FROM notebooks b),
 		'notes', (SELECT coalesce(json_agg(n ORDER BY bookmarked DESC, updated DESC, id DESC), '[]')
 			FROM notes n WHERE n.notebook_id = selected.notebook)) AS doc FROM selected]], { notebook })
+end
+
+route("GET", "/api/workspace", function(req)
+	return workspace(tonumber(req:param("notebook")) or 0)
+end)
+
+route("GET", "/api/workspace/:id", function(_, id)
+	return workspace(id)
 end)
 
 route("POST", "/api/notebooks", function(req)

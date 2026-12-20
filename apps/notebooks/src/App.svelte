@@ -1,36 +1,111 @@
-<script>
+<script lang="ts">
   import { onMount } from 'svelte';
-  import F7App from 'framework7-svelte/components/app.svelte';
-  import { current, filtered, notebook, start, state } from './workspace.svelte.js';
-  import Library from './Library.svelte';
-  import NoteList from './NoteList.svelte';
-  import Reader from './Reader.svelte';
-  import Menu from './Menu.svelte';
-  import GotoNote from './GotoNote.svelte';
+  import { app, closeNote, deleteNote, deleteNotebook, keepMine, load, locked, noteById, openNote, openSheet, refresh, rescueDeleted, useTheirs } from './store.svelte.ts';
+  import PlacesScreen from './PlacesScreen.svelte';
+  import NotesScreen from './NotesScreen.svelte';
+  import GraphScreen from './GraphScreen.svelte';
+  import NoteScreen from './NoteScreen.svelte';
+  import Sheets from './Sheets.svelte';
 
-  let notes = $derived(filtered());
-  let note = $derived(current());
-  let listTitle = $derived(state.filter === 'bookmarks' ? 'Bookmarked' :
-    state.filter.startsWith('#') ? state.filter : (notebook()?.name ?? 'All Notes'));
-  onMount(start);
+  // iPad, as iPadOS Notes (STYLE-GUIDE rule 19): the places, a place's notes and the note, a shell stack in each of the
+  // kit's split view's columns. At rest the places are hidden; the notes' sidebar button shows them, and the note's
+  // expand button hides the notes. On a phone: one stack, the places › a place's notes › the note, opening on the open
+  // notebook's notes as Notes opens on the last folder. Going back clears what was open.
+  const popped = (event: CustomEvent<{ screen?: HTMLElement }>) => {
+    const shown = event.detail?.screen?.dataset.screen;
+    if (shown === 'places') { closeNote(); app.place = null; }
+    if (shown === 'notes') closeNote();
+  };
+  const note = $derived(app.selected == null ? undefined : noteById(app.selected));
+  const graph = $derived(app.place?.kind === 'graph');
+
+  let split: (HTMLElement & { isCollapsed?: boolean; displayMode?: string }) | undefined = $state();
+  function columns(element: HTMLElement & { isCollapsed?: boolean }) {
+    split = element;
+    const collapse = () => { app.compact = true; };
+    const expand = () => { app.compact = false; if (!app.place) app.place = { kind: 'all' }; };
+    element.addEventListener('didCollapse', collapse);
+    element.addEventListener('didExpand', expand);
+    app.compact = !!element.isCollapsed;
+    return () => { element.removeEventListener('didCollapse', collapse); element.removeEventListener('didExpand', expand); };
+  }
+  $effect(() => { if (split) split.displayMode = app.expanded ? 'secondaryOnly' : 'oneBesideSecondary'; });
+
+  // Go to Note from a hardware keyboard without leaving the keys (stories/008).
+  function keys(event: KeyboardEvent) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'o' && !app.sheets.length && !locked()) {
+      event.preventDefault();
+      openSheet({ kind: 'goto', query: '' });
+    }
+  }
+
+  // What changes elsewhere (an agent, another window) arrives every few seconds while the app is in front.
+  onMount(() => {
+    void load();
+    const poll = setInterval(() => void refresh(), 3000);
+    const back = () => { if (!document.hidden) void refresh(); };
+    const leaving = (event: BeforeUnloadEvent) => { if (app.save !== 'saved' || app.conflict || app.deletedElsewhere != null) event.preventDefault(); };
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('beforeunload', leaving);
+    return () => { clearInterval(poll); document.removeEventListener('visibilitychange', back); window.removeEventListener('beforeunload', leaving); };
+  });
+
+  const deleting = $derived(app.asking?.kind === 'delete-note' ? noteById(app.asking.id) : undefined);
+  const droppingNotebook = $derived(app.asking?.kind === 'delete-notebook' ? app.notebooks.find(n => n.id === (app.asking as { id: number }).id) : undefined);
 </script>
 
-<!-- Framework7's iOS theme, following the device's appearance. The shared frame supplies both control tints.
-     Bar titles sit at the leading edge, as on the iPad
-     card; the iPhone reader centres its own (Reader.svelte). The menus and Go to Note are the App's direct children, where
-     Framework7 opens its modals. -->
-<F7App theme="ios" darkMode="auto" navbar={{ iosCenterTitle: false }} popover={{ closeOnEscape: true }}
-  popup={{ closeOnEscape: true }}>
-  <main class="nb-workspace" class:show-primary={state.libraryOpen} class:show-detail={state.showNote || state.filter === 'graph'}>
-    <Library />
-    <NoteList {notes} title={state.search.trim() ? 'Search' : listTitle} />
-    <Reader {note} />
-    <button class="nb-scrim" type="button" data-action="sidebar" aria-label="Close Library" tabindex="-1"></button>
-  </main>
-  {#if state.menu}
-    {#key state.menu.key}<Menu menu={state.menu} />{/key}
+<svelte:window onkeydown={keys} />
+
+<nc-app data-testid="notebooks">
+  <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="oneBesideSecondary" preferred-split-behavior="tile"
+    preferred-primary-column-width="320" preferred-supplementary-column-width="380"
+    display-mode-button-visibility={app.expanded || locked() ? 'never' : 'automatic'} {@attach columns}>
+    {#if app.compact}
+      <nc-stack slot="compact" onpop={popped}>
+        <PlacesScreen />
+        {#if app.place}
+          {#if graph}<GraphScreen />{:else}<NotesScreen />{/if}
+          {#if note}<NoteScreen {note} />{/if}
+        {/if}
+      </nc-stack>
+    {:else}
+      <nc-stack slot="primary"><PlacesScreen /></nc-stack>
+      <nc-stack slot="supplementary">{#if graph}<GraphScreen />{:else}<NotesScreen />{/if}</nc-stack>
+      <nc-stack slot="secondary"><NoteScreen {note} /></nc-stack>
+    {/if}
+  </nc-split-view-controller>
+
+  <Sheets />
+
+  {#if deleting}
+    <nc-alert-controller presented title={`Delete “${deleting.title}”?`}
+      message="Links to it in other notes stay, and lead to a new, empty note. You can’t undo this."
+      onactionTriggered={(event: CustomEvent<{ title: string }>) => { const id = deleting.id; app.asking = null; if (event.detail?.title === 'Delete') void deleteNote(id); }}
+      ondidDismiss={() => (app.asking = null)}>
+      <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
+      <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if droppingNotebook}
+    <nc-alert-controller presented title={`Delete “${droppingNotebook.name}”?`} message="Its notes are deleted with it. You can’t undo this."
+      onactionTriggered={(event: CustomEvent<{ title: string }>) => { const id = droppingNotebook.id; app.asking = null; if (event.detail?.title === 'Delete') void deleteNotebook(id); }}
+      ondidDismiss={() => (app.asking = null)}>
+      <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
+      <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if app.conflict}
+    <nc-alert-controller presented title={`“${openNote()?.title ?? ''}” Changed Elsewhere`}
+      message="An agent changed this note while you were writing. Keep your text and replace theirs, or use theirs and lose your unsaved changes."
+      onactionTriggered={(event: CustomEvent<{ title: string }>) => { if (event.detail?.title === 'Keep Mine') void keepMine(); else useTheirs(); }}>
+      <nc-alert-action title="Keep Mine"></nc-alert-action>
+      <nc-alert-action title="Use Theirs"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if app.deletedElsewhere != null}
+    <!-- Both answers keep the person in charge of their text; neither is a plain Cancel. -->
+    <nc-alert-controller presented title={`“${app.deletedElsewhere}” Was Deleted`}
+      message="It was deleted somewhere else. Save what you wrote as a new note, or discard it."
+      onactionTriggered={(event: CustomEvent<{ title: string }>) => void rescueDeleted(event.detail?.title === 'Save as New Note')}>
+      <nc-alert-action title="Discard" action-style="destructive"></nc-alert-action>
+      <nc-alert-action title="Save as New Note" action-style="cancel"></nc-alert-action>
+    </nc-alert-controller>
   {/if}
-  {#if state.goto}
-    {#key state.goto.key}<GotoNote goto={state.goto} />{/key}
-  {/if}
-</F7App>
+</nc-app>
