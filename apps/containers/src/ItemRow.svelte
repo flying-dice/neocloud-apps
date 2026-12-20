@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Tile from './Tile.svelte';
+  import Tile, { type TileWeight } from './Tile.svelte';
 
   /**
    * An item in a place's list, as Files lists a file (rule 11): its 30 pt picture, its name over a grey line, and on a
@@ -7,8 +7,8 @@
    * grey. `spinning`: a small spinner before the grey line (a recipe building). Put it in an `nc-row`.
    */
   interface Props { symbol: string; color: string; title: string; detail: string; chevron?: boolean; dim?: boolean; busy?: boolean;
-    spinning?: boolean; label?: string }
-  let { symbol, color, title, detail, chevron = false, dim = false, busy = false, spinning = false, label }: Props = $props();
+    spinning?: boolean; label?: string; weight?: TileWeight }
+  let { symbol, color, title, detail, chevron = false, dim = false, busy = false, spinning = false, label, weight }: Props = $props();
 
   /** The middle of a long name gives way, as SwiftUI's .truncationMode(.middle): the ends stay readable. */
   function middle(text: string) {
@@ -32,7 +32,7 @@
 </script>
 
 <span class="item" class:chevron>
-  <Tile {symbol} {color} {busy} {label} />
+  <Tile {symbol} {color} {busy} {label} {weight} />
   <span class="title" class:dim aria-label={title} {@attach middle(title)}></span>
   <span class="detail">{#if spinning}<nc-activity-indicator-view animating style="transform: scale(0.6); margin: -4px -4px -4px -6px" aria-hidden="true"></nc-activity-indicator-view>{/if}<span class="text">{detail}</span></span>
   {#if chevron}<nc-image-view class="disclosure" image="chevron.forward" tint-color="tertiaryLabel" aria-hidden="true"></nc-image-view>{/if}

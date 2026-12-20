@@ -26,10 +26,11 @@ Places › a place's list › an item's card › its logs (or a recipe's build o
 and its rules are `src/store.svelte.ts` and `src/model.ts`; the backend's routes are `src/api.ts`. Sheets are `nc-sheet`s
 (`ContainerSheet.svelte`, `Sheets.svelte`), questions and refusals `nc-alert-controller`s (`Alerts.svelte`), empty and
 failed states `nc-content-unavailable-view`. A container's swipe actions are `nc-action swipe` children of its row; its
-touch-and-hold menu is the kit's `NCContextMenuInteraction`.
+touch-and-hold menu is the list's `contextMenuProvider`, so the list lifts the row held and a hold never also opens it.
 
 The shell has no state tile, item row, card header or repeating form field, so these are the app's own, from kit atoms:
-`Tile.svelte` (a state or resource as a Settings icon, a spinner while Docker works), `ItemRow.svelte` (Files' row, its
+`Tile.svelte` (a state or resource as a Settings icon, its symbol at 45 % of the tile in points as the prototype's, where
+the kit's `iconTile` fits every symbol to 70 % of it; a spinner while Docker works), `ItemRow.svelte` (Files' row, its
 name shortened in the middle), `CardHeader.svelte` (Assistants' card header with its action tiles) and the forms' −/⊕
 rows.
 
@@ -62,11 +63,17 @@ the unserved actions out of sight.
 
 ## Shared needs (the kit and the spec tools)
 
-- Symbols not in the kit's bundled set: `opticaldisc` (Images: `target` stands in), `arrow.clockwise.circle.fill` (the
+- Symbols not in the kit's bundled set: `opticaldisc` (Images: drawn by the app, `src/symbols.ts`), `arrow.clockwise.circle.fill` (the
   restart tile: `arrow.clockwise`), `arrow.right` (a port's arrow: the → character).
 - `nc-alert-controller`'s card has no `alertdialog` role or name (the app sets them); its message runs paragraphs
   together; its action sheet's header sits a few points off UIKit's (screens.json `tolerance`).
-- The kit's context menu hangs below a row near the screen's foot, where iOS 18 puts it above (`hold`'s tolerance).
+- The kit's context menu for a lifted row (no preview) is always placed below the row (`preferredEdge: 'bottom'` in
+  `context-menu.ts`) and isn't fitted to the screen as a preview's is (`fitPreviewAndMenu`): near the screen's foot it
+  runs off the bottom (`hold`: Remove… is cut), where iOS 18 puts it above the row. It also lines up with the row's
+  trailing edge, where the prototype's lines up with the leading edge.
+- `nc-row` has no way to size its `symbol` (the list's default is the large scale); the app sets a content configuration.
+- `NCContextMenuInteraction` on a list row doesn't stop the row's own tap: a hold both opens the menu and opens the row.
+  The list's `contextMenuProvider` doesn't have this, so the app uses it.
 - `nc-content-unavailable-view`'s secondary button fires nothing (the app slots its own).
 - `nc-list-section` takes a footer's spacing only when it updates itself, not when the section before it gains a footer.
 - The spec tools have no `swipeRight` step, and their `longPress` uses the mouse, which the kit's context menu ignores:

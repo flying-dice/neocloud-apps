@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { NCImageSymbolConfiguration, NCListContentConfiguration } from '@neocloud/kit';
   import { ALL_CAPABILITIES, notShared, placeSymbol, placeTitle } from './model.ts';
   import { app, countIn, openPlace, shares, stacks } from './store.svelte.ts';
   import type { PlaceId } from './types.ts';
@@ -9,6 +10,18 @@
   const RESOURCES: PlaceId[] = ['images', 'volumes', 'networks', 'recipes'];
   const value = (place: PlaceId) => (shares(place) ? String(countIn(place)) : 'Not Shared');
   const testid = (place: PlaceId) => (place.startsWith('stack:') ? 'stack-' + place.slice(6) : 'place-' + place);
+  /** A place's row as the prototype draws it: the symbol body-sized (17 pt, regular) in the tint, as Files' Browse, not
+   *  the list's default large-scale symbol; its name, and the count trailing in grey. */
+  const SYMBOL_SIZE = NCImageSymbolConfiguration.withPointSize(17, 'regular', 'medium');
+  const content = (place: PlaceId, count: string) => (row: HTMLElement & { contentConfiguration?: NCListContentConfiguration | null }) => {
+    const configuration = NCListContentConfiguration.valueCell();
+    configuration.text = placeTitle(place);
+    configuration.secondaryText = count;
+    configuration.image = placeSymbol(place);
+    configuration.imageProperties.tintColor = 'tintColor';
+    configuration.imageProperties.preferredSymbolConfiguration = SYMBOL_SIZE;
+    row.contentConfiguration = configuration;
+  };
   const footer = $derived([
     `Docker ${app.docker.version} on ${app.docker.address || 'this node'}`,
     ...[notShared(app.docker.operations, ALL_CAPABILITIES)].filter(Boolean).map(line => line + ' Its operator decides what it shares.'),
@@ -16,7 +29,7 @@
 </script>
 
 {#snippet row(place: PlaceId)}
-  <nc-row text={placeTitle(place)} symbol={placeSymbol(place)} value={value(place)} accessory="chevron"
+  <nc-row {@attach content(place, value(place))} accessory="chevron"
     aria-label={`${placeTitle(place)}, ${value(place)}`} current={(!app.compact && app.place === place) || undefined}
     data-testid={testid(place)} onselect={() => openPlace(place)}></nc-row>
 {/snippet}

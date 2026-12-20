@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Tile from './Tile.svelte';
+  import Tile, { type TileWeight } from './Tile.svelte';
   import type { TileAction } from './types.ts';
 
   /**
@@ -9,13 +9,13 @@
    * dimmed (and disabled) when it doesn't apply. `note`: what this node's Docker doesn't share, one grey line under the
    * tiles (story 025); the header then sits tighter, as the prototype's does.
    */
-  interface Props { symbol: string; color: string; busy?: boolean; label?: string; title: string; subtitle: string; tiles?: TileAction[]; note?: string | null }
-  let { symbol, color, busy = false, label, title, subtitle, tiles = [], note = null }: Props = $props();
+  interface Props { symbol: string; color: string; busy?: boolean; label?: string; title: string; subtitle: string; tiles?: TileAction[]; note?: string | null; weight?: TileWeight }
+  let { symbol, color, busy = false, label, title, subtitle, tiles = [], note = null, weight }: Props = $props();
   const capitalised = (text: string) => text.replace(/\b\w/g, letter => letter.toUpperCase());
 </script>
 
 <header class="card-header" class:tiled={tiles.length > 0} class:noted={!!note}>
-  <Tile {symbol} {color} {busy} {label} size={64} />
+  <Tile {symbol} {color} {busy} {label} {weight} size={64} />
   <h1>{title}</h1>
   <p class="subtitle">{subtitle}</p>
   {#if tiles.length}

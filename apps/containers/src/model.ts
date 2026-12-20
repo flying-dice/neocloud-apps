@@ -21,8 +21,8 @@ export const TILE = { images: '#0071E3', volumes: '#8E6A3C', networks: '#0E7C86'
 
 // ---- Places (decision 002) ----
 
-/** The prototype's symbols, where the kit bundles them; Images' `opticaldisc` isn't bundled yet (a shared need): `target`. */
-export const PLACE_SYMBOL = { all: 'square.grid.2x2', stack: 'square.stack.3d.up', images: 'target', volumes: 'archivebox', networks: 'globe', recipes: 'hammer' };
+/** The prototype's symbols; Images' `opticaldisc` isn't in the kit's bundled set yet, so the app draws it (symbols.ts). */
+export const PLACE_SYMBOL = { all: 'square.grid.2x2', stack: 'square.stack.3d.up', images: 'opticaldisc', volumes: 'archivebox', networks: 'globe', recipes: 'hammer' };
 export const placeTitle = (place: PlaceId): string => place.startsWith('stack:') ? place.slice(6)
   : ({ all: 'All Containers', images: 'Images', volumes: 'Volumes', networks: 'Networks', recipes: 'Recipes' } as Record<string, string>)[place];
 export const placeSymbol = (place: PlaceId): string => place.startsWith('stack:') ? PLACE_SYMBOL.stack : (PLACE_SYMBOL as Record<string, string>)[place];

@@ -167,7 +167,12 @@ export function containersApi(scenario = '') {
     match = path.match(/^workspace\/stacks\/([^/]+)(?:\/(\w+))?$/);
     if (match) {
       const [, stack, action] = match;
-      if (action === 'start' && scenario === 'stack-failure' && stack === 'web') return refuse(500, PORT_80_IN_USE, { container: 'app-gateway', started: ['cache'] });
+      if (action === 'start' && scenario === 'stack-failure' && stack === 'web') {
+        // Docker starts the stack in dependency order: cache is up before app-gateway's port is refused (rule 18).
+        const cache = state.containers.find(c => c.name === 'cache');
+        Object.assign(cache, { state: 'running', status: 'Up less than a second' });
+        return refuse(500, PORT_80_IN_USE, { container: 'app-gateway', started: ['cache'] });
+      }
       return { ok: true };
     }
     if (path === 'workspace/images' && method === 'GET') {

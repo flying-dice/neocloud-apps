@@ -170,7 +170,8 @@
   .pair nc-text-field { flex: 1; min-width: 0; }
   .minus { flex: none; display: grid; place-items: center; width: 23px; height: 23px; padding: 0; border: 0; border-radius: 50%; background: var(--nc-color-system-red, #ff3b30); cursor: pointer; }
   .minus span { width: 11px; height: 2px; border-radius: 1px; background: #fff; }
-  .add { display: flex; align-items: center; gap: 12px; padding: 11px 0; font: var(--nc-font-body); color: var(--nc-color-label); }
+  /* An action row in a form, as iOS draws one: its words in the tint beside the green ⊕. */
+  .add { display: flex; align-items: center; gap: 12px; padding: 11px 0; font: var(--nc-font-body); color: var(--nc-tint); }
   .plus { position: relative; width: 20px; height: 20px; margin-inline-start: 2px; border-radius: 50%; background: var(--nc-color-system-green, #34c759); }
   .plus::before, .plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; margin: -1px 0 0 -5px; border-radius: 1px; background: #fff; }
   .plus::after { transform: rotate(90deg); }

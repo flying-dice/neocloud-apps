@@ -61,7 +61,7 @@
   {@const c = containerNamed(name)}
   {#if c}
     {@const state = runState(c.state)}
-    <nc-row selectable="false" aria-label={name}><span class="user"><Tile symbol={STATE_SYMBOL[state]} color={STATE_TINT[state]} size={24} label={STATE_TITLE[state]} /><span>{name}</span></span></nc-row>
+    <nc-row selectable="false" aria-label={name}><span class="user"><Tile symbol={STATE_SYMBOL[state]} color={STATE_TINT[state]} size={24} weight="bold" label={STATE_TITLE[state]} /><span>{name}</span></span></nc-row>
   {:else}
     {@render line(name)}
   {/if}
@@ -80,7 +80,7 @@
       {#if can('change')}
         <nc-bar-item system-item="edit" aria-label="Edit" data-testid="edit" onclick={() => editContainer(c.id)}></nc-bar-item>
       {/if}
-      <CardHeader symbol={STATE_SYMBOL[state]} color={STATE_TINT[state]} busy={!!busy} label={busy ? 'Changing' : STATE_TITLE[state]} title={c.name}
+      <CardHeader symbol={STATE_SYMBOL[state]} color={STATE_TINT[state]} weight="bold" busy={!!busy} label={busy ? 'Changing' : STATE_TITLE[state]} title={c.name}
         subtitle={busy === 'stop' ? 'Stopping…' : busy === 'start' ? 'Starting…' : `${STATE_TITLE[state]} · ${c.status}`}
         tiles={containerTiles(c)} note={notShared(app.docker.operations, ['control', 'logs', 'change'])} />
       <nc-list>

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { NCContextMenuConfiguration, NCContextMenuInteraction, action, menu } from '@neocloud/kit';
+  import { NCContextMenuConfiguration, action, menu } from '@neocloud/kit';
   import ItemRow from './ItemRow.svelte';
+  import { tile } from './Tile.svelte';
   import {
     ADD_TITLE, STATE_SYMBOL, STATE_TINT, STATE_TITLE, TILE, PLACE_SYMBOL, count, imageTitle, isStack, isUp, megabytes,
     placeSymbol, placeTitle, recipeSummary, runState, uses,
@@ -44,31 +45,31 @@
   $effect(() => { if (app.freed && footElement) tick().then(() => footElement?.scrollIntoView({ block: 'end' })); });
 
   /** A container's touch-and-hold menu (decision 004): Start or Stop, Restart, Duplicate, Remove…; only what this node's
-   *  Docker shares (story 025). With none of it there is no menu, and a hold opens the container as a tap does. */
-  function holdMenu(row: ContainerRow) {
-    return (element: HTMLElement & { addInteraction?: (i: unknown) => void; removeInteraction?: (i: unknown) => void }) => {
-      if (!can('control') && !can('change')) return;
-      const interaction = new NCContextMenuInteraction({
-        configurationForMenuAtLocation: () => new NCContextMenuConfiguration({ actionProvider: () => {
-          const current = app.containers.find(c => c.id === row.id) ?? row;
-          const up = isUp(runState(current.state));
-          return menu({ children: [
-            ...(can('control') ? [
-              action({ title: up ? 'Stop' : 'Start', image: up ? 'square.fill' : 'play.fill', handler: () => toggle(row.id) }),
-              action({ title: 'Restart', image: 'arrow.clockwise', attributes: up ? [] : ['disabled'], handler: () => restart(row.id) }),
-            ] : []),
-            ...(can('change') ? [
-              action({ title: 'Duplicate', image: 'plus.square.on.square', handler: () => duplicateContainer(row.id) }),
-              menu({ options: ['displayInline'], children: [
-                action({ title: 'Remove…', image: 'trash', attributes: ['destructive'], handler: () => (app.alert = { kind: 'remove-container', id: row.id }) }),
-              ] }),
-            ] : []),
-          ] });
-        } }),
-      });
-      element.addInteraction?.(interaction);
-      return () => element.removeInteraction?.(interaction);
+   *  Docker shares (story 025). With none of it there is no menu, and a hold opens the container as a tap does. The list
+   *  presents it for the row held, as a collection view does: the list stays in place, the row lifts, and the hold never
+   *  also opens the row. */
+  function containerMenus(list: HTMLElement & { contextMenuProvider?: ((cell: HTMLElement) => NCContextMenuConfiguration | null) | null }) {
+    list.contextMenuProvider = (cell) => {
+      const id = cell.dataset.container;
+      const row = id ? app.containers.find(c => c.id === id) : undefined;
+      if (!row || (!can('control') && !can('change'))) return null;
+      return new NCContextMenuConfiguration({ actionProvider: () => {
+        const up = isUp(runState(row.state));
+        return menu({ children: [
+          ...(can('control') ? [
+            action({ title: up ? 'Stop' : 'Start', image: up ? 'square.fill' : 'play.fill', handler: () => toggle(row.id) }),
+            action({ title: 'Restart', image: 'arrow.clockwise', attributes: up ? [] : ['disabled'], handler: () => restart(row.id) }),
+          ] : []),
+          ...(can('change') ? [
+            action({ title: 'Duplicate', image: 'plus.square.on.square', handler: () => duplicateContainer(row.id) }),
+            menu({ options: ['displayInline'], children: [
+              action({ title: 'Remove…', image: 'trash', attributes: ['destructive'], handler: () => (app.alert = { kind: 'remove-container', id: row.id }) }),
+            ] }),
+          ] : []),
+        ] });
+      } });
     };
+    return () => { list.contextMenuProvider = null; };
   }
 
   const pruneTitle = $derived(place === 'images' ? 'Remove Dangling Images…' : 'Remove Unused Volumes…');
@@ -137,15 +138,15 @@
       {@render empty({ image: placeSymbol(place), text: `No ${placeTitle(place)}` })}
     {/if}
   {:else}
-    <nc-list appearance="plain">
+    <nc-list appearance="plain" {@attach containerMenus}>
       <nc-section>
         {#if place === 'all' || isStack(place)}
           {#each shownContainers as row (row.id)}
             {@const state = runState(row.state)}
             {@const busy = busyWith(row)}
             <nc-row aria-label={row.name} current={selected('container', row.id) || undefined} data-testid={'container-' + row.id}
-              onselect={() => open({ kind: 'container', id: row.id })} {@attach holdMenu(row)}>
-              <ItemRow symbol={STATE_SYMBOL[state]} color={STATE_TINT[state]} label={busy ? 'Changing' : STATE_TITLE[state]} busy={!!busy} title={row.name}
+              data-container={row.id} onselect={() => open({ kind: 'container', id: row.id })}>
+              <ItemRow symbol={STATE_SYMBOL[state]} color={STATE_TINT[state]} weight="bold" label={busy ? 'Changing' : STATE_TITLE[state]} busy={!!busy} title={row.name}
                 detail={busy === 'stop' ? 'Stopping…' : busy === 'start' ? 'Starting…' : `${row.image} · ${row.status}`} chevron={app.compact} />
               {#if can('control')}
                 <!-- One step, nothing asked (decision 004): a full swipe from the leading edge starts or stops. -->
@@ -162,7 +163,7 @@
             <!-- The pull in progress, first (story 012), with Cancel (story 023). -->
             <nc-row selectable="false" aria-label={`Pulling ${pull.reference}`}>
               <span class="pull">
-                <img class="tile" src={PULL_TILE} width="30" height="30" alt="" />
+                <img class="tile" src={tile(PLACE_SYMBOL.images, TILE.images, 30, 'semibold')} width="30" height="30" alt="" />
                 <span class="pulling"><span>Pulling {pull.reference}</span>
                   <nc-progress-view progress={pull.progress} aria-label="Pull progress"></nc-progress-view></span>
                 <span class="percent">{Math.round(pull.progress * 100)}%</span>
@@ -219,10 +220,6 @@
   {/if}
 </nc-screen>
 
-<script module lang="ts">
-  import { iconTile } from '@neocloud/kit/patterns/icon-tile.js';
-  const PULL_TILE = iconTile('target', '#0071E3', 30);
-</script>
 
 <style>
   .centered { box-sizing: border-box; min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px) - 52px - 5px); }

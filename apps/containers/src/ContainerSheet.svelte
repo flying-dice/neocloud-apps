@@ -88,7 +88,7 @@
           <nc-text-field class="pair-name" border-style="none" placeholder={secret ? 'NAME' : 'name'} accessibility-label={`${Noun} name`} font={MONO}
             autocapitalization-type="none" autocorrection-type="no" {@attach edits(v => { items[index].name = v; onchange(items); }, item.name)}></nc-text-field>
           <nc-text-field class="pair-value" border-style="none" placeholder="value" accessibility-label={`${Noun} value`} font={MONO}
-            secure-text-entry={(secret && !showValues) || undefined} autocapitalization-type="none" autocorrection-type="no"
+            is-secure-text-entry={(secret && !showValues) || undefined} autocapitalization-type="none" autocorrection-type="no"
             {@attach edits(v => { items[index].value = v; onchange(items); }, item.value)}></nc-text-field>
         </span>
       </nc-row>
@@ -210,12 +210,15 @@
   /* The red − and green ⊕ of Contacts' repeating fields: 23 pt discs with a white bar, 12 pt before the fields. */
   .minus { flex: none; display: grid; place-items: center; width: 23px; height: 23px; padding: 0; border: 0; border-radius: 50%; background: var(--nc-color-system-red, #ff3b30); cursor: pointer; }
   .minus span { width: 11px; height: 2px; border-radius: 1px; background: #fff; }
-  .add { display: flex; align-items: center; gap: 12px; padding: 11px 0; font: var(--nc-font-body); color: var(--nc-color-label); }
+  /* An action row in a form, as iOS draws one: its words in the tint beside the green ⊕. */
+  .add { display: flex; align-items: center; gap: 12px; padding: 11px 0; font: var(--nc-font-body); color: var(--nc-tint); }
   .plus { position: relative; width: 20px; height: 20px; margin-inline-start: 2px; border-radius: 50%; background: var(--nc-color-system-green, #34c759); }
   .plus::before, .plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; margin: -1px 0 0 -5px; border-radius: 1px; background: #fff; }
   .plus::after { transform: rotate(90deg); }
   .pair { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10.5px 0; }
+  /* A long name gives way at its end, as SwiftUI's TextField does ("POSTGRES_PAS…"). */
   .pair-name { flex: none; width: 137px; }
+  .pair-name::part(input) { text-overflow: ellipsis; }
   .pair-value { flex: 1; min-width: 0; }
   .port, .mount { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 11px 0; }
   .port-fields, .mount-fields { display: grid; gap: 6px; flex: 1; min-width: 0; }
