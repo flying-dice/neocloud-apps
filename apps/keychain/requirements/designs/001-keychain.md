@@ -54,6 +54,7 @@ Success criteria, with results:
 | Discard | Close at once (Passwords) · ask (Contacts) | Ask ([decision 006](../decisions/006-discard-asks-as-contacts.md)). Built. |
 | Empty list | Passwords' empty page · with an Add Item button | Passwords' page; Add Item in the bar is the one step. Both built. |
 | Load failure | A banner with Retry (the old design) · the list's page with Try Again | The page, as Chats and Assistants. Built. |
+| Chevrons | On every row that opens something · on the places only (rule 11, Patterns/Lists) | The places only: symbol, name, grey count, chevron, as Assistants' Lists and Contacts' Lists. The items have none on iPhone or iPad; the whole row opens the item, as Assistants' and Contacts' people (only Mail-shaped message rows carry one). Built. |
 
 ## The design
 
@@ -95,8 +96,8 @@ States (each a spec screen; launch arguments in `../prototype/Sources/KeychainAp
 | Part | Builds with | Rules |
 | --- | --- | --- |
 | The window | `nc-app`, the kit's `nc-split-view-controller` (`tripleColumn`), an `nc-stack` per column, the phone's in `compact` | 1, 2, 13–15, 19 |
-| Keychain (places) | `nc-screen ground="grouped"`, `nc-list` of `nc-row symbol="key.fill"` / `"person.crop.circle"` with `value` = count; testids `places`, `account-<name>` | 10, 11, 19 |
-| All Items | `nc-screen ground="plain"`, `nc-search` under the bar, `nc-list` of rows with a lettered tile, the service over the account (`subtitle`), middle truncation; a closing count line; testid `item-<id>` | 3, 10, 11 |
+| Keychain (places) | `nc-screen ground="grouped"`, `nc-list` of `nc-row symbol="key.fill"` / `"person.crop.circle"` with `value` = count and `accessory="chevron"`; testids `places`, `account-<name>` | 10, 11, 19 |
+| All Items | `nc-screen ground="plain"`, `nc-search` under the bar, `nc-list` of rows with a lettered tile, the service over the account (`subtitle`), middle truncation, no chevron; a closing count line; testid `item-<id>` | 3, 10, 11 |
 | Add Item | `nc-bar-item` with `plus`, outermost trailing; on iPad in the item's panel; testid `add-item` | 4, 20 |
 | The item | `nc-screen ground="grouped"`; the tile and service; Account and Password rows (label over value); Show/Hide as a borderless button; Copy rows; a red Delete Item row; a section footer for refusals | 10, 18 |
 | Delete | The kit's action sheet (`nc-alert-controller`, action-sheet style), popover at the row on iPad; confirming button testid `confirm-delete` | 18 |

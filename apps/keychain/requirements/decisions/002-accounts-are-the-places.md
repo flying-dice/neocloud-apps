@@ -5,7 +5,7 @@ decided_on: 2026-12-20
 
 # Accounts are the places
 
-The places column holds All Items and then each account in use, with its count. Choosing one narrows the list.
+The places column holds All Items and then each account in use, with its count and a chevron (STYLE-GUIDE rule 11). Choosing one narrows the list.
 
 ## Rationale
 

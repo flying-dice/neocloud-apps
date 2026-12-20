@@ -4,7 +4,6 @@ import SwiftUI
 
 struct ItemListView: View {
     @Environment(Store.self) private var store
-    @Environment(\.horizontalSizeClass) private var sizeClass
     @Binding var adding: Bool
     /// The window shows the item beside the list (an iPad): Add Item then sits top right of the item's panel, not here
     /// (STYLE-GUIDE rule 20). The list's own column reports a compact width there, so RootView says.
@@ -15,7 +14,9 @@ struct ItemListView: View {
         let items = store.visible
         List(selection: $store.selection) {
             ForEach(items) { item in
-                ItemRow(item: item, chevron: sizeClass == .compact && !wide).tag(item.id)
+                // No chevron, on iPhone or iPad: the whole row opens the item (STYLE-GUIDE rule 11, Patterns/Lists; only
+                // Mail-shaped message rows carry one, and these are Contacts-shaped entries).
+                ItemRow(item: item).tag(item.id)
             }
             // The count closes the list, as Contacts' "N Contacts" (story 001). Not while finding.
             if !items.isEmpty && store.query.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -82,10 +83,10 @@ struct ItemListView: View {
     }
 }
 
-/// An item as Passwords lists one: its tile, the service over the account in grey (STYLE-GUIDE rule 11).
+/// An item as Passwords lists one: its tile, the service over the account in grey (STYLE-GUIDE rule 11). No chevron:
+/// a list of items is entries, as Contacts' people, and the whole row opens the item.
 struct ItemRow: View {
     let item: Item
-    var chevron = true
 
     var body: some View {
         HStack(spacing: 12) {
@@ -96,10 +97,6 @@ struct ItemRow: View {
                 Text(item.account).font(.subheadline).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 4)
-            if chevron {
-                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)

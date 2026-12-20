@@ -9,16 +9,12 @@ struct PlacesView: View {
         @Bindable var store = store
         List(selection: $store.scope) {
             Section {
-                Label { Text("All Items") } icon: { Image(systemName: "key.fill") }
-                    .badge(store.phase == .ready ? store.items.count : 0)
-                    .tag(Scope.all)
+                row(.all, name: "All Items", symbol: "key.fill", count: store.phase == .ready ? store.items.count : nil)
             }
             if store.phase == .ready && !store.accounts.isEmpty {
                 Section("Accounts") {
                     ForEach(store.accounts, id: \.name) { account in
-                        Label { Text(account.name).lineLimit(1).truncationMode(.middle) } icon: { Image(systemName: "person.crop.circle") }
-                            .badge(account.count)
-                            .tag(Scope.account(account.name))
+                        row(.account(account.name), name: account.name, symbol: "person.crop.circle", count: account.count)
                     }
                 }
             }
@@ -28,5 +24,23 @@ struct PlacesView: View {
         .listStyle(.insetGrouped)
         .navigationTitle("Keychain")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// A place's row (STYLE-GUIDE rule 11, Patterns/Lists): its symbol, its name, a count in grey and a chevron, as
+    /// Assistants' Lists and Contacts' Lists draw theirs. Drawn by hand, not as a Label with a badge: the sidebar style
+    /// enlarges a Label's icon past Contacts' body-sized ones, and a badge has no chevron after it.
+    private func row(_ scope: Scope, name: String, symbol: String, count: Int?) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol).font(.system(size: 17)).foregroundStyle(Color.accentColor)
+                .frame(width: 34)
+                .accessibilityHidden(true)
+            // A long account name is shortened in its middle, where it differs least.
+            Text(name).lineLimit(1).truncationMode(.middle)
+            Spacer(minLength: 4)
+            if let count { Text("\(count)").foregroundStyle(.secondary) }
+            Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .tag(scope)
     }
 }

@@ -15,5 +15,6 @@ App id `keychain`. Rules and commands are in the [root AGENTS.md](../../AGENTS.m
 - The prototype (`requirements/prototype/`, XcodeGen, `-selftest` checks the stories' rules) is the design; its spec
   (`requirements/prototype/spec/`) is what the web UI is checked against.
 - Where it differs from iOS 18 Passwords, the house style wins (small titles in a solid bar, Add Item top right, places as
-  rows). Where it differs from the style guide: the places rows carry counts but no chevron, as Chats and Assistants;
-  the search field sits closer under the bar than the shell puts it, as Chats and Assistants (the guide's open question).
+  rows). The places rows carry a count and a chevron and the item rows none, on iPhone and iPad, as the style guide
+  (rule 11) and Assistants. Where it differs from the style guide: the search field sits closer under the bar than the
+  shell puts it, as Chats and Assistants (the guide's open question).

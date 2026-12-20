@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797733508176,
+ "launchedAt": 1797734721998,
  "screenshot": "list.png",
  "problems": [],
  "keyboard": null,
@@ -114,20 +114,6 @@
   },
   {
    "id": 8,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    183.67,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 4,
-   "optional": true
-  },
-  {
-   "id": 9,
    "role": "row",
    "name": "",
    "frame": [
@@ -138,7 +124,7 @@
    ]
   },
   {
-   "id": 10,
+   "id": 9,
    "role": "text",
    "name": "github.com, build-bot",
    "frame": [
@@ -147,10 +133,10 @@
     402,
     66.33
    ],
-   "within": 9
+   "within": 8
   },
   {
-   "id": 11,
+   "id": 10,
    "role": "text",
    "name": "github.com",
    "frame": [
@@ -159,10 +145,10 @@
     86,
     20.33
    ],
-   "within": 9
+   "within": 8
   },
   {
-   "id": 12,
+   "id": 11,
    "role": "text",
    "name": "build-bot",
    "frame": [
@@ -171,24 +157,10 @@
     63.33,
     18
    ],
-   "within": 9
+   "within": 8
   },
   {
-   "id": 13,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    250,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 9,
-   "optional": true
-  },
-  {
-   "id": 14,
+   "id": 12,
    "role": "row",
    "name": "",
    "frame": [
@@ -199,7 +171,7 @@
    ]
   },
   {
-   "id": 15,
+   "id": 13,
    "role": "text",
    "name": "host2.lan, admin",
    "frame": [
@@ -208,10 +180,10 @@
     402,
     66.33
    ],
-   "within": 14
+   "within": 12
   },
   {
-   "id": 16,
+   "id": 14,
    "role": "text",
    "name": "host2.lan",
    "frame": [
@@ -220,10 +192,10 @@
     70,
     20.33
    ],
-   "within": 14
+   "within": 12
   },
   {
-   "id": 17,
+   "id": 15,
    "role": "text",
    "name": "admin",
    "frame": [
@@ -232,24 +204,10 @@
     42,
     18
    ],
-   "within": 14
+   "within": 12
   },
   {
-   "id": 18,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    316.33,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 14,
-   "optional": true
-  },
-  {
-   "id": 19,
+   "id": 16,
    "role": "row",
    "name": "",
    "frame": [
@@ -260,7 +218,7 @@
    ]
   },
   {
-   "id": 20,
+   "id": 17,
    "role": "text",
    "name": "host10.lan, admin",
    "frame": [
@@ -269,10 +227,10 @@
     402,
     66.33
    ],
-   "within": 19
+   "within": 16
   },
   {
-   "id": 21,
+   "id": 18,
    "role": "text",
    "name": "host10.lan",
    "frame": [
@@ -281,10 +239,10 @@
     77.33,
     20.33
    ],
-   "within": 19
+   "within": 16
   },
   {
-   "id": 22,
+   "id": 19,
    "role": "text",
    "name": "admin",
    "frame": [
@@ -293,24 +251,10 @@
     42,
     18
    ],
-   "within": 19
+   "within": 16
   },
   {
-   "id": 23,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    382.67,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 19,
-   "optional": true
-  },
-  {
-   "id": 24,
+   "id": 20,
    "role": "row",
    "name": "",
    "frame": [
@@ -321,7 +265,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 21,
    "role": "text",
    "name": "mail.example.com, alex@example.com",
    "frame": [
@@ -330,10 +274,10 @@
     402,
     66.33
    ],
-   "within": 24
+   "within": 20
   },
   {
-   "id": 26,
+   "id": 22,
    "role": "text",
    "name": "mail.example.com",
    "frame": [
@@ -342,10 +286,10 @@
     136.67,
     20.33
    ],
-   "within": 24
+   "within": 20
   },
   {
-   "id": 27,
+   "id": 23,
    "role": "text",
    "name": "alex@example.com",
    "frame": [
@@ -354,24 +298,10 @@
     132,
     18
    ],
-   "within": 24
+   "within": 20
   },
   {
-   "id": 28,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    449,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 24,
-   "optional": true
-  },
-  {
-   "id": 29,
+   "id": 24,
    "role": "row",
    "name": "",
    "frame": [
@@ -382,7 +312,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 25,
    "role": "text",
    "name": "nas.home, admin",
    "frame": [
@@ -391,10 +321,10 @@
     402,
     66.33
    ],
-   "within": 29
+   "within": 24
   },
   {
-   "id": 31,
+   "id": 26,
    "role": "text",
    "name": "nas.home",
    "frame": [
@@ -403,10 +333,10 @@
     74.67,
     20.33
    ],
-   "within": 29
+   "within": 24
   },
   {
-   "id": 32,
+   "id": 27,
    "role": "text",
    "name": "admin",
    "frame": [
@@ -415,24 +345,10 @@
     42,
     18
    ],
-   "within": 29
+   "within": 24
   },
   {
-   "id": 33,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    515.33,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 29,
-   "optional": true
-  },
-  {
-   "id": 34,
+   "id": 28,
    "role": "row",
    "name": "",
    "frame": [
@@ -443,7 +359,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 29,
    "role": "text",
    "name": "registry.example.com, build-bot",
    "frame": [
@@ -452,10 +368,10 @@
     402,
     66.33
    ],
-   "within": 34
+   "within": 28
   },
   {
-   "id": 36,
+   "id": 30,
    "role": "text",
    "name": "registry.example.com",
    "frame": [
@@ -464,10 +380,10 @@
     162.33,
     20.33
    ],
-   "within": 34
+   "within": 28
   },
   {
-   "id": 37,
+   "id": 31,
    "role": "text",
    "name": "build-bot",
    "frame": [
@@ -476,24 +392,10 @@
     63.33,
     18
    ],
-   "within": 34
+   "within": 28
   },
   {
-   "id": 38,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    581.67,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 34,
-   "optional": true
-  },
-  {
-   "id": 39,
+   "id": 32,
    "role": "row",
    "name": "",
    "frame": [
@@ -504,7 +406,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 33,
    "role": "text",
    "name": "router.local, admin",
    "frame": [
@@ -513,10 +415,10 @@
     402,
     66.33
    ],
-   "within": 39
+   "within": 32
   },
   {
-   "id": 41,
+   "id": 34,
    "role": "text",
    "name": "router.local",
    "frame": [
@@ -525,10 +427,10 @@
     85,
     20.33
    ],
-   "within": 39
+   "within": 32
   },
   {
-   "id": 42,
+   "id": 35,
    "role": "text",
    "name": "admin",
    "frame": [
@@ -537,24 +439,10 @@
     42,
     18
    ],
-   "within": 39
+   "within": 32
   },
   {
-   "id": 43,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    648,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 39,
-   "optional": true
-  },
-  {
-   "id": 44,
+   "id": 36,
    "role": "row",
    "name": "",
    "frame": [
@@ -565,7 +453,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 37,
    "role": "text",
    "name": "staging-database-cluster.eu-west.internal.example.com, deploy-automation-service-account",
    "frame": [
@@ -574,22 +462,22 @@
     402,
     66.33
    ],
-   "within": 44
+   "within": 36
   },
   {
-   "id": 46,
+   "id": 38,
    "role": "text",
    "name": "staging-database-cluster.eu-west.internal.example.com",
    "frame": [
     64,
     700,
-    272.33,
+    298.33,
     20.33
    ],
-   "within": 44
+   "within": 36
   },
   {
-   "id": 47,
+   "id": 39,
    "role": "text",
    "name": "deploy-automation-service-account",
    "frame": [
@@ -598,24 +486,10 @@
     248.33,
     18
    ],
-   "within": 44
+   "within": 36
   },
   {
-   "id": 48,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    714.33,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 44,
-   "optional": true
-  },
-  {
-   "id": 49,
+   "id": 40,
    "role": "row",
    "name": "",
    "frame": [
@@ -626,7 +500,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 41,
    "role": "text",
    "name": "vpn.example.com, alex@example.com",
    "frame": [
@@ -635,10 +509,10 @@
     402,
     66.33
    ],
-   "within": 49
+   "within": 40
   },
   {
-   "id": 51,
+   "id": 42,
    "role": "text",
    "name": "vpn.example.com",
    "frame": [
@@ -647,10 +521,10 @@
     134,
     20.33
    ],
-   "within": 49
+   "within": 40
   },
   {
-   "id": 52,
+   "id": 43,
    "role": "text",
    "name": "alex@example.com",
    "frame": [
@@ -659,24 +533,10 @@
     132,
     18
    ],
-   "within": 49
+   "within": 40
   },
   {
-   "id": 53,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    780.67,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 49,
-   "optional": true
-  },
-  {
-   "id": 54,
+   "id": 44,
    "role": "row",
    "name": "",
    "frame": [
@@ -687,7 +547,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 45,
    "role": "text",
    "name": "wiki.example.com, alex@example.com",
    "frame": [
@@ -696,10 +556,10 @@
     402,
     66.33
    ],
-   "within": 54
+   "within": 44
   },
   {
-   "id": 56,
+   "id": 46,
    "role": "text",
    "name": "wiki.example.com",
    "frame": [
@@ -708,10 +568,10 @@
     134.67,
     20.33
    ],
-   "within": 54
+   "within": 44
   },
   {
-   "id": 57,
+   "id": 47,
    "role": "text",
    "name": "alex@example.com",
    "frame": [
@@ -720,24 +580,10 @@
     132,
     18
    ],
-   "within": 54
+   "within": 44
   },
   {
-   "id": 58,
-   "role": "img",
-   "name": "Forward",
-   "frame": [
-    374.67,
-    847,
-    6.67,
-    11.67
-   ],
-   "identifier": "chevron.forward",
-   "within": 54,
-   "optional": true
-  },
-  {
-   "id": 59,
+   "id": 48,
    "role": "img",
    "name": "",
    "frame": [
@@ -749,7 +595,7 @@
    "optional": true
   },
   {
-   "id": 60,
+   "id": 49,
    "role": "searchbox",
    "name": "Search",
    "frame": [
@@ -761,7 +607,7 @@
    "placeholder": "Search"
   },
   {
-   "id": 61,
+   "id": 50,
    "role": "img",
    "name": "Search",
    "frame": [
@@ -774,7 +620,7 @@
    "optional": true
   },
   {
-   "id": 62,
+   "id": 51,
    "role": "button",
    "name": "Dictate",
    "frame": [
