@@ -1,0 +1,108 @@
+{
+ "screen": "compose",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797732872939,
+ "screenshot": "compose.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Notes",
+   "frame": [
+    0,
+    56.33,
+    98.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    224,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    279.67,
+    56.33,
+    48.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    64.33,
+    49.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Notes · 20 December 2026 at 2:14",
+   "frame": [
+    96.5,
+    108.33,
+    209,
+    15.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Note",
+   "frame": [
+    11,
+    124,
+    380,
+    414
+   ]
+  }
+ ]
+}

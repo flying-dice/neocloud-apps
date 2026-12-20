@@ -13,3 +13,7 @@ As an agent working for the person, I want to add text to the end of a note, so 
 - A missing note fails with "There is no such note."; a deleted note fails with "A deleted note cannot be changed: recover it first."; blank text fails with "There is nothing to add."
 - When the result would pass 20,000 characters it fails with a sentence saying so and the note is unchanged.
 - The result gives the id and the title.
+
+## Related
+
+- Design: [Notes API](../designs/002-notes-api.md)

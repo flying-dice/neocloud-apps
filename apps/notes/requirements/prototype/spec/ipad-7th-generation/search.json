@@ -1,0 +1,285 @@
+{
+ "screen": "search",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733160030,
+ "screenshot": "search.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    152,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    126,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Results from All Folders",
+   "frame": [
+    16,
+    126,
+    343,
+    39
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    165,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Shopping",
+   "frame": [
+    32,
+    178,
+    76,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "2:18",
+   "frame": [
+    32,
+    200.5,
+    29.5,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Milk, eggs, coffee beans",
+   "frame": [
+    67.5,
+    200.5,
+    167,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    224,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    33.5,
+    220.5,
+    60,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    286.5,
+    343,
+    34
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "1 Note",
+   "frame": [
+    16,
+    286.5,
+    343,
+    34
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "value": "milk",
+   "placeholder": "Search"
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 17,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    569,
+    512,
+    47,
+    43.5
+   ],
+   "identifier": "note.text",
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "No Note Open",
+   "frame": [
+    521,
+    512,
+    143,
+    88.5
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Choose a note, or start a new one.",
+   "frame": [
+    475,
+    603.5,
+    235,
+    18
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "screen": "new-folder",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797732949016,
+ "screenshot": "new-folder.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "New Folder",
+   "frame": [
+    66,
+    214.67,
+    270,
+    170.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "New Folder",
+   "frame": [
+    82,
+    234.33,
+    238,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Enter a name for this folder.",
+   "frame": [
+    82,
+    258.33,
+    238,
+    15.67
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    66,
+    294.67,
+    270,
+    34.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    88.33,
+    301.67,
+    225.33,
+    21
+   ],
+   "placeholder": "Name",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    66,
+    341.33,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    201.33,
+    341.33,
+    134.67,
+    44
+   ],
+   "disabled": true,
+   "within": 0
+  }
+ ]
+}

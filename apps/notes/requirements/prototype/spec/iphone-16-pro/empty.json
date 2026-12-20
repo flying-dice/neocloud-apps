@@ -1,0 +1,152 @@
+{
+ "screen": "empty",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733024258,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Folders",
+   "frame": [
+    0,
+    56.33,
+    87,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    165.33,
+    68,
+    71.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    177.67,
+    435.33,
+    47,
+    43.33
+   ],
+   "identifier": "note.text",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "No Notes",
+   "frame": [
+    153.67,
+    435.33,
+    94.67,
+    88
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Start a note with the compose button.",
+   "frame": [
+    71.33,
+    526.33,
+    259.33,
+    18
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

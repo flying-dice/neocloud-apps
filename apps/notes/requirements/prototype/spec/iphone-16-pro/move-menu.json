@@ -1,0 +1,214 @@
+{
+ "screen": "move-menu",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797732858517,
+ "screenshot": "move-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -54.67,
+    -18.65,
+    550,
+    585.33
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Move to Folder",
+   "frame": [
+    95.33,
+    131.35,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    107.17,
+    148.18,
+    14,
+    10.33
+   ],
+   "identifier": "chevron.forward",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "move",
+   "frame": [
+    306,
+    144.68,
+    23,
+    17.33
+   ],
+   "identifier": "folder",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "move",
+   "frame": [
+    305.67,
+    144.01,
+    23.33,
+    18.33
+   ],
+   "identifier": "folder",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    175.01,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Notes",
+   "frame": [
+    95.33,
+    175.01,
+    250,
+    43.67
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    308.33,
+    189.01,
+    18.33,
+    16.33
+   ],
+   "identifier": "checkmark",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    219.01,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Work",
+   "frame": [
+    95.33,
+    219.01,
+    250,
+    43.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    263.01,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Recipes",
+   "frame": [
+    95.33,
+    263.01,
+    250,
+    43.67
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    307.01,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Ideas",
+   "frame": [
+    95.33,
+    307.01,
+    250,
+    43.67
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.33,
+    351.01,
+    250,
+    65.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Receipts, warranties and the manuals for things in the house",
+   "frame": [
+    95.33,
+    351.01,
+    250,
+    65.67
+   ],
+   "within": 14
+  }
+ ]
+}

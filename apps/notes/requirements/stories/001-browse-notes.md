@@ -5,16 +5,21 @@ importance: "Must have"
 
 # Browse notes
 
-As a person using VOS, I want my notes listed with the newest first under date headings, so that I can find what I wrote lately.
+As a person using NeoCloud, I want to see my notes newest first, grouped by when I last changed them, so that what I wrote lately is the easiest to reach.
 
 ## Acceptance criteria
 
-- Each note shows a title (the first non-blank line, at most 120 characters, or "New Note" when there is none), its time, and a preview (the second non-blank line, or "No additional text").
-- Pinned notes come first under a Pinned heading. The rest are grouped Today, Yesterday, Previous 7 Days, Previous 30 Days, then the month (this year) or the year, newest edit first inside each group.
+- Each note is known by its title (its first non-blank line, at most 120 characters, or "New Note" when there is none), when it was last edited, and the start of the rest of its text (or "No additional text").
+- Pinned notes come first, apart from the rest. The rest are grouped Today, Yesterday, Previous 7 Days, Previous 30 Days, then by month this year and by year before that, newest edit first inside each group.
 - The time reads as the clock time for today, "Yesterday", the weekday within the last week, and otherwise as a date, in the person's own locale and clock.
-- All Notes lists every note outside Recently Deleted and each row names its folder; choosing a folder lists only that folder's notes.
-- A count under the list reads "1 Note" or "N Notes".
-- With no notes, the list says how to start one.
-- A title, preview or folder name too long for its row is cut with an ellipsis on its own single line (the whole first line is in the note), a row is never taller for it, and the list never scrolls or scales sideways at any width down to 360.
+- The person can see every note at once (All Notes, which leaves out deleted notes) or one folder's notes, and can tell which folder each note is in when looking at all of them.
+- The person can tell how many notes are in what they are looking at ("1 Note", "12 Notes").
+- With no notes, the person is told how to start one.
+- A title, preview or folder name too long for the space it has is cut with an ellipsis, never wrapping a note's summary onto more lines; nothing scrolls or scales sideways at any width down to 320 points.
+- Opening the app, the person sees all their notes.
 
-- The approved iPad arrangement presents the folder sidebar, grouped notes, and note editor side by side from 900 pixels, with warm selected rows in light and dark mode. At 700 through 899 pixels Folders opens as a drawer alongside the list and detail. Below 700 pixels the list and detail are separate screens with a named Back action.
+## Related
+
+- Design: [Notes](../designs/001-notes.md)
+- Decision: [Notes is iOS 18 Notes in the house look](../decisions/001-notes-is-ios-notes-in-the-house-look.md)
+- Decision: [Three columns on iPad, opening with no note](../decisions/008-ipad-three-columns.md)

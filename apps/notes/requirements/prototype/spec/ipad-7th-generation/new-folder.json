@@ -1,0 +1,149 @@
+{
+ "screen": "new-folder",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733209010,
+ "screenshot": "new-folder.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "New Folder",
+   "frame": [
+    270,
+    304.5,
+    270,
+    171
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "New Folder",
+   "frame": [
+    286,
+    324.5,
+    238,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Enter a name for this folder.",
+   "frame": [
+    286,
+    348,
+    238,
+    16
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    270,
+    384.5,
+    270,
+    34.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    292.5,
+    391.5,
+    225,
+    21
+   ],
+   "placeholder": "Name",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    270,
+    431.5,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    405.5,
+    431.5,
+    134.5,
+    44
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:"
+  }
+ ]
+}

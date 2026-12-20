@@ -1,0 +1,116 @@
+{
+ "screen": "save-failed",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797732990834,
+ "screenshot": "save-failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Notes",
+   "frame": [
+    0,
+    56.33,
+    98.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    61.33,
+    110,
+    13.33,
+    12.33
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Not saved. Your text is still here.",
+   "frame": [
+    81.83,
+    108.33,
+    194.67,
+    15.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    282.67,
+    108.33,
+    59.67,
+    15.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Note",
+   "frame": [
+    11,
+    124,
+    380,
+    716
+   ],
+   "value": "Christmas cards\nStill to send: Grandma, the neighbours, the team at work."
+  }
+ ]
+}

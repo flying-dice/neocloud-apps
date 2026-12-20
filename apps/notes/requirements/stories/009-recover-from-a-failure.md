@@ -5,13 +5,17 @@ importance: "Must have"
 
 # Recover from a failure
 
-As a person using VOS, I want to be told when something did not work and keep what I typed, so that a bad moment never loses a note.
+As a person using NeoCloud, I want to be told when something didn't work and keep what I typed, so that a bad moment never loses a note.
 
 ## Acceptance criteria
 
-- When saving fails, a message says so and that the text is still there; the typed text stays in the note and Try Saving Again saves it.
-- While a save has failed, leaving the note (choosing another note or place, going back, starting a note, deleting) is refused and the note stays open with its text; Try Saving Again sits inside the message.
-- The next successful save clears the message.
+- When saving fails, the person is told so beside the note, that their text is still there, and can try saving again from there.
+- While a save has failed, leaving the note (choosing another note or place, going back, starting a note, deleting) asks first; the person can try saving again or stay, and the text is never lost.
+- The next successful save clears the failure.
 - While typed text is unsaved, a refresh of the notes (for example after an agent changed one) never replaces it.
-- When the notes cannot be loaded, the window says so once, with a Try Again button, whatever the width.
-- A message is shown once and in one place: beside what it is about.
+- When the notes can't be loaded, the person is told once, in one place, and can try again.
+
+## Related
+
+- Design: [Notes](../designs/001-notes.md)
+- Decision: [A failed save is told in the note](../decisions/005-a-failed-save-is-told-in-the-note.md)

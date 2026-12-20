@@ -1,0 +1,1283 @@
+{
+ "screen": "folders",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733062916,
+ "screenshot": "folders.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Folders"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Folders",
+   "frame": [
+    130.5,
+    35,
+    59.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Folder",
+   "frame": [
+    259.5,
+    23,
+    52.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "All Notes",
+   "frame": [
+    16,
+    105,
+    288,
+    44
+   ],
+   "value": "13",
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    34,
+    117.5,
+    24.5,
+    19.5
+   ],
+   "value": "13",
+   "identifier": "folder",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "13",
+   "frame": [
+    270,
+    116.75,
+    18,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    149,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Notes",
+   "frame": [
+    16,
+    149,
+    288,
+    44
+   ],
+   "value": "5",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    34,
+    161.5,
+    24.5,
+    19.5
+   ],
+   "value": "5",
+   "identifier": "folder",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    277.5,
+    160.75,
+    10.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    193,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Work",
+   "frame": [
+    16,
+    193,
+    288,
+    44
+   ],
+   "value": "3",
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    34,
+    205.5,
+    24.5,
+    19.5
+   ],
+   "value": "3",
+   "identifier": "folder",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    277.5,
+    204.75,
+    10.5,
+    20.5
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    237,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Recipes",
+   "frame": [
+    16,
+    237,
+    288,
+    44
+   ],
+   "value": "2",
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    34,
+    249.5,
+    24.5,
+    19.5
+   ],
+   "value": "2",
+   "identifier": "folder",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    278,
+    248.75,
+    10,
+    20.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    281,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Ideas",
+   "frame": [
+    16,
+    281,
+    288,
+    44
+   ],
+   "value": "2",
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    34,
+    293.5,
+    24.5,
+    19.5
+   ],
+   "value": "2",
+   "identifier": "folder",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    278,
+    292.75,
+    10,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    325,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Receipts, warranties and the manuals for things in the house",
+   "frame": [
+    16,
+    325,
+    288,
+    44
+   ],
+   "value": "1",
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    34,
+    337.5,
+    24.5,
+    19.5
+   ],
+   "value": "1",
+   "identifier": "folder",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    280.5,
+    336.75,
+    7.5,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    369,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "Recently Deleted",
+   "frame": [
+    16,
+    369,
+    288,
+    44
+   ],
+   "value": "2",
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Bin",
+   "frame": [
+    35.5,
+    379,
+    21,
+    24
+   ],
+   "value": "2",
+   "identifier": "trash",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    278,
+    380.75,
+    10,
+    20.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    472.5,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    126,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Pinned",
+   "frame": [
+    336.5,
+    126,
+    343,
+    39
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    165,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Shopping",
+   "frame": [
+    352.5,
+    178,
+    76,
+    20.5
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "2:16",
+   "frame": [
+    352.5,
+    200.5,
+    29.5,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Milk, eggs, coffee beans",
+   "frame": [
+    388,
+    200.5,
+    167,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    224,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    354,
+    220.5,
+    60,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    251.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Shell rollout",
+   "frame": [
+    352.5,
+    264.5,
+    94.5,
+    20.5
+   ],
+   "within": 42
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "Friday",
+   "frame": [
+    352.5,
+    287,
+    42,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "One set of elements for every app: nc-app, nc-stack, nc-screen, nc-list.",
+   "frame": [
+    400.5,
+    287,
+    261,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 46,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    310.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    354,
+    307,
+    55,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 48,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    355.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    336.5,
+    355.5,
+    343,
+    39
+   ],
+   "within": 48
+  },
+  {
+   "id": 50,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    394.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "Christmas cards",
+   "frame": [
+    352.5,
+    407.5,
+    130,
+    20.5
+   ],
+   "within": 50
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "2:14",
+   "frame": [
+    352.5,
+    430,
+    29.5,
+    18
+   ],
+   "within": 50
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "Still to send: Grandma, the neighbours, the team at work.",
+   "frame": [
+    388,
+    430,
+    274.5,
+    18
+   ],
+   "within": 50
+  },
+  {
+   "id": 54,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    453.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 50,
+   "optional": true
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    354,
+    450,
+    60,
+    18
+   ],
+   "within": 50
+  },
+  {
+   "id": 56,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    481,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "Call the plumber about the boiler",
+   "frame": [
+    352.5,
+    494,
+    260,
+    20.5
+   ],
+   "within": 56
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "2:12",
+   "frame": [
+    352.5,
+    516.5,
+    29,
+    18
+   ],
+   "within": 56
+  },
+  {
+   "id": 59,
+   "role": "text",
+   "name": "No additional text",
+   "frame": [
+    387.5,
+    516.5,
+    120.5,
+    18
+   ],
+   "within": 56
+  },
+  {
+   "id": 60,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    540,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 56,
+   "optional": true
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    354,
+    536.5,
+    60,
+    18
+   ],
+   "within": 56
+  },
+  {
+   "id": 62,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    585,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    336.5,
+    585,
+    343,
+    39
+   ],
+   "within": 62
+  },
+  {
+   "id": 64,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    624,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "Review notes",
+   "frame": [
+    352.5,
+    637,
+    105.5,
+    20.5
+   ],
+   "within": 64
+  },
+  {
+   "id": 66,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    352.5,
+    659.5,
+    68,
+    18
+   ],
+   "within": 64
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "Move Chats and Assistants onto the shell elements.",
+   "frame": [
+    426.5,
+    659.5,
+    231.5,
+    18
+   ],
+   "within": 64
+  },
+  {
+   "id": 68,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    683,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 64,
+   "optional": true
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    354,
+    679.5,
+    55,
+    18
+   ],
+   "within": 64
+  },
+  {
+   "id": 70,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    728,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 71,
+   "role": "text",
+   "name": "Previous 7 Days",
+   "frame": [
+    336.5,
+    728,
+    343,
+    39
+   ],
+   "within": 70
+  },
+  {
+   "id": 72,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    767,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "Mince pies",
+   "frame": [
+    352.5,
+    780,
+    85.5,
+    20.5
+   ],
+   "within": 72
+  },
+  {
+   "id": 74,
+   "role": "text",
+   "name": "Thursday",
+   "frame": [
+    352.5,
+    802.5,
+    64,
+    18
+   ],
+   "within": 72
+  },
+  {
+   "id": 75,
+   "role": "text",
+   "name": "250 g flour, 125 g butter, 1 egg, a jar of mincemeat.",
+   "frame": [
+    422.5,
+    802.5,
+    238,
+    18
+   ],
+   "within": 72
+  },
+  {
+   "id": 76,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    826,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 72,
+   "optional": true
+  },
+  {
+   "id": 77,
+   "role": "text",
+   "name": "Recipes",
+   "frame": [
+    354,
+    822.5,
+    73.5,
+    18
+   ],
+   "within": 72
+  },
+  {
+   "id": 78,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    853.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 79,
+   "role": "text",
+   "name": "App ideas",
+   "frame": [
+    352.5,
+    866.5,
+    79,
+    20.5
+   ],
+   "within": 78
+  },
+  {
+   "id": 80,
+   "role": "text",
+   "name": "Wednesday",
+   "frame": [
+    352.5,
+    889,
+    80,
+    18
+   ],
+   "within": 78
+  },
+  {
+   "id": 81,
+   "role": "text",
+   "name": "A timer that knows about the oven.",
+   "frame": [
+    438.5,
+    889,
+    221.5,
+    18
+   ],
+   "within": 78
+  },
+  {
+   "id": 82,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    912.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 78,
+   "optional": true
+  },
+  {
+   "id": 83,
+   "role": "text",
+   "name": "Ideas",
+   "frame": [
+    354,
+    909,
+    56,
+    18
+   ],
+   "within": 78
+  },
+  {
+   "id": 84,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    940,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 85,
+   "role": "text",
+   "name": "A first line that goes on well past the width of any list, so that it has to be cut short with an ellipsis",
+   "frame": [
+    352.5,
+    953,
+    302.5,
+    20.5
+   ],
+   "within": 84
+  },
+  {
+   "id": 86,
+   "role": "text",
+   "name": "Tuesday",
+   "frame": [
+    352.5,
+    975.5,
+    57.5,
+    18
+   ],
+   "within": 84
+  },
+  {
+   "id": 87,
+   "role": "text",
+   "name": "And a second line that is just as long, and is cut short in the same way where it runs out of room.",
+   "frame": [
+    416,
+    975.5,
+    244,
+    18
+   ],
+   "within": 84
+  },
+  {
+   "id": 88,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    354,
+    999,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 84,
+   "optional": true
+  },
+  {
+   "id": 89,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    354,
+    995.5,
+    60,
+    18
+   ],
+   "within": 84
+  },
+  {
+   "id": 90,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    1026.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 91,
+   "role": "text",
+   "name": "Gift list",
+   "frame": [
+    352.5,
+    1039.5,
+    57,
+    20.5
+   ],
+   "within": 90
+  },
+  {
+   "id": 92,
+   "role": "text",
+   "name": "Monday",
+   "frame": [
+    352.5,
+    1062,
+    55,
+    18
+   ],
+   "within": 90
+  },
+  {
+   "id": 93,
+   "role": "text",
+   "name": "A good torch for Dad, the new Le Guin collection for Sam.",
+   "frame": [
+    413.5,
+    1062,
+    238,
+    18
+   ],
+   "within": 90
+  },
+  {
+   "id": 94,
+   "role": "img",
+   "name": "",
+   "frame": [
+    328.5,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 95,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    336.5,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 96,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    342.5,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 97,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    654.5,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 98,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    695.5,
+    20,
+    114.5,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 99,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    756,
+    23,
+    46,
+    44
+   ],
+   "within": 98
+  },
+  {
+   "id": 100,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    729.5,
+    444,
+    47,
+    43.5
+   ],
+   "identifier": "note.text",
+   "optional": true
+  },
+  {
+   "id": 101,
+   "role": "text",
+   "name": "No Note Open",
+   "frame": [
+    724,
+    444,
+    57.5,
+    144.5
+   ]
+  },
+  {
+   "id": 102,
+   "role": "text",
+   "name": "Choose a note, or start a new one.",
+   "frame": [
+    724.5,
+    591.5,
+    56.5,
+    98
+   ]
+  }
+ ]
+}

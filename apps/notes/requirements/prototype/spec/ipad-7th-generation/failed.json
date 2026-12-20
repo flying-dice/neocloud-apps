@@ -1,0 +1,163 @@
+{
+ "screen": "failed",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733251080,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Notes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Notes",
+   "frame": [
+    152,
+    35,
+    71.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    163,
+    487.5,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Notes Didn’t Load",
+   "frame": [
+    96.25,
+    487.5,
+    182.5,
+    89.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    62.5,
+    580.25,
+    250,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    145.5,
+    638.5,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 7,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Notes",
+   "frame": [
+    569,
+    512,
+    47,
+    43.5
+   ],
+   "identifier": "note.text",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "No Note Open",
+   "frame": [
+    521,
+    512,
+    143,
+    88.5
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Choose a note, or start a new one.",
+   "frame": [
+    475,
+    603.5,
+    235,
+    18
+   ]
+  }
+ ]
+}

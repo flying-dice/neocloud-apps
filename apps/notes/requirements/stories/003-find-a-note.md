@@ -9,11 +9,14 @@ As a person with many notes, I want to search, so that I can find a note by some
 
 ## Acceptance criteria
 
-- A search field sits above the list in every place except Recently Deleted.
-- A note matches when its text contains every search word, in any order, ignoring case, wherever it is filed; the folder being shown does not narrow the search.
-- While searching, the list says "Results from all folders".
-- Notes in Recently Deleted are never matched.
-- Choosing a folder or starting a note clears the search.
-- When nothing matches, the list says "No Results" and repeats what was searched for.
-- While searching, each row names its folder.
-- A search longer than the field stays on one line and shows its end; the No Results line repeats the whole search and wraps where it must, and the page never scrolls or scales sideways.
+- Search is at hand wherever notes are listed, except among the deleted notes.
+- A note matches when its text contains every search word, in any order, ignoring case, in whichever folder it is filed: the folder being looked at doesn't narrow the search, and the person is told the results come from all folders.
+- Deleted notes are never found.
+- Each result says which folder the note is in.
+- When nothing matches, the person is told so, with what they searched for repeated in full.
+- Changing folder or starting a note clears the search.
+- A long search stays on one line while typed, showing its end; nothing scrolls or scales sideways.
+
+## Related
+
+- Design: [Notes](../designs/001-notes.md)

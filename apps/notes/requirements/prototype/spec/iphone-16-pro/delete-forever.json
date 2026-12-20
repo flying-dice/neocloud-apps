@@ -1,0 +1,80 @@
+{
+ "screen": "delete-forever",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797732933375,
+ "screenshot": "delete-forever.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Are you sure you want to delete “Old standup notes”?",
+   "frame": [
+    66,
+    370,
+    270,
+    162.33
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Are you sure you want to delete “Old standup notes”?",
+   "frame": [
+    82,
+    389.67,
+    238,
+    42.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "This note will be deleted immediately. You can’t undo this action.",
+   "frame": [
+    82,
+    435.67,
+    238,
+    31.67
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    66,
+    488.33,
+    135,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Delete",
+   "frame": [
+    201.33,
+    488.33,
+    134.67,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

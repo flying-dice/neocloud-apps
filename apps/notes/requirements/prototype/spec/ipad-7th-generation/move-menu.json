@@ -1,0 +1,164 @@
+{
+ "screen": "move-menu",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733129191,
+ "screenshot": "move-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    103.28,
+    -36.22,
+    544.5,
+    536.09
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    251.78,
+    112.28,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Notes",
+   "frame": [
+    251.78,
+    112.28,
+    247.5,
+    43.07
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    462.65,
+    126.14,
+    18.31,
+    16.34
+   ],
+   "identifier": "checkmark",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    251.78,
+    155.84,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Work",
+   "frame": [
+    251.78,
+    155.84,
+    247.5,
+    43.07
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    251.78,
+    199.4,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Recipes",
+   "frame": [
+    251.78,
+    199.4,
+    247.5,
+    43.07
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    251.78,
+    242.96,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Ideas",
+   "frame": [
+    251.78,
+    242.96,
+    247.5,
+    43.07
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    251.78,
+    286.52,
+    247.5,
+    64.85
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Receipts, warranties and the manuals for things in the house",
+   "frame": [
+    251.78,
+    286.52,
+    247.5,
+    64.85
+   ],
+   "within": 10
+  }
+ ]
+}

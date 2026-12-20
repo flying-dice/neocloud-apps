@@ -1,0 +1,396 @@
+{
+ "screen": "deleted-note",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733190719,
+ "screenshot": "deleted-note.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Recently Deleted"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Recently Deleted",
+   "frame": [
+    120,
+    35,
+    135.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    343,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Notes wait here for 30 days, then are deleted for good.",
+   "frame": [
+    16,
+    105,
+    343,
+    44
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    166.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Previous 7 Days",
+   "frame": [
+    16,
+    166.5,
+    343,
+    39
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    205.5,
+    343,
+    86.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Parking",
+   "frame": [
+    32,
+    218.5,
+    60.5,
+    20.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Friday",
+   "frame": [
+    32,
+    241,
+    42,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Level 3, bay 42",
+   "frame": [
+    80,
+    241,
+    103.5,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    264.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    33.5,
+    261,
+    60,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    309.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Previous 30 Days",
+   "frame": [
+    16,
+    309.5,
+    343,
+    39
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    348.5,
+    343,
+    86.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Old standup notes",
+   "frame": [
+    32,
+    361.5,
+    146,
+    20.5
+   ],
+   "selected": true,
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "08/12/2026",
+   "frame": [
+    32,
+    384,
+    79,
+    18
+   ],
+   "selected": true,
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Monday: the bar’s hairline. Tuesday: the search field’s place.",
+   "frame": [
+    117,
+    384,
+    222,
+    18
+   ],
+   "selected": true,
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    33.5,
+    407.5,
+    13.5,
+    11
+   ],
+   "identifier": "folder",
+   "selected": true,
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    33.5,
+    404,
+    55,
+    18
+   ],
+   "selected": true,
+   "within": 15
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    470,
+    343,
+    34
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "2 Notes",
+   "frame": [
+    16,
+    470,
+    343,
+    34
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    387,
+    23,
+    44.5,
+    44
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Delete Now",
+   "frame": [
+    612,
+    23,
+    46,
+    44
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Recover",
+   "frame": [
+    666,
+    31,
+    78,
+    28.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    752,
+    23,
+    46,
+    44
+   ],
+   "disabled": true,
+   "within": 23
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Deleted 17 December 2026 at 2:19",
+   "frame": [
+    487.25,
+    78,
+    210.5,
+    16
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Edited 8 December 2026 at 2:19",
+   "frame": [
+    494,
+    98,
+    197,
+    16
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Old standup notes\nMonday: the bar’s hairline. Tuesday: the search field’s place.",
+   "frame": [
+    391,
+    126,
+    362.5,
+    64.5
+   ]
+  }
+ ]
+}

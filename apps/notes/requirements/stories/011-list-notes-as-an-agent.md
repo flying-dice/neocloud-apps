@@ -13,3 +13,7 @@ As an agent working for the person, I want to list notes, optionally by folder o
 - A folder is given by name, ignoring case; an unknown folder fails with "There is no folder called “X”."
 - Search words (all must appear, in any order) match the text of a note, ignoring case, and are at most 100 characters.
 - The operation changes nothing.
+
+## Related
+
+- Design: [Notes API](../designs/002-notes-api.md)

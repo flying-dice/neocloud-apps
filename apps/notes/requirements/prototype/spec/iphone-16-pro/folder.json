@@ -1,0 +1,362 @@
+{
+ "screen": "folder",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797732808552,
+ "screenshot": "folder.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Work"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Folders",
+   "frame": [
+    0,
+    56.33,
+    87,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    180.33,
+    68,
+    41.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    292.67,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "New Note",
+   "frame": [
+    348.33,
+    56.33,
+    45.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Pinned",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    195,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Shell rollout",
+   "frame": [
+    40,
+    208,
+    94.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Friday",
+   "frame": [
+    40,
+    230.33,
+    42,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "One set of elements for every app: nc-app, nc-stack, nc-screen, nc-list.",
+   "frame": [
+    88,
+    230.33,
+    269,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    279,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    20,
+    279,
+    362,
+    38.67
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    317.67,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Review notes",
+   "frame": [
+    40,
+    330.67,
+    105.67,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Yesterday",
+   "frame": [
+    40,
+    353,
+    67.67,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Move Chats and Assistants onto the shell elements.",
+   "frame": [
+    113.67,
+    353,
+    240.67,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    401.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Previous 30 Days",
+   "frame": [
+    20,
+    401.67,
+    362,
+    38.67
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    440.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Deploy checklist",
+   "frame": [
+    40,
+    453.33,
+    131,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "11/12/2026",
+   "frame": [
+    40,
+    475.67,
+    74,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Build, seal, upload, wait for the listener.",
+   "frame": [
+    120,
+    475.67,
+    240.33,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    542,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "3 Notes",
+   "frame": [
+    20,
+    542,
+    362,
+    33.67
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

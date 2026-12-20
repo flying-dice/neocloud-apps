@@ -1,0 +1,161 @@
+{
+ "screen": "note-menu",
+ "app": "NotesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733113125,
+ "screenshot": "note-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    337,
+    -82.5,
+    562,
+    439
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    487,
+    67.5,
+    262,
+    43.5
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Pin Note",
+   "frame": [
+    487,
+    67.5,
+    262,
+    43.5
+   ],
+   "identifier": "pin",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "pin",
+   "frame": [
+    699,
+    79,
+    20,
+    21.5
+   ],
+   "identifier": "pin",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    487,
+    111.5,
+    262,
+    43.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Move to Folder",
+   "frame": [
+    487,
+    111.5,
+    262,
+    43.5
+   ],
+   "identifier": "folder",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    728.5,
+    127.5,
+    8,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "move",
+   "frame": [
+    697.5,
+    124.5,
+    23,
+    17.5
+   ],
+   "identifier": "folder",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    487,
+    163,
+    262,
+    43.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Delete",
+   "frame": [
+    487,
+    163,
+    262,
+    43.5
+   ],
+   "identifier": "trash",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    699.5,
+    174,
+    19.5,
+    20.5
+   ],
+   "identifier": "trash",
+   "within": 8,
+   "optional": true
+  }
+ ]
+}
