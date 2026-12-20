@@ -19,16 +19,20 @@ struct SiteListView: View {
                 Section { StatusRows() }
                 Section {
                     ForEach(shown) { site in SiteRow(site: site, chevron: !wide).tag(site.id)
-                        // Swipe right to turn a site on or off in one step (a full swipe), left to remove it.
+                        // Swipe right to turn a site on or off, a full swipe doing it in one step; left to remove it.
+                        // Words, not symbols: a swipe action with a symbol shows only the symbol (iOS and the kit), and
+                        // no symbol says "turn off" without them. As Reminders' Details and Delete. Turn On is blue, as
+                        // Mail's Unread; Turn Off the default grey; Remove red, asking first, so it has no full swipe.
                         .swipeActions(edge: .leading, allowsFullSwipe: true) {
-                            Button { store.setEnabled(site.id, !site.enabled) } label: {
-                                Label(site.enabled ? "Turn Off" : "Turn On", systemImage: site.enabled ? "circle" : "checkmark.circle")
-                            }
-                            .tint(site.enabled ? .gray : .green)
-                            .disabled(store.inFlight)
+                            Button(site.enabled ? "Turn Off" : "Turn On") { store.setEnabled(site.id, !site.enabled) }
+                                .tint(site.enabled ? .gray : .blue)
+                                .disabled(store.inFlight)
                         }
-                        .swipeActions(edge: .trailing) {
-                            Button(role: .destructive) { removing = site } label: { Label("Remove", systemImage: "trash") }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            // Red, without the destructive role: that role animates the row away at once, before the
+                            // question below is answered.
+                            Button("Remove") { removing = site }
+                                .tint(.red)
                                 .disabled(store.inFlight)
                         }
                     }
@@ -103,7 +107,7 @@ struct StatusRows: View {
             let status = store.status
             row(icon: status.tone == .good ? "checkmark.circle.fill" : status.tone == .idle ? "circle" : "exclamationmark.triangle.fill",
                 tint: status.tone == .good ? .green : status.tone == .idle ? .secondary : .orange,
-                title: status.label, detail: store.dockerLabel, working: status.tone == .working)
+                title: status.label, detail: store.changeLabel ?? store.dockerLabel, working: status.tone == .working)
         }
     }
 
@@ -133,14 +137,15 @@ struct SiteRow: View {
     var body: some View {
         let state = store.state(of: site)
         HStack(spacing: 12) {
-            SiteTile(state: state)
+            // While its change is made, a spinner stands in its tile and its line says which way (story 006), as
+            // Settings' Wi-Fi puts a spinner where the tick goes while it joins a network.
+            SiteTile(state: state, busy: store.changing == site.id)
             VStack(alignment: .leading, spacing: 2) {
                 Text(site.name).lineLimit(1)
                 Text(store.line(of: site)).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
-            if store.changing == site.id { ProgressView() }
-            else if chevron { Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary) }
+            if chevron { Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary) }
         }
         .padding(.vertical, 1)
         .alignmentGuide(.listRowSeparatorLeading) { _ in 41 }
@@ -148,13 +153,21 @@ struct SiteRow: View {
 }
 
 /// Settings' white-on-colour icon: blue when the site is served or about to be, grey when off, orange with a warning
-/// when its folder is missing.
+/// when its folder is missing. A spinner in its place while the site is turning on or off.
 struct SiteTile: View {
     let state: SiteState
+    var busy = false
     var size: CGFloat = 29
     var body: some View {
+        if busy {
+            ProgressView().frame(width: size, height: size).accessibilityHidden(true)
+        } else {
+            tile
+        }
+    }
+    private var tile: some View {
         let missing = if case .missing = state { true } else { false }
-        Image(systemName: missing ? "exclamationmark.triangle.fill" : "globe")
+        return Image(systemName: missing ? "exclamationmark.triangle.fill" : "globe")
             .font(.system(size: size * 0.55, weight: .medium))
             .foregroundStyle(.white)
             .frame(width: size, height: size)

@@ -18,18 +18,22 @@ struct SiteView: View {
                     // The switch is named by the site, for assistive technology too (story 006).
                     Toggle(isOn: Binding(get: { site.enabled }, set: { store.setEnabled(site.id, $0) })) {
                         HStack(spacing: 12) {
-                            SiteTile(state: state)
+                            SiteTile(state: state, busy: store.changing == site.id)
                             Text(site.name).lineLimit(2)
                         }
                     }
                     .accessibilityLabel(site.name)
                     .disabled(store.inFlight)
                 } footer: {
-                    switch state {
-                    case .off: Text("The site is off. Its addresses work once it’s on.")
-                    case .missing(let why): Text("\(why) \(site.name) isn’t served until its folder is back.").foregroundStyle(Color.warningText)
-                    case .applying: Text("The server is being updated. The site is served once it’s running.")
-                    case .served: Text("Served to everyone on your network.")
+                    if store.changing == site.id {
+                        Text(site.enabled ? "Turning on \(site.name)…" : "Turning off \(site.name)…")
+                    } else {
+                        switch state {
+                        case .off: Text("The site is off. Its addresses work once it’s on.")
+                        case .missing(let why): Text("\(why) \(site.name) isn’t served until its folder is back.").foregroundStyle(Color.warningText)
+                        case .applying: Text("The server is being updated. The site is served once it’s running.")
+                        case .served: Text("Served to everyone on your network.")
+                        }
                     }
                 }
                 Section("Addresses") {

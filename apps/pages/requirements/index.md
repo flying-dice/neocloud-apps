@@ -48,6 +48,7 @@ get them served again when they aren't, without knowing Docker or nginx.
 - [Pages follows iOS 18 Settings](decisions/003-pages-follows-settings.md)
 - [Folders are checked only on this machine's Docker](decisions/004-folders-checked-only-on-this-machine.md)
 - [A site is turned on or off from the list by swiping, and in the site by its switch](decisions/005-turn-on-or-off-from-the-list-by-swiping.md)
+- [A site that is changing says so in its own row](decisions/006-a-changing-site-says-so-in-its-row.md)
 
 ## Non-functional requirements
 

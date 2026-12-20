@@ -1,0 +1,334 @@
+{
+ "screen": "changing-site",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749467087,
+ "screenshot": "changing-site.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Blog"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Sites",
+   "frame": [
+    0,
+    56.33,
+    91,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Blog",
+   "frame": [
+    183,
+    68,
+    36,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "switch",
+   "name": "Blog",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "value": "0",
+   "disabled": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    44.67,
+    147.33,
+    20,
+    20
+   ],
+   "value": "1",
+   "disabled": true,
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    44.67,
+    147.33,
+    20,
+    20
+   ],
+   "value": "1",
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Blog",
+   "frame": [
+    81,
+    147.17,
+    34.33,
+    20.33
+   ],
+   "disabled": true,
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    313,
+    142,
+    51,
+    31
+   ],
+   "value": "0",
+   "disabled": true,
+   "within": 4
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Turning off Blog…",
+   "frame": [
+    20,
+    179.33,
+    362,
+    33.67
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    213,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "ADDRESSES",
+   "frame": [
+    20,
+    213,
+    362,
+    38.67
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    251.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "studio.local:8081",
+   "frame": [
+    20,
+    251.67,
+    362,
+    44
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    295.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "blog.home",
+   "frame": [
+    20,
+    295.67,
+    362,
+    44
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    357.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "FOLDER",
+   "frame": [
+    20,
+    357.33,
+    362,
+    38.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    396,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "/Users/me/Sites/blog",
+   "frame": [
+    20,
+    396,
+    362,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    475.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Remove Site",
+   "frame": [
+    20,
+    475.33,
+    362,
+    44
+   ],
+   "disabled": true,
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    519.33,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "The site is no longer served. Its folder is not touched.",
+   "frame": [
+    20,
+    519.33,
+    362,
+    33.67
+   ],
+   "within": 24
+  }
+ ]
+}

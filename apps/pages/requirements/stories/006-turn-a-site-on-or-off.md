@@ -22,3 +22,5 @@ setup.
 - Story: [See what the server is doing](001-see-what-the-server-is-doing.md)
 - Design: [Pages](../designs/001-pages.md)
 - Decision: [The server is one container, rebuilt on every change](../decisions/002-one-server-rebuilt-on-every-change.md)
+- Decision: [A site is turned on or off from the list by swiping](../decisions/005-turn-on-or-off-from-the-list-by-swiping.md)
+- Decision: [A site that is changing says so in its own row](../decisions/006-a-changing-site-says-so-in-its-row.md)

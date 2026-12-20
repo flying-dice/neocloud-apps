@@ -166,8 +166,11 @@ let sampleLog = [
     var current = true
     var serverProblem: String? = nil
     var rebuilding = false
-    /// The site whose change is being made, while it is.
+    /// The site whose change is being made, while it is: its row and its page say so (story 006).
     var changing: Int? = nil
+    /// How long the simulated rebuild takes: 0 applies at once (`-selftest`), nil holds the change (`-hold`).
+    var rebuildDelay: Double? = Store.defaultDelay
+    static var defaultDelay: Double? = 1.5
     var docker: Docker = .thisMachine
     var dockerDraft = ""
     var dockerDown = false
@@ -220,7 +223,8 @@ let sampleLog = [
     }
     /// A site's line in the list: its addresses when served, otherwise why not.
     func line(of s: Site) -> String {
-        switch state(of: s) {
+        if changing == s.id { return s.enabled ? "Turning On…" : "Turning Off…" }
+        return switch state(of: s) {
         case .off: "Off"
         case .missing(let why): why
         case .applying: "Not served yet"
@@ -230,6 +234,11 @@ let sampleLog = [
     var servable: [Site] { sites.filter { $0.enabled && folderProblem($0.folder) == nil } }
     /// A change is being made: nothing else can start.
     var inFlight: Bool { changing != nil || rebuilding }
+    /// The change being made, in words, for the status row: which site, and which way.
+    var changeLabel: String? {
+        guard let s = site(changing) else { return nil }
+        return (s.enabled ? "Turning on " : "Turning off ") + s.name
+    }
     var canAdd: Bool { load == .ready && !inFlight && sites.count < Limits.sites }
 
     var status: Status {
@@ -276,9 +285,13 @@ let sampleLog = [
     func tryAgain() { serverProblem = nil; dockerDown = false; stale = false; load = load == .failed ? .ready : load; apply() }
 
     // MARK: Sites
+    /// Saved at once; the server is then rebuilt, and until it is, the site's row and page say it is turning on or off
+    /// and nothing else can be changed (story 006).
     func setEnabled(_ id: Int, _ on: Bool) {
         guard let i = sites.firstIndex(where: { $0.id == id }), !inFlight else { return }
-        sites[i].enabled = on; apply()
+        sites[i].enabled = on; changing = id; rebuilding = true
+        guard let delay = rebuildDelay else { return }
+        if delay == 0 { apply() } else { DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.apply() } }
     }
     func remove(_ id: Int) {
         guard !inFlight else { return }
@@ -363,6 +376,7 @@ let sampleLog = [
 enum SelfTest {
     static func run() -> Bool {
         var failures = 0
+        Store.defaultDelay = 0
         func expect(_ ok: Bool, _ what: String) { print((ok ? "PASS " : "FAIL ") + what); if !ok { failures += 1 } }
         let s = Store()
         expect(s.sorted.map(\.name).first == "Blog" && s.sorted.map(\.name).last == "Wiki", "002 sites in order of name, ignoring case")
@@ -391,6 +405,13 @@ enum SelfTest {
         expect(e.sheet.map(e.canSave) == false, "005 nothing changed, nothing to save")
         e.sheet?.input.name = "Blog 2"; e.sheet?.input.name = "Blog"
         expect(e.sheet?.dirty == false, "008 putting a value back counts as no change")
+        let c = Store(); c.rebuildDelay = nil; c.setEnabled(1, false)
+        expect(c.line(of: c.site(1)!) == "Turning Off…" && c.changeLabel == "Turning off Blog" && c.status.label == "Restarting", "006 the changing site is named while the change is made")
+        expect(c.line(of: c.site(2)!) == "Not served yet", "001 while rebuilt, no other site claims to be served")
+        c.setEnabled(3, true)
+        expect(c.site(3)?.enabled == false && !c.canAdd, "006 no other change can start while one is made")
+        c.apply()
+        expect(c.changing == nil && c.line(of: c.site(1)!) == "Off", "006 the change made, the row says Off")
         let o = Store(); for id in [1, 2, 4, 5, 7, 8] { o.setEnabled(id, false) }
         expect(o.container == .absent && o.status.label == "Every Site Is Off" && o.sites.count == 9, "006 the last site off removes the server, keeps the sites")
         o.setEnabled(1, true)

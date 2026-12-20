@@ -10,6 +10,9 @@
 //   -stopped     the server isn't running   -restarting   it keeps restarting   -rebuilding   it is being rebuilt
 //   -dockerdown  Docker doesn't answer  -remote   another machine's Docker   -stale   a refresh failed
 //   -failed      Pages didn't load      -unavailable   this node can't host sites   -logfailed   the log couldn't be read
+//   -hold        a change, once made, is held mid-rebuild (the site turning on or off stays so)
+//   -turn <id>   turn that site on or off, as its switch does (with -hold, it stays turning on or off)
+//   -swipe <id> <leading|trailing>   that site's row with its swipe actions open (SwipeCapture.swift)
 //   -expanded    iPad: the site fills the window (the places are reached by a tap: Pages, or Show Sidebar on iPad)
 //   -selftest    check the stories' rules, print PASS/FAIL, exit
 import SwiftUI
@@ -93,6 +96,7 @@ struct RootView: View {
         if args.contains("-stopped") { store.container = .stopped }
         if args.contains("-restarting") { store.container = .restarting; store.serverProblem = "Port 8081 is already in use on this machine." }
         if args.contains("-rebuilding") { store.rebuilding = true }
+        if args.contains("-hold") { store.rebuildDelay = nil }
         if args.contains("-dockerdown") { store.dockerDown = true; store.current = false }
         if args.contains("-remote") { store.docker = .remote("tcp://192.168.1.20:2375") }
         if args.contains("-stale") { store.stale = true }
@@ -122,7 +126,16 @@ struct RootView: View {
                 store.openEdit(site)
                 if args.contains("-discard") { store.sheet?.input.name += " and Journal" }
             }
+            // XCUITest's tap on a Toggle row lands on its label, which doesn't flip it: the switch is flipped here.
+            if let id = value("-turn").flatMap(Int.init), let site = store.site(id) { store.setEnabled(id, !site.enabled) }
             if args.contains("-remove") { store.removing = store.site(store.selection) }
+            if let id = value("-swipe").flatMap(Int.init) {
+                let shown = store.visible(in: store.place ?? .all)
+                if let item = shown.firstIndex(where: { $0.id == id }) {
+                    let side = args.drop(while: { $0 != "-swipe" }).dropFirst(2).first
+                    SwipeCapture.open(item: item, count: shown.count, leading: side != "trailing")
+                }
+            }
         }
     }
 }
