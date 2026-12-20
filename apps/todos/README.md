@@ -30,8 +30,19 @@ The backend's `PUT /api/lists/<id>` (a list's name and colour, story 015) was ad
 
 - **Rows of 44 pt with a 30 pt tile** (`TileLabel.svelte`): the shell's `nc-row symbol tile` draws Settings' 29 pt tile
   with 11 pt above and below (51 pt rows); the prototype's rows are 44 pt.
-- **A row's separator from its text** where the row's content is the app's own (the checklist, the places): the kit
-  starts it at the content's edge (20 pt), the prototype at the title (59 pt, 82 pt on the overview).
+- **Row separators** (`src/rows.css`), three gaps in the kit and shell, each seen on every list (Chats' too):
+  - *Drawn at all, one device pixel thick.* The kit's hairline is a box of 1/scale px, which Chromium on macOS lays out
+    in whole CSS pixels: measured on Work, the line under row 2 (y 162.67–163.0) was never drawn and the My Lists lines
+    were 3 device px. A 1 px box scaled to the hairline draws one device pixel wherever it falls.
+  - *From the text*, where the row's content is the app's own (the checklist, the places, Details' Due Date and Flag):
+    the kit starts it at the row's margin (20 pt), the prototype at the title (59 pt; 62 and 65 pt after a tile). Each
+    such content names its kind (`data-separator`) and the separator starts there.
+  - *Under a plain list's last row*: the shell's `nc-section` hides the last row's separator in every list; Reminders'
+    checklist (and the kit's own plain list) draws it. Drawn by the app as the last row's `::after` (it doesn't slide with
+    a swipe, as the kit's does).
+- **A solid menu platter** (`src/menu.css`): the kit's menu is a backdrop blur under a 64% tint; where the blur isn't
+  drawn (the spec's Chromium; WebKit's screenshot path) the rows behind read through it (Work › ⋯). The page's own
+  colour under the panel gives the same platter (31 over black, 245.5 over white) and keeps it solid everywhere.
 - **A multi-line text field** (`AutoText.svelte`, the title and notes): `nc-text-field` is one line and `nc-text-view`
   has no placeholder or input events.
 - **The colour-swatch row** (design, Known limits 6) and **the refused field's sentence** (decision 010; Known limits 7).

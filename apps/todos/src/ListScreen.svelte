@@ -84,7 +84,7 @@
       <Unavailable image="checkmark.circle" text="No Todos" secondary="Tap + to add a todo." />
     {/if}
   {:else if app.phase === 'ready'}
-    <nc-list appearance="plain" {@attach rowMenus}>
+    <nc-list class="checklist" appearance="plain" {@attach rowMenus}>
       <nc-section>
         {#each todos as todo (todo.id)}
           <TodoRow {todo} showList={isSmart(place)} onopen={() => openTodoById(todo.id)} />
@@ -92,7 +92,7 @@
         {#if adding}
           <!-- The todo being added: an empty circle and its title field (rule 16). -->
           <nc-row selectable="false" data-testid="new-row">
-            <span class="new">
+            <span class="new" data-separator="checklist">
               <span class="circle"><nc-image-view image="circle" point-size="22" tint-color="secondaryLabel" aria-hidden="true"></nc-image-view></span>
               <span class="field">
                 <nc-text-field border-style="none" placeholder="New Todo" return-key-type="next" tint-color={placeColour(app.board, place)}

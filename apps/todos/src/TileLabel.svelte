@@ -10,7 +10,7 @@
   let { symbol, colour, text, value, gap = 12 }: { symbol: string; colour: string; text: string; value?: string | null; gap?: number } = $props();
 </script>
 
-<span class="label" style:column-gap={gap + 'px'}>
+<span class="label" data-separator={`tile-${gap}`} style:column-gap={gap + 'px'}>
   <img src={iconTile(symbol, colour, 30)} alt="" width="30" height="30" />
   <span class="text">{text}</span>
   {#if value != null}<span class="value">{value}</span>{/if}

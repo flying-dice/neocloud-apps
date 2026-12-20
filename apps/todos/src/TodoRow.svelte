@@ -16,7 +16,7 @@
 
 <nc-row data-testid={'todo-' + todo.id} data-id={todo.id} aria-label={label} current={(!app.compact && !searchResult && app.todo === todo.id) || undefined}
   onselect={onopen}>
-  <span class="todo">
+  <span class="todo" data-separator="checklist">
     <!-- data-action: the circle acts alone, and doesn't open the row (the kit's cell leaves such controls be). -->
     <button class="circle" data-action data-testid={'complete-' + todo.id} aria-label={`${done ? 'Restore' : 'Complete'} ${todo.title}`}
       onclick={(event) => { event.stopPropagation(); toggleDone(todo.id); }}>

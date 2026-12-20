@@ -2,6 +2,8 @@ import { mount } from 'svelte';
 import '@neocloud/shell';
 import { registerSymbols } from '@neocloud/kit/foundation';
 import App from './App.svelte';
+import './rows.css';
+import './menu.css';
 
 // The flag (Flagged, a flagged todo, its Flag row) isn't among the kit's symbols yet: drawn here until it is (README).
 registerSymbols({

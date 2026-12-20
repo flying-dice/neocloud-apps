@@ -62,7 +62,7 @@
   <nc-section>
     <!-- Reminders' Date: a switch, the day under its name, and (tapping it) the month's days below. -->
     <nc-row selectable="false">
-      <span class="due">
+      <span class="due" data-separator="tile-15">
         <button class="label" data-action data-testid="due-date" aria-label={todo.due ? `Due Date, ${dueText}` : 'Due Date'}
           onclick={() => { if (todo.due) app.calendar = !app.calendar; }}>
           <img src={iconTile('calendar', 'systemRed', 30)} alt="" width="30" height="30" />

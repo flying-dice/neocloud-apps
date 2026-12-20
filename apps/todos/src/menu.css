@@ -1,0 +1,9 @@
+/*
+ * A menu's platter is solid, as the prototype's: nothing behind it can be read (iOS 18's menus blur what is behind
+ * them out of reading). The kit draws the platter as a blur of what is behind plus a translucent tint (64% in dark)
+ * fitted to its colour over a black or white page; where the blur isn't drawn (Chromium's and WebKit's screenshot
+ * paths here: measured, text behind stays sharp under the tint) the rows behind read through it. The page's own
+ * colour under the tint gives the same platter (31 over black in dark, 245.5 over white in light) and keeps it solid
+ * in every engine. App-local until the kit's menu does this itself (README: shared need).
+ */
+nc-menu::part(menu) { border-radius: 14px; background: var(--nc-color-system-background); }
