@@ -67,10 +67,11 @@ the unserved actions out of sight.
   restart tile: `arrow.clockwise`), `arrow.right` (a port's arrow: the → character).
 - `nc-alert-controller`'s card has no `alertdialog` role or name (the app sets them); its message runs paragraphs
   together; its action sheet's header sits a few points off UIKit's (screens.json `tolerance`).
-- The kit's context menu for a lifted row (no preview) is always placed below the row (`preferredEdge: 'bottom'` in
-  `context-menu.ts`) and isn't fitted to the screen as a preview's is (`fitPreviewAndMenu`): near the screen's foot it
-  runs off the bottom (`hold`: Remove… is cut), where iOS 18 puts it above the row. It also lines up with the row's
-  trailing edge, where the prototype's lines up with the leading edge.
+- The kit's context menu for a lifted row was fixed with this app (`packages/kit`, `context-menu.ts`): a list row (the
+  shell's `nc-row` too) lifts as a copy, an inset card at most the window's width less 16 pt each side (a plain row
+  shrinks to it, as iOS 18 does); its menu goes above the row when below it would run into the bottom safe area, lines
+  up with the leading edge under a row as wide as the window, and the screen behind is blurred itself, so nothing at
+  its foot stays sharp. `hold` is checked at the default tolerance.
 - `nc-row` has no way to size its `symbol` (the list's default is the large scale); the app sets a content configuration.
 - `NCContextMenuInteraction` on a list row doesn't stop the row's own tap: a hold both opens the menu and opens the row.
   The list's `contextMenuProvider` doesn't have this, so the app uses it.
