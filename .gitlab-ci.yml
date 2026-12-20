@@ -37,14 +37,8 @@ build:
       when: never
     - when: on_success
 
-# The UI spec: each app with a prototype spec (requirements/prototype/spec) is type-checked (svelte-check, TypeScript),
-# then built and checked screen by screen against its SwiftUI prototype (packages/tooling/prototype-spec). This is the
-# check that the product matches the design.
-spec:
-  stage: test
-  needs: [build]
-  # Not blocking until the spec measures text the same on the Linux runner as on macOS (#9).
-  allow_failure: true
+# Each app with a prototype spec (requirements/prototype/spec), one job per app.
+.each-app:
   parallel:
     matrix:
       - APP: [assistants, chats, containers, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
@@ -52,9 +46,25 @@ spec:
     - if: '$DEV_APPS'
       when: never
     - when: on_success
+
+# The type check (svelte-check, TypeScript) of each app. It blocks: the build doesn't type-check.
+check:
+  extends: .each-app
+  stage: test
   script:
     - cd apps/$APP
     - bun run check
+
+# The UI spec: each app built and checked screen by screen against its SwiftUI prototype
+# (packages/tooling/prototype-spec). This is the check that the product matches the design. It reports but doesn't
+# block until the Linux runner measures text the same as macOS (flying-dice/nc/neocloud-apps#9).
+spec:
+  extends: .each-app
+  stage: test
+  needs: [build]
+  allow_failure: true
+  script:
+    - cd apps/$APP
     - bunx playwright install --with-deps --only-shell chromium
     - bun run test:spec
   artifacts:
