@@ -5,7 +5,7 @@
  * animator's completions run after dismissal). Usually created by a collection view on long-press or right-click.
  */
 import { html, css, nothing } from 'lit';
-import { define, closestComposed } from '../../foundation/view.js';
+import { define, closestComposed, isKind } from '../../foundation/view.js';
 import { presentMenu, NCContextMenuInteractionCommitAnimator, type NCContextMenuConfiguration, type NCMenu } from '../../foundation/menu.js';
 import { NCPresentedView } from './presentation.js';
 
@@ -20,6 +20,16 @@ const LIFT_DRAW_DY = 0.17;
 /** Regular width (iPad Pro 13", projects-list-context-menu): the lifted row is 750 x 54 pt against its 720 x 52 pt row. */
 const LIFT_SCALE_REGULAR = 1.042;
 const LIFT_RADIUS = 13;
+/**
+ * Compact width: the lifted card keeps 16 pt from each side of the window. A row as wide as the screen (a plain list's)
+ * shrinks to fit, the same both ways (prototype, iPhone 16 Pro: a 402 x 66.33 row lifts to a 370 x 61.33 card at 16 pt,
+ * centred on the row); an inset-grouped row (346 pt) lifts to the same 370 pt.
+ */
+const LIFT_MARGIN = 16;
+/** Compact width: a lifted row's menu ends at least 20 pt above the bottom safe area, as a preview's does; else it goes above the row. */
+const MENU_FOOT_CLEARANCE = 20;
+/** The screen behind the menu is blurred by this much (the backdrop's blur, or the receded content's own). */
+const BACKDROP_BLUR = 12;
 /** UIKit pushes the screen behind a context menu back to 0.967 of its size about the window's centre (probe: the blurred list icon sits 14 px right and 17 px below where the unscaled page puts it: 0.968 / 0.967 of its distance from the centre). */
 const BACKDROP_SCALE = 0.967;
 
@@ -50,6 +60,9 @@ export class NCContextMenuView extends NCPresentedView {
        content gains a faint violet (black → 5, 4, 9; 41 → 37). */
     .backdrop { position: absolute; inset: 0; background: rgba(0, 0, 16, 0.19); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
       opacity: 0; transition: opacity 0.25s ease; }
+    /* The receded screen is blurred itself (recedeBackground), so the backdrop only tints: a backdrop filter can leave
+       content at the window's foot sharp (Chromium, the last row of a list running past the foot). */
+    :host([receded]) .backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
     :host([dark]) .backdrop { background: rgba(23, 18, 41, 0.22); }
     :host([phase=shown]) .backdrop { opacity: 1; }
     /* Regular width (iPad Pro 13 shots): the screen behind is only dimmed 20% (242 to 194, black stays black), neither blurred nor tinted. */
@@ -109,8 +122,13 @@ export class NCContextMenuView extends NCPresentedView {
     } else if (src) {
       // probe (iPhone, projects-list-context-menu): UIKit lifts the pressed row to a tertiary-background card scaled 1.069 about its
       // centre (346 x 46.33 to 370 x 49.67) with continuous 13 pt corners; the backdrop's hole follows the lifted card.
-      const s = this.liftScale;
-      const w = src.width * s, h = src.height * (this.regular ? s : LIFT_SCALE_Y);
+      this.sourceRect = src;
+      let sx = this.liftScale, sy = this.regular ? sx : LIFT_SCALE_Y;
+      const room = winRect.width - 2 * LIFT_MARGIN;
+      // A plain list's row (prototype, dark: #1C1C1E) lifts in its own background, elevated, not the tertiary one.
+      if (!this.regular && src.width * sx > room) { sx = sy = room / src.width; this.liftBackground = 'systemBackground'; }
+      this.liftScales = { x: sx, y: sy };
+      const w = src.width * sx, h = src.height * sy;
       this.sourceHole = { x: src.left - winRect.left + (src.width - w) / 2, y: src.top - winRect.top + (src.height - h) / 2, w, h, W: winRect.width, H: winRect.height };
       this.liftSource();
     }
@@ -135,14 +153,34 @@ export class NCContextMenuView extends NCPresentedView {
     // simulator shots (iPhone): the menu sits 16 pt below the preview. Without one, UIKit lifts a row to the preview
     // scale (about 1.07: a 346 x 46.33 row lifts to 370 x 49.67) and the menu sits 16 pt below the lifted row. iPad Pro 13" (XCUITest):
     // the gap below a row is 20.97 under a 46.52 pt row and 22.95 under a 61.53 pt one, about 16 + 0.11 x height.
-    const el = presentMenu(menu, anchor, { preferredEdge: 'bottom', dismissesOnOutsideTap: false, dimsSource: false, spacing: this.preview ? 16 : inlineSource ? 0.5 : this.regular ? 16 + srcHeight * (0.11 - (LIFT_SCALE_REGULAR - 1) / 2) : 16.17,
+    const spacing = this.preview ? 16 : inlineSource ? 0.5 : this.regular ? 16 + srcHeight * (0.11 - (LIFT_SCALE_REGULAR - 1) / 2) : 16.17;
+    const el = presentMenu(menu, anchor, { preferredEdge: 'bottom', dismissesOnOutsideTap: false, dimsSource: false, spacing,
       alignment: this.menuAlignment(), frame: this.preview && this.regular ? this.regularMenuFrame() : undefined });
     if (!el) return;
     this.menuEl = el;
     el.addEventListener('didDismiss', () => this.dismiss(), { once: true });
     if (this.liftClone && !this.regular) this.recedeBackground();
     // UIKit lifts the preview so the preview and the menu below it fit between the safe areas.
-    requestAnimationFrame(() => { void this.fitPreviewAndMenu(el); });
+    requestAnimationFrame(() => { void this.fitPreviewAndMenu(el); this.fitLiftedMenu(el, spacing); });
+  }
+
+  /**
+   * Compact width, a lifted row (no preview): the menu hangs below the row when it ends clear of the bottom safe area,
+   * else above it (prototype, iPhone 16 Pro: a row near the foot has its menu above, 16 pt over the lifted card).
+   */
+  private fitLiftedMenu(menuEl: HTMLElement, spacing: number) {
+    const h = this.sourceHole;
+    const panel = menuEl.shadowRoot?.querySelector('.panel') as HTMLElement | null;
+    if (this.preview || this.regular || !h || !panel) return;
+    const style = getComputedStyle(this);
+    const safeTop = parseFloat(style.getPropertyValue('--nc-safe-area-top')) || 0;
+    const safeBottom = parseFloat(style.getPropertyValue('--nc-safe-area-bottom')) || 0;
+    const fitsBelow = h.y + h.h + spacing + panel.offsetHeight + MENU_FOOT_CLEARANCE + safeBottom <= h.H;
+    const fitsAbove = h.y - spacing - panel.offsetHeight >= safeTop + 8;
+    if (fitsBelow || !fitsAbove) return;
+    const m = menuEl as HTMLElement & { preferredEdge: string; requestUpdate(): void };
+    m.preferredEdge = 'top';
+    m.requestUpdate();
   }
 
   /**
@@ -152,13 +190,15 @@ export class NCContextMenuView extends NCPresentedView {
    * and under a link left of centre in text (136…192 pt of 402). The trailing side and the 16 pt tolerance are EST.
    */
   private menuAlignment(): 'leading' | 'center' | 'trailing' {
-    const src = this.source?.getBoundingClientRect();
+    // A row lifted in place is drawn scaled: its place in the window is the rect it had before.
+    const src = this.sourceRect ?? this.source?.getBoundingClientRect();
     const win = (closestComposed(this, 'nc-window, [nc-window]') as HTMLElement | null)?.getBoundingClientRect();
     if (!src || !win) return 'center';
     const rtl = getComputedStyle(this).direction === 'rtl';
     const startGap = rtl ? win.right - src.right : src.left - win.left, endGap = rtl ? src.left - win.left : win.right - src.right;
     if (startGap >= 1 && endGap >= 1 && Math.abs(startGap - endGap) <= 16) return 'center';
-    return endGap < startGap ? 'trailing' : 'leading';
+    // A row as wide as the window (both gaps 0) is leading.
+    return endGap < startGap - 0.5 ? 'trailing' : 'leading';
   }
 
   /**
@@ -210,25 +250,39 @@ export class NCContextMenuView extends NCPresentedView {
     (menuEl as HTMLElement & { requestUpdate(): void }).requestUpdate();
   }
 
-  private receded: [HTMLElement, string, string][] = [];
-  /** Scale the window's own content (not presentations) back, once the menu and the lifted card are placed. */
+  private receded: [HTMLElement, string, string, string][] = [];
+  /**
+   * Scale the window's own content (not presentations) back, once the menu and the lifted card are placed, and blur it
+   * and any presentation under this one (the backdrop then only tints: see :host([receded])).
+   */
   private recedeBackground() {
     const win = closestComposed(this, 'nc-window, [nc-window]') as HTMLElement | null;
     if (!win || this.receded.length) return;
     for (const child of Array.from(win.children) as HTMLElement[]) {
-      if (child === this || child.slot || getComputedStyle(child).position === 'fixed') continue;
-      this.receded.push([child, child.style.transform, child.style.transformOrigin]);
+      if (child === this || child === this.menuEl || child.slot) continue;
+      this.receded.push([child, child.style.transform, child.style.transformOrigin, child.style.filter]);
+      child.style.filter = `${child.style.filter} blur(${BACKDROP_BLUR}px)`.trim();
+      if (getComputedStyle(child).position === 'fixed') continue;
       const r = win.getBoundingClientRect(), c = child.getBoundingClientRect();
       child.style.transformOrigin = `${r.left + r.width / 2 - c.left}px ${r.top + r.height / 2 - c.top}px`;
       child.style.transform = `${child.style.transform} scale(${BACKDROP_SCALE})`.trim();
     }
+    this.toggleAttribute('receded', true);
   }
   private restoreBackground() {
-    for (const [e, t, o] of this.receded) { e.style.transform = t; e.style.transformOrigin = o; }
+    for (const [e, t, o, f] of this.receded) { e.style.transform = t; e.style.transformOrigin = o; e.style.filter = f; }
     this.receded = [];
+    this.toggleAttribute('receded', false);
   }
 
   private get liftScale() { return this.regular ? LIFT_SCALE_REGULAR : LIFT_SCALE; }
+  /** The source's frame before it was lifted. */
+  private sourceRect: DOMRect | null = null;
+  /** How much the lifted card is scaled from the source, each way. */
+  private liftScales = { x: LIFT_SCALE, y: LIFT_SCALE_Y };
+  /** The lifted card's background: UIKit's tertiary one (probe, inset-grouped rows), a plain row's own. */
+  private liftBackground: 'tertiarySystemBackground' | 'systemBackground' = 'tertiarySystemBackground';
+  private get liftBackgroundVar() { return this.liftBackground === 'systemBackground' ? 'var(--nc-color-system-background)' : 'var(--nc-color-tertiary-system-background)'; }
   private lifted = false;
   private liftSize = { w: 1, h: 1 };
   private liftClone: HTMLElement | null = null;
@@ -242,18 +296,26 @@ export class NCContextMenuView extends NCPresentedView {
     const el = this.source as (HTMLElement & { isHighlighted?: boolean; cellBackgroundColor?: string | null }) | null;
     const h = this.sourceHole;
     if (!el || !h) return;
-    if (!/-cell$/.test(el.localName)) { this.liftSourceInPlace(); return; }
+    if (!/-cell$/.test(el.localName) && !isKind(el, 'listCell')) { this.liftSourceInPlace(); return; }
     const clone = el.cloneNode(true) as HTMLElement & { isHighlighted?: boolean; cellBackgroundColor?: string | null };
-    const props = (el.constructor as unknown as { elementProperties?: Map<string, unknown> }).elementProperties;
-    // Properties kept in private fields behind accessors (the configurations) are not Lit properties.
-    for (const key of [...(props?.keys() ?? []), 'contentConfiguration', 'backgroundConfiguration']) {
-      if (typeof key !== 'string' || key === 'isHighlighted') continue;
-      try { (clone as unknown as Record<string, unknown>)[key] = (el as unknown as Record<string, unknown>)[key]; } catch { /* read-only */ }
-    }
+    // cloneNode copies attributes only. The cell's properties, and those of the elements in its light DOM (an app's row
+    // content: a framework sets an nc-image-view's `image` as a property), are copied too.
+    const copyProperties = (from: Element, to: Element, extra: string[] = []) => {
+      const props = (from.constructor as unknown as { elementProperties?: Map<string, unknown> }).elementProperties;
+      if (!props && !extra.length) return;
+      // Properties kept in private fields behind accessors (the configurations) are not Lit properties.
+      for (const key of [...(props?.keys() ?? []), ...extra]) {
+        if (typeof key !== 'string' || key === 'isHighlighted') continue;
+        try { (to as unknown as Record<string, unknown>)[key] = (from as unknown as Record<string, unknown>)[key]; } catch { /* read-only */ }
+      }
+    };
+    copyProperties(el, clone, ['contentConfiguration', 'backgroundConfiguration']);
+    const fromAll = el.querySelectorAll('*'), toAll = clone.querySelectorAll('*');
+    fromAll.forEach((from, i) => { if (toAll[i] && from.localName.includes('-')) copyProperties(from, toAll[i]); });
     clone.isHighlighted = false;
-    clone.cellBackgroundColor = 'tertiarySystemBackground';
+    clone.cellBackgroundColor = this.liftBackground;
     const src = el.getBoundingClientRect();
-    clone.setAttribute('style', `position:relative;display:block;margin:0;transform:none;width:${src.width}px;height:${src.height}px;background:var(--nc-color-tertiary-system-background)`);
+    clone.setAttribute('style', `position:relative;display:block;margin:0;transform:none;width:${src.width}px;height:${src.height}px;background:${this.liftBackgroundVar}`);
     this.liftSize = { w: src.width, h: src.height };
     clone.slot = 'lift';
     this.append(clone);
@@ -289,8 +351,8 @@ export class NCContextMenuView extends NCPresentedView {
     }
     el.isHighlighted = false;
     this.cellBackground = el.cellBackgroundColor ?? null;
-    el.cellBackgroundColor = 'tertiarySystemBackground';
-    el.style.cssText += `;transform:scale(${this.liftScale},${this.regular ? this.liftScale : LIFT_SCALE_Y});border-radius:${LIFT_RADIUS}px;overflow:hidden;background:var(--nc-color-tertiary-system-background)`;
+    el.cellBackgroundColor = this.liftBackground;
+    el.style.cssText += `;transform:scale(${this.liftScales.x},${this.liftScales.y});border-radius:${LIFT_RADIUS}px;overflow:hidden;background:${this.liftBackgroundVar}`;
   }
   private unliftSourceInPlace() {
     if (this.liftedStyle === null) return;
