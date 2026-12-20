@@ -1,0 +1,140 @@
+{
+ "screen": "sort-menu",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746223159,
+ "screenshot": "sort-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    204.32,
+    -36.13,
+    544.5,
+    470.75
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    112.37,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "CPU",
+   "frame": [
+    352.82,
+    112.37,
+    247.5,
+    43.07
+   ],
+   "selected": true,
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    363.71,
+    127.22,
+    14.85,
+    13.86
+   ],
+   "identifier": "checkmark",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    155.93,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Memory",
+   "frame": [
+    352.82,
+    155.93,
+    247.5,
+    43.07
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    199.49,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "PID",
+   "frame": [
+    352.82,
+    199.49,
+    247.5,
+    43.07
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    352.82,
+    243.05,
+    247.5,
+    43.07
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Name",
+   "frame": [
+    352.82,
+    243.05,
+    247.5,
+    43.07
+   ],
+   "within": 8
+  }
+ ]
+}

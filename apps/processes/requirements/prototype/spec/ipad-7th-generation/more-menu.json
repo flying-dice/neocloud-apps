@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797744507078,
+ "launchedAt": 1797746211877,
  "screenshot": "more-menu.png",
  "problems": [],
  "keyboard": null,
@@ -22,10 +22,10 @@
    "role": "img",
    "name": "",
    "frame": [
-    -25,
+    -37,
     -82.5,
-    550,
-    710.5
+    562,
+    471.5
    ],
    "optional": true
   },
@@ -34,9 +34,9 @@
    "role": "row",
    "name": "",
    "frame": [
-    125,
+    113,
     67.5,
-    250,
+    262,
     43.5
    ]
   },
@@ -45,9 +45,9 @@
    "role": "button",
    "name": "Refresh Now",
    "frame": [
-    125,
+    113,
     67.5,
-    250,
+    262,
     43.5
    ],
    "identifier": "arrow.clockwise",
@@ -58,7 +58,7 @@
    "role": "img",
    "name": "refresh",
    "frame": [
-    338,
+    326,
     78.5,
     18,
     20
@@ -72,214 +72,104 @@
    "role": "row",
    "name": "",
    "frame": [
-    125,
-    119,
-    250,
-    43.5
+    113,
+    111.5,
+    262,
+    63.5
    ]
   },
   {
    "id": 5,
    "role": "button",
-   "name": "CPU",
+   "name": "Sort By, CPU",
    "frame": [
-    125,
-    119,
-    250,
-    43.5
+    113,
+    111.5,
+    262,
+    63.5
    ],
-   "selected": true,
+   "identifier": "arrow.up.arrow.down",
    "within": 4
   },
   {
    "id": 6,
    "role": "img",
-   "name": "selected",
+   "name": "Forward",
    "frame": [
-    136,
-    134,
-    15,
-    14
+    354.5,
+    137.5,
+    8,
+    11.5
    ],
-   "identifier": "checkmark",
+   "identifier": "chevron.forward",
    "within": 4,
    "optional": true
   },
   {
    "id": 7,
-   "role": "row",
-   "name": "",
-   "frame": [
-    125,
-    163,
-    250,
-    43.5
-   ]
-  },
-  {
-   "id": 8,
-   "role": "button",
-   "name": "Memory",
-   "frame": [
-    125,
-    163,
-    250,
-    43.5
-   ],
-   "within": 7
-  },
-  {
-   "id": 9,
-   "role": "row",
-   "name": "",
-   "frame": [
-    125,
-    207,
-    250,
-    43.5
-   ]
-  },
-  {
-   "id": 10,
-   "role": "button",
-   "name": "PID",
-   "frame": [
-    125,
-    207,
-    250,
-    43.5
-   ],
-   "within": 9
-  },
-  {
-   "id": 11,
-   "role": "row",
-   "name": "",
-   "frame": [
-    125,
-    251,
-    250,
-    43.5
-   ]
-  },
-  {
-   "id": 12,
-   "role": "button",
-   "name": "Name",
-   "frame": [
-    125,
-    251,
-    250,
-    43.5
-   ],
-   "within": 11
-  },
-  {
-   "id": 13,
-   "role": "row",
-   "name": "",
-   "frame": [
-    125,
-    302.5,
-    250,
-    43.5
-   ]
-  },
-  {
-   "id": 14,
-   "role": "button",
-   "name": "Every Second",
-   "frame": [
-    125,
-    302.5,
-    250,
-    43.5
-   ],
-   "within": 13
-  },
-  {
-   "id": 15,
-   "role": "row",
-   "name": "",
-   "frame": [
-    125,
-    346.5,
-    250,
-    43.5
-   ]
-  },
-  {
-   "id": 16,
-   "role": "button",
-   "name": "Every 2 Seconds",
-   "frame": [
-    125,
-    346.5,
-    250,
-    43.5
-   ],
-   "selected": true,
-   "within": 15
-  },
-  {
-   "id": 17,
    "role": "img",
-   "name": "selected",
+   "name": "sort",
    "frame": [
-    136,
-    361.5,
-    15,
-    14
+    323.5,
+    134.5,
+    23.5,
+    18
    ],
-   "identifier": "checkmark",
-   "within": 15,
+   "identifier": "arrow.up.arrow.down",
+   "within": 4,
    "optional": true
   },
   {
-   "id": 18,
+   "id": 8,
    "role": "row",
    "name": "",
    "frame": [
-    125,
-    390.5,
-    250,
-    43.5
+    113,
+    175.5,
+    262,
+    63.5
    ]
   },
   {
-   "id": 19,
+   "id": 9,
    "role": "button",
-   "name": "Every 5 Seconds",
+   "name": "Refresh, Every 2 Seconds",
    "frame": [
-    125,
-    390.5,
-    250,
-    43.5
+    113,
+    175.5,
+    262,
+    63.5
    ],
-   "within": 18
+   "identifier": "timer",
+   "within": 8
   },
   {
-   "id": 20,
-   "role": "row",
-   "name": "",
+   "id": 10,
+   "role": "img",
+   "name": "Forward",
    "frame": [
-    125,
-    434.5,
-    250,
-    43.5
-   ]
+    354.5,
+    201.5,
+    8,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
   },
   {
-   "id": 21,
-   "role": "button",
-   "name": "Never",
+   "id": 11,
+   "role": "img",
+   "name": "Timer",
    "frame": [
-    125,
-    434.5,
-    250,
-    43.5
+    325,
+    198,
+    20,
+    19
    ],
-   "within": 20
+   "identifier": "timer",
+   "within": 8,
+   "optional": true
   }
  ]
 }

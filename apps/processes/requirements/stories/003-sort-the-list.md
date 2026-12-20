@@ -19,3 +19,4 @@ PID or name, so that the order answers the question I have.
 ## Related
 
 - Design: [Processes](../designs/001-processes.md)
+- Decision: [The order and the refresh rate are submenus of ⋯](../decisions/009-view-choices-are-submenus.md)

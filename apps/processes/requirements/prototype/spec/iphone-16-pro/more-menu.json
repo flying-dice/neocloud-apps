@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797744686726,
+ "launchedAt": 1797745906175,
  "screenshot": "more-menu.png",
  "problems": [],
  "keyboard": null,
@@ -25,7 +25,7 @@
     -6,
     -49.33,
     550,
-    711
+    471.67
    ],
    "optional": true
   },
@@ -73,213 +73,103 @@
    "name": "",
    "frame": [
     144,
-    152.33,
+    144.67,
     250,
-    43.67
+    63.67
    ]
   },
   {
    "id": 5,
    "role": "button",
-   "name": "CPU",
+   "name": "Sort By, CPU",
    "frame": [
     144,
-    152.33,
+    144.67,
     250,
-    43.67
+    63.67
    ],
-   "selected": true,
+   "identifier": "arrow.up.arrow.down",
    "within": 4
   },
   {
    "id": 6,
    "role": "img",
-   "name": "selected",
+   "name": "Forward",
    "frame": [
-    155,
-    167.67,
-    15.33,
-    13.67
+    157.67,
+    169.67,
+    10.33,
+    14
    ],
-   "identifier": "checkmark",
+   "identifier": "chevron.forward",
    "within": 4,
    "optional": true
   },
   {
    "id": 7,
-   "role": "row",
-   "name": "",
-   "frame": [
-    144,
-    196.33,
-    250,
-    43.67
-   ]
-  },
-  {
-   "id": 8,
-   "role": "button",
-   "name": "Memory",
-   "frame": [
-    144,
-    196.33,
-    250,
-    43.67
-   ],
-   "within": 7
-  },
-  {
-   "id": 9,
-   "role": "row",
-   "name": "",
-   "frame": [
-    144,
-    240.33,
-    250,
-    43.67
-   ]
-  },
-  {
-   "id": 10,
-   "role": "button",
-   "name": "PID",
-   "frame": [
-    144,
-    240.33,
-    250,
-    43.67
-   ],
-   "within": 9
-  },
-  {
-   "id": 11,
-   "role": "row",
-   "name": "",
-   "frame": [
-    144,
-    284.33,
-    250,
-    43.67
-   ]
-  },
-  {
-   "id": 12,
-   "role": "button",
-   "name": "Name",
-   "frame": [
-    144,
-    284.33,
-    250,
-    43.67
-   ],
-   "within": 11
-  },
-  {
-   "id": 13,
-   "role": "row",
-   "name": "",
-   "frame": [
-    144,
-    336,
-    250,
-    43.67
-   ]
-  },
-  {
-   "id": 14,
-   "role": "button",
-   "name": "Every Second",
-   "frame": [
-    144,
-    336,
-    250,
-    43.67
-   ],
-   "within": 13
-  },
-  {
-   "id": 15,
-   "role": "row",
-   "name": "",
-   "frame": [
-    144,
-    380,
-    250,
-    43.67
-   ]
-  },
-  {
-   "id": 16,
-   "role": "button",
-   "name": "Every 2 Seconds",
-   "frame": [
-    144,
-    380,
-    250,
-    43.67
-   ],
-   "selected": true,
-   "within": 15
-  },
-  {
-   "id": 17,
    "role": "img",
-   "name": "selected",
+   "name": "sort",
    "frame": [
-    155,
-    395.33,
-    15.33,
-    13.67
+    354.33,
+    167.67,
+    23.67,
+    18
    ],
-   "identifier": "checkmark",
-   "within": 15,
+   "identifier": "arrow.up.arrow.down",
+   "within": 4,
    "optional": true
   },
   {
-   "id": 18,
+   "id": 8,
    "role": "row",
    "name": "",
    "frame": [
     144,
-    424,
+    208.67,
     250,
-    43.67
+    63.67
    ]
   },
   {
-   "id": 19,
+   "id": 9,
    "role": "button",
-   "name": "Every 5 Seconds",
+   "name": "Refresh, Every 2 Seconds",
    "frame": [
     144,
-    424,
+    208.67,
     250,
-    43.67
+    63.67
    ],
-   "within": 18
+   "identifier": "timer",
+   "within": 8
   },
   {
-   "id": 20,
-   "role": "row",
-   "name": "",
+   "id": 10,
+   "role": "img",
+   "name": "Forward",
    "frame": [
-    144,
-    468,
-    250,
-    43.67
-   ]
+    157.67,
+    233.67,
+    10.33,
+    14
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
   },
   {
-   "id": 21,
-   "role": "button",
-   "name": "Never",
+   "id": 11,
+   "role": "img",
+   "name": "Timer",
    "frame": [
-    144,
-    468,
-    250,
-    43.67
+    356.33,
+    231,
+    19.67,
+    19
    ],
-   "within": 20
+   "identifier": "timer",
+   "within": 8,
+   "optional": true
   }
  ]
 }

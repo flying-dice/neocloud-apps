@@ -1,0 +1,190 @@
+{
+ "screen": "refresh-menu",
+ "app": "ProcessesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797745927219,
+ "screenshot": "refresh-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -6,
+    43.43,
+    550,
+    539.33
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Refresh, Every 2 Seconds",
+   "frame": [
+    144,
+    193.43,
+    250,
+    63.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    155.83,
+    220.26,
+    14,
+    10.33
+   ],
+   "identifier": "chevron.forward",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Timer",
+   "frame": [
+    356.33,
+    215.76,
+    19.67,
+    19
+   ],
+   "identifier": "timer",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Timer",
+   "frame": [
+    356,
+    215.43,
+    20,
+    20
+   ],
+   "identifier": "timer",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    257.09,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Every Second",
+   "frame": [
+    144,
+    257.09,
+    250,
+    43.67
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    301.09,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Every 2 Seconds",
+   "frame": [
+    144,
+    301.09,
+    250,
+    43.67
+   ],
+   "selected": true,
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    155,
+    316.43,
+    15.33,
+    13.67
+   ],
+   "identifier": "checkmark",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    345.09,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Every 5 Seconds",
+   "frame": [
+    144,
+    345.09,
+    250,
+    43.67
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    389.09,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Never",
+   "frame": [
+    144,
+    389.09,
+    250,
+    43.67
+   ],
+   "within": 12
+  }
+ ]
+}

@@ -40,7 +40,7 @@ another.
 
 ## Decisions
 
-- [Designed after iOS 18 Contacts and Files, laid out as iPadOS Notes](decisions/001-nearest-ios-app.md)
+- [Designed after iOS 18 Contacts and Reminders, laid out as iPadOS Notes](decisions/001-nearest-ios-app.md)
 - [View settings belong to the window](decisions/002-view-settings-belong-to-the-window.md)
 - [End only the exact program chosen](decisions/003-end-the-exact-program.md)
 - [No agent operations](decisions/004-no-agent-operations.md)
@@ -48,6 +48,7 @@ another.
 - [How readings refresh](decisions/006-how-readings-refresh.md)
 - [The endings come last](decisions/007-endings-come-last.md)
 - [This Machine is a place](decisions/008-this-machine-is-a-place.md)
+- [The order and the refresh rate are submenus of ⋯](decisions/009-view-choices-are-submenus.md)
 
 ## Non-functional requirements
 

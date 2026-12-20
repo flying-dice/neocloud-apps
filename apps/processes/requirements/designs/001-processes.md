@@ -13,15 +13,16 @@ widths, a sheet of sections), which was redesigned, not copied. The implementati
 make or judge the design, except the API's field names, so the sample data has the shapes the web UI will be given.
 
 What the evidence is worth: **Measured** means the simulator, XCUITest or `-selftest` showed it; **Judgement** means
-reasoned and untested. No independent review has been run yet (see [Independent review](#independent-review)).
+reasoned and untested. One review round has been run (see [Independent review](#independent-review)).
 
 ## Discover
 
 - **Who:** the person who runs a NeoCloud node, on an iPhone or iPad, wanting to know why the machine is slow or to stop
   a program that has hung; in light and dark, touch first, sometimes a hardware keyboard on iPad.
 - **Nearest iOS 18 app:** Contacts for the list and the page (a searchable list; a card of facts in groups; actions
-  last, the destructive one red, confirmed by an action sheet), and Files for the ⋯ menu (the view's choices inline,
-  the current one checked). Both proven on the 18.6 simulator ([decision 001](../decisions/001-nearest-ios-app.md)).
+  last, the destructive one red, confirmed by an action sheet), and Reminders for the ⋯ menu (Sort By a submenu with
+  its current choice as a subtitle). Both proven on the 18.6 simulator ([decision 001](../decisions/001-nearest-ios-app.md),
+  [decision 009](../decisions/009-view-choices-are-submenus.md)).
   On iPad, iPadOS Notes' three columns (house rule 19), as Chats.
 - **Docs' patterns:** Patterns/Lists and Search for the programs, Patterns/Settings app for a program's page and the
   machine (read-only values, a footer explaining a group, a destructive action red and last), Patterns/Menus for ⋯,
@@ -42,10 +43,10 @@ Principles:
 
 | Success criterion | Story or requirement | Result |
 | --- | --- | --- |
-| Every story's state reachable by a launch argument and captured on both devices | all | **Measured:** 28 screens on each device, 0 capture problems |
+| Every story's state reachable by a launch argument and captured on both devices | all | **Measured:** 30 screens on each device, 0 capture problems |
 | The model's rules hold (order, ties, search, units, reasons) | 001, 002, 003, 006, 007, 008, 010, 017 | **Measured:** `-selftest`, 17 of 17 PASS |
 | Targets at least 44 pt | NFR | **Measured** in the spec: bar buttons 44–52 pt tall, rows 44–66 pt; the dictation button is the system's 17 by 22 pt glyph inside the 36 pt field |
-| Nothing cut off at iPhone width | 014 | **Measured** by eye on all 28 iPhone captures: the only truncations are a long name in a row and a long child's name, both ending in an ellipsis, with the full name on the program's page |
+| Nothing cut off at iPhone width | 014 | **Measured** by eye on all 30 iPhone captures: the only truncations are a long name in a row and a long child's name, both ending in an ellipsis, with the full name on the program's page |
 | Contrast 4.5:1 text, 3:1 graphics | NFR | Not measured: the prototype uses only system colours (label, secondaryLabel, tint, red, orange) |
 | 360 by 420 points window | 014 | Not run: no simulator of that size; iPad Split View and Slide Over were not tried |
 
@@ -54,7 +55,7 @@ Principles:
 | Decision | Options | Verdict | Built |
 | --- | --- | --- | --- |
 | Where the endings go | last (Contacts); first (iPhone Storage); one bar item | Last, each in its own group ([decision 007](../decisions/007-endings-come-last.md)) | First and last built; bar item reasoned |
-| Sort and refresh in ⋯ | inline groups (Files); submenus (Reminders' Sort By) | Inline, as Files on the 18.6 simulator | Submenus built first, then inline |
+| Sort and refresh in ⋯ | inline groups (Files); submenus (Reminders' Sort By, Patterns/Menus) | Submenus, Sort By and Refresh, each with its current choice as a subtitle, Refresh Now first ([decision 009](../decisions/009-view-choices-are-submenus.md)). The first round chose inline; the UX review found it departed from Patterns/Menus unrecorded and its groups had no titles | Inline built and captured, then submenus |
 | Where the machine lives | a place beside All Processes; a second tab; a header above the list | A place ([decision 008](../decisions/008-this-machine-is-a-place.md)) | Place built; others reasoned |
 | Following parent or child | in place; push a page | In place ([decision 005](../decisions/005-following-opens-in-place.md)) | In place built |
 | The count and refresh rate | under the list (Files' item count); a caption under the search | Under the list | Under the list built |
@@ -74,6 +75,7 @@ Principles:
 <img src="../prototype/screens/iphone-machine.png" width="200" alt="This Machine: processor, load average, memory, swap, disks and network, each with its figure and a bar">
 <img src="../prototype/screens/iphone-processor.png" width="200" alt="Processor: all cores and each core's load with a bar">
 <img src="../prototype/screens/iphone-failed.png" width="200" alt="All Processes after a failed reading: a notice with Try Again above the last reading">
+<img src="../prototype/screens/iphone-more-menu.png" width="200" alt="The ⋯ menu: Refresh Now, Sort By over CPU, Refresh over Every 2 Seconds">
 
 ### iPad, light
 
@@ -81,6 +83,7 @@ Principles:
 <img src="../prototype/screens/ipad-process.png" width="300" alt="iPad: postgres open beside the list, highlighted">
 <img src="../prototype/screens/ipad-endings.png" width="300" alt="iPad: postgres's endings">
 <img src="../prototype/screens/ipad-machine.png" width="300" alt="iPad: This Machine beside No Part Selected">
+<img src="../prototype/screens/ipad-more-menu.png" width="300" alt="iPad: the ⋯ menu with Sort By and Refresh, each showing its current choice">
 
 ### Dark, and every state
 
@@ -91,7 +94,9 @@ Every state is captured in dark by the spec, on both devices: `../prototype/spec
 | --- | --- | --- | --- |
 | `list` | none | All Processes, busiest first | 001 |
 | `places` | tap Processes (iPhone) or Show Sidebar (iPad) | All Processes with its count, This Machine with its name | 011, 014 |
-| `more-menu` | tap More | Refresh Now; CPU, Memory, PID, Name; the four rates; current ones checked | 003, 004 |
+| `more-menu` | tap More | Refresh Now; Sort By over CPU; Refresh over Every 2 Seconds | 003, 004 |
+| `sort-menu` | tap More, then Sort By | the four orders, CPU checked (in place on iPhone, beside on iPad) | 003 |
+| `refresh-menu` | tap More, then Refresh | the four rates, Every 2 Seconds checked | 004 |
 | `sort-memory` | `-sort memory` | largest first, ties by PID | 003 |
 | `search` | `-search post` | four matches, "4 of 22 Processes" under them | 002 |
 | `no-results` | `-search zzz` | No Results for "zzz" | 002 |
@@ -124,20 +129,20 @@ add), so neither bar has one; the list's bar keeps its ⋯ (rule 20 has nothing 
 | Check | How | Result |
 | --- | --- | --- |
 | The model's rules | `-selftest` on the iPhone 16 Pro simulator | **Measured:** 17 PASS, 0 FAIL |
-| Every state on both devices | `bun run spec:extract` (dark), iPhone 16 Pro and iPad (7th generation), iOS 18.6 | **Measured:** 28 screens each, 0 problems; contact sheets checked by eye |
-| Light | 7 states per device captured into `screens/` and checked by eye | **Measured** |
+| Every state on both devices | `bun run spec:extract` (dark), iPhone 16 Pro and iPad (7th generation), iOS 18.6 | **Measured:** 30 screens each, 0 problems; contact sheets checked by eye |
+| Light | 8 states per device captured into `screens/` and checked by eye | **Measured** |
+| The ⋯ menu as Reminders' | Reminders' list ⋯ captured on the iPhone 16 Pro simulator, 18.6, beside the prototype's | **Measured:** both read "Sort By, <current>", a leading chevron and a trailing image; open in place on iPhone |
 | The question is asked | XCUITest taps Terminate and Force Terminate | **Measured:** an action sheet on iPhone, a popover from the button on iPad |
 | PIDs read as typed | the first capture showed "PID 20,416" (a number formatted for reading); fixed to "PID 20416" | **Measured** |
 | Landscape, Dynamic Type, VoiceOver, hardware keyboard, Escape on the question | | Not tested |
 
 ## Independent review
 
-Not run. The design stage asks for a read-only reviewer given the vault, the prototype and the style guide; no
-reviewer agent was available to this session. Until one runs, every claim above is the designer's own.
+One round by the senior UX designer (2026-12-20), given the vault, the prototype's captures and the style guide.
 
 | Finding | Evidence | Disposition |
 | --- | --- | --- |
-| | | |
+| Major: sort and refresh were two inline, untitled groups in ⋯, departing from Patterns/Menus (and Notes' Sort By submenu) unrecorded, while the handoff cited Patterns/Menus; "CPU" and "Never" didn't say what they chose | `spec/*/more-menu.png` of the first round | **Fixed:** Sort By and Refresh submenus, each with its current choice as a subtitle, Refresh Now first ([decision 009](../decisions/009-view-choices-are-submenus.md)); proven against Reminders on the 18.6 simulator; `more-menu`, `sort-menu` and `refresh-menu` re-captured on both devices |
 
 ## Handoff to the web UI
 
@@ -146,7 +151,7 @@ reviewer agent was available to this session. Until one runs, every claim above 
 | The app and its columns | `nc-app`; on iPad the kit's `nc-split-view-controller split-style="tripleColumn"`, an `nc-stack` per column | Patterns/iPad split view (as Chats) | 19 |
 | Places | `nc-screen ground="grouped"`, `nc-list`, `nc-row symbol value` (count; machine name) | Patterns/Lists | 10, 11 |
 | All Processes | `nc-screen ground="plain"`, `nc-search` on the ground, `nc-list` plain; each row the app's own `ProcessRow` (two lines each side, chevron on iPhone) from kit atoms, as Chats' `ChatRow` | Patterns/Lists, Search | 3, 10, 11 |
-| ⋯ | `nc-bar-item image="ellipsis.circle"` with `nc-action`s: Refresh Now, then two inline single-choice groups | Patterns/Menus | 4 |
+| ⋯ | `nc-bar-item image="ellipsis.circle"` with `nc-action`s: Refresh Now (`arrow.clockwise`), then two `single` submenus, "Sort By" (`arrow.up.arrow.down`) and "Refresh" (`timer`), each with its current choice as `subtitle` and checked inside, as Notes' Sort By; This Machine's ⋯ has Refresh Now and Refresh only | Patterns/Menus | 4 |
 | Count and rate | the list's footer text | (Files) | |
 | Failed reading | a notice row in its own section, with a bordered Try Again | (none: app's own) | 18 |
 | Empty, loading, no results, unavailable | the kit's `nc-content-unavailable-view`; a spinner with "Reading the Machine…" | Patterns/Search and empty states | |
@@ -174,8 +179,11 @@ Web test ids the spec's steps use: `places`, `place-processes`, `place-machine`,
   This is the split view's behaviour, not this app's.
 - The capture shows the endings at the bottom of the page for programs whose page is short (the list can't scroll them
   to the top); the web's `scrollTo` step will clamp the same way.
-- Not run: a 360 by 420 window, landscape, Dynamic Type, VoiceOver, a hardware keyboard, contrast measurement, an
-  independent review.
+- The web kit's submenu row (`packages/kit` menu) is named by its title and subtitle as two spans, while iOS names it
+  "Sort By, CPU" (**Measured** in `spec/iphone-16-pro/more-menu.json`); and on iPad iOS opens a submenu beside the menu
+  (`spec/ipad-7th-generation/sort-menu.png`) where the kit opens it in place. Both are the kit's to match; the spec's
+  web steps open the submenus by their titles' text, so they don't depend on either.
+- Not run: a 360 by 420 window, landscape, Dynamic Type, VoiceOver, a hardware keyboard, contrast measurement.
 
 ## Related
 
@@ -199,3 +207,4 @@ Web test ids the spec's steps use: `places`, `place-processes`, `place-machine`,
 - Decision: [How readings refresh](../decisions/006-how-readings-refresh.md)
 - Decision: [The endings come last](../decisions/007-endings-come-last.md)
 - Decision: [This Machine is a place](../decisions/008-this-machine-is-a-place.md)
+- Decision: [The order and the refresh rate are submenus of ⋯](../decisions/009-view-choices-are-submenus.md)

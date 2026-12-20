@@ -163,8 +163,11 @@ struct ReadingsUnavailable: View {
     }
 }
 
-/// The ⋯ menu (rule 4), as iOS 18 Files' (proven on the 18.6 simulator): the view's choices inline, in their own
-/// groups, the current one checked. Refresh Now stands in for pull to refresh, which rule 15 (no overscroll) rules out.
+/// The ⋯ menu (rule 4), as Patterns/Menus and the house's Notes: Refresh Now first, then each view choice a submenu
+/// ("Sort By", "Refresh") that shows its current choice as a subtitle and checks it inside, as iOS 18 Reminders' Sort By
+/// (proven on the 18.6 simulator: "Sort By" over "Manual", read as "Sort By, Manual"). A submenu's label of two texts
+/// and an image is what gives the subtitle; a menu-style Picker gives none. Refresh Now stands in for pull to refresh,
+/// which rule 15 (no overscroll) rules out. Decision 009.
 struct MoreMenu: View {
     @Environment(Store.self) private var store
     var sorting = false
@@ -174,15 +177,23 @@ struct MoreMenu: View {
         Menu {
             Button { store.tryAgain() } label: { Label("Refresh Now", systemImage: "arrow.clockwise") }
             if sorting {
-                Picker("Sort By", selection: $store.sort) {
-                    ForEach(SortKey.allCases) { Text($0.title).tag($0) }
+                Menu {
+                    Picker("Sort By", selection: $store.sort) {
+                        ForEach(SortKey.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                } label: {
+                    Text("Sort By"); Text(store.sort.title); Image(systemName: "arrow.up.arrow.down")
+                }
+            }
+            Menu {
+                Picker("Refresh", selection: $store.interval) {
+                    ForEach(Interval.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.inline)
+            } label: {
+                Text("Refresh"); Text(store.interval.title); Image(systemName: "timer")
             }
-            Picker("Refresh", selection: $store.interval) {
-                ForEach(Interval.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.inline)
         } label: {
             Label("More", systemImage: "ellipsis.circle")
         }

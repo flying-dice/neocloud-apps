@@ -6,7 +6,8 @@ decided_on: 2026-12-20
 # Readings refresh on a timer, with Refresh Now in the ⋯ menu
 
 The refresh rate (every second, every 2 seconds, every 5 seconds, never) and Refresh Now are in the ⋯ menu of the
-programs and of This Machine. There is no pull to refresh. How often the programs refresh is written under the list,
+programs and of This Machine: Refresh Now first, then the rate as a Refresh submenu showing the current one
+([decision 009](009-view-choices-are-submenus.md)). There is no pull to refresh. How often the programs refresh is written under the list,
 with how many there are, as Files counts a folder's items.
 
 ## Rationale

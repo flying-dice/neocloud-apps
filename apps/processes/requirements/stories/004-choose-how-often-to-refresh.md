@@ -21,3 +21,4 @@ closely or let the machine rest.
 
 - Design: [Processes](../designs/001-processes.md)
 - Decision: [How readings refresh](../decisions/006-how-readings-refresh.md)
+- Decision: [The order and the refresh rate are submenus of ⋯](../decisions/009-view-choices-are-submenus.md)
