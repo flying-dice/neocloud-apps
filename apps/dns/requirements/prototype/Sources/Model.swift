@@ -156,24 +156,40 @@ enum Trouble: Equatable {
 }
 
 enum ServerState: Equatable {
-    case off, turningOn, turningOff, answering, remaking, trouble(Trouble, reason: String?), dockerUnreachable
+    /// `remaking`: running with older settings while it is made again with the new ones (a change under way).
+    /// `unavailable`: this host can't run a DNS server at all (story 016).
+    case off, turningOn, turningOff, answering, remaking, trouble(Trouble, reason: String?), dockerUnreachable, unavailable
 
-    /// The status in words, readable without the dot's colour (story 001).
+    /// The status in words: the only way it is shown (story 001).
     func sentence(port: Int) -> String {
         switch self {
         case .off: "Off"
-        case .turningOn: "Working…"
+        case .turningOn: "Turning on…"
         case .turningOff: "Turning off…"
         case .answering: "Answering on port \(port)"
-        case .remaking: "Running with older settings"
+        case .remaking: "Running with older settings, updating…"
         case .trouble(.restarting, _): "Restarting"
         case .trouble(.olderSettings, _): "Running with older settings"
         case .trouble: "Not running"
-        case .dockerUnreachable: "Docker unreachable"
+        case .dockerUnreachable: "Docker can’t be reached"
+        case .unavailable: "Not available on this host"
         }
     }
-    var wantedOn: Bool { self != .off && self != .turningOff }
+    var wantedOn: Bool { self != .off && self != .turningOff && self != .unavailable }
     var busy: Bool { self == .turningOn || self == .turningOff || self == .remaking }
+    /// The switch can't be used: a change is under way, Docker can't be reached, or no server can run here.
+    var switchDisabled: Bool { busy || self == .dockerUnreachable || self == .unavailable }
+}
+
+/// What the person is told when the server is wanted on but not answering (story 006), or Docker can't be reached
+/// (story 010); nil while it is off, answering, changing, or can't run here. The same words on the DNS page and at the
+/// top of Names.
+struct Problem: Equatable {
+    var title: String
+    var reason: String
+    /// A sentence under the group (Docker: that nothing is lost).
+    var note: String?
+    var choosesDocker: Bool
 }
 
 struct Settings: Equatable {
@@ -197,6 +213,8 @@ final class Store {
     var query = ""
     /// The server has had a container since it was first turned on (story 009).
     var hasContainer = true
+    /// Names removed by an agent or another window, kept so a detail open on one can say what went (story 015).
+    var removedElsewhere: [Int: DnsRecord] = [:]
     private var nextID: Int
 
     init(records: [DnsRecord] = Sample.records) {
@@ -232,9 +250,29 @@ final class Store {
     /// Deletes one name and address (story 005).
     func delete(_ id: Int) { records.removeAll { $0.id == id } }
 
+    /// A name removed by an agent or another window (story 015): it goes from the list, and is remembered so a detail
+    /// open on it can say what was removed.
+    func removeElsewhere(_ id: Int) {
+        guard let record = record(id) else { return }
+        removedElsewhere[id] = record
+        records.removeAll { $0.id == id }
+    }
+
+    /// What the person is told about a server that can't answer (stories 006, 010).
+    var problem: Problem? {
+        switch state {
+        case .trouble(let trouble, let reason):
+            Problem(title: trouble.title, reason: reason ?? trouble.fallback, note: nil, choosesDocker: false)
+        case .dockerUnreachable:
+            Problem(title: "Docker Can’t Be Reached", reason: "\(dockerTitle) didn’t answer.",
+                    note: "Your names and settings are kept. The server runs again once Docker answers.", choosesDocker: true)
+        default: nil
+        }
+    }
+
     /// Turns the server on or off (story 002). The change takes a moment; names and settings are untouched.
     func setOn(_ on: Bool) {
-        guard state != .dockerUnreachable, !state.busy else { return }
+        guard !state.switchDisabled else { return }
         state = on ? .turningOn : .turningOff
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [self] in
             state = on ? .answering : .off
@@ -250,7 +288,7 @@ final class Store {
 
     /// A setting saved while the server is on remakes it (story 007).
     private func remake() {
-        guard state.wantedOn, state != .dockerUnreachable else { return }
+        guard state.wantedOn, state != .dockerUnreachable, state != .unavailable else { return }
         state = .remaking
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [self] in state = .answering }
     }
@@ -362,6 +400,27 @@ enum SelfTest {
         check("010 nonsense Docker address refused", Rules.dockerProblem("my docker") == "The address is not one Docker can be reached at.")
         check("014 search ignores case and matches addresses", Rules.matching(Store().records, "FD00").count == 2)
         check("001 status in words", ServerState.answering.sentence(port: 53) == "Answering on port 53")
+        check("001 every state has its own words", Set([ServerState.off, .turningOn, .turningOff, .answering, .remaking,
+              .trouble(.notRunning, reason: nil), .trouble(.olderSettings, reason: nil), .trouble(.restarting, reason: nil),
+              .dockerUnreachable, .unavailable].map { $0.sentence(port: 53) }).count == 10)
+        let server = Store()
+        for quiet in [ServerState.off, .turningOn, .turningOff, .remaking, .answering, .unavailable] {
+            server.state = quiet
+            check("006 no warning while \(quiet.sentence(port: 53).lowercased())", server.problem == nil)
+        }
+        server.state = .trouble(.notRunning, reason: "Port 53 is already taken on this machine.")
+        check("006 Docker's own words are the reason", server.problem?.reason == "Port 53 is already taken on this machine.")
+        server.state = .trouble(.restarting, reason: nil)
+        check("006 the fallback reason when Docker gave none", server.problem?.reason == "Its log says why.")
+        server.state = .dockerUnreachable
+        check("010 Docker unreachable says names and settings are kept", server.problem?.note?.contains("kept") == true)
+        check("002 the switch can't be used while Docker can't be reached", server.state.switchDisabled)
+        server.state = .unavailable
+        check("016 no switch where no server can run", server.state.switchDisabled && !server.state.wantedOn)
+        let elsewhere = Store()
+        elsewhere.removeElsewhere(7)
+        check("015 a name removed elsewhere goes, and is remembered for its open detail",
+              elsewhere.record(7) == nil && elsewhere.removedElsewhere[7]?.name == "plex.home")
         print(failures == 0 ? "ALL PASS" : "\(failures) FAILED")
         return failures == 0
     }

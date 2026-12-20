@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797739942049,
+ "launchedAt": 1797741263221,
  "screenshot": "places.png",
  "problems": [],
  "keyboard": null,
@@ -62,7 +62,7 @@
     362,
     62.33
    ],
-   "value": "1",
+   "value": "Answering on port 53",
    "within": 2
   },
   {
@@ -96,7 +96,7 @@
    "role": "text",
    "name": "Answering on port 53",
    "frame": [
-    95,
+    81,
     168.67,
     147.33,
     18

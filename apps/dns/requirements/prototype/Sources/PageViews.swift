@@ -9,7 +9,11 @@ struct LogView: View {
 
     var body: some View {
         Group {
-            if store.state == .dockerUnreachable {
+            if store.state == .unavailable {
+                // Story 016: told plainly, where the log would be.
+                ContentUnavailableView("Not Available on This Host", systemImage: "server.rack",
+                                       description: Text("This host can’t run the DNS server, so there’s no log. Your names and settings are kept."))
+            } else if store.state == .dockerUnreachable {
                 ContentUnavailableView("Docker Can’t Be Reached", systemImage: "shippingbox",
                                        description: Text("The log comes from Docker. Your names and settings are kept."))
             } else if !store.hasContainer {
@@ -30,8 +34,8 @@ struct LogView: View {
     }
 }
 
-/// Save in the bar's trailing place, as the page's one action (rule 4). Saving returns to where the page was opened
-/// from, where the new value shows in its row.
+/// Save in the bar's trailing place, as the page's one action (rule 4). On iPhone saving returns to the DNS page, where
+/// the new value shows in its row; on iPad that row is beside the page and changes there (decision 003).
 private struct SaveButton: ToolbarContent {
     let title: String
     let enabled: Bool
@@ -62,7 +66,7 @@ struct PortView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             SaveButton(title: "Save", enabled: problem == nil && Int(text) != store.settings.port) {
-                store.savePort(text); nav.close()
+                store.savePort(text); nav.saved()
             }
         }
         .onAppear { text = nav.portDraft ?? "\(store.settings.port)" }
@@ -115,7 +119,7 @@ struct UpstreamView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             SaveButton(title: "Save", enabled: problem == nil && Rules.upstreams(texts) != store.settings.upstreams) {
-                store.saveUpstreams(texts); nav.close()
+                store.saveUpstreams(texts); nav.saved()
             }
         }
         .onAppear { entries = store.settings.upstreams.map { Entry(text: $0) } }
@@ -156,7 +160,7 @@ struct DockerView: View {
             let address = text.trimmingCharacters(in: .whitespaces)
             SaveButton(title: "Connect", enabled: problem == nil
                        && ((address.isEmpty ? nil : address) != store.settings.docker || store.state == .dockerUnreachable)) {
-                store.connectDocker(text); nav.close()
+                store.connectDocker(text); nav.saved()
             }
         }
         .onAppear { text = store.settings.docker ?? "" }

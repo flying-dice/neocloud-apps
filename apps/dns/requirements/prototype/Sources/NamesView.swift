@@ -13,6 +13,18 @@ struct NamesView: View {
         @Bindable var store = store
         let shown = store.loadFailed ? [] : store.shown
         List(selection: selection) {
+            // The server's problem where the person is (story 006): the DNS page's own words, at the top of the list,
+            // as iOS 18 Settings puts what needs attention at the top of its list. It opens the DNS page. Proposed to
+            // the product owner (decision 006); shown only while the server is wanted on and not answering, and not
+            // while the iPad's places column, which says it, is out beside the list.
+            if let problem = store.problem, !store.loadFailed, !(wide && nav.placesShown) {
+                Button { if wide { nav.placesShown = true } else { nav.path = [] } } label: {
+                    ProblemRow(problem: problem, chevron: true)
+                }
+                .buttonStyle(.plain)
+                .selectionDisabled()
+                .accessibilityHint("Opens DNS")
+            }
             ForEach(shown) { record in
                 NameRow(record: record, chevron: !wide).tag(record.id)
                     .swipeActions {

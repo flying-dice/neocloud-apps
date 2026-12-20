@@ -1,0 +1,560 @@
+{
+ "screen": "log-unavailable",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741556890,
+ "screenshot": "log-unavailable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "DNS"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "DNS",
+   "frame": [
+    142.5,
+    35,
+    35.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    288,
+    82.5
+   ]
+  },
+  {
+   "id": 3,
+   "role": "switch",
+   "name": "DNS Server, Not available on this host",
+   "frame": [
+    16,
+    105,
+    288,
+    82.5
+   ],
+   "value": "Not available on this host",
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    32,
+    132,
+    29,
+    29
+   ],
+   "identifier": "server.rack",
+   "disabled": true,
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "DNS Server",
+   "frame": [
+    73,
+    116,
+    88.5,
+    20.5
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Not available on this host",
+   "frame": [
+    73,
+    138.5,
+    113.5,
+    38
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 7,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    239,
+    131,
+    51,
+    31
+   ],
+   "value": "0",
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    187.5,
+    288,
+    66
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "This host can’t run the DNS server. Your names and settings are kept here, ready for a host that can.",
+   "frame": [
+    16,
+    187.5,
+    288,
+    66
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    271,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    278.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    73,
+    282.75,
+    53.5,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "7",
+   "frame": [
+    256,
+    282.75,
+    9.5,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    287.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    315,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    32,
+    322.5,
+    29,
+    29
+   ],
+   "identifier": "doc.text",
+   "selected": true,
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    73,
+    326.75,
+    28.5,
+    20.5
+   ],
+   "selected": true,
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    331.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "selected": true,
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    376.5,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "SETTINGS",
+   "frame": [
+    16,
+    376.5,
+    288,
+    39
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    415.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    32,
+    423,
+    29,
+    29
+   ],
+   "identifier": "number",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    73,
+    427.25,
+    32,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "53",
+   "frame": [
+    245,
+    427.25,
+    20.5,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    432,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    459.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Link",
+   "frame": [
+    32,
+    467,
+    29,
+    29
+   ],
+   "identifier": "link",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Upstream Servers",
+   "frame": [
+    73,
+    471.25,
+    137,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    255.5,
+    471.25,
+    10,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    476,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 26,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    503.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 32,
+   "role": "switch",
+   "name": "Log Every Question",
+   "frame": [
+    16,
+    503.5,
+    288,
+    44
+   ],
+   "value": "0",
+   "within": 31
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Align Left",
+   "frame": [
+    32,
+    511,
+    29,
+    29
+   ],
+   "identifier": "text.alignleft",
+   "within": 31,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Log Every Question",
+   "frame": [
+    73,
+    515.25,
+    148,
+    20.5
+   ],
+   "within": 31
+  },
+  {
+   "id": 35,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    239,
+    510,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 31
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    547.5,
+    288,
+    50
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Kept for when this host can run the server.",
+   "frame": [
+    16,
+    547.5,
+    288,
+    50
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320,
+    20,
+    490,
+    50
+   ],
+   "identifier": "Log"
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    550.5,
+    35,
+    29.5,
+    20.5
+   ],
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    537.5,
+    502,
+    55.5,
+    43.5
+   ],
+   "identifier": "server.rack",
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Not Available on This Host",
+   "frame": [
+    431.25,
+    502,
+    267.5,
+    88.5
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "This host can’t run the DNS server, so there’s no log. Your names and settings are kept.",
+   "frame": [
+    365.5,
+    593.5,
+    399,
+    38
+   ]
+  }
+ ]
+}

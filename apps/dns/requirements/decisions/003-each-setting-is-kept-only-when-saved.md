@@ -7,7 +7,8 @@ decided_on: 2026-12-20
 
 The port, the upstream servers and the Docker are each changed on a page of their own and kept only when the person
 saves (Connect for the Docker). Save is unavailable until the value is valid and different. Going back without saving
-leaves the saved value; there is no separate Revert. Logging every question is a switch and changes at once.
+leaves the saved value; there is no separate Revert. On iPhone saving returns to the DNS page, where the row shows the
+new value; on iPad the DNS page is beside the page (decision 005), so the page stays open and the row changes there. Logging every question is a switch and changes at once.
 
 ## Rationale
 

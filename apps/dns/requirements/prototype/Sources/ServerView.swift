@@ -1,5 +1,7 @@
-// The DNS page, as a page of iOS 18 Settings: the server's switch with its status in words, a warning that says why
-// when it is wanted on but not answering, the places (Names, Log), then the settings, each with its value.
+// The DNS page, as a page of iOS 18 Settings: the server's switch with its status in words, a problem group that says
+// why when it is wanted on but not answering, the places (Names, Log), then the settings, each with its value.
+// Every row is one the shell already has (nc-row with a tile, a subtitle, a value, a switch or as an action): the
+// status dot and a problem group of its own are proposals awaiting the product owner (decision 006), not built here.
 import SwiftUI
 
 struct ServerView: View {
@@ -18,28 +20,28 @@ struct ServerView: View {
                         Tile(symbol: "server.rack", color: .green)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("DNS Server")
-                            StatusLine()
+                            Text(store.state.sentence(port: store.settings.port))
+                                .font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
                 }
-                .disabled(store.state.busy || store.state == .dockerUnreachable)
+                .disabled(store.state.switchDisabled)
+                .accessibilityValue(store.state.sentence(port: store.settings.port))
+            } footer: {
+                if store.state == .unavailable {
+                    Text("This host can’t run the DNS server. Your names and settings are kept here, ready for a host that can.")
+                }
             }
-            if let warning {
+            if let problem = store.problem {
                 Section {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label {
-                            Text(warning.title).fontWeight(.semibold)
-                        } icon: {
-                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                        }
-                        Text(warning.reason).font(.subheadline).foregroundStyle(.secondary)
-                    }
-                    .padding(.vertical, 2)
-                    if store.state == .dockerUnreachable {
+                    ProblemRow(problem: problem)
+                    if problem.choosesDocker {
                         Button("Choose Docker") { go(.page(.docker)) }
                     } else {
                         Button("Retry") { store.retry() }
                     }
+                } footer: {
+                    if let note = problem.note { Text(note) }
                 }
             }
             Section {
@@ -56,11 +58,16 @@ struct ServerView: View {
                         Text("Log Every Question")
                     }
                 }
-                place("Docker", symbol: "shippingbox", color: .blue, value: store.dockerTitle, route: .page(.docker))
+                // Where no server can run there is no Docker to choose; the choice is kept for a host that can.
+                if store.state != .unavailable {
+                    place("Docker", symbol: "shippingbox", color: .blue, value: store.dockerTitle, route: .page(.docker))
+                }
             } header: {
                 Text("Settings")
             } footer: {
-                Text("Changing a setting while the server is on makes it again with the new settings.")
+                Text(store.state == .unavailable
+                     ? "Kept for when this host can run the server."
+                     : "Changing a setting while the server is on makes it again with the new settings.")
             }
         }
         .listStyle(.insetGrouped)
@@ -68,19 +75,8 @@ struct ServerView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    /// What the server can't do, and why, when it is wanted on but not answering (story 006) or Docker can't be
-    /// reached (story 010). Nothing shows while it is off or changing.
-    private var warning: (title: String, reason: String)? {
-        switch store.state {
-        case .trouble(let trouble, let reason): (trouble.title, reason ?? trouble.fallback)
-        case .dockerUnreachable: ("Docker Can’t Be Reached",
-                                  "\(store.dockerTitle) didn’t answer. Your names and settings are kept; the server runs again once Docker answers.")
-        default: nil
-        }
-    }
-
-    /// The list's selection drives navigation: on iPhone it pushes, on iPad it fills the next column. The open page is
-    /// highlighted on iPad, as the open folder is in Notes.
+    /// The list's selection drives navigation: on iPhone it pushes, on iPad it fills the next column. On iPad the open
+    /// place is highlighted, as Settings highlights the open page and Notes the open folder.
     private var selection: Binding<Navigation.Route?> {
         Binding(get: {
             guard wide else { return nil }
@@ -93,10 +89,7 @@ struct ServerView: View {
 
     private func go(_ route: Navigation.Route) {
         switch route {
-        case .names:
-            nav.path = [.names]
-            if case .page = nav.open { nav.open = nil }
-            nav.placesShown = false
+        case .names: nav.showNames()
         case .page(let page): nav.open(.page(page))
         case .name(let id): nav.choose(id)
         }
@@ -115,22 +108,24 @@ struct ServerView: View {
     }
 }
 
-/// The server's status in words, with a dot of its colour; the words alone say it (story 001).
-struct StatusLine: View {
-    @Environment(Store.self) private var store
+/// The server's problem as a row the shell already has: an orange tile with the warning symbol, the title, and the
+/// reason as its subtitle (nc-row symbol tile subtitle). With `chevron`, it opens the DNS page (at the top of Names).
+struct ProblemRow: View {
+    let problem: Problem
+    var chevron = false
     var body: some View {
-        HStack(spacing: 6) {
-            Circle().fill(color).frame(width: 8, height: 8).accessibilityHidden(true)
-            Text(store.state.sentence(port: store.settings.port))
-                .font(.subheadline).foregroundStyle(.secondary)
+        HStack(spacing: 12) {
+            Tile(symbol: "exclamationmark.triangle.fill", color: .orange)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(problem.title)
+                Text(problem.reason).font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            if chevron {
+                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
         }
-    }
-    private var color: Color {
-        switch store.state {
-        case .answering: .green
-        case .off: .gray
-        case .turningOn, .turningOff, .remaking: .orange
-        case .trouble, .dockerUnreachable: .red
-        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
     }
 }

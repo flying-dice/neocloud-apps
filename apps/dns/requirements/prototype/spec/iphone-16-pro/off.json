@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797739986883,
+ "launchedAt": 1797741314054,
  "screenshot": "off.png",
  "problems": [],
  "keyboard": null,
@@ -62,7 +62,7 @@
     362,
     62.33
    ],
-   "value": "0",
+   "value": "Off",
    "within": 2
   },
   {
@@ -96,7 +96,7 @@
    "role": "text",
    "name": "Off",
    "frame": [
-    95,
+    81,
     168.67,
     22,
     18

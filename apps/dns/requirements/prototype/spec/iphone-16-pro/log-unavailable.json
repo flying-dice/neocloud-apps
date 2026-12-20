@@ -1,0 +1,92 @@
+{
+ "screen": "log-unavailable",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741394827,
+ "screenshot": "log-unavailable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Log"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "DNS",
+   "frame": [
+    0,
+    56.33,
+    65,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    186.33,
+    68,
+    29.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    173.33,
+    397.33,
+    55.33,
+    43.33
+   ],
+   "identifier": "server.rack",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Not Available on This Host",
+   "frame": [
+    67.33,
+    397.33,
+    267.33,
+    88
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "This host can’t run the DNS server, so there’s no log. Your names and settings are kept.",
+   "frame": [
+    33.67,
+    488.33,
+    334.67,
+    38
+   ]
+  }
+ ]
+}

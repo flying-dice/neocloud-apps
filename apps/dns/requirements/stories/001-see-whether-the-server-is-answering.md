@@ -18,3 +18,4 @@ As the person who runs my home network, I want to see at a glance whether the DN
 
 - Design: [DNS](../designs/001-dns.md)
 - Decision: [The app is laid out as Settings, with the names as Notes' list and item](../decisions/002-laid-out-as-settings-with-names-as-notes.md)
+- Decision: [Proposals for showing the server's state, awaiting the product owner](../decisions/006-proposals-for-the-server-state-awaiting-the-product-owner.md)

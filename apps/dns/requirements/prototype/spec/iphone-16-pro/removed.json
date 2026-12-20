@@ -1,0 +1,80 @@
+{
+ "screen": "removed",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741399310,
+ "screenshot": "removed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Names",
+   "frame": [
+    0,
+    56.33,
+    83.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    177,
+    385,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Name Removed",
+   "frame": [
+    120.67,
+    385,
+    160.67,
+    92.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "“plex.home” at 192.168.1.20 was removed by an agent or another window. Machines can no longer reach it by this name.",
+   "frame": [
+    36,
+    480.67,
+    330,
+    58
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 // DNS prototype: the names a home network's DNS server answers for, and the server itself, in plain iOS 18 SwiftUI.
 // Nearest iOS 18 app: Settings (a service's page with its switch, its status and its settings, each setting on a page
 // of its own), with the names as a list of items beside their detail, as iPadOS Notes lays out places, list and item.
+// On iPad, Names is three columns as Notes; the log and the settings are two columns as Settings (decision 005).
 //
 // Launch arguments set the starting state, so the baselines and the spec reach each one without taps:
 //   -places          the DNS page (iPhone: back from Names; iPad: the places column shown)
@@ -8,7 +9,8 @@
 //   -new             New Name                    -draft <name>   New Name with this name typed (and left)
 //   -discard         ask to discard the draft    -delete         ask to delete the open name
 //   -search <text>   search the names            -empty          no names       -failed   the names didn't load
-//   -state off|turningOn|remaking|notRunning|olderSettings|restarting|docker   the server's state
+//   -state off|turningOn|turningOff|remaking|notRunning|olderSettings|restarting|docker|unavailable   the server's state
+//   -removed         the open name is removed elsewhere (by an agent or another window) once it is on screen
 //   -portDraft <text>   the Port page with this typed           -selftest   check the model's rules and exit
 import SwiftUI
 
@@ -55,11 +57,13 @@ struct DnsApp: App {
         switch value("-state") {
         case "off": store.state = .off; store.hasContainer = false
         case "turningOn": store.state = .turningOn
+        case "turningOff": store.state = .turningOff
         case "remaking": store.state = .remaking
         case "notRunning": store.state = .trouble(.notRunning, reason: "Port 53 is already taken on this machine.")
         case "olderSettings": store.state = .trouble(.olderSettings, reason: nil)
         case "restarting": store.state = .trouble(.restarting, reason: nil)
         case "docker": store.state = .dockerUnreachable; store.settings.docker = "tcp://192.168.1.5:2375"
+        case "unavailable": store.state = .unavailable
         default: break
         }
         // After the window is up: a stack pushes, and a split view shows its columns, only once it is on screen.
@@ -77,6 +81,7 @@ struct DnsApp: App {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
             if args.contains("-discard") { nav.askDiscard = true }
             if args.contains("-delete") { nav.askDelete = true }
+            if args.contains("-removed"), case .name(let id) = nav.open { store.removeElsewhere(id) }
         }
     }
 }
@@ -127,14 +132,22 @@ final class Navigation {
 
     func showPlaces() { path = []; placesShown = true }
 
+    /// Names chosen in the DNS page: on iPad, back to the three columns with the places put away.
+    func showNames() {
+        path = [.names]
+        if case .page = open { open = nil }
+        placesShown = false
+    }
+
     func open(_ target: Open) {
         open = target
         switch target {
         case .name(let id): path = [.names, .name(id)]
         case .page(let page): path = [.page(page)]
         }
-        // As iPadOS Notes in portrait: a choice puts the places column away, so the list and the open thing have the room.
-        placesShown = false
+        // As iPadOS Notes in portrait: choosing a name puts the places column away. A page opens beside the DNS page
+        // instead, as Settings (PadRoot), so the places stay.
+        if case .name = target { placesShown = false }
     }
 
     /// A name chosen from the list (or another address of the open one): replaces what the panel shows.
@@ -147,6 +160,12 @@ final class Navigation {
     func close() {
         open = nil
         if let last = path.last, last != .names { path.removeLast() }
+    }
+
+    /// A setting saved: on iPhone back to the DNS page, where its row shows the new value (decision 003). On iPad the
+    /// DNS page is already beside it, so the page stays open and the row changes there.
+    func saved() {
+        if case .page = path.last { path.removeLast() }
     }
 }
 
@@ -180,30 +199,57 @@ struct PhoneRoot: View {
     }
 }
 
-/// iPad: the DNS page (hidden at rest), Names, and the open name or page. The places column's sidebar button is the
-/// split view's own, at the leading edge of Names' bar.
+/// iPad. Names: three columns as iPadOS Notes (STYLE-GUIDE rule 19): the DNS page (hidden at rest), Names, and the open
+/// name. The places column's sidebar button is the split view's own, at the leading edge of Names' bar; in portrait the
+/// places push the list and the name aside (the name keeps its width), as UIKit's displace does, rather than squeezing it.
+/// The log or a setting: two columns as iPadOS Settings: the DNS page with that row highlighted beside the page, since
+/// neither is one of Names' items (decision 005). Choosing Names in the DNS page brings the three columns back.
 struct PadRoot: View {
     @Environment(Store.self) private var store
     @Environment(Navigation.self) private var nav
 
     var body: some View {
-        @Bindable var nav = nav
-        let columns = Binding<NavigationSplitViewVisibility>(
-            get: { nav.expanded ? .detailOnly : nav.placesShown ? .all : .doubleColumn },
-            set: { nav.placesShown = $0 == .all; nav.expanded = $0 == .detailOnly })
-        NavigationSplitView(columnVisibility: columns) {
-            ServerView(wide: true)
-        } content: {
-            NamesView(wide: true)
-        } detail: {
-            NavigationStack { DetailColumn() }
+        Group {
+            if case .page(let page) = nav.open {
+                NavigationSplitView(columnVisibility: .constant(.all)) {
+                    ServerView(wide: true)
+                        // As Settings: the sidebar stays; no button hides it.
+                        .toolbar(removing: .sidebarToggle)
+                } detail: {
+                    NavigationStack { PageView(page: page) }
+                }
+                .navigationSplitViewStyle(.balanced)
+            } else {
+                @Bindable var nav = nav
+                let columns = Binding<NavigationSplitViewVisibility>(
+                    get: { nav.expanded ? .detailOnly : nav.placesShown ? .all : .doubleColumn },
+                    set: { nav.placesShown = $0 == .all; nav.expanded = $0 == .detailOnly })
+                NavigationSplitView(columnVisibility: columns) {
+                    ServerView(wide: true)
+                } content: {
+                    NamesView(wide: true)
+                } detail: {
+                    NavigationStack { DetailColumn() }
+                }
+                .modifier(ColumnsStyle(placesShown: nav.placesShown))
+            }
         }
-        .navigationSplitViewStyle(.balanced)
         .newNameSheet()
     }
 }
 
-/// The rightmost panel: the open name, the open page, or nothing open. New Name sits top right of it (rule 20), and the
+/// At rest the list sits beside the name (balanced: tiled). With the places out, the system's own layout: all three
+/// tiled in landscape; in portrait the places push the list and the name aside and dim the name, which keeps its width
+/// (UIKit's displace, as the kit's nc-split-view-controller does below 1000 points), instead of squeezing it to a
+/// sliver. Tapping the dimmed name puts the places away.
+struct ColumnsStyle: ViewModifier {
+    let placesShown: Bool
+    func body(content: Content) -> some View {
+        if placesShown { content.navigationSplitViewStyle(.automatic) } else { content.navigationSplitViewStyle(.balanced) }
+    }
+}
+
+/// The rightmost panel of Names: the open name, or nothing open. New Name sits top right of it (rule 20), and the
 /// expand button at its leading edge hides the list (rule 19).
 struct DetailColumn: View {
     @Environment(Store.self) private var store
@@ -212,8 +258,7 @@ struct DetailColumn: View {
     var body: some View {
         Group {
             switch nav.open {
-            case .name(let id) where store.record(id) != nil: NameDetailView(id: id)
-            case .page(let page): PageView(page: page)
+            case .name(let id): NameDetailView(id: id)
             default:
                 ContentUnavailableView("No Name Selected", systemImage: "globe",
                                        description: Text("Choose a name to see what the server answers for it."))
@@ -227,16 +272,12 @@ struct DetailColumn: View {
                 }
                 .accessibilityLabel(nav.expanded ? "Exit Full Screen" : "Full Screen")
             }
-            if !isPage {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { nav.draft = NameDraft(); nav.adding = true } label: { Image(systemName: "plus") }
-                        .accessibilityLabel("New Name")
-                }
+            ToolbarItem(placement: .primaryAction) {
+                Button { nav.draft = NameDraft(); nav.adding = true } label: { Image(systemName: "plus") }
+                    .accessibilityLabel("New Name")
             }
         }
     }
-
-    private var isPage: Bool { if case .page = nav.open { true } else { false } }
 }
 
 /// One of the DNS page's own pages.

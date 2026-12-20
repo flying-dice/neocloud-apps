@@ -44,8 +44,18 @@ struct NameDetailView: View {
             .navigationTitle(record.name)
             .navigationBarTitleDisplayMode(.inline)
         } else {
-            // Removed elsewhere while open (story 015): nothing to show, so the panel says so.
-            ContentUnavailableView("Name Removed", systemImage: "globe", description: Text("This name was removed elsewhere."))
+            // Removed by an agent or another window while open (story 015): the detail no longer shows it as held, and
+            // says what went, where the person is looking. No passing message (rule 18). Back (iPhone) or another name
+            // (iPad) leaves it.
+            let gone = store.removedElsewhere[id]
+            ContentUnavailableView {
+                Label("Name Removed", systemImage: "globe")
+            } description: {
+                Text(gone.map { "\u{201C}\($0.name)\u{201D} at \($0.address) was removed by an agent or another window. Machines can no longer reach it by this name." }
+                     ?? "This name was removed by an agent or another window.")
+            }
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

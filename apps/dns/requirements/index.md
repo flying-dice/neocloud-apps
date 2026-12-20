@@ -44,6 +44,8 @@ server is answering and, when it isn't, why and what to do.
 - [The app is laid out as Settings, with the names as Notes' list and item](decisions/002-laid-out-as-settings-with-names-as-notes.md)
 - [Each setting is kept only when saved](decisions/003-each-setting-is-kept-only-when-saved.md)
 - [Names and addresses have one spelling](decisions/004-names-and-addresses-have-one-spelling.md)
+- [On iPad, Names is laid out as Notes and the other pages as Settings](decisions/005-ipad-names-as-notes-pages-as-settings.md)
+- [Proposals for showing the server's state, awaiting the product owner](decisions/006-proposals-for-the-server-state-awaiting-the-product-owner.md)
 
 ## Non-functional requirements
 
@@ -73,11 +75,14 @@ server is answering and, when it isn't, why and what to do.
 
 - **The first screen on iPhone:** Names, with the server's state one step back (as designed, decision 002), or the
   DNS page first so the state is at a glance?
-- **Independent review:** the design hasn't had one yet; it is owed before approval.
+- **The server's state on Names (decision 006):** the problem as Names' first row is built as a proposal; the product
+  owner decides it, or the quieter count-line alternative, before the web build of Names.
+- **Shared proposals (decision 006):** a status dot on `nc-row`, and a documented problem group on a Settings page, for
+  DNS, Containers, Services and Processes alike.
+- **Independent review:** a senior UX designer reviewed the first version; this version answers each finding (the
+  design's Independent review). A second look at the fixes is owed before approval.
 - **Light-mode contrast:** iOS 18's red, blue and secondary grey are below 4.5:1 for body text; accept as the
   platform's, or ask the kit for darker variants?
-- **Docker:** the stories keep the person's choice of Docker; where the host runs the server without Docker (story
-  016), what the Docker setting shows is not designed.
 - **Remake time:** how long the server may take to be made again with new settings before it counts as failed
   (story 007).
 

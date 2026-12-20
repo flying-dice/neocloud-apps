@@ -18,3 +18,4 @@ As the person who runs my home network, I want to be told when the server is wan
 ## Related
 
 - Design: [DNS](../designs/001-dns.md)
+- Decision: [Proposals for showing the server's state, awaiting the product owner](../decisions/006-proposals-for-the-server-state-awaiting-the-product-owner.md)
