@@ -1,0 +1,147 @@
+{
+ "screen": "skill-menu",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752781388,
+ "screenshot": "skill-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    353.5,
+    -82.5,
+    550,
+    439
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    503.5,
+    67.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Rename Skill",
+   "frame": [
+    503.5,
+    67.5,
+    250,
+    43.5
+   ],
+   "identifier": "pencil",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "edit",
+   "frame": [
+    717,
+    81.5,
+    17.5,
+    15.5
+   ],
+   "identifier": "pencil",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    503.5,
+    111.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Add File",
+   "frame": [
+    503.5,
+    111.5,
+    250,
+    43.5
+   ],
+   "identifier": "doc.badge.plus",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "document.badge.plus",
+   "frame": [
+    714,
+    123.5,
+    21,
+    22.5
+   ],
+   "identifier": "document.badge.plus",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    503.5,
+    163,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Delete Skill",
+   "frame": [
+    503.5,
+    163,
+    250,
+    43.5
+   ],
+   "identifier": "trash",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    716,
+    174,
+    19.5,
+    20.5
+   ],
+   "identifier": "trash",
+   "within": 7,
+   "optional": true
+  }
+ ]
+}

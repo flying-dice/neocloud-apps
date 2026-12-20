@@ -1,0 +1,506 @@
+{
+ "screen": "file-text",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752804147,
+ "screenshot": "file-text.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Skills"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Skills",
+   "frame": [
+    154.5,
+    35,
+    66.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    136,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "release-check, Verify the evidence for a release before it is published, so nothing ships on a broken link.",
+   "frame": [
+    16,
+    136,
+    343,
+    66.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "release-check",
+   "frame": [
+    32,
+    149,
+    108.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Verify the evidence for a release before it is published, so nothing ships on a broken link.",
+   "frame": [
+    32,
+    171.5,
+    308,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    202.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "release-notes, Draft release notes from merged changes, grouped by who they matter to, with evidence links.",
+   "frame": [
+    16,
+    202.5,
+    343,
+    66.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "release-notes",
+   "frame": [
+    32,
+    215.5,
+    105,
+    20.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Draft release notes from merged changes, grouped by who they matter to, with evidence links.",
+   "frame": [
+    32,
+    238,
+    301,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    269,
+    343,
+    66.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "review-changes, Review a change against its story's acceptance criteria and say what is missing.",
+   "frame": [
+    16,
+    269,
+    343,
+    66.5
+   ],
+   "selected": true,
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "review-changes",
+   "frame": [
+    32,
+    282,
+    122,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Review a change against its story's acceptance criteria and say what is missing.",
+   "frame": [
+    32,
+    304.5,
+    310.5,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    335.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "scratch, No description",
+   "frame": [
+    16,
+    335.5,
+    343,
+    66.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "scratch",
+   "frame": [
+    32,
+    348.5,
+    57,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "No description",
+   "frame": [
+    32,
+    371,
+    100.5,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    402,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "summarise-incident-for-the-weekly-operations-review-and-handover, Summarise an incident for the weekly review.",
+   "frame": [
+    16,
+    402,
+    343,
+    66.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "summarise-incident-for-the-weekly-operations-review-and-handover",
+   "frame": [
+    32,
+    415,
+    311,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Summarise an incident for the weekly review.",
+   "frame": [
+    32,
+    437.5,
+    307.5,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    468.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "write-handover, Summarise work so another person can pick it up tomorrow.",
+   "frame": [
+    16,
+    468.5,
+    343,
+    66.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "write-handover",
+   "frame": [
+    32,
+    481.5,
+    116.5,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Summarise work so another person can pick it up tomorrow.",
+   "frame": [
+    32,
+    504,
+    307,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    535,
+    343,
+    34
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "6 skills",
+   "frame": [
+    16,
+    535,
+    343,
+    34
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 33,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "rubric.txt"
+  },
+  {
+   "id": 34,
+   "role": "button",
+   "name": "review-changes",
+   "frame": [
+    375,
+    23,
+    156.5,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "rubric.txt",
+   "frame": [
+    555.5,
+    35,
+    74,
+    20.5
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    696.5,
+    23,
+    48,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 37,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    752.5,
+    31,
+    37.5,
+    28.5
+   ],
+   "within": 33
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "correctness",
+   "frame": [
+    420,
+    86,
+    88.5,
+    16
+   ]
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "clarity",
+   "frame": [
+    420,
+    104,
+    56.5,
+    16
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "tests",
+   "frame": [
+    420,
+    122,
+    40.5,
+    16
+   ]
+  }
+ ]
+}

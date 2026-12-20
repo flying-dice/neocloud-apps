@@ -1,0 +1,68 @@
+{
+ "screen": "save-error",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752835996,
+ "screenshot": "save-error.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "alertdialog",
+   "name": "Couldn’t Save",
+   "frame": [
+    270,
+    480,
+    270,
+    140.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Couldn’t Save",
+   "frame": [
+    286,
+    500,
+    238,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "The node is busy and didn’t save the file. Your text is still here; try again.",
+   "frame": [
+    286,
+    523.5,
+    238,
+    32
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "OK",
+   "frame": [
+    270,
+    576.5,
+    270,
+    44
+   ],
+   "within": 0
+  }
+ ]
+}

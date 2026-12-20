@@ -1,0 +1,134 @@
+{
+ "screen": "rename-skill",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752714345,
+ "screenshot": "rename-skill.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "button",
+   "name": "Sheet Grabber",
+   "frame": [
+    163,
+    67,
+    76,
+    25
+   ]
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "Rename Skill"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Rename Skill",
+   "frame": [
+    150.33,
+    89.67,
+    101.67,
+    20.33
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "value": "release-check",
+   "placeholder": "Name",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Agents ask for a skill by its name: letters, digits, dots, underscores and hyphens, like release-check.",
+   "frame": [
+    20,
+    207,
+    362,
+    49.67
+   ],
+   "within": 7
+  }
+ ]
+}

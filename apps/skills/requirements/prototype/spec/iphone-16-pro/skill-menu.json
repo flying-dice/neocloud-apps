@@ -1,0 +1,147 @@
+{
+ "screen": "skill-menu",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752640987,
+ "screenshot": "skill-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -6,
+    -49.33,
+    550,
+    439.33
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Rename Skill",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "pencil",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "edit",
+   "frame": [
+    357.33,
+    115,
+    17.33,
+    15.33
+   ],
+   "identifier": "pencil",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    144.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Add File",
+   "frame": [
+    144,
+    144.67,
+    250,
+    43.67
+   ],
+   "identifier": "doc.badge.plus",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "document.badge.plus",
+   "frame": [
+    354.33,
+    156.67,
+    20.67,
+    22.67
+   ],
+   "identifier": "document.badge.plus",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    196.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Delete Skill",
+   "frame": [
+    144,
+    196.33,
+    250,
+    43.67
+   ],
+   "identifier": "trash",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    356.67,
+    207.33,
+    19,
+    20.67
+   ],
+   "identifier": "trash",
+   "within": 7,
+   "optional": true
+  }
+ ]
+}

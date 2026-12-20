@@ -1,0 +1,238 @@
+{
+ "screen": "file-menu",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752667310,
+ "screenshot": "file-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -54.33,
+    -49.33,
+    550,
+    535
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.67,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Preview",
+   "frame": [
+    95.67,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "doc.richtext",
+   "selected": true,
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    106.67,
+    116,
+    15.33,
+    13.67
+   ],
+   "identifier": "checkmark",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "richtext.page",
+   "frame": [
+    308.67,
+    112.67,
+    18,
+    20
+   ],
+   "identifier": "richtext.page",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.67,
+    144.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Source",
+   "frame": [
+    95.67,
+    144.67,
+    250,
+    43.67
+   ],
+   "identifier": "chevron.left.forwardslash.chevron.right",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "embed code",
+   "frame": [
+    304,
+    157.67,
+    27.33,
+    18
+   ],
+   "identifier": "chevron.left.forwardslash.chevron.right",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.67,
+    196.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Copy",
+   "frame": [
+    95.67,
+    196.33,
+    250,
+    43.67
+   ],
+   "identifier": "doc.on.doc",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "document.on.document",
+   "frame": [
+    307.33,
+    206.67,
+    21,
+    23
+   ],
+   "identifier": "document.on.document",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.67,
+    240.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Rename File",
+   "frame": [
+    95.67,
+    240.33,
+    250,
+    43.67
+   ],
+   "identifier": "pencil",
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "edit",
+   "frame": [
+    309,
+    254.67,
+    17.33,
+    15.33
+   ],
+   "identifier": "pencil",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    95.67,
+    292,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Delete File",
+   "frame": [
+    95.67,
+    292,
+    250,
+    43.67
+   ],
+   "identifier": "trash",
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    308.33,
+    303,
+    19,
+    20.67
+   ],
+   "identifier": "trash",
+   "within": 14,
+   "optional": true
+  }
+ ]
+}

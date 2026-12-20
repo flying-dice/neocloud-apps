@@ -1,0 +1,184 @@
+{
+ "screen": "new-file",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752853513,
+ "screenshot": "new-file.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "button",
+   "name": "Sheet Grabber",
+   "frame": [
+    367,
+    336.5,
+    76,
+    25
+   ]
+  },
+  {
+   "id": 1,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    191.5,
+    880,
+    658.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 2,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    341.5,
+    580,
+    56
+   ],
+   "identifier": "New File"
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    355.5,
+    60.5,
+    28.5
+   ],
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "New File",
+   "frame": [
+    371.5,
+    359.5,
+    67.5,
+    20.5
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    635,
+    355.5,
+    40,
+    28.5
+   ],
+   "disabled": true,
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    432.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    131,
+    432.5,
+    548,
+    44
+   ],
+   "placeholder": "Path",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    476.5,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "A path inside release-check, like notes/checks.md.",
+   "frame": [
+    131,
+    476.5,
+    548,
+    34
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

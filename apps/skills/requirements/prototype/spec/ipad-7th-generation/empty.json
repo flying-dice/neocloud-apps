@@ -1,0 +1,152 @@
+{
+ "screen": "empty",
+ "app": "SkillsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797752757166,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Skills"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Skills",
+   "frame": [
+    154.5,
+    35,
+    66.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Bookmark",
+   "frame": [
+    161.5,
+    492,
+    52.5,
+    44
+   ],
+   "identifier": "book",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Skills",
+   "frame": [
+    143.25,
+    492,
+    88.5,
+    88.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "A skill is instructions, and the files they refer to, that agents can be given. Tap + to add one.",
+   "frame": [
+    34.5,
+    583.75,
+    306,
+    58
+   ]
+  },
+  {
+   "id": 6,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Add Skill",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Bookmark",
+   "frame": [
+    566.5,
+    512,
+    52.5,
+    44
+   ],
+   "identifier": "book",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "No Skill Open",
+   "frame": [
+    524,
+    512,
+    137,
+    88.75
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Add a skill to get started.",
+   "frame": [
+    507,
+    603.75,
+    171,
+    18
+   ]
+  }
+ ]
+}
