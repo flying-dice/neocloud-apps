@@ -1,5 +1,5 @@
 --[[
-Notes: an iPad-style Notes app on Framework7 Svelte (public/index.html) over a notes API on the app's own Postgres schema.
+Notes: iOS Notes in the house look, its web UI on @neocloud/shell (public/), over a notes API on the app's own Postgres schema.
 
 From the product requirements: plain text in folders, saved as it is typed, pinned notes on top, deleted notes kept
 30 days. The window uses the private operations; agents get exactly four (list, read, create, append) and can never

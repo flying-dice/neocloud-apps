@@ -2,7 +2,7 @@
   "app": "notes",
   "name": "Notes",
   "version": "0.0.0-dev",
-  "description": "An iPad-style notes app: Framework7 Svelte window, notes in the app's own Postgres schema.",
+  "description": "Plain-text notes in folders, on the house shell, kept in the app's own Postgres schema.",
   "apis": [
     "neocloud:http",
     "neocloud:sql",

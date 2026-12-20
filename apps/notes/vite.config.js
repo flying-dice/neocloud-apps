@@ -1,71 +1,17 @@
-import { readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { neocloudApp } from '@neocloud/pwa/vite';
+import { kit } from '@neocloud/kit/vite';
 
-export default defineConfig({
-  base: './',
-  publicDir: false,
-  plugins: [
-    svelte(),
-    {
-      name: 'notes-release',
-      apply: 'build',
-      transformIndexHtml: {
-        order: 'post',
-        handler(html) {
-          // Wait for the mount to have a trailing slash before the browser preloads relative assets.
-          const tags = [];
-          const entry = html.replace(/^ *<(?:script type="module"[^>]+><\/script|link rel="stylesheet"[^>]+)>/gm, tag => {
-            tags.push(tag);
-            return '';
-          });
-          if (tags.length !== 2) throw new Error('Expected the Notes module and stylesheet');
-          return entry.replace('</body>', `  <template id="notes-assets">${tags.join('\n')}</template>
-  <script>document.head.append(document.getElementById('notes-assets').content);</script>
-</body>`);
-        },
-      },
-      async generateBundle(_, bundle) {
-        // The notices name every package whose code the bundle carries, with its licence text. Framework7's CSS and the
-        // Framework7 Icons font are always in it. A module belongs to the package directory after its last node_modules/,
-        // so a nested copy (dom7's own ssr-window) is a package of its own, with its own version and licence.
-        const packages = new Set(['framework7', 'framework7-icons']
-          .map(name => fileURLToPath(new URL('./node_modules/' + name, import.meta.url))));
-        for (const chunk of Object.values(bundle)) {
-          if (chunk.type !== 'chunk') continue;
-          for (const [id, module] of Object.entries(chunk.modules)) {
-            const directory = module.renderedLength > 0 && id.match(/^(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//)?.[1];
-            if (directory) packages.add(directory);
-          }
-        }
-        const notices = new Map(await Promise.all([...packages].map(async directory => {
-          const { name, version, license } = JSON.parse(await readFile(join(directory, 'package.json'), 'utf8'));
-          const file = (await readdir(directory)).find(entry => /^(licen[cs]e|copying)(\.(md|txt))?$/i.test(entry));
-          if (!file) throw new Error(`No licence file in ${directory}`);
-          const heading = `${name} ${version} (${license})`;
-          return [heading, `${heading}\n\n${await readFile(join(directory, file), 'utf8')}`];
-        })));
-        this.emitFile({ type: 'asset', fileName: 'notices.txt',
-          source: [...notices.keys()].sort().map(heading => notices.get(heading).trim().replace(/[ \t]+$/gm, '')).join('\n\n') + '\n' });
-      },
-    },
-  ],
-  build: {
-    outDir: 'app/public',
-    emptyOutDir: true,
-    target: 'es2022',
-    cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'],
-    // NeoCloud's app source storage preserves UTF-8 assets. Inline the Framework7 Icons font into the build.
-    assetsInlineLimit: file => file.endsWith('.woff2'),
-    // One module: the notes-release HTML transform above expects exactly one module and one stylesheet tag.
-    rolldownOptions: { output: { codeSplitting: false } },
-  },
+// Svelte renders the shell's elements (src/App.svelte). `bun run build` writes one bundle with the web app manifest and
+// icons to build/public/, which the deploy packages as the app's public/ (scripts/deploy.mjs). `kit()` keeps only the
+// kit components and SF Symbols the source names. NOTES_API_ORIGIN proxies the dev server's API to a node.
+export default defineConfig(neocloudApp({
+  name: 'Notes', icons: new URL('./app-icon/', import.meta.url),
+  plugins: [kit(), svelte()],
   server: {
     ...(process.env.NOTES_API_ORIGIN && {
-      proxy: { '/api': { target: process.env.NOTES_API_ORIGIN,
-        changeOrigin: true, rewrite: path => '/apps/notes' + path } },
+      proxy: { '/api': { target: process.env.NOTES_API_ORIGIN, changeOrigin: true, rewrite: path => '/apps/notes' + path } },
     }),
   },
-});
+}));

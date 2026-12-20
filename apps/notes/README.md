@@ -9,8 +9,47 @@ add to them. App id `notes`. Rules and commands are in the [root AGENTS.md](../.
   NotesPrototype …`, see `project.yml`); `-selftest` runs the stories' rules. `spec/screens.json` lists the screens the
   web UI is checked against; `bun run spec:extract` writes their specs and baselines.
 - `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`).
-- `src/`: the web UI. Still the Framework7 build: it moves onto `@neocloud/shell` in the build stage, from the prototype.
+- `src/`: the web UI, Svelte on `@neocloud/shell`, laid out as `apps/notes-svelte`.
+- `tests/spec/`: the UI spec. `bun run test:spec` builds the app and checks every screen against the prototype, the API
+  answered by `tests/spec/fixtures.js` (the prototype's sample notes). Reports and the web's screenshots go to
+  `build/spec/`.
+
+`bun run dev` for the dev server (`NOTES_API_ORIGIN=https://<node>` proxies `/api` to a node), `bun run build`,
+`bun run check`, and `bun run deploy:dev` (from this folder) to deploy it to the dev namespace.
+
+## How it's built
+
+Folders › a place's notes › a note, in shell stacks: on a phone one stack opening on All Notes with Folders behind its
+back button; on iPad the kit's split view in three columns (Folders hidden at rest, the note's expand button gives it the
+whole window, compose top right of the rightmost panel). `src/store.svelte.ts` holds the state and the requests,
+`src/model.ts` the rules and wording (titles, groups, times, limits, a folder name's checks). The questions (New Folder,
+a taken name, Delete Folder, Delete Now, leaving a note that didn't save) are the kit's `nc-alert-controller`s; empty,
+loading and failed lists its `nc-content-unavailable-view`. The board is read every 2 s while the window shows, so what
+agents change appears (story 010).
+
+The shell has no pieces for these, so they are Notes' own, from kit atoms:
+
+- `NoteRow`: a note as Notes lists it, title, time and first line, and the folder on a third line; `nc-row`'s subtitle
+  wraps and has no third line.
+- The note's page (`NoteScreen`): the folder and date line over one text area that fills the screen and scrolls inside
+  itself, with the red "Not saved" line and Try Again in its place (decision 005). `nc-content` pads the page 16 pt
+  from the bar and grows the text area with its text; the prototype puts the line 8 pt under the bar and the text
+  right under it, filling the screen.
+- Folders' rows set the kit's list content (one line, the name cut with an ellipsis) with the count as a label
+  accessory: `nc-row`'s `value` drops a long name's count under it.
+- `src/symbols.ts` registers the symbols the kit doesn't draw yet (`pin`, `pin.slash` and their fills,
+  `folder.badge.plus`, the expand arrows) as the app's own custom symbols.
 
 ## Where the design overrides the style guide
 
-None known.
+- **The notes list keeps UIKit's whole header spacing under the search field**: the first group starts 10 pt lower
+  than the shell puts it (`--nc-search-after: 0px` on the list's screen, against the shell's −10), as the prototype
+  has it.
+
+## Where the spec is widened, and why
+
+`requirements/prototype/spec/screens.json` gives each reason beside it (`$tolerance`, `$ignore`): the web keyboard's
+form bar (compose, New Folder), the kit's alerts named on their window-wide host (an alert's title isn't compared; its
+message and buttons are), its submenus opening in place, menu items recorded as whole rows, and the search field's
+microphone giving way to its clear button. The search's words are read from each request in
+`tests/spec/prototype.spec.js`, since the spec tooling hands the fixtures the path without its query.
