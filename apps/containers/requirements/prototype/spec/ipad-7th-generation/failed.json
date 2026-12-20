@@ -1,0 +1,213 @@
+{
+ "screen": "failed",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733286107,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Containers"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    132,
+    35,
+    111.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    163,
+    515.5,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Containers Didn’t Load",
+   "frame": [
+    70.25,
+    515.5,
+    234.5,
+    89.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    62.5,
+    608.25,
+    250,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    145.5,
+    666.5,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 11,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Grid View",
+   "frame": [
+    571,
+    531,
+    43.5,
+    43.5
+   ],
+   "identifier": "square.grid.2x2",
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "No Container Open",
+   "frame": [
+    495,
+    531,
+    195,
+    88.5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "screen": "remove",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733580360,
+ "screenshot": "remove.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Remove “notes-db”?",
+   "frame": [
+    24,
+    562,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "It’s running. Its anonymous volumes stay unless you remove them too. Compose makes it again the next time “notes” starts.",
+   "frame": [
+    24,
+    584,
+    354,
+    51.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Stop and Remove",
+   "frame": [
+    8,
+    660.67,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Stop and Remove with Volumes",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

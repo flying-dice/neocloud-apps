@@ -1,0 +1,463 @@
+{
+ "screen": "new-invalid",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734313819,
+ "screenshot": "new-invalid.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    70,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    220,
+    580,
+    56
+   ],
+   "identifier": "New Container"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    234,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Container",
+   "frame": [
+    346.5,
+    238,
+    117.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Create",
+   "frame": [
+    613.5,
+    234,
+    61.5,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    311,
+    548,
+    68
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    147,
+    324,
+    42,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Image",
+   "frame": [
+    147,
+    344,
+    492.5,
+    22
+   ],
+   "value": "postgres:17",
+   "placeholder": "postgres:17",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Choose Image",
+   "frame": [
+    647.5,
+    346,
+    15.5,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Up And Down Chevrons",
+   "frame": [
+    647.5,
+    346,
+    15.5,
+    18
+   ],
+   "identifier": "chevron.up.chevron.down",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    379,
+    548,
+    68
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "name",
+   "frame": [
+    147,
+    392,
+    38,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    147,
+    412,
+    516,
+    22
+   ],
+   "value": "-db",
+   "placeholder": "Docker makes one up",
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    447,
+    548,
+    50
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "A name starts with a letter or digit, uses only letters, digits, “.”, “_” and “-”, and has at least 2 characters.",
+   "frame": [
+    131,
+    447,
+    548,
+    50
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    514.5,
+    548,
+    68
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    147,
+    527.5,
+    68,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "textbox",
+   "name": "Command",
+   "frame": [
+    147,
+    547.5,
+    516,
+    22
+   ],
+   "placeholder": "As the image says",
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    582.5,
+    548,
+    68
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "entrypoint",
+   "frame": [
+    147,
+    595.5,
+    70.5,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "textbox",
+   "name": "Entrypoint",
+   "frame": [
+    147,
+    615.5,
+    516,
+    22
+   ],
+   "placeholder": "As the image says",
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    668,
+    548,
+    39
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Environment",
+   "frame": [
+    131,
+    668,
+    548,
+    39
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    707,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "add variable",
+   "frame": [
+    131,
+    707,
+    548,
+    44
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    148.5,
+    719,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    768.5,
+    548,
+    39
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "PORTS",
+   "frame": [
+    131,
+    768.5,
+    548,
+    39
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    807.5,
+    548,
+    82
+   ]
+  },
+  {
+   "id": 29,
+   "role": "button",
+   "name": "Remove port",
+   "frame": [
+    147,
+    818.5,
+    23,
+    23
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "textbox",
+   "name": "Host port",
+   "frame": [
+    182,
+    825,
+    80,
+    22
+   ],
+   "value": "5432",
+   "placeholder": "Host",
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Right",
+   "frame": [
+    271.5,
+    831,
+    12,
+    10
+   ],
+   "identifier": "arrow.right",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "textbox",
+   "name": "Container port",
+   "frame": [
+    293,
+    825,
+    302,
+    22
+   ],
+   "value": "5432",
+   "placeholder": "Container",
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "button",
+   "name": "Protocol, TCP",
+   "frame": [
+    603,
+    818.5,
+    60,
+    34.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "TCP",
+   "frame": [
+    615,
+    825.5,
+    32,
+    20.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 35,
+   "role": "textbox",
+   "name": "Host address",
+   "frame": [
+    182,
+    859,
+    481,
+    19.5
+   ],
+   "placeholder": "Every host address",
+   "within": 28
+  }
+ ]
+}

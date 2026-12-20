@@ -1,0 +1,1049 @@
+{
+ "screen": "network-builtin",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733223772,
+ "screenshot": "network-builtin.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Networks"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Networks",
+   "frame": [
+    149.5,
+    35,
+    76.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "bridge, bridge · 172.17.0.0/16 · 5 containers",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ],
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    16,
+    144.5,
+    30,
+    30
+   ],
+   "identifier": "globe",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "bridge",
+   "frame": [
+    58,
+    139,
+    49.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "bridge · 172.17.0.0/16 · 5 containers",
+   "frame": [
+    58,
+    161.5,
+    240,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "host, host · 0 containers",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    16,
+    211,
+    30,
+    30
+   ],
+   "identifier": "globe",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "host",
+   "frame": [
+    58,
+    205.5,
+    33.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "host · 0 containers",
+   "frame": [
+    58,
+    228,
+    127.5,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "none, null · 0 containers",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    16,
+    277.5,
+    30,
+    30
+   ],
+   "identifier": "globe",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "none",
+   "frame": [
+    58,
+    272,
+    38,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "null · 0 containers",
+   "frame": [
+    58,
+    294.5,
+    121.5,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "internal-backend, bridge · 10.20.0.0/16 · 0 containers",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    16,
+    344,
+    30,
+    30
+   ],
+   "identifier": "globe",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "internal-backend",
+   "frame": [
+    58,
+    338.5,
+    129.5,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "bridge · 10.20.0.0/16 · 0 containers",
+   "frame": [
+    58,
+    361,
+    236,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    392,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "notes_default, bridge · 172.20.0.0/16 · 2 containers",
+   "frame": [
+    0,
+    392,
+    375,
+    66.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    16,
+    410.5,
+    30,
+    30
+   ],
+   "identifier": "globe",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "notes_default",
+   "frame": [
+    58,
+    405,
+    104.5,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "bridge · 172.20.0.0/16 · 2 containers",
+   "frame": [
+    58,
+    427.5,
+    244,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    458.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "web_default, bridge · 172.21.0.0/16 · 2 containers",
+   "frame": [
+    0,
+    458.5,
+    375,
+    66.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    16,
+    477,
+    30,
+    30
+   ],
+   "identifier": "globe",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "web_default",
+   "frame": [
+    58,
+    471.5,
+    93,
+    20.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "bridge · 172.21.0.0/16 · 2 containers",
+   "frame": [
+    58,
+    494,
+    241.5,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    525,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "6 networks",
+   "frame": [
+    0,
+    525,
+    375,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 39,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "bridge"
+  },
+  {
+   "id": 40,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "button",
+   "name": "New Network",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    105,
+    403,
+    150.5
+   ]
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    560.5,
+    120,
+    64,
+    64
+   ],
+   "identifier": "globe",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "bridge",
+   "frame": [
+    560,
+    192,
+    65,
+    26.5
+   ],
+   "within": 42
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "bridge · 172.17.0.0/16",
+   "frame": [
+    521,
+    226.5,
+    143,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 46,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    290.5,
+    403,
+    66.5
+   ]
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "driver, bridge",
+   "frame": [
+    391,
+    290.5,
+    403,
+    66.5
+   ],
+   "within": 46
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "driver",
+   "frame": [
+    407,
+    303.5,
+    39.5,
+    18
+   ],
+   "within": 46
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "bridge",
+   "frame": [
+    407,
+    323.5,
+    49.5,
+    20.5
+   ],
+   "within": 46
+  },
+  {
+   "id": 50,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    357,
+    403,
+    66.5
+   ]
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "subnet, 172.17.0.0/16",
+   "frame": [
+    391,
+    357,
+    403,
+    66.5
+   ],
+   "within": 50
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "subnet",
+   "frame": [
+    407,
+    370,
+    47.5,
+    18
+   ],
+   "within": 50
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "172.17.0.0/16",
+   "frame": [
+    407,
+    390,
+    137,
+    20.5
+   ],
+   "within": 50
+  },
+  {
+   "id": 54,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    423.5,
+    403,
+    66.5
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "gateway, 172.17.0.1",
+   "frame": [
+    391,
+    423.5,
+    403,
+    66.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "gateway",
+   "frame": [
+    407,
+    436.5,
+    57.5,
+    18
+   ],
+   "within": 54
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "172.17.0.1",
+   "frame": [
+    407,
+    456.5,
+    105.5,
+    20.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    490,
+    403,
+    66.5
+   ]
+  },
+  {
+   "id": 59,
+   "role": "text",
+   "name": "internal, No",
+   "frame": [
+    391,
+    490,
+    403,
+    66.5
+   ],
+   "within": 58
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "internal",
+   "frame": [
+    407,
+    503,
+    51.5,
+    18
+   ],
+   "within": 58
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "No",
+   "frame": [
+    407,
+    523,
+    22,
+    20.5
+   ],
+   "within": 58
+  },
+  {
+   "id": 62,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    556.5,
+    403,
+    66.5
+   ]
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "attachable, No",
+   "frame": [
+    391,
+    556.5,
+    403,
+    66.5
+   ],
+   "within": 62
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "attachable",
+   "frame": [
+    407,
+    569.5,
+    72.5,
+    18
+   ],
+   "within": 62
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "No",
+   "frame": [
+    407,
+    589.5,
+    22,
+    20.5
+   ],
+   "within": 62
+  },
+  {
+   "id": 66,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    640.5,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "CONTAINERS",
+   "frame": [
+    391,
+    640.5,
+    403,
+    39
+   ],
+   "within": 66
+  },
+  {
+   "id": 68,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    679.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 69,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    414,
+    695.5,
+    10,
+    12
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 68,
+   "optional": true
+  },
+  {
+   "id": 70,
+   "role": "text",
+   "name": "index-worker",
+   "frame": [
+    443,
+    691.25,
+    100,
+    20.5
+   ],
+   "within": 68
+  },
+  {
+   "id": 71,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    723.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 72,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    415.5,
+    740.5,
+    7.5,
+    10
+   ],
+   "identifier": "pause.fill",
+   "within": 71,
+   "optional": true
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "metrics",
+   "frame": [
+    443,
+    735.25,
+    57,
+    20.5
+   ],
+   "within": 71
+  },
+  {
+   "id": 74,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    767.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 75,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    414,
+    784.5,
+    10.5,
+    10.5
+   ],
+   "identifier": "square.fill",
+   "within": 74,
+   "optional": true
+  },
+  {
+   "id": 76,
+   "role": "text",
+   "name": "object-store",
+   "frame": [
+    443,
+    779.25,
+    94,
+    20.5
+   ],
+   "within": 74
+  },
+  {
+   "id": 77,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    811.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 78,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    414,
+    828.5,
+    10.5,
+    10.5
+   ],
+   "identifier": "square.fill",
+   "within": 77,
+   "optional": true
+  },
+  {
+   "id": 79,
+   "role": "text",
+   "name": "redis-dev",
+   "frame": [
+    443,
+    823.25,
+    73,
+    20.5
+   ],
+   "within": 77
+  },
+  {
+   "id": 80,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    855.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 81,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    415.5,
+    872.5,
+    9,
+    10
+   ],
+   "identifier": "play.fill",
+   "within": 80,
+   "optional": true
+  },
+  {
+   "id": 82,
+   "role": "text",
+   "name": "web-2",
+   "frame": [
+    443,
+    867.25,
+    49.5,
+    20.5
+   ],
+   "within": 80
+  },
+  {
+   "id": 83,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    934.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 84,
+   "role": "text",
+   "name": "Docker’s own network. It can’t be removed.",
+   "frame": [
+    391,
+    934.5,
+    403,
+    44
+   ],
+   "within": 83
+  }
+ ]
+}

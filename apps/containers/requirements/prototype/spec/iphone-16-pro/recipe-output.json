@@ -1,0 +1,68 @@
+{
+ "screen": "recipe-output",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733701085,
+ "screenshot": "recipe-output.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Build Output"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "neocloud/notes:dev",
+   "frame": [
+    0,
+    56.33,
+    68,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Build Output",
+   "frame": [
+    151,
+    68,
+    100,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "#1 [internal] load build definition from Dockerfile\n#4 [2/5] WORKDIR /app\n#6 [4/5] RUN npm ci --omit=dev\n#6 6.912 added 142 packages in 6s\n#8 exporting to image\n#8 naming to docker.io/neocloud/notes:dev done",
+   "frame": [
+    16,
+    112.33,
+    341.33,
+    100.33
+   ]
+  }
+ ]
+}

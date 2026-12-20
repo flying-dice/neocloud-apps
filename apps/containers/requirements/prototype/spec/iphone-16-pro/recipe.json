@@ -1,0 +1,335 @@
+{
+ "screen": "recipe",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733695750,
+ "screenshot": "recipe.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "atlas-indexer:1.7"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Recipes",
+   "frame": [
+    0,
+    56.33,
+    90.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    202.33
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    169,
+    139.33,
+    64,
+    64
+   ],
+   "identifier": "hammer",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "atlas-indexer:1.7",
+   "frame": [
+    118.33,
+    211.33,
+    165.33,
+    26.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Build failed yesterday",
+   "frame": [
+    127.83,
+    245.67,
+    146.33,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Build",
+   "frame": [
+    20,
+    279.67,
+    115.33,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    65.67,
+    288,
+    24,
+    23
+   ],
+   "identifier": "hammer.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "build",
+   "frame": [
+    63.67,
+    315.5,
+    28,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Output",
+   "frame": [
+    143.33,
+    279.67,
+    115.33,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "text.page",
+   "frame": [
+    193,
+    289.33,
+    16,
+    20.33
+   ],
+   "identifier": "text.page",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "output",
+   "frame": [
+    182.33,
+    315.5,
+    37.33,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "New Container",
+   "frame": [
+    266.67,
+    279.67,
+    115.33,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    316.67,
+    291.67,
+    15.67,
+    15.67
+   ],
+   "identifier": "plus",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "new container",
+   "frame": [
+    284.33,
+    315.5,
+    80,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    357.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "LAST BUILD FAILED",
+   "frame": [
+    20,
+    357.67,
+    362,
+    38.67
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    396.33,
+    362,
+    73.67
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "failed to solve: process \"/bin/sh -c cargo build --release\" did not complete successfully: exit code: 101",
+   "frame": [
+    20,
+    396.33,
+    362,
+    73.67
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    490,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "DOCKERFILE",
+   "frame": [
+    20,
+    490,
+    362,
+    38.67
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    528.67,
+    362,
+    189.67
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "FROM rust:1.83 AS build\nWORKDIR /src\nCOPY . .\nRUN cargo build --release\n\nFROM debian:12-slim\nCOPY --from=build /src/target/release/atlas /usr/local/bin/\nENTRYPOINT [\"atlas\"]",
+   "frame": [
+    20,
+    528.67,
+    362,
+    189.67
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    738.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Remove Recipe",
+   "frame": [
+    20,
+    738.33,
+    362,
+    44
+   ],
+   "within": 24
+  }
+ ]
+}

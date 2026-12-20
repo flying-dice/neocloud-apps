@@ -9,8 +9,14 @@ As a person reclaiming space, I want to remove an image, or all the dangling one
 
 ## Acceptance criteria
 
-- Remove… on an image opens a sheet with a Force switch.
-- An image a running container uses is never removed, even with Force; the sheet says so.
-- An image used only by stopped containers needs Force.
-- Remove Dangling Images… asks first, says how many images and about how much space, and afterwards reports “Freed 410 MB”.
-- Images with a name or with a container are never pruned.
+- Removing an image asks first, naming it.
+- An image a running container uses is never removed; the person is told which container uses it.
+- An image used only by stopped containers is removed only when the person says so knowing which containers use it.
+- Removing the dangling images asks first, saying how many and about how much space; afterwards the person is told how
+  much was freed ("Freed 410 MB").
+- Images with a name, or used by a container, are never removed this way.
+
+## Related
+
+- Design: [Containers](../designs/001-containers.md)
+- Decision: [Removing asks, with the choices in the question](../decisions/005-remove-asks.md)

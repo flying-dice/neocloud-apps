@@ -5,13 +5,21 @@ importance: "Must have"
 
 # Start, stop and restart a container
 
-As a person running containers, I want to start, stop or restart a container in one step, so that I can fix or pause a service quickly.
+As a person running containers, I want to start, stop or restart a container in one step, so that I can fix or pause a
+service quickly.
 
 ## Acceptance criteria
 
-- Each row has a switch that starts a stopped container and stops a running one, with no confirmation.
-- The inspector has Start or Stop, and Restart; Restart is unavailable for a container that is not running.
-- While Docker works on a container its switch is replaced by a spinner, and the row stays readable.
-- A start Docker refuses (a host port already in use, for example) leaves the container stopped and shows Docker’s own words in the banner.
-- Start on a paused container resumes it. A restarting container shows its switch on and Stop stops it.
-- On narrow widths the row has no switch (it opens the inspector); Start and Stop remain in the inspector.
+- Starting a stopped container, or stopping a running one, takes one step and asks nothing first, whether the person
+  is looking at the list of containers or at the container itself.
+- Restarting a running container takes one step; restarting is not offered for a container that isn't running.
+- While Docker works on a container, the person can still tell which container it is and see that it is changing, and
+  the other containers stay usable.
+- A start Docker refuses (a host port already in use, for example) leaves the container stopped, and the person can
+  read Docker's words ([See why something failed](019-see-failures.md)).
+- Starting a paused container resumes it. A restarting container counts as running, and can be stopped.
+
+## Related
+
+- Design: [Containers](../designs/001-containers.md)
+- Decision: [Start and stop from the list by a swipe or a hold](../decisions/004-start-stop-from-the-list.md)

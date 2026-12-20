@@ -1,0 +1,373 @@
+{
+ "screen": "recipes",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733235992,
+ "screenshot": "recipes.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Recipes"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Recipes",
+   "frame": [
+    156,
+    35,
+    63,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "atlas-indexer:1.7, Build failed yesterday",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    16,
+    144.5,
+    30,
+    30
+   ],
+   "identifier": "hammer",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "atlas-indexer:1.7",
+   "frame": [
+    58,
+    139,
+    124.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Build failed yesterday",
+   "frame": [
+    58,
+    161.5,
+    146.5,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "neocloud/notes:dev, Built 2 hours ago",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    16,
+    211,
+    30,
+    30
+   ],
+   "identifier": "hammer",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "neocloud/notes:dev",
+   "frame": [
+    58,
+    205.5,
+    150.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Built 2 hours ago",
+   "frame": [
+    58,
+    228,
+    115.5,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "preview-renderer:local, Not built yet",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    16,
+    277.5,
+    30,
+    30
+   ],
+   "identifier": "hammer",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "preview-renderer:local",
+   "frame": [
+    58,
+    272,
+    172,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Not built yet",
+   "frame": [
+    58,
+    294.5,
+    84,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "3 recipes",
+   "frame": [
+    0,
+    325.5,
+    375,
+    44
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 24,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "New Recipe",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Build",
+   "frame": [
+    563.5,
+    524.5,
+    58.5,
+    57
+   ],
+   "identifier": "hammer",
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "No Recipe Open",
+   "frame": [
+    510.5,
+    524.5,
+    164,
+    101.75
+   ]
+  }
+ ]
+}

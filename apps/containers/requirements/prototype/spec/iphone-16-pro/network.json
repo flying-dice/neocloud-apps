@@ -1,0 +1,449 @@
+{
+ "screen": "network",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733671997,
+ "screenshot": "network.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "notes_default"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Networks",
+   "frame": [
+    0,
+    56.33,
+    102.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    150.33
+   ]
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    169,
+    150.33,
+    64,
+    64
+   ],
+   "identifier": "globe",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "notes_default",
+   "frame": [
+    132,
+    222.33,
+    138,
+    26.33
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "bridge · 172.20.0.0/16",
+   "frame": [
+    127.5,
+    256.67,
+    147,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    321,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "driver, bridge",
+   "frame": [
+    20,
+    321,
+    362,
+    66.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "driver",
+   "frame": [
+    40,
+    334,
+    39.67,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "bridge",
+   "frame": [
+    40,
+    354,
+    49.33,
+    20.33
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    387.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "subnet, 172.20.0.0/16",
+   "frame": [
+    20,
+    387.33,
+    362,
+    66.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "subnet",
+   "frame": [
+    40,
+    400.33,
+    47.33,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "172.20.0.0/16",
+   "frame": [
+    40,
+    420.33,
+    136.67,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    453.67,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "gateway, 172.20.0.1",
+   "frame": [
+    20,
+    453.67,
+    362,
+    66.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "gateway",
+   "frame": [
+    40,
+    466.67,
+    57.33,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "172.20.0.1",
+   "frame": [
+    40,
+    486.67,
+    105.33,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    520,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "internal, No",
+   "frame": [
+    20,
+    520,
+    362,
+    66.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "internal",
+   "frame": [
+    40,
+    533,
+    51.33,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "No",
+   "frame": [
+    40,
+    553,
+    22,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    586.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "attachable, No",
+   "frame": [
+    20,
+    586.33,
+    362,
+    66.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "attachable",
+   "frame": [
+    40,
+    599.33,
+    72.33,
+    18
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "No",
+   "frame": [
+    40,
+    619.33,
+    22,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    670.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "CONTAINERS",
+   "frame": [
+    20,
+    670.33,
+    362,
+    38.67
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    709,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    48.33,
+    726,
+    8.67,
+    10
+   ],
+   "identifier": "play.fill",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    76,
+    720.83,
+    70.33,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    753,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    48.33,
+    770,
+    8.67,
+    10
+   ],
+   "identifier": "play.fill",
+   "within": 31,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "notes-web",
+   "frame": [
+    76,
+    764.83,
+    81.67,
+    20.33
+   ],
+   "within": 31
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    832.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "Remove Network",
+   "frame": [
+    20,
+    832.33,
+    362,
+    44
+   ],
+   "within": 34
+  }
+ ]
+}

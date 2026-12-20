@@ -5,15 +5,26 @@ importance: "Must have"
 
 # Create a container
 
-As a person who wants to run an image, I want to create a container from a form, so that I can run something without a command line.
+As a person who wants to run an image, I want to create a container by filling in its settings, so that I can run
+something without a command line.
 
 ## Acceptance criteria
 
-- New Container opens a full-window form with Cancel and Create; Create is unavailable until the image is filled in.
-- The form covers image, name (optional), command, entrypoint, environment, ports (host address, host port, container port, TCP or UDP), Publish Every Exposed Port, mounts (folder or volume, read-only), network, restart policy with Retries, labels, working folder, user and host name.
-- Start Now is on by default; when it is off the container is created and not started.
-- Blank rows are dropped, not reported.
-- An image Docker does not hold is pulled first. If the container cannot be created and started, nothing is left behind.
-- A refusal from Docker appears in a banner at the top of the form (“Couldn’t create “web”:” and Docker’s words) and the typed values stay.
-- Environment values in the form are dots until the person chooses Show Values.
-- After Create the new container is open in the inspector.
+- Only the image is required; every other setting is optional. The person can choose an image the Docker already
+  holds without typing its name.
+- The person can set the name, command, entrypoint, environment variables, ports (host address, host port, container
+  port, TCP or UDP), whether every exposed port is published, mounts (a folder or a volume, read-only or not), the
+  network, the restart policy (with retries for on-failure), labels, the working folder, the user and the host name.
+- The new container starts at once unless the person chooses to only create it.
+- Entries left blank are dropped, not reported.
+- An image the Docker doesn't hold is pulled first. If the container can't be created and started, nothing is left
+  behind.
+- When Docker refuses, the person reads "Couldn't create “web”:" and Docker's words, and everything they entered
+  stays as it was.
+- Environment variable values stay hidden while entering them, until the person asks to see them.
+- Once created, the new container is the one in front of the person.
+
+## Related
+
+- Design: [Containers](../designs/001-containers.md)
+- Story: [Validate the container's settings](011-validate-the-container-form.md)

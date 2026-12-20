@@ -1,0 +1,102 @@
+{
+ "screen": "unreachable",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733275845,
+ "screenshot": "unreachable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    810,
+    50
+   ],
+   "identifier": "Docker"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Docker",
+   "frame": [
+    376.5,
+    35,
+    57,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    380.5,
+    476,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Can’t Reach Docker",
+   "frame": [
+    304,
+    476,
+    202,
+    89.75
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?",
+   "frame": [
+    62,
+    568.75,
+    686,
+    18
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    363,
+    607,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Connect to Another Docker…",
+   "frame": [
+    306,
+    655,
+    198.5,
+    18
+   ]
+  }
+ ]
+}

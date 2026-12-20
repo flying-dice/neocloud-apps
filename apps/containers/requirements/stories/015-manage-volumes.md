@@ -9,8 +9,13 @@ As a person keeping data, I want to see, create and remove volumes, so that I kn
 
 ## Acceptance criteria
 
-- Volumes lists each volume with its driver, creation date and how many containers use it.
-- The inspector shows the data location and the containers using it.
-- New Volume takes an optional name, a driver and labels; with no name Docker makes one up.
-- Remove… asks first and says the data is deleted; a volume in use is refused, naming the containers.
-- Remove Unused Volumes… asks first, lists which will go, and afterwards says how many were removed.
+- The person can see each volume with its driver, when it was created and how many containers use it.
+- For a volume, the person can read where its data is kept and which containers use it.
+- A new volume takes an optional name, a driver and labels; with no name, Docker makes one up.
+- Removing a volume asks first and says its data is deleted; a volume in use is refused, naming the containers.
+- Removing the unused volumes asks first, naming which will go, and afterwards says how many were removed.
+
+## Related
+
+- Design: [Containers](../designs/001-containers.md)
+- Decision: [Removing asks, with the choices in the question](../decisions/005-remove-asks.md)

@@ -1,0 +1,716 @@
+{
+ "screen": "logs",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733100029,
+ "screenshot": "logs.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Containers"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Containers",
+   "frame": [
+    132,
+    35,
+    111.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    153,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "app-gateway",
+   "frame": [
+    58,
+    139,
+    100.5,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "caddy:2.9 · Up 3 hours",
+   "frame": [
+    58,
+    161.5,
+    156,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    219.5,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 7,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "cache",
+   "frame": [
+    58,
+    205.5,
+    46,
+    20.5
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "valkey:8.1 · Up 3 hours",
+   "frame": [
+    58,
+    228,
+    154.5,
+    18
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    25,
+    285,
+    12,
+    15
+   ],
+   "identifier": "arrow.clockwise",
+   "within": 11,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "index-worker",
+   "frame": [
+    58,
+    272,
+    100,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "atlas-indexer:1.6 · Restarting (1) 12 seconds ago",
+   "frame": [
+    58,
+    294.5,
+    285.5,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Pause",
+   "frame": [
+    26.5,
+    353,
+    9.5,
+    12
+   ],
+   "identifier": "pause.fill",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "metrics",
+   "frame": [
+    58,
+    338.5,
+    57,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "otel-collector:0.145 · Up 2 days (Paused)",
+   "frame": [
+    58,
+    361,
+    280.5,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    392,
+    375,
+    66.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    419,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "notes-db",
+   "frame": [
+    58,
+    405,
+    70.5,
+    20.5
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "postgres:17 · Up 3 hours (healthy)",
+   "frame": [
+    58,
+    427.5,
+    232.5,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    458.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    485.5,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "notes-web",
+   "frame": [
+    58,
+    471.5,
+    82,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "neocloud/notes:2.4 · Up 3 hours",
+   "frame": [
+    58,
+    494,
+    220,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    525,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    24.5,
+    552,
+    13,
+    13
+   ],
+   "identifier": "square.fill",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "object-store",
+   "frame": [
+    58,
+    538,
+    94,
+    20.5
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "minio:2026.10 · Exited (0) 2 days ago",
+   "frame": [
+    58,
+    560.5,
+    254,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    591.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    24.5,
+    618.5,
+    13,
+    13
+   ],
+   "identifier": "square.fill",
+   "within": 31,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "redis-dev",
+   "frame": [
+    58,
+    604.5,
+    73,
+    20.5
+   ],
+   "within": 31
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "redis:7.4 · Exited (1) 5 minutes ago",
+   "frame": [
+    58,
+    627,
+    235,
+    18
+   ],
+   "within": 31
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    658,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    26.5,
+    685,
+    11,
+    12.5
+   ],
+   "identifier": "play.fill",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "web-2",
+   "frame": [
+    58,
+    671,
+    49.5,
+    20.5
+   ],
+   "within": 35
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "nginx:1.27 · Up 20 minutes",
+   "frame": [
+    58,
+    693.5,
+    181,
+    18
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    724.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 40,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    24,
+    751,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "web-10",
+   "frame": [
+    58,
+    737.5,
+    57.5,
+    20.5
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "nginx:1.27 · Created",
+   "frame": [
+    58,
+    760,
+    135.5,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    791,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    24,
+    817.5,
+    14,
+    14
+   ],
+   "identifier": "circle",
+   "within": 43,
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "workspace-preview-renderer-for-long-running-branch-builds",
+   "frame": [
+    58,
+    804,
+    287,
+    20.5
+   ],
+   "within": 43
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3 · Created",
+   "frame": [
+    58,
+    826.5,
+    282,
+    18
+   ],
+   "within": 43
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    857.5,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "11 containers, 5 running",
+   "frame": [
+    0,
+    857.5,
+    375,
+    44
+   ],
+   "within": 47
+  },
+  {
+   "id": 49,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 50,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 51,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 52,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 53,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "Logs"
+  },
+  {
+   "id": 54,
+   "role": "button",
+   "name": "notes-db",
+   "frame": [
+    375,
+    23,
+    105,
+    44
+   ],
+   "within": 53
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Logs",
+   "frame": [
+    573.5,
+    35,
+    38.5,
+    20.5
+   ],
+   "within": 53
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "PostgreSQL Database directory appears to contain a database; Skipping initialization\n2026-12-20 06:41:03.512 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\n2026-12-20 06:41:03.513 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\n2026-12-20 06:41:03.513 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\n2026-12-20 06:41:03.520 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\n2026-12-20 06:41:03.531 UTC [29] LOG:  database system was shut down at 2026-12-20 06:40:58 UTC\n2026-12-20 06:41:03.540 UTC [1] LOG:  database system is ready to accept connections\n2026-12-20 07:46:03.611 UTC [27] LOG:  checkpoint starting: time\n2026-12-20 07:46:07.902 UTC [27] LOG:  checkpoint complete: wrote 43 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.215 s, sync=0.021 s, total=4.292 s",
+   "frame": [
+    391,
+    82,
+    403,
+    315.5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,540 @@
+{
+ "screen": "container-stopped",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733534560,
+ "screenshot": "container-stopped.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "redis-dev"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Containers",
+   "frame": [
+    0,
+    56.33,
+    136,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    202.33
+   ]
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Square",
+   "frame": [
+    187.67,
+    158,
+    27,
+    27
+   ],
+   "identifier": "square.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "redis-dev",
+   "frame": [
+    153.17,
+    211.33,
+    95.67,
+    26.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Stopped · Exited (1) 5 minutes ago",
+   "frame": [
+    83.33,
+    245.67,
+    235.33,
+    18
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Start",
+   "frame": [
+    20,
+    279.67,
+    84.67,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Play",
+   "frame": [
+    56,
+    291.33,
+    14.67,
+    16.33
+   ],
+   "identifier": "play.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "start",
+   "frame": [
+    49.08,
+    315.5,
+    26.33,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Restart",
+   "frame": [
+    112.67,
+    279.67,
+    84.33,
+    58
+   ],
+   "disabled": true,
+   "within": 3
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Refresh",
+   "frame": [
+    146.33,
+    289.33,
+    16.67,
+    20.33
+   ],
+   "identifier": "arrow.clockwise",
+   "disabled": true,
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    135.92,
+    315.5,
+    37.67,
+    14.33
+   ],
+   "disabled": true,
+   "within": 3
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Logs",
+   "frame": [
+    205,
+    279.67,
+    84.67,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "text.page",
+   "frame": [
+    239.33,
+    289.33,
+    16,
+    20.33
+   ],
+   "identifier": "text.page",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "logs",
+   "frame": [
+    235.25,
+    315.5,
+    24,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Duplicate",
+   "frame": [
+    297.67,
+    279.67,
+    84.33,
+    58
+   ],
+   "within": 3
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Duplicate",
+   "frame": [
+    329.67,
+    289.67,
+    20.33,
+    20
+   ],
+   "identifier": "plus.square.on.square",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "duplicate",
+   "frame": [
+    313.58,
+    315.5,
+    52.33,
+    14.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    357.67,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "image, redis:7.4",
+   "frame": [
+    20,
+    357.67,
+    362,
+    66.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "image",
+   "frame": [
+    40,
+    370.67,
+    41.67,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "redis:7.4",
+   "frame": [
+    40,
+    390.67,
+    64,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    424,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "command, redis-server",
+   "frame": [
+    20,
+    424,
+    362,
+    66.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "command",
+   "frame": [
+    40,
+    437,
+    68,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "redis-server",
+   "frame": [
+    40,
+    457,
+    126.33,
+    20.33
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    490.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "restart, Unless stopped",
+   "frame": [
+    20,
+    490.33,
+    362,
+    66.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "restart",
+   "frame": [
+    40,
+    503.33,
+    45.33,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Unless stopped",
+   "frame": [
+    40,
+    523.33,
+    118.67,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    576.67,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "PORTS",
+   "frame": [
+    20,
+    576.67,
+    362,
+    38.67
+   ],
+   "within": 31
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    615.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "6380→6379/tcp",
+   "frame": [
+    20,
+    615.33,
+    362,
+    44
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    679.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "MOUNTS",
+   "frame": [
+    20,
+    679.33,
+    362,
+    38.67
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    718,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "No mounts",
+   "frame": [
+    20,
+    718,
+    362,
+    44
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    782,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "NETWORKS",
+   "frame": [
+    20,
+    782,
+    362,
+    38.67
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    820.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "bridge",
+   "frame": [
+    20,
+    820.67,
+    362,
+    44
+   ],
+   "within": 41
+  }
+ ]
+}

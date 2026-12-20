@@ -1,0 +1,967 @@
+{
+ "screen": "pulling",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733647619,
+ "screenshot": "pulling.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Images"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    0,
+    56.33,
+    84.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Images",
+   "frame": [
+    172,
+    68,
+    58,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    296.33,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Pull Image",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    60.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    171.67,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Pulling postgres:17.2",
+   "frame": [
+    62,
+    171.33,
+    156,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "progressbar",
+   "name": "Pull progress",
+   "frame": [
+    62,
+    197.67,
+    240.33,
+    4
+   ],
+   "value": "42%",
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    62,
+    187.67,
+    240.33,
+    24
+   ],
+   "value": "42%",
+   "within": 5
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "42%",
+   "frame": [
+    314.33,
+    177.5,
+    32.33,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Cancel Pull",
+   "frame": [
+    358.67,
+    175.33,
+    23.33,
+    22.67
+   ],
+   "identifier": "xmark.circle.fill",
+   "within": 5
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    216.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "atlas-indexer:1.6, 212 MB · 3 weeks ago · 1 container",
+   "frame": [
+    0,
+    216.67,
+    402,
+    66.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    235,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "atlas-indexer:1.6",
+   "frame": [
+    62,
+    229.67,
+    125.33,
+    20.33
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "212 MB · 3 weeks ago · 1 container",
+   "frame": [
+    62,
+    252,
+    236.33,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    244,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 12,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    283,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "caddy:2.9, 48 MB · 2 months ago · 1 container",
+   "frame": [
+    0,
+    283,
+    402,
+    66.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    301.33,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "caddy:2.9",
+   "frame": [
+    62,
+    296,
+    75.67,
+    20.33
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "48 MB · 2 months ago · 1 container",
+   "frame": [
+    62,
+    318.33,
+    238.67,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    310.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    349.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "minio:2026.10, 175 MB · 2 months ago · 1 container",
+   "frame": [
+    0,
+    349.33,
+    402,
+    66.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    367.67,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "minio:2026.10",
+   "frame": [
+    62,
+    362.33,
+    107.33,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "175 MB · 2 months ago · 1 container",
+   "frame": [
+    62,
+    384.67,
+    243.67,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    376.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    415.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "neocloud/notes:2.4, 156 MB · 2 hours ago · 1 container",
+   "frame": [
+    0,
+    415.67,
+    402,
+    66.33
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    434,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "neocloud/notes:2.4",
+   "frame": [
+    62,
+    428.67,
+    146.67,
+    20.33
+   ],
+   "within": 30
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "156 MB · 2 hours ago · 1 container",
+   "frame": [
+    62,
+    451,
+    232.33,
+    18
+   ],
+   "within": 30
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    443,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    482,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "nginx:1.27, 192 MB · 1 month ago · 2 containers",
+   "frame": [
+    0,
+    482,
+    402,
+    66.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    500.33,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "nginx:1.27",
+   "frame": [
+    62,
+    495,
+    76.33,
+    20.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "192 MB · 1 month ago · 2 containers",
+   "frame": [
+    62,
+    517.33,
+    244.67,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    509.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    548.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "otel-collector:0.145, 96 MB · 1 month ago · 1 container",
+   "frame": [
+    0,
+    548.33,
+    402,
+    66.33
+   ],
+   "within": 42
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    566.67,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "otel-collector:0.145",
+   "frame": [
+    62,
+    561.33,
+    148.67,
+    20.33
+   ],
+   "within": 42
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "96 MB · 1 month ago · 1 container",
+   "frame": [
+    62,
+    583.67,
+    228.67,
+    18
+   ],
+   "within": 42
+  },
+  {
+   "id": 47,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    575.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 48,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    614.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "postgres:17, 438 MB · 3 weeks ago · 1 container",
+   "frame": [
+    0,
+    614.67,
+    402,
+    66.33
+   ],
+   "within": 48
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    633,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 48,
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "postgres:17",
+   "frame": [
+    62,
+    627.67,
+    88.67,
+    20.33
+   ],
+   "within": 48
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "438 MB · 3 weeks ago · 1 container",
+   "frame": [
+    62,
+    650,
+    239.67,
+    18
+   ],
+   "within": 48
+  },
+  {
+   "id": 53,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    642,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 48,
+   "optional": true
+  },
+  {
+   "id": 54,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    681,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "redis:7.4, 117 MB · 5 weeks ago · 1 container",
+   "frame": [
+    0,
+    681,
+    402,
+    66.33
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    699.33,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 54,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "redis:7.4",
+   "frame": [
+    62,
+    694,
+    64,
+    20.33
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "117 MB · 5 weeks ago · 1 container",
+   "frame": [
+    62,
+    716.33,
+    233.33,
+    18
+   ],
+   "within": 54
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    708.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 54,
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    747.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3, 1.2 GB · 4 days ago · 1 container",
+   "frame": [
+    0,
+    747.33,
+    402,
+    66.33
+   ],
+   "within": 60
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    765.67,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 60,
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "registry.node.internal/workspace/preview-renderer:2026.12.16-rc3",
+   "frame": [
+    62,
+    760.33,
+    281.33,
+    20.33
+   ],
+   "within": 60
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "1.2 GB · 4 days ago · 1 container",
+   "frame": [
+    62,
+    782.67,
+    218.33,
+    18
+   ],
+   "within": 60
+  },
+  {
+   "id": 65,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    774.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 60,
+   "optional": true
+  },
+  {
+   "id": 66,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    813.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "valkey:8.1, 41 MB · 6 weeks ago · 1 container",
+   "frame": [
+    0,
+    813.67,
+    402,
+    66.33
+   ],
+   "within": 66
+  },
+  {
+   "id": 68,
+   "role": "img",
+   "name": "square.2.layers.3d.top.filled",
+   "frame": [
+    20,
+    832,
+    30,
+    30
+   ],
+   "identifier": "square.2.layers.3d.top.filled",
+   "within": 66,
+   "optional": true
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "valkey:8.1",
+   "frame": [
+    62,
+    826.67,
+    73.67,
+    20.33
+   ],
+   "within": 66
+  },
+  {
+   "id": 70,
+   "role": "text",
+   "name": "41 MB · 6 weeks ago · 1 container",
+   "frame": [
+    62,
+    849,
+    228,
+    18
+   ],
+   "within": 66
+  },
+  {
+   "id": 71,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    841,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 66,
+   "optional": true
+  },
+  {
+   "id": 72,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 73,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 74,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 75,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

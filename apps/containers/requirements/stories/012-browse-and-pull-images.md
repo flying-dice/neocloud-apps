@@ -5,12 +5,20 @@ importance: "Must have"
 
 # Browse and pull images
 
-As a person running Docker, I want to see the images on the host and pull another, so that I can get what I need to run.
+As a person running Docker, I want to see the images on the host and pull another, so that I have what I need to run.
 
 ## Acceptance criteria
 
-- Images lists each image with its name (or “Dangling image”), size, age and how many containers use it.
-- A pull field takes an image reference; an empty or invalid reference is refused beside the field with one sentence.
-- A pull shows a progress meter with the percentage and the image name, and the Pull button is unavailable meanwhile.
-- A pull Docker refuses (no access, no such image) shows Docker’s words in the banner.
-- An image’s inspector has New Container (the form opens with the image filled in) and Remove.
+- The person can see each image with its name (or that it is a dangling image), its size, its age and how many
+  containers use it.
+- The person can pull an image by its reference; an empty or invalid reference is refused, in one sentence, before
+  anything starts.
+- While an image is pulling, the person can tell which image and how far along it is, as a percentage, and the same
+  image can't be pulled twice at once.
+- A pull Docker refuses (no access, no such image) gives Docker's words.
+- From an image, the person can create a container with that image already chosen, or remove the image.
+
+## Related
+
+- Design: [Containers](../designs/001-containers.md)
+- Story: [Cancel a pull or a build](023-cancel-a-pull-or-a-build.md)

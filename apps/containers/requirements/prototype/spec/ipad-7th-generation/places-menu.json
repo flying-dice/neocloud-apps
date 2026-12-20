@@ -1,0 +1,71 @@
+{
+ "screen": "places-menu",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733003069,
+ "screenshot": "places-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -80,
+    -82.5,
+    550,
+    343.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    70,
+    67.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Connect to Docker…",
+   "frame": [
+    70,
+    67.5,
+    250,
+    43.5
+   ],
+   "identifier": "server.rack",
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    280,
+    80.5,
+    24,
+    17.5
+   ],
+   "identifier": "server.rack",
+   "within": 1,
+   "optional": true
+  }
+ ]
+}

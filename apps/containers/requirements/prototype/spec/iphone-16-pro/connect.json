@@ -1,0 +1,133 @@
+{
+ "screen": "connect",
+ "app": "ContainersPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733489288,
+ "screenshot": "connect.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "Connect to Docker"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Connect to Docker",
+   "frame": [
+    127,
+    89.67,
+    148.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Connect",
+   "frame": [
+    310.67,
+    86,
+    75.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Address",
+   "frame": [
+    40,
+    174.83,
+    62.67,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Address",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "placeholder": "unix:///var/run/docker.sock",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "A unix://, tcp:// or ssh:// address. Leave it empty for this node’s Docker. Containers remembers it.",
+   "frame": [
+    20,
+    207,
+    362,
+    49.67
+   ],
+   "within": 7
+  }
+ ]
+}
