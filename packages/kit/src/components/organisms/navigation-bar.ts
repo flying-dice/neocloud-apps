@@ -15,7 +15,7 @@
  * Events: backButtonTapped.
  */
 import { html, css, nothing, type PropertyValues } from 'lit';
-import { NCView, define } from '../../foundation/view.js';
+import { NCView, define, isKind } from '../../foundation/view.js';
 import { materialCSS } from '../../tokens/materials.js';
 import { sysFont, styleFont, behaviors } from '../shared.js';
 import type { NCTraitCollection } from '../../foundation/trait-collection.js';
@@ -320,7 +320,8 @@ export class NCNavigationBar extends NCView {
       return items[0] as (HTMLElement & { displaysImageOnly?: boolean }) | undefined;
     };
     // The outermost bar button item at each edge knows it's there (its edge-side padding is 8 pt).
-    const isItem = (el: HTMLElement | undefined) => el?.localName === 'nc-bar-button-item';
+    // By kind, not tag name: the shell's <nc-bar-item> is a bar button item under its own tag.
+    const isItem = (el: HTMLElement | undefined) => isKind(el, 'barButtonItem');
     const next = { leading: isItem(outermost('leading')), trailing: isItem(outermost('trailing')) };
     for (const name of ['leading', 'trailing'] as const) {
       const slot = this.renderRoot.querySelector<HTMLSlotElement>(`slot[name=${name}]`);

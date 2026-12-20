@@ -11,7 +11,7 @@
 import { NCImage, toImage } from '../../foundation/image.js';
 import { html, css, nothing, type PropertyValues } from 'lit';
 import { NCControl } from '../../foundation/control.js';
-import { define } from '../../foundation/view.js';
+import { define, ncKitKind, type NCKitKind } from '../../foundation/view.js';
 import { cssColor } from '../../foundation/color.js';
 import { presentMenu, type NCMenu, type NCMenuAction } from '../../foundation/menu.js';
 import { sysFont, behaviors } from '../shared.js';
@@ -37,6 +37,7 @@ export const systemItemContent: Record<NCBarButtonSystemItem, { title?: string; 
 };
 
 export class NCBarButtonItem extends NCControl {
+  static [ncKitKind]: NCKitKind = 'barButtonItem';
   static override properties = {
     ...NCControl.properties,
     title: {},

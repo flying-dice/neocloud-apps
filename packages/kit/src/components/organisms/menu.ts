@@ -9,7 +9,7 @@
  * with `menu` + showsMenuAsPrimaryAction). Events: menuActionTriggered { identifier, title }.
  */
 import { html, css, nothing, type PropertyValues } from 'lit';
-import { define, closestComposed } from '../../foundation/view.js';
+import { define, closestComposed, isKind } from '../../foundation/view.js';
 import { materialRecipe, fitLuminanceCurve } from '../../tokens/materials.js';
 import { transitionCSS } from '../../foundation/timing.js';
 import { ContinuousCorners } from '../../foundation/continuous-corners.js';
@@ -220,7 +220,7 @@ export class NCMenuView extends NCPresentedView {
       let f = this.traitCollection.isDark ? 'contrast(0.445) brightness(1.31)' : 'contrast(0.348) brightness(1.42)';
       // probe (backlog-filter-menu): a bar button item's glyph dims much further (tint 0,122,255 to 187,210,234 light;
       // 10,132,255 to 3,47,87 dark), fitted the same way.
-      if (this.source.localName === 'nc-bar-button-item') f = this.traitCollection.isDark ? 'contrast(1.008) brightness(0.37)' : 'contrast(0.112) brightness(1.75)';
+      if (isKind(this.source, 'barButtonItem')) f = this.traitCollection.isDark ? 'contrast(1.008) brightness(0.37)' : 'contrast(0.112) brightness(1.75)';
       this.source.style.filter = this.isPresented ? f : '';
     }
     const clip = this.renderRoot.querySelector('.clip') as HTMLElement | null;

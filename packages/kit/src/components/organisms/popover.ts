@@ -6,7 +6,10 @@
  * In compact width UIKit adapts popovers to sheets — so does this (adaptive=false disables).
  */
 import { html, css, nothing, svg, type PropertyValues } from 'lit';
-import { define, closestComposed } from '../../foundation/view.js';
+import { define, closestComposed, isKind } from '../../foundation/view.js';
+
+/** Whether the source is a bar button item or inside one (by kind: the shell's <nc-bar-item> has its own tag). */
+const isBarButton = (el: Element | null | undefined): boolean => { for (let n = el ?? null; n; n = n.parentElement) if (isKind(n, 'barButtonItem')) return true; return false; };
 import { continuousRoundedRectPath } from '../../foundation/continuous-corners.js';
 import { cssColor } from '../../foundation/color.js';
 import { NCPresentedView } from './presentation.js';
@@ -112,7 +115,7 @@ export class NCPopover extends NCPresentedView {
     const regular = this.traitCollection.horizontalSizeClass === 'regular' && !!src && src.height < 44 && this.permittedArrowDirections !== 'down';
     // A bar button (44 pt frame) at regular width keeps its arrow: it points at the source rect, the frame inset 11.5 pt top and
     // bottom (the arrow overlaps the button), 19 pt screen margins, centred 3.7 pt leading of the source (XCUIElement frames).
-    const barButton = this.traitCollection.horizontalSizeClass === 'regular' && !!src && src.height >= 44 && !!this.resolveSource()?.closest?.('nc-bar-button-item');
+    const barButton = this.traitCollection.horizontalSizeClass === 'regular' && !!src && src.height >= 44 && isBarButton(this.resolveSource());
     // A cell-height source (44 pt, e.g. the Labels cell) at regular width keeps its arrow too, and the body sits exactly
     // arrow-height (13 pt) below the source: no extra 4 pt gap (XCUIElement frames: cell bottom 489 -> popover top 502).
     const tallSource = this.traitCollection.horizontalSizeClass === 'regular' && !!src && src.height >= 44 && !barButton;

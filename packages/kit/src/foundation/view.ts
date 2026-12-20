@@ -542,7 +542,7 @@ export function closestComposed<E extends Element = HTMLElement>(from: Element, 
  * is known before the element connects.
  */
 export const ncKitKind = Symbol.for('uikit-lit.kind');
-export type NCKitKind = 'viewController' | 'navigationController' | 'tabBarController' | 'splitViewController' | 'collectionView' | 'listSection';
+export type NCKitKind = 'viewController' | 'navigationController' | 'tabBarController' | 'splitViewController' | 'collectionView' | 'listSection' | 'barButtonItem';
 /** Whether an element is a view controller, navigation controller, … (or a subclass of one). */
 export function isKind(el: Element | null | undefined, kind: NCKitKind): boolean {
   return !!el && (el.constructor as { [ncKitKind]?: NCKitKind })[ncKitKind] === kind;

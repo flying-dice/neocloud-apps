@@ -13,7 +13,7 @@
  * Events: didChangeSelectedDetentIdentifier, didDismiss, didAttemptToDismiss (blocked by isModalInPresentation).
  */
 import { html, css, nothing, type PropertyValues } from 'lit';
-import { define, closestComposed } from '../../foundation/view.js';
+import { define, closestComposed, isKind } from '../../foundation/view.js';
 import { springEasing, systemTransitions } from '../../foundation/timing.js';
 import { ContinuousCorners } from '../../foundation/continuous-corners.js';
 import { NCPresentedView } from './presentation.js';
@@ -131,8 +131,8 @@ export class NCSheet extends NCPresentedView {
   private onCardPointerDown(e: PointerEvent) {
     const card = e.currentTarget as HTMLElement;
     if (e.button !== 0 || e.clientY - card.getBoundingClientRect().top > 24) return;
-    const controls = new Set(['nc-bar-button-item', 'nc-button', 'nc-text-field', 'nc-search-bar', 'button', 'input', 'textarea', 'a']);
-    if ((e.composedPath() as Element[]).some((el) => el instanceof Element && controls.has(el.localName))) return;
+    const controls = new Set(['nc-button', 'nc-text-field', 'nc-search-bar', 'button', 'input', 'textarea', 'a']);
+    if ((e.composedPath() as Element[]).some((el) => el instanceof Element && (controls.has(el.localName) || isKind(el, 'barButtonItem')))) return;
     if ((e.composedPath() as Element[]).some((el) => el instanceof Element && el.classList?.contains('grabber'))) return;
     this.onDragStart(e);
   }
@@ -263,7 +263,8 @@ export class NCSheet extends NCPresentedView {
       // As UIKit's, a sheet stays put when the keyboard opens and the keyboard covers its bottom: it keeps the height the
       // whole window gives it and runs on under the keyboard, where its content scrolls (the window has shrunk to the
       // space above the keyboard, so the part it covers is added back below).
-      const covered = document.querySelector('nc-window[keyboard-visible]') ? Math.max(0, document.documentElement.clientHeight - host.height) : 0;
+      // Any window marks itself (nc-window, or a subclass under its own tag, as the shell's nc-app): only windows set it.
+      const covered = document.querySelector('[keyboard-visible]') ? Math.max(0, document.documentElement.clientHeight - host.height) : 0;
       const maximum = this.maximumDetentValue((host.height || 800) + covered);
       const height = Math.max(0, this.detentHeight(this.selectedDetent, maximum) - covered);
       // The keyboard's coming or going changes the height but must not move the top: no animation for that change.
