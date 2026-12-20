@@ -158,10 +158,10 @@ export class NCMenuView extends NCPresentedView {
       // Deferred elements are resolved before presentation (resolveDeferredElements).
       if (e.kind === 'deferred' || e.isHidden) return;
       out.push(html`<button class="row ${e.isDestructive ? 'destructive' : ''}" role=${anyChecked ? 'menuitemradio' : 'menuitem'} aria-checked=${anyChecked ? (e.state === 'on' ? 'true' : 'false') : nothing} ?disabled=${e.isDisabled} @click=${() => this.choose(e, parent)}>
-        ${anyChecked ? html`<span class="check">${e.state === 'on' ? html`<nc-image-view image="checkmark" point-size="15" symbol-weight="semibold" tint-color=${e.isDestructive ? 'systemRed' : 'label'}></nc-image-view>` : nothing}</span>` : nothing}
+        ${anyChecked ? html`<span class="check">${e.state === 'on' ? html`<nc-image-view image="checkmark" point-size="15" symbol-weight="semibold" tint-color=${e.isDisabled ? 'secondaryLabel' : e.isDestructive ? 'systemRed' : 'label'}></nc-image-view>` : nothing}</span>` : nothing}
         ${!anyChecked && depth === 0 && this.hasTopSubmenu ? html`<span class="check lead"></span>` : nothing}
         <span class="text"><span>${e.title}</span>${e.subtitle ? html`<span class="subtitle">${e.subtitle}</span>` : nothing}</span>
-        ${e.image ? html`<nc-image-view .image=${e.image} data-symbol=${typeof e.image === 'string' ? e.image : nothing} point-size="17" tint-color=${e.isDestructive ? 'systemRed' : e.isDisabled ? 'secondaryLabel' : 'label'}></nc-image-view>` : nothing}
+        ${e.image ? html`<nc-image-view .image=${e.image} data-symbol=${typeof e.image === 'string' ? e.image : nothing} point-size="17" tint-color=${e.isDisabled ? 'secondaryLabel' : e.isDestructive ? 'systemRed' : 'label'}></nc-image-view>` : nothing}
       </button>`);
     });
     return out;

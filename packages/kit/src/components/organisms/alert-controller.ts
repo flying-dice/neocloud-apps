@@ -131,10 +131,19 @@ export class NCAlertController extends NCPresentedView {
     /* LayoutUnit truncates each of the header's 1/3 pt terms to 1/64 pt; +0.05 pt keeps the separator from landing a device pixel early */
     .card .header { padding-bottom: calc(var(--nc-m-alert-content-inset-bottom) + 0.05px); }
     .card .message { line-height: 16px; margin-top: calc(var(--nc-m-alert-title-message-spacing) - 0.167px); margin-bottom: -0.167px; }
-    .fields { padding: 0 var(--nc-m-alert-content-inset-h) 11.867px; margin-top: -1px; display: flex; flex-direction: column; gap: 0; }
-    /* _UIAlertControllerTextFieldView: a 30.67 pt box across the content width; the field inside it is inset 6.33 pt and 17.33 pt tall. */
-    .field-box { background: var(--nc-color-system-background); padding: 6.667px 6.333px; }
-    ::slotted(nc-text-field) { height: 17.333px; }
+    /* probe (iOS 18.6, Notes prototype, light and dark): the field's box is 240 pt wide (15 pt in from the card's edges) and 34.33 pt
+       tall, a 6.67 pt round rect with a hairline border in the alert's separator colour (178 on the 240 card in light, 101 on 37 in dark)
+       filled with the elevated system background (white, #1C1C1E); the text field in it is 21 pt tall, its top 7 pt and its sides 7.33 pt
+       inside the box's outer edge and its foot 6.33 pt above it; the actions' separator sits 12 pt below the box. */
+    .fields { padding: 0 15px 11.867px; margin-top: -1px; display: flex; flex-direction: column; gap: 0; }
+    .field-box { position: relative; background: var(--nc-color-system-background); border-radius: 6.667px; padding: 7px 7.333px 6.333px; }
+    /* the border is one device pixel: a border thinner than a CSS pixel paints a whole one in Chromium (3 device pixels), so a 1 px
+       border on a box the display scale times larger is scaled down onto the box, as the separators */
+    .field-box::before { content: ''; position: absolute; left: 0; top: 0; box-sizing: border-box; pointer-events: none;
+      width: calc(100% * var(--nc-display-scale, 1)); height: calc(100% * var(--nc-display-scale, 1));
+      border: 1px solid var(--alert-separator, var(--nc-color-separator)); border-radius: calc(6.667px * var(--nc-display-scale, 1));
+      transform: scale(calc(1 / var(--nc-display-scale, 1))); transform-origin: 0 0; }
+    ::slotted(nc-text-field) { height: 21px; }
     /* probe: each separator is its own 0.33 pt view between the header and the actions and between actions: it takes space, so it is the flex gap and the first one is the padding. */
     .actions { display: flex; flex-direction: column; gap: var(--nc-hairline); padding-top: var(--nc-hairline); }
     .actions.row { flex-direction: row; }
@@ -146,8 +155,11 @@ export class NCAlertController extends NCPresentedView {
     .action.destructive { color: var(--nc-color-system-red); }
     .action[disabled] { color: var(--nc-color-tertiary-label); }
     .action:active:not([disabled]) { background: var(--nc-color-quaternary-system-fill); }
-    .action::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * var(--nc-hairline)); height: var(--nc-hairline); background: var(--alert-separator, var(--nc-color-separator)); }
-    .actions.row .action + .action::after { content: ''; position: absolute; left: calc(-1 * var(--nc-hairline)); top: 0; bottom: 0; width: var(--nc-hairline); background: var(--alert-separator, var(--nc-color-separator)); }
+    /* a box thinner than a CSS pixel paints a whole one in Chromium (3 device pixels), so each separator is a 1 px box scaled down to one device pixel */
+    .action::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * var(--nc-hairline)); height: 1px; background: var(--alert-separator, var(--nc-color-separator));
+      transform: scaleY(calc(1 / var(--nc-display-scale, 1))); transform-origin: 0 0; }
+    .actions.row .action + .action::after { content: ''; position: absolute; left: calc(-1 * var(--nc-hairline)); top: 0; bottom: 0; width: 1px; background: var(--alert-separator, var(--nc-color-separator));
+      transform: scaleX(calc(1 / var(--nc-display-scale, 1))); transform-origin: 0 0; }
 
     /* Action sheet (phone) */
     /* probe: the sheet sits directly on the bottom safe area (8 pt margin only without one) */
@@ -257,6 +269,17 @@ export class NCAlertController extends NCPresentedView {
       <div class="material" style="background:rgba(${grey},${grey},${grey},${f(alpha)})"></div>`;
   }
 
+  /**
+   * probe (iOS 18.6): over the stronger dimming the alert's material blurs what is behind it away entirely; nothing behind the card can be
+   * read, and it draws 240 (light) and 31–38 (dark, 32 over black). A backdrop-filter does not promise that: WebKit's screenshot path leaves
+   * it out, and Chromium leaves some layers (a list's rows and text) out of the backdrop it reads, so they showed through the tint sharp.
+   * The card is the material's resting colour, opaque.
+   */
+  private cardMaterial() {
+    const grey = this.traitCollection.isDark ? 32 : 240;
+    return html`<div class="material" style="background:rgb(${grey},${grey},${grey})"></div>`;
+  }
+
   /** probe: the vibrant separator over the material draws 178 on a 240 card (light) and 98 on a 32 card (dark), a stronger line than separator (187, 63). */
   private get separatorStyle() { return `--alert-separator:${this.traitCollection.isDark ? 'rgba(235,235,245,0.325)' : 'rgba(60,60,67,0.348)'}`; }
 
@@ -283,9 +306,10 @@ export class NCAlertController extends NCPresentedView {
       const ordered = row
         ? [...actions].sort((a, b) => Number(b.actionStyle === 'cancel') - Number(a.actionStyle === 'cancel'))
         : [...actions.filter((a) => a.actionStyle !== 'cancel'), ...actions.filter((a) => a.actionStyle === 'cancel')];
-      return html`<div class="dim instant" part="dimming-view"></div>
-        <div class="center"><div class="card" part="alert" style="transition:${t}">
-          ${this.materialLayers()}
+      // probe (iOS 18.6): the alert dims what is behind it with black at 0.2 in light (255 → 204) and 0.48 in dark (255 → 133, #1C1C1E → #0F0F10).
+      return html`<div class="dim instant" part="dimming-view" style="background:rgba(0,0,0,${this.traitCollection.isDark ? 0.48 : 0.2})"></div>
+        <div class="center"><div class="card" part="alert" style="transition:${t};${this.separatorStyle}">
+          ${this.cardMaterial()}
           <div class="body">${header}
           ${this.textFields.length ? html`<div class="fields"><div class="field-box"><slot></slot></div></div>` : html`<slot hidden></slot>`}
           <div class="actions ${row ? 'row' : ''} ${header === nothing ? 'no-header' : ''}" part="actions" style=${this.separatorStyle}>${ordered.map((a) => this.renderButton(a, actions.indexOf(a), { bold: bold(a) }))}</div></div>
