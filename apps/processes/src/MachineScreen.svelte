@@ -1,6 +1,6 @@
 <script lang="ts">
   import MoreMenu from './MoreMenu.svelte';
-  import PartRow from './PartRow.svelte';
+  import PartRow, { partTile } from './PartRow.svelte';
   import FailedNotice from './FailedNotice.svelte';
   import Unavailable from './Unavailable.svelte';
   import { PARTS, PLACES, machineCPU, summary } from './model.ts';
@@ -17,7 +17,8 @@
 </script>
 
 {#snippet row(part: Part)}
-  <nc-row aria-label={label(part)} current={(!app.compact && app.part === part) || undefined} data-testid={'part-' + part} onselect={() => openPart(part)}>
+  <nc-row aria-label={label(part)} current={(!app.compact && app.part === part) || undefined} data-testid={'part-' + part} onselect={() => openPart(part)}
+    {@attach partTile(part)}>
     <PartRow {part} summary={summary(part, app.machine!)} chevron={app.compact} />
   </nc-row>
 {/snippet}
