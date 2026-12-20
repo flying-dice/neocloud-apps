@@ -1,34 +1,35 @@
-<script>
-  import List from 'framework7-svelte/components/list.svelte';
-  import ListItem from 'framework7-svelte/components/list-item.svelte';
-  import Icon from 'framework7-svelte/components/icon.svelte';
-  import EmptyState from './EmptyState.svelte';
-  import { itemLink, linkClick } from './attachments.js';
-  import { projectPages, showReader } from './projects.svelte.js';
-  import { date, pageTree, plural } from './project.js';
+<script lang="ts">
+  import { app, openItem } from './store.svelte.ts';
+  import { ago, firstLine, pageOrdinal, tree } from './model.ts';
+  import TwoLines from './TwoLines.svelte';
+  import Unavailable from './Unavailable.svelte';
+  import type { Project } from './types.ts';
 
-  let { project } = $props();
-  let rows = $derived(pageTree(projectPages(project.id)));
+  // A project's pages as a tree: each page in the order made, followed by the pages under it, a step further in. A row is
+  // a page's title over when it changed and the start of its text, as Notes lists a note (STYLE-GUIDE rule 11).
+  let { project }: { project: Project } = $props();
+  const rows = $derived(tree(app.workspace, project.id));
+  const isOpen = (id: number) => !app.compact && app.item?.kind === 'page' && app.item.id === id;
 </script>
 
-<!-- The prototype's Pages view: the tree in reading order, each page indented by its depth, with its trail, its first
-     line, its date and its subpages -->
-<section class="pj-listing" data-testid="project-pages">
-  {#if rows.length}
-    <p class="pj-count">{plural(rows.length, 'page')}</p>
-    <List mediaList dividers class="pj-rows">
-      {#each rows as { page, depth, trail, children } (page.id)}
-        <ListItem link="#" title={page.title} header={trail ? `In ${trail}` : undefined}
-          text={page.body.split('\n')[0] || undefined}
-          footer={date(page.updated) + (children ? ' · ' + plural(children, 'subpage') : '')}
-          style="--pj-indent: {Math.min(depth, 8) * 12}px"
-          {@attach linkClick(link => showReader(page, link))}
-          {@attach itemLink({ role: 'button', 'data-testid': 'page-' + page.id })}>
-          {#snippet media()}<span class="pj-tile pj-tile-small"><Icon f7="doc_text" size={15} aria-hidden="true" /></span>{/snippet}
-        </ListItem>
+{#if rows.length}
+  <nc-list>
+    <nc-section>
+      {#each rows as { page, depth } (page.id)}
+        {@const when = ago(page.updated)}
+        {@const start = firstLine(page.body)}
+        <nc-row aria-label={[page.title, when, start].filter(Boolean).join(', ')} accessory="chevron" current={isOpen(page.id) || undefined}
+          style:--depth={depth} data-testid={'page-' + pageOrdinal(app.workspace, page)} onselect={() => openItem({ kind: 'page', id: page.id })}>
+          <span class="indent"><TwoLines title={page.title} bold lead={when} subtitle={start} /></span>
+        </nc-row>
       {/each}
-    </List>
-  {:else}
-    <EmptyState glyph="doc_text" title="No Pages" message="Pages for this project appear here." />
-  {/if}
-</section>
+    </nc-section>
+  </nc-list>
+{:else}
+  <Unavailable image="doc.text" text="No Pages" secondary="Pages you write appear here." below={73} />
+{/if}
+
+<style>
+  /* A page under another sits 20 pt further in, its separator too. */
+  .indent { display: block; width: 100%; min-width: 0; padding-inline-start: calc(var(--depth) * 20px); box-sizing: border-box; }
+</style>

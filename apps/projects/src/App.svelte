@@ -1,32 +1,119 @@
-<script>
+<script lang="ts">
   import { onMount } from 'svelte';
-  import F7App from 'framework7-svelte/components/app.svelte';
-  import { app, modalOpen, setLibrary, start } from './projects.svelte.js';
-  import Sidebar from './Sidebar.svelte';
-  import Workspace from './Workspace.svelte';
-  import Menu from './Menu.svelte';
-  import Editor from './Editor.svelte';
+  import { app, chain, current, deleteIssue, deletePage, deleteProject, discardDraft, issueById, layoutOf, load, pageById, poppedTo, projectById } from './store.svelte.ts';
+  import { descendants } from './model.ts';
+  import ProjectsScreen from './ProjectsScreen.svelte';
+  import ProjectScreen from './ProjectScreen.svelte';
+  import ItemScreen from './ItemScreen.svelte';
+  import EmptyItemScreen from './EmptyItemScreen.svelte';
+  import NewProjectSheet from './NewProjectSheet.svelte';
 
-  onMount(start);
+  // As Reminders (decisions/001), laid out as iPadOS Notes (STYLE-GUIDE rule 19): Projects, a project's issues or pages,
+  // and the open issue or page. On a phone, one stack: Projects › a project › an item (and the pages pushed over it). On
+  // iPad, a shell stack in each of the kit's split view's columns; at rest Projects is hidden, the list's sidebar button
+  // shows it, and the item's expand button hides the list. A project's board takes the window beside the hidden
+  // projects instead, and an issue opens over it (decision 008).
+  const popped = (event: CustomEvent<{ screen?: HTMLElement }>) => poppedTo(event.detail?.screen?.dataset.screen);
+  const items = $derived(chain());
+  const project = $derived(current());
+  const board = $derived(!app.compact && !!project && app.loaded && !app.failed && app.segment === 'issues' && layoutOf(project) === 'columns');
+
+  let split: (HTMLElement & { isCollapsed?: boolean; displayMode?: string }) | undefined = $state();
+  function columns(element: HTMLElement & { isCollapsed?: boolean }) {
+    split = element;
+    const collapse = () => (app.compact = true);
+    const expand = () => { app.compact = false; if (app.project === null) app.project = app.workspace.projects[0]?.id ?? null; };
+    element.addEventListener('didCollapse', collapse);
+    element.addEventListener('didExpand', expand);
+    app.compact = !!element.isCollapsed;
+    return () => { element.removeEventListener('didCollapse', collapse); element.removeEventListener('didExpand', expand); };
+  }
+  $effect(() => { if (split && !board) split.displayMode = app.expanded ? 'secondaryOnly' : 'oneBesideSecondary'; });
+
+  onMount(load);
+
+  const deletingProject = $derived(app.alert?.kind === 'delete-project' ? projectById(app.alert.id) : undefined);
+  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  const deletingIssue = $derived(app.alert?.kind === 'delete-issue' ? issueById(app.alert.id) : undefined);
+  const deletingPage = $derived(app.alert?.kind === 'delete-page' ? pageById(app.alert.id) : undefined);
+  const under = $derived(deletingPage ? descendants(app.workspace, deletingPage.id).length : 0);
+  const close = () => (app.alert = null);
+  /** An alert's answer: `run` when the action at `at` was chosen. */
+  const chose = (run: () => void, at = 0) => (event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === at) run(); };
 </script>
 
-<!-- Framework7's iOS theme, following the device's appearance. The shared frame supplies both control tints.
-     Bar titles sit at the leading edge, as on the iPad
-     card. Escape is the workspace's (projects.svelte.js): a dirty form asks before it closes. The menus and the sheet are
-     the App's direct children, where Framework7 opens its modals. -->
-<F7App theme="ios" darkMode="auto" navbar={{ iosCenterTitle: false }}
-  popover={{ closeOnEscape: false }} popup={{ closeOnEscape: false, closeByBackdropClick: false }}>
-  <main inert={modalOpen()} id="app" class="pj-workspace" class:show-primary={app.sidebarOpen} data-testid="workspace">
-    <Sidebar />
-    <Workspace />
-    <div class="pj-scrim" aria-hidden="true" data-testid="sidebar-scrim" onclick={() => setLibrary(false)}></div>
-  </main>
-  <!-- The results of a move, save or delete, announced here; Framework7's toast only shows them -->
-  <p class="pj-visually-hidden" role="status" data-testid="announcer">{app.announcement}</p>
-  {#if app.menu}
-    {#key app.menu.key}<Menu menu={app.menu} />{/key}
+{#snippet itemScreens()}
+  {#each items as item, index (index + ':' + JSON.stringify(item))}<ItemScreen {item} {index} />{/each}
+{/snippet}
+
+<nc-app data-testid="projects">
+  {#if board}
+    <!-- iPad with the board: the projects (hidden at rest, shown by the board's sidebar button) and the board, whose bar
+         is the project's, ⋯ then add (rules 4 and 20: it is the rightmost panel). An issue is pushed over the board. -->
+    <nc-split-view-controller preferred-display-mode="secondaryOnly" preferred-split-behavior="tile" preferred-primary-column-width="320">
+      <nc-stack slot="primary"><ProjectsScreen /></nc-stack>
+      <nc-stack slot="secondary" onpop={popped}>
+        <ProjectScreen />
+        {@render itemScreens()}
+      </nc-stack>
+    </nc-split-view-controller>
+  {:else}
+    <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="oneBesideSecondary" preferred-split-behavior="tile"
+      preferred-primary-column-width="320" preferred-supplementary-column-width="375"
+      display-mode-button-visibility={app.expanded ? 'never' : 'automatic'} {@attach columns}>
+      {#if app.compact}
+        <nc-stack slot="compact" onpop={popped}>
+          <ProjectsScreen />
+          {#if project}<ProjectScreen />{/if}
+          {#if project}{@render itemScreens()}{/if}
+        </nc-stack>
+      {:else}
+        <nc-stack slot="primary"><ProjectsScreen /></nc-stack>
+        <nc-stack slot="supplementary"><ProjectScreen /></nc-stack>
+        <nc-stack slot="secondary" onpop={popped}>
+          {#if items.length}{@render itemScreens()}{:else}<EmptyItemScreen />{/if}
+        </nc-stack>
+      {/if}
+    </nc-split-view-controller>
   {/if}
-  {#if app.sheet}
-    {#key app.sheet.key}<Editor sheet={app.sheet} />{/key}
+
+  {#if app.newProject}<NewProjectSheet />{/if}
+
+  {#if deletingProject}
+    {@const issues = app.workspace.issues.filter(i => i.project_id === deletingProject.id).length}
+    {@const pages = app.workspace.pages.filter(p => p.project_id === deletingProject.id).length}
+    <!-- As Reminders asks before deleting a list: an alert naming it and what goes with it. -->
+    <nc-alert-controller presented preferred-style="alert" title={`Delete “${deletingProject.name}”?`}
+      message={`Its ${count(issues, 'issue', 'issues')} and ${count(pages, 'page', 'pages')} are deleted with it. You can’t undo this.`}
+      onactionTriggered={chose(() => deleteProject(deletingProject.id), 1)} ondidDismiss={close}>
+      <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
+      <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if deletingIssue}
+    <!-- As Contacts asks before deleting a contact: an action sheet naming it. -->
+    <nc-alert-controller presented preferred-style="actionSheet" title={`Delete “${deletingIssue.title}”?`} message="You can’t undo this."
+      onactionTriggered={chose(() => deleteIssue(deletingIssue.id))} ondidDismiss={close}>
+      <nc-alert-action title="Delete Issue" action-style="destructive"></nc-alert-action>
+      <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if deletingPage}
+    <nc-alert-controller presented preferred-style="actionSheet" title={`Delete “${app.draft?.originalTitle ?? deletingPage.title}”?`}
+      message={under ? `The ${under === 1 ? 'page' : `${under} pages`} under it ${under === 1 ? 'is' : 'are'} deleted with it. You can’t undo this.` : 'You can’t undo this.'}
+      onactionTriggered={chose(() => deletePage(deletingPage.id))} ondidDismiss={close}>
+      <nc-alert-action title="Delete Page" action-style="destructive"></nc-alert-action>
+      <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if app.alert?.kind === 'discard-page'}
+    <!-- As iOS 18 Contacts: leaving with changes asks, from the button that leaves. -->
+    <nc-alert-controller presented preferred-style="actionSheet"
+      onactionTriggered={chose(discardDraft)} ondidDismiss={close}>
+      <nc-alert-action title="Discard Changes" action-style="destructive"></nc-alert-action>
+      <nc-alert-action title="Keep Editing" action-style="cancel"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if app.alert?.kind === 'failure'}
+    <nc-alert-controller presented preferred-style="alert" title={app.alert.title} message={app.alert.message}
+      onactionTriggered={close} ondidDismiss={close}>
+      <nc-alert-action title="OK" action-style="default"></nc-alert-action>
+    </nc-alert-controller>
   {/if}
-</F7App>
+</nc-app>
