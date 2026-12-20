@@ -9,9 +9,13 @@ As a person using VOS, I want to rename things and remove files I no longer need
 
 ## Acceptance criteria
 
-- Rename Skill and Rename File open the same sheets as adding, with the current value filled in; keeping the current value is valid.
-- Renaming onto another skill's name, or another file's path, is refused with one sentence.
-- Delete File confirms with an alert naming the file; afterwards the file is gone from the list, and SKILL.md is shown beside the list where there is room.
-- SKILL.md can be edited but never renamed or deleted.
+- Renaming starts from the current name or path, follows the same rules as adding, and can't be confirmed until the name or path changes.
+- A name another skill has, or a path another file in the skill has, is refused in one sentence.
+- Removing a file asks first, naming the file and saying it can't be undone; afterwards the file is gone from the skill and the person is back at the skill.
+- SKILL.md can be changed but never renamed or removed.
 - Agents given the skill earlier keep their copy; only later requests see the change.
-- The rename sheets' rows only hold their fields: touching a row never highlights or selects it.
+
+## Related
+
+- Design: [Skills](../designs/001-skills.md)
+- Decision: [Deleting asks first](../decisions/004-deleting-asks-first.md)

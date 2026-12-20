@@ -9,7 +9,11 @@ As a person with many skills, I want to narrow the list by typing, so that I can
 
 ## Acceptance criteria
 
-- Typing in the search field above the list keeps only skills in the chosen library whose name or description contains the text, ignoring case.
-- When nothing matches, the list says so and names the text searched for.
-- Clearing the field restores the full list.
-- Text longer than the field scrolls inside the field; the field and the list never widen.
+- Typing keeps only the skills, in the chosen tag or all of them, whose name or description contains the text, ignoring case, as each character is typed.
+- When nothing matches, the person is told so, with the text they searched for.
+- Clearing the text brings back the whole list.
+- Text longer than the space for it stays within that space; nothing widens.
+
+## Related
+
+- Design: [Skills](../designs/001-skills.md)

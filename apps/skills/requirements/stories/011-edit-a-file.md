@@ -3,15 +3,20 @@ type: story
 importance: "Must have"
 ---
 
-# Edit a file in the editor
+# Edit a file
 
-As a person writing a skill, I want a dedicated editor for each file, with a preview for Markdown, so that I can write comfortably and see how it will read.
+As a person writing a skill, I want room to write each file, and to see how Markdown will read, so that I can write comfortably and check the result before saving.
 
 ## Acceptance criteria
 
-- Edit opens a full-window editor titled with the file's path, with Cancel and Save, a footer showing line and character counts, and a monospace text area.
-- For a Markdown file the editor has Write and Preview; Preview shows the same rendering as the reading view, without the front matter.
-- Save is unavailable until the text differs from what was saved, and for SKILL.md until it is not blank.
-- Save writes that file at once and returns to the reading view showing the new text.
-- Editing one file never changes another.
-- A line longer than the screen wraps in the editor and in its Preview; neither scrolls sideways, and a wide code block or table in Preview scrolls inside its own box.
+- Editing a file gives the whole window to its text, in a fixed-width face, and names the file being edited.
+- The person can see how many lines and characters the file has as they type.
+- For a Markdown file the person can switch between writing and seeing it rendered as it will read (without SKILL.md's front matter), and back, without losing anything.
+- Saving is possible only once the text differs from what was saved and, for SKILL.md, isn't blank.
+- Saving writes that file alone, at once, and returns to reading it with the new text.
+- A line longer than the width wraps, writing and rendered; nothing scrolls sideways except a wide code block or table in the rendering, inside its own box.
+
+## Related
+
+- Design: [Skills](../designs/001-skills.md)
+- Decision: [The editor takes the whole window](../decisions/006-the-editor-takes-the-whole-window.md)

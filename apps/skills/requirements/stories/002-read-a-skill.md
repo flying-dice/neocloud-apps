@@ -5,17 +5,23 @@ importance: "Must have"
 
 # Read a skill and its files
 
-As a person using VOS, I want to read a skill the way an agent will receive it, rendered or as source, so that I can check it without risking a change.
+As a person using VOS, I want to read a skill the way an agent will receive it, rendered or as its exact text, so that I can check it without risking a change.
 
 ## Acceptance criteria
 
-- Choosing a skill shows its Properties (name, description in full, version, tags as chips, and any other front matter), its SKILL.md rendered, and a list of its other files.
-- A Preview and Source switch shows the rendered Markdown or the exact text with line numbers; a wrapped line keeps its number beside its first line.
-- Choosing a file in the skill's list shows that file, with a back button named for the skill (or just Back where the name does not fit); a Markdown file has Preview and Source, any other file shows source.
-- A SKILL.md with no front matter says so and explains where a description would go.
-- Nothing in the reading view can be typed into.
-- The skill's text, rendered or as source, sits on the white reading ground below the Properties and Files cards, which come first in both tabs.
-- Long unbroken text (a long word, path or URL) in Properties, the rendered text or the source wraps within the screen; in Preview a code block or table wider than the screen scrolls sideways inside its own box (in Source every line wraps and keeps its number); a long file name is cut in the middle with an ellipsis and a long tag is cut with an ellipsis, with the full text one step away in Properties or the file. At any width down to 360 the page itself never scrolls or scales sideways, and pinch zoom still works.
-- Reopening the same skill and file keeps the selected reading mode, including when the choice changes during a refresh. A different skill or file opens in Preview.
-- Choosing a skill or a file never loses the place in the list it came from.
-- Only rows that act light up under a finger: a file row and Add File do; the Properties rows, the Preview and Source row and the skill's text do not.
+- Opening a skill shows what it is for (its description, in full), its details from SKILL.md's front matter (name, version, tags and any other field), and every file it holds, SKILL.md first and the rest by path.
+- For each file the person can tell what kind it is and how long it is before opening it.
+- Any file can be read. A Markdown file can be read rendered or as its exact text; any other file is read as its exact text.
+- Read as exact text, every line carries its number, and a line too long for the width wraps and keeps its number beside its first part.
+- Rendered, SKILL.md shows the instructions without the front matter, since its fields are already shown with the skill.
+- A SKILL.md with no front matter is called out, with a sentence on what to add so agents know when to use the skill.
+- Nothing read can be changed by accident: changing a file is a separate, deliberate step.
+- Long unbroken text (a word, a path, a URL) wraps within the width; a code block or table wider than the width scrolls on its own, not the page. A long file name is shortened in the middle so its start and extension both show.
+- A file keeps the way it was last read (rendered or exact) while the app is open, through refreshes; a file not read before opens rendered.
+- Going back from a file returns to the skill, and from the skill to the list, at the place the person left.
+
+## Related
+
+- Design: [Skills](../designs/001-skills.md)
+- Decision: [A skill opens on its details and files](../decisions/002-a-skill-opens-on-its-details-and-files.md)
+- Decision: [Rendered or exact text is a way of viewing](../decisions/003-rendered-or-exact-is-a-way-of-viewing.md)

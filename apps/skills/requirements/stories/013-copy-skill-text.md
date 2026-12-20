@@ -3,11 +3,17 @@ type: story
 importance: "Could have"
 ---
 
-# Copy a skill's text
+# Copy a file's text
 
 As a person using VOS, I want to copy the text of the file I am reading, so that I can paste it elsewhere.
 
 ## Acceptance criteria
 
-- Copy copies (a button in the reading view's bar at wide widths, an item in its More menu when narrow) the whole text of the shown file, including front matter for SKILL.md.
-- A short confirmation says it was copied and goes away by itself.
+- One step copies the whole text of the file being read, exactly, including SKILL.md's front matter.
+- Copying changes nothing in the skill.
+- Copying succeeds without a passing message; pasting is the proof.
+
+## Related
+
+- Design: [Skills](../designs/001-skills.md)
+- Decision: [Results show where they happen](../decisions/005-results-show-where-they-happen.md)
