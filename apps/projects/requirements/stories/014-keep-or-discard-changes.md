@@ -5,10 +5,17 @@ importance: "Should have"
 
 # Keep or discard unsaved changes
 
-As a person writing or filling in a form, I want to be warned before I lose typed changes, so that I do not discard work by accident.
+As a person writing a page or starting a project, I want to be asked before typed changes are thrown away, so that I
+never lose work by accident.
 
 ## Acceptance criteria
 
-- Cancel on the page editor or the New Project form with nothing changed leaves at once.
-- With changes it asks "You have unsaved changes" with Discard Changes and Keep Editing; Keep Editing returns with the text intact.
-- Discard Changes leaves the page as it was saved, or closes the form without adding a project.
+- Leaving a page or a new project with nothing changed leaves at once.
+- Leaving with changes asks whether to discard them or keep editing. Keeping editing returns with everything as typed.
+- Discarding leaves the page as it was last kept, or makes no project.
+
+## Related
+
+- Design: [Projects](../designs/001-projects.md)
+- Story: [Read and write a page](011-write-a-page.md)
+- Story: [Create a project](002-create-a-project.md)

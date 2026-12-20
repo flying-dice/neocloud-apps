@@ -3,16 +3,23 @@ type: story
 importance: "Must have"
 ---
 
-# See a project's board
+# See where a project's work stands
 
-As a person working on a project, I want to see its issues in To Do, In Progress and Done, so that I can tell what is next and what is moving.
+As a person working on a project, I want to see its issues by status, To Do, In Progress and Done, so that I can tell
+what is next and what is moving.
 
 ## Acceptance criteria
 
-- The Board has three columns, To Do, In Progress and Done, each with its count.
-- Cards in a column run from high priority to low, and within a priority in the order they were made.
-- A card shows its key, title, priority (as an icon and a word, never colour alone) and type.
-- An empty column says "No Issues".
-- At 640 points wide and above the three columns share the width. Below that they scroll sideways and the next column peeks.
-- Choosing a card opens the issue, and its back button says "Board".
-- A card's title wraps wherever it must, a long word or address included, for up to three lines and then ends in an ellipsis. The page never scrolls or scales sideways: below 640 points only the strip of columns does, inside its own box.
+- A project's issues are seen in three statuses, To Do, In Progress and Done, with how many are in each.
+- Within a status, issues run from high priority to low, and within a priority in the order they were made.
+- Each issue shows its key (WEB-12), its title, its priority and its type. Priority and type can be told without colour.
+- A status with no issues says so, rather than vanishing.
+- The person can see the three statuses one after another or side by side, as a board; each project remembers which.
+- Opening an issue and coming back returns the person to the same place in the project.
+- A title wraps for up to three lines, a long word or address included, and then ends in an ellipsis. Nothing makes the
+  screen scroll or scale sideways; side by side, only the statuses scroll sideways, inside their own space.
+
+## Related
+
+- Design: [Projects](../designs/001-projects.md)
+- Story: [Move an issue](006-move-an-issue.md)

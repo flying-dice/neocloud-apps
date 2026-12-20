@@ -3,14 +3,20 @@ type: story
 importance: "Should have"
 ---
 
-# List all issues
+# Find an issue
 
-As a person looking for one issue, I want to see a project's issues as one list, so that I can scan them regardless of status.
+As a person looking for one issue or page, I want to find it by part of its key or title, so that I don't have to scan
+every project for it.
 
 ## Acceptance criteria
 
-- The Issues tab lists every issue in the order it was made, each row showing its type, title, key, status and priority.
-- The tab has the same New Issue field as the Board.
-- With no issues it says "No Issues" and "Type one above."
-- Choosing a row opens the issue, and its back button says "Issues".
-- A long title wraps for up to two lines and then ends in an ellipsis.
+- Typing part of a key (WEB-1) or of a title finds the matching issues and pages across every project, as the person
+  types.
+- Each match shows which project it belongs to, and an issue's status.
+- Choosing a match opens it in its project.
+- With no match, the person is told nothing matches what they typed.
+
+## Related
+
+- Design: [Projects](../designs/001-projects.md)
+- Decision: [One issue is found by searching](../decisions/004-find-by-search.md)

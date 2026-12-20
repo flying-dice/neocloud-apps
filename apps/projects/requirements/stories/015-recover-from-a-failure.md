@@ -5,11 +5,17 @@ importance: "Must have"
 
 # Recover from a failure
 
-As a person whose action did not work, I want to see why in words and not lose my place, so that I can fix it or try again.
+As a person whose action did not work, I want to know why in words without losing my place, so that I can fix it or try
+again.
 
 ## Acceptance criteria
 
-- A failed action shows a red banner with the reason in one sentence. It clears on the next success.
-- If projects cannot load, the sidebar says "Projects Didn't Load" and offers Try Again.
-- A page that was deleted elsewhere cannot be saved; the editor says so and keeps the text so I can copy it.
-- A refused quick add gives the typed text back.
+- An action that fails tells the person why in one sentence, where they are, and leaves what they typed as it was.
+- If the projects can't be loaded, the person is told, and can try again in one step.
+- A page deleted elsewhere while the person edits it can't be kept; they are told, and their text stays so they can copy
+  it.
+
+## Related
+
+- Design: [Projects](../designs/001-projects.md)
+- Story: [See agents' changes arrive](021-keep-in-step-with-agents.md)

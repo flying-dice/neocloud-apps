@@ -14,3 +14,7 @@ As an agent working with the person's projects, I want to read issues, optionall
 - An unknown project fails with "There is no project called X." An unknown status fails with "A status is todo, doing or done."
 - If two projects share a name the operation says so and asks for the key, and never guesses.
 - It changes nothing.
+
+## Related
+
+- Design: [Projects API](../designs/002-projects-api.md)

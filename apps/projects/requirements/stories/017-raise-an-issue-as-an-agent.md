@@ -12,4 +12,8 @@ As an agent that notices work to be done, I want to add an issue to a project, s
 - add_issue needs a project and a title, and takes an optional description, type (task, bug or story) and priority (low, medium or high).
 - The issue always starts in To Do, and the result gives its key, title and status.
 - Failures are plain sentences: "An issue needs a title.", "A type is task, bug or story.", "A priority is low, medium or high.", and the unknown-project sentence.
-- The same limits as the window apply, and a refused add changes nothing.
+- The same limits as for the person apply (a title of at most 200 characters, a description of at most 5,000), and a refused add changes nothing.
+
+## Related
+
+- Design: [Projects API](../designs/002-projects-api.md)

@@ -3,14 +3,19 @@ type: story
 importance: "Must have"
 ---
 
-# Move an issue between columns
+# Move an issue
 
-As a person working a project, I want to move an issue to another column, so that the board shows where the work is.
+As a person working a project, I want to move an issue to another status, so that the project shows where the work is.
 
 ## Acceptance criteria
 
-- I can drag a card onto another column. While dragging, the card's place shows faded, the target column is outlined and shows the card at its top, and a column that cannot take it shows nothing.
-- I can do the same without dragging: the card's actions menu has Move to To Do, Move to In Progress and Move to Done, and the issue's Status picker changes it too.
-- A move shows "Moved to In Progress" with Undo. Undo returns the card.
-- Dropping on the column the card is already in changes nothing.
-- A failed move leaves the card where it was and shows the reason in the banner.
+- An issue moves to another status in one step, by dragging it or without dragging.
+- The issue shows in its new status at once, and moving it back is as quick.
+- Moving an issue to the status it already has changes nothing.
+- A move that fails leaves the issue where it was, and the person can read why in one sentence.
+
+## Related
+
+- Design: [Projects](../designs/001-projects.md)
+- Decision: [A move shows where it happens, with no undo banner](../decisions/002-no-undo-banner.md)
+- Story: [Move an issue as an agent](018-move-an-issue-as-an-agent.md)

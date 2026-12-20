@@ -5,13 +5,24 @@ importance: "Must have"
 
 # Create a project
 
-As a person with a new piece of work, I want to start a project with a name and a short key, so that its issues and pages live together.
+As a person with a new piece of work, I want to start a project with a name and a short key, so that its issues and
+pages live together.
 
 ## Acceptance criteria
 
-- New Project opens a form with Name and Key, and shows the colour the project will get.
-- The key is suggested from the name until I type my own. Whatever I type in Key is upper-cased and stops at five characters.
-- Add is unavailable until the name is filled and within 60 characters, and the key is two to five letters or digits with a letter first.
-- A name over 60 characters says: "A name is at most 60 characters." A bad key says: "A key is two to five letters or digits, a letter first, like WEB." A key in use says: "Another project has the key WEB." Each is one sentence under the form and the form stays open.
-- Adding closes the form and opens the new project on its Board.
-- The colour comes from a fixed rotation (blue, purple, orange, green, pink, teal, indigo, red) and is never chosen.
+- Starting a project asks only for a name and a key. The colour it will get is shown before it is made, and is never
+  chosen.
+- The key is suggested from the name (WEB for Website, HL for Home Lab) until the person types their own. What they type
+  becomes capitals and stops at five characters.
+- The project can't be made until the name has 1 to 60 characters and the key is two to five letters or digits, a letter
+  first, used by no other project. The person can read which rule is unmet, in one sentence: "A key is two to five
+  letters or digits, a letter first, like WEB." or "Another project has the key WEB."
+- Once made, the new project is open and ready for its first issue.
+- Colours come from a fixed rotation (blue, purple, orange, green, pink, teal, indigo, red), and deleting a project never
+  makes the next one repeat a colour early.
+- Leaving with a name or key typed asks first ([Keep or discard unsaved changes](014-keep-or-discard-changes.md)).
+
+## Related
+
+- Design: [Projects](../designs/001-projects.md)
+- Decision: [Typing stops at a limit](../decisions/003-typing-stops-at-the-limit.md)
