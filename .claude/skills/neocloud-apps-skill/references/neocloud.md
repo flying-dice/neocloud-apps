@@ -90,6 +90,9 @@ do
 end
 ```
 
+Deleting an app leaves its entry behind; the next deploy run (`scripts/deploy.mjs`) finds it and has the desktop
+remove it.
+
 ## Deploying
 
 The whole repo carries one version. Deploys run `scripts/deploy.mjs`, locally and in CI: it

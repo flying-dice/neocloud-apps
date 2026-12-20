@@ -13,6 +13,9 @@
 //   NEOCLOUD_API_TOKEN  the node operator's token
 //   DEPLOY_NAMESPACE   dev (the default: dev~<app>, listener 8444) or main (the bare <app>, listener 8443)
 // The pipeline also sets DEV_APPS (names, or all), DEPLOY_BASE (the commit to diff from), DEPLOY_SHA and DEPLOY_LABEL.
+//
+// Every upload run also tidies the desktop's registry: an entry whose app the node no longer has (deleted from the
+// console or the CLI) is sealed into the desktop as REGISTRY_ORPHANS, and the desktop is deployed to remove it.
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -44,6 +47,8 @@ const MODULES = {
 };
 const MODULE_ABI = 'neoc-module/1 luau/740 mlua/0.12.2';
 const CACHE = '.neoc-cache';
+// The launcher's folder: it owns the registry every app writes its desktop entry to.
+const DESKTOP_DIR = 'desktop';
 // A change to any of these touches every app.
 const SHARED = /^(packages\/|package\.json$|bun\.lock$|\.gitlab-ci\.yml$|scripts\/deploy\.mjs$)/;
 
@@ -87,7 +92,6 @@ function selection() {
 }
 
 const selected = selection();
-if (!selected.length) { console.log('No app changed: nothing to deploy.'); process.exit(0); }
 
 // ---- Version and label ----
 
@@ -95,8 +99,12 @@ const sha = process.env.DEPLOY_SHA || git('rev-parse', 'HEAD');
 const dirty = !process.env.DEPLOY_SHA && git('status', '--porcelain') !== '';
 const version = `0.0.0-dev.g${sha.slice(0, 12)}${dirty ? '.dirty' : ''}`;
 const label = process.env.DEPLOY_LABEL || `local:${sha.slice(0, 12)}${dirty ? '-dirty' : ''}`;
-console.log(`Deploying ${selected.join(' ')} as ${version}`);
-if (flags.has('--dry-run')) process.exit(0);
+/** Say what is deployed, or stop when nothing is. */
+function announce() {
+  if (!selected.length) { console.log('No app changed: nothing to deploy.'); process.exit(0); }
+  console.log(`Deploying ${selected.join(' ')} as ${version}`);
+}
+if (flags.has('--dry-run')) { announce(); process.exit(0); }
 
 // ---- Target ----
 
@@ -108,12 +116,50 @@ const sealOnly = flags.has('--seal-only');
 const host = process.env.VOS_DEV_HOST || '';
 const token = process.env.NEOCLOUD_API_TOKEN || '';
 if (!sealOnly) {
-  if (!host || !token) fail('Set VOS_DEV_HOST and NEOCLOUD_API_TOKEN in .env (see .env.example) or the environment.');
+  if (!host || !token) {
+    if (!selected.length) announce(); // nothing to deploy, and no node to tidy
+    fail('Set VOS_DEV_HOST and NEOCLOUD_API_TOKEN in .env (see .env.example) or the environment.');
+  }
   // A bare hostname only, so the token can only go to the host named: no scheme, port, path or credentials.
   if (!/^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$/.test(host)) fail('VOS_DEV_HOST must be a bare hostname, such as vos-dev.example.ts.net.');
 }
 const apiOrigin = `https://${host}:${process.env.NEOCLOUD_API_PORT || 8443}`;
 const listenerOrigin = `https://${host}:${process.env.NEOCLOUD_LISTENER_PORT || (isMain ? 8443 : 8444)}`;
+/** The app's name on the node: dev~<id> in the dev namespace, the bare id in main. */
+const nodeAppName = id => `${isMain ? '' : 'dev~'}${id}`;
+const manifestOf = dir => JSON.parse(readFileSync(`${folderOf.get(dir)}/app/neocloud.json`, 'utf8'));
+
+// ---- Registry entries with no app ----
+
+/** A read of the node's control API. Only these requests and the upload carry the credential; no redirect is followed. */
+async function operatorGet(path) {
+  const response = await fetch(`${apiOrigin}${path}`, {
+    redirect: 'manual', signal: AbortSignal.timeout(20_000), headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!response.ok) throw new Error(`The node refused GET ${path} (HTTP ${response.status}).`);
+  return response.json();
+}
+
+/** The registry keys whose app the node no longer has. Only the desktop can delete them (the KV API is read-only). */
+async function findRegistryOrphans() {
+  const [{ apps }, { entries }] = await Promise.all([
+    operatorGet('/api/apps'),
+    operatorGet(`/api/apps/${nodeAppName(manifestOf(DESKTOP_DIR).app)}/kv?namespace=registry`),
+  ]);
+  return entries.map(entry => entry.key).filter(key => !Object.hasOwn(apps, nodeAppName(key)) && !key.includes('\n'));
+}
+
+let orphans = [];
+if (!sealOnly) {
+  try { orphans = await findRegistryOrphans(); } catch (error) { console.warn(`Warning: the registry was not checked: ${error.message}`); }
+}
+// The desktop removes these keys once, when the revision carrying them loads.
+const varsFor = orphans.length ? { [DESKTOP_DIR]: { REGISTRY_ORPHANS: orphans.join('\n') } } : {};
+if (orphans.length) {
+  console.log(`Registry entries with no app: ${orphans.join(' ')}. The desktop is deployed to remove them.`);
+  if (!selected.includes(DESKTOP_DIR)) selected.push(DESKTOP_DIR);
+}
+announce();
 
 // ---- The pinned tools ----
 
@@ -160,9 +206,10 @@ async function moduleLibrary(name, scratch) {
 
 // ---- One app ----
 
-async function sealApp(dir, scratch) {
+/** Build and seal one app; `vars` are added to its manifest's. */
+async function sealApp(dir, scratch, vars) {
   const folder = folderOf.get(dir);
-  const manifest = JSON.parse(readFileSync(`${folder}/app/neocloud.json`, 'utf8'));
+  const manifest = manifestOf(dir);
   const id = manifest.app;
   if (!/^[a-z][a-z0-9-]{0,47}$/.test(id)) throw new Error(`Bad app id in ${folder}/app/neocloud.json: ${id}`);
 
@@ -178,7 +225,7 @@ async function sealApp(dir, scratch) {
 
   // The manifest and the loom config carry the dev version; an app with no loom config gets the default one.
   manifest.version = version;
-  manifest.vars = { ...(manifest.vars || {}), NAMESPACE: namespace }; // the apps that differ by namespace read it
+  manifest.vars = { ...(manifest.vars || {}), ...vars, NAMESPACE: namespace }; // the apps that differ by namespace read it
   writeFileSync(join(stage, 'neocloud.json'), JSON.stringify(manifest, null, 2) + '\n');
   const loomPath = join(stage, 'loom.config.luau');
   const loom = existsSync(loomPath)
@@ -207,8 +254,8 @@ async function sealApp(dir, scratch) {
 }
 
 async function upload({ id, path }) {
-  // Only this request carries the credential, and a redirect is never followed.
-  const response = await fetch(`${apiOrigin}/api/apps/${isMain ? '' : 'dev~'}${id}/deployments?grant_declared=true&label=${encodeURIComponent(label)}`, {
+  // A redirect is never followed.
+  const response = await fetch(`${apiOrigin}/api/apps/${nodeAppName(id)}/deployments?grant_declared=true&label=${encodeURIComponent(label)}`, {
     method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(90_000), body: readFileSync(path),
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/vnd.neoc.app+ntar' },
   });
@@ -251,7 +298,7 @@ try {
   for (const dir of selected) {
     console.log(`\n== ${dir}`);
     try {
-      const sealed = await sealApp(dir, scratch);
+      const sealed = await sealApp(dir, scratch, varsFor[dir]);
       if (sealOnly) { console.log(`Sealed: ${sealed.path}`); continue; }
       const revision = await upload(sealed);
       console.log(`Live: ${await verify(sealed.id, revision)}/ (${revision})`);
