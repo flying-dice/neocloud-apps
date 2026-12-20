@@ -1,0 +1,232 @@
+{
+ "screen": "item",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734035949,
+ "screenshot": "item.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "github.com"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Items",
+   "frame": [
+    0,
+    56.33,
+    95.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    156,
+    68,
+    90.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    86
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    20,
+    135.33,
+    362,
+    86
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    221.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Account, alex@example.com",
+   "frame": [
+    20,
+    221.33,
+    362,
+    66.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Account",
+   "frame": [
+    40,
+    234.33,
+    56.67,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    40,
+    254.33,
+    146.67,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    287.67,
+    362,
+    70
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Password, Hidden",
+   "frame": [
+    40,
+    302.5,
+    66,
+    40.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Password",
+   "frame": [
+    40,
+    302.5,
+    66,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Hidden",
+   "frame": [
+    40,
+    322.5,
+    61,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Show",
+   "frame": [
+    318,
+    300.67,
+    44,
+    44
+   ],
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    393,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Copy Account",
+   "frame": [
+    20,
+    393,
+    362,
+    44
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    472.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Delete Item",
+   "frame": [
+    20,
+    472.33,
+    362,
+    44
+   ],
+   "within": 16
+  }
+ ]
+}

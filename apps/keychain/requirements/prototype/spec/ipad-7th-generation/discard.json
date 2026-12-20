@@ -1,0 +1,55 @@
+{
+ "screen": "discard",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733242603,
+ "screenshot": "discard.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    103,
+    -6,
+    604,
+    419.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Are you sure you want to discard this new item?",
+   "frame": [
+    269,
+    158.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Discard Changes",
+   "frame": [
+    253,
+    206.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

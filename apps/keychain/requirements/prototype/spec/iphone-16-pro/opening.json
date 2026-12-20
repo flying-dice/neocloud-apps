@@ -1,0 +1,104 @@
+{
+ "screen": "opening",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733663220,
+ "screenshot": "opening.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Items"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    0,
+    56.33,
+    99,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Items",
+   "frame": [
+    166.67,
+    68,
+    69,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "progressbar",
+   "name": "Opening the Keychain",
+   "frame": [
+    126,
+    445.33,
+    150,
+    49.83
+   ],
+   "value": "1"
+  },
+  {
+   "id": 4,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    191,
+    445.33,
+    20,
+    20
+   ],
+   "value": "1"
+  },
+  {
+   "id": 5,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    191,
+    445.33,
+    20,
+    20
+   ],
+   "value": "1"
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Opening the Keychain",
+   "frame": [
+    126,
+    477.17,
+    150,
+    18
+   ]
+  }
+ ]
+}

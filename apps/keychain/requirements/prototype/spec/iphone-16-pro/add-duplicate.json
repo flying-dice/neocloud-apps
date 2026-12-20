@@ -1,0 +1,202 @@
+{
+ "screen": "add-duplicate",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733614010,
+ "screenshot": "add-duplicate.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Item"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Item",
+   "frame": [
+    163.33,
+    89.67,
+    75.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    339.67,
+    86,
+    46.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Service",
+   "frame": [
+    40,
+    174.83,
+    57,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Service",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "value": "github.com",
+   "placeholder": "example.com",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Account",
+   "frame": [
+    40,
+    218.83,
+    63.33,
+    20.33
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "textbox",
+   "name": "Account",
+   "frame": [
+    20,
+    207,
+    362,
+    44
+   ],
+   "value": "alex@example.com",
+   "placeholder": "name",
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    251,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Password",
+   "frame": [
+    40,
+    262.83,
+    73.33,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "textbox",
+   "name": "Password",
+   "frame": [
+    20,
+    251,
+    362,
+    44
+   ],
+   "placeholder": "Optional",
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    295,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "This item is here already.",
+   "frame": [
+    20,
+    295,
+    362,
+    33.67
+   ],
+   "within": 13
+  }
+ ]
+}

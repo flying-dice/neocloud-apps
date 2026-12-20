@@ -1,0 +1,103 @@
+{
+ "screen": "failed",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733674346,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Items"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    0,
+    56.33,
+    99,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Items",
+   "frame": [
+    166.67,
+    68,
+    69,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    382.67,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Keychain Didn’t Open",
+   "frame": [
+    90.83,
+    382.67,
+    220.33,
+    89.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    33.83,
+    475,
+    334.33,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    159,
+    533,
+    84,
+    28
+   ]
+  }
+ ]
+}

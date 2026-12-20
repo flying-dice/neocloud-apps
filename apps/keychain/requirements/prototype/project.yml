@@ -1,0 +1,46 @@
+# Keychain prototype (Passwords-style): a SwiftUI app for iOS and iPadOS 18.6, the design Keychain's web UI is built to
+# match. Modelled on iOS 18 Passwords: accounts as places, the items, an item's page with its password shown on request.
+# Generate and build:  xcodegen && xcodebuild -scheme KeychainPrototype -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' -derivedDataPath build build
+# Check the stories' rules without a window: launch with -selftest (prints PASS/FAIL per criterion, then exits).
+name: KeychainPrototype
+options:
+  bundleIdPrefix: dev.neocloud
+  deploymentTarget:
+    iOS: "18.6"
+targets:
+  KeychainPrototype:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.keychain.prototype
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Keychain
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGNING_ALLOWED: NO
+  # The prototype as data for the web UI's checks: packages/tooling/prototype-spec (bun run spec:extract).
+  KeychainPrototypeSpec:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+    dependencies:
+      - target: KeychainPrototype
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: KeychainPrototype
+schemes:
+  KeychainPrototype:
+    build:
+      targets:
+        KeychainPrototype: all
+    test:
+      targets: [KeychainPrototypeSpec]

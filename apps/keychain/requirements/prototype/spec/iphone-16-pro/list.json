@@ -1,0 +1,788 @@
+{
+ "screen": "list",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733508176,
+ "screenshot": "list.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Items"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    0,
+    56.33,
+    99,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Items",
+   "frame": [
+    166.67,
+    68,
+    69,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Item",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "github.com, alex@example.com",
+   "frame": [
+    0,
+    156.33,
+    402,
+    66.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    64,
+    169.33,
+    86,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    191.67,
+    132,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    183.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "github.com, build-bot",
+   "frame": [
+    0,
+    222.67,
+    402,
+    66.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    64,
+    235.67,
+    86,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "build-bot",
+   "frame": [
+    64,
+    258,
+    63.33,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    250,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "host2.lan, admin",
+   "frame": [
+    0,
+    289,
+    402,
+    66.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "host2.lan",
+   "frame": [
+    64,
+    302,
+    70,
+    20.33
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    324.33,
+    42,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    316.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "host10.lan, admin",
+   "frame": [
+    0,
+    355.33,
+    402,
+    66.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "host10.lan",
+   "frame": [
+    64,
+    368.33,
+    77.33,
+    20.33
+   ],
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    390.67,
+    42,
+    18
+   ],
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    382.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "mail.example.com, alex@example.com",
+   "frame": [
+    0,
+    421.67,
+    402,
+    66.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "mail.example.com",
+   "frame": [
+    64,
+    434.67,
+    136.67,
+    20.33
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    457,
+    132,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    449,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "nas.home, admin",
+   "frame": [
+    0,
+    488,
+    402,
+    66.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    64,
+    501,
+    74.67,
+    20.33
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    523.33,
+    42,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    515.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "registry.example.com, build-bot",
+   "frame": [
+    0,
+    554.33,
+    402,
+    66.33
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "registry.example.com",
+   "frame": [
+    64,
+    567.33,
+    162.33,
+    20.33
+   ],
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "build-bot",
+   "frame": [
+    64,
+    589.67,
+    63.33,
+    18
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    581.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "router.local, admin",
+   "frame": [
+    0,
+    620.67,
+    402,
+    66.33
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "router.local",
+   "frame": [
+    64,
+    633.67,
+    85,
+    20.33
+   ],
+   "within": 39
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "admin",
+   "frame": [
+    64,
+    656,
+    42,
+    18
+   ],
+   "within": 39
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    648,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 39,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "staging-database-cluster.eu-west.internal.example.com, deploy-automation-service-account",
+   "frame": [
+    0,
+    687,
+    402,
+    66.33
+   ],
+   "within": 44
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "staging-database-cluster.eu-west.internal.example.com",
+   "frame": [
+    64,
+    700,
+    272.33,
+    20.33
+   ],
+   "within": 44
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "deploy-automation-service-account",
+   "frame": [
+    64,
+    722.33,
+    248.33,
+    18
+   ],
+   "within": 44
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    714.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 44,
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "vpn.example.com, alex@example.com",
+   "frame": [
+    0,
+    753.33,
+    402,
+    66.33
+   ],
+   "within": 49
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "vpn.example.com",
+   "frame": [
+    64,
+    766.33,
+    134,
+    20.33
+   ],
+   "within": 49
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    788.67,
+    132,
+    18
+   ],
+   "within": 49
+  },
+  {
+   "id": 53,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    780.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 49,
+   "optional": true
+  },
+  {
+   "id": 54,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    819.67,
+    402,
+    66.33
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "wiki.example.com, alex@example.com",
+   "frame": [
+    0,
+    819.67,
+    402,
+    66.33
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "wiki.example.com",
+   "frame": [
+    64,
+    832.67,
+    134.67,
+    20.33
+   ],
+   "within": 54
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    64,
+    855,
+    132,
+    18
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    847,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 54,
+   "optional": true
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 61,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 62,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

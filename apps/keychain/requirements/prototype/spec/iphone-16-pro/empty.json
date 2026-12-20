@@ -1,0 +1,104 @@
+{
+ "screen": "empty",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797733657868,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Items"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    0,
+    56.33,
+    99,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Items",
+   "frame": [
+    166.67,
+    68,
+    69,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Item",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Passwords",
+   "frame": [
+    185.33,
+    399.67,
+    31.67,
+    59
+   ],
+   "identifier": "key",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "No Items",
+   "frame": [
+    155.33,
+    399.67,
+    91.33,
+    103.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Passwords you keep on this node appear here.",
+   "frame": [
+    41.83,
+    506.17,
+    318.33,
+    18
+   ]
+  }
+ ]
+}

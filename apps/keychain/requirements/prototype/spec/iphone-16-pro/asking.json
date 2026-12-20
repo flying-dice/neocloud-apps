@@ -1,0 +1,259 @@
+{
+ "screen": "asking",
+ "app": "KeychainPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797734049178,
+ "screenshot": "asking.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "github.com"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "All Items",
+   "frame": [
+    0,
+    56.33,
+    95.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    156,
+    68,
+    90.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    86
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "github.com",
+   "frame": [
+    20,
+    135.33,
+    362,
+    86
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    221.33,
+    362,
+    66.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Account, alex@example.com",
+   "frame": [
+    20,
+    221.33,
+    362,
+    66.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Account",
+   "frame": [
+    40,
+    234.33,
+    56.67,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "alex@example.com",
+   "frame": [
+    40,
+    254.33,
+    146.67,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    287.67,
+    362,
+    84
+   ]
+  },
+  {
+   "id": 10,
+   "role": "progressbar",
+   "name": "Password, Asking the keychain…, It may ask you to allow this.",
+   "frame": [
+    20,
+    287.67,
+    362,
+    84
+   ],
+   "value": "1",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Password",
+   "frame": [
+    40,
+    300.67,
+    66,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    320.67,
+    20,
+    20.33
+   ],
+   "value": "1",
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "progressbar",
+   "name": "",
+   "frame": [
+    40,
+    320.67,
+    20,
+    20.33
+   ],
+   "value": "1",
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Asking the keychain…",
+   "frame": [
+    68,
+    320.67,
+    165,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "It may ask you to allow this.",
+   "frame": [
+    40,
+    343,
+    166.33,
+    15.67
+   ],
+   "within": 9
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    407,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Copy Account",
+   "frame": [
+    20,
+    407,
+    362,
+    44
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    486.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Delete Item",
+   "frame": [
+    20,
+    486.33,
+    362,
+    44
+   ],
+   "within": 18
+  }
+ ]
+}
