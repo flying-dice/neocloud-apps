@@ -1,0 +1,259 @@
+{
+ "screen": "new-list",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736596434,
+ "screenshot": "new-list.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    -90,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    60,
+    580,
+    56
+   ],
+   "identifier": "New List"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    74,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New List",
+   "frame": [
+    371,
+    78,
+    68.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    625,
+    74,
+    50,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    151,
+    548,
+    191.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    361,
+    170,
+    88,
+    88
+   ],
+   "identifier": "list.bullet",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    131,
+    151,
+    548,
+    191.5
+   ],
+   "placeholder": "List Name",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    377.5,
+    548,
+    136
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Blue",
+   "frame": [
+    168.5,
+    398.5,
+    36,
+    36
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Red",
+   "frame": [
+    256,
+    398.5,
+    36,
+    36
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Orange",
+   "frame": [
+    343.5,
+    398.5,
+    36,
+    36
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Yellow",
+   "frame": [
+    430.5,
+    398.5,
+    36,
+    36
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Green",
+   "frame": [
+    512.5,
+    393,
+    47,
+    47
+   ],
+   "selected": true,
+   "within": 8
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Purple",
+   "frame": [
+    605.5,
+    398.5,
+    36,
+    36
+   ],
+   "within": 8
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Brown",
+   "frame": [
+    168.5,
+    456.5,
+    36,
+    36
+   ],
+   "within": 8
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:"
+  }
+ ]
+}

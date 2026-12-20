@@ -5,12 +5,21 @@ importance: "Should have"
 
 # Delete a todo
 
-As a person using VOS, I want to delete a todo I no longer need, so that my lists stay honest.
+As a person using NeoCloud, I want to delete a todo I no longer need, so that my lists stay honest.
 
 ## Acceptance criteria
 
-- Delete Todo is a red row at the foot of the details and needs no confirmation.
-- The todo disappears at once, the details close and a short confirmation offers Undo.
-- Undo puts the todo back where it was, with its notes, day and flag.
-- The button reads "Undo Delete" and ⌘Z does the same.
-- The offer stays at least 10 seconds, and for as long as the pointer or keyboard focus is on it; it can also be dismissed, and it goes when its own list is deleted.
+- Deleting a todo takes one step, from where it is listed or from the todo itself, and asks nothing first.
+- The todo goes at once wherever it was listed, and closes if it was open.
+- Straight after, the person can undo the deletion: the todo comes back where it was, with its notes, day and flag.
+- Nothing passing appears on screen to announce the deletion.
+
+## Open questions
+
+- Undo on a touch screen in the web app: iOS 18 undoes by shaking the phone or with ⌘Z; a web page can offer ⌘Z but
+  not shake. See the index.
+
+## Related
+
+- Design: [Todos](../designs/001-todos.md)
+- Decision: [Deleting a todo asks nothing](../decisions/005-deleting-a-todo-asks-nothing.md)

@@ -1,0 +1,204 @@
+{
+ "screen": "list-info",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736333865,
+ "screenshot": "list-info.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "List Info"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "List Info",
+   "frame": [
+    169.33,
+    89.67,
+    63.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    86,
+    49.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    192
+   ]
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    157,
+    182.17,
+    88,
+    88
+   ],
+   "identifier": "list.bullet",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    192
+   ],
+   "value": "Work",
+   "placeholder": "List Name",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    390.33,
+    362,
+    136
+   ]
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Blue",
+   "frame": [
+    45.67,
+    411.33,
+    36,
+    36
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Red",
+   "frame": [
+    100.67,
+    411.33,
+    36,
+    36
+   ],
+   "within": 7
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Orange",
+   "frame": [
+    155.67,
+    411.33,
+    36,
+    36
+   ],
+   "within": 7
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Yellow",
+   "frame": [
+    210.67,
+    411.33,
+    36,
+    36
+   ],
+   "within": 7
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Green",
+   "frame": [
+    265.67,
+    411.33,
+    36,
+    36
+   ],
+   "within": 7
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Purple",
+   "frame": [
+    315.17,
+    405.83,
+    47,
+    47
+   ],
+   "selected": true,
+   "within": 7
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Brown",
+   "frame": [
+    45.67,
+    469.33,
+    36,
+    36
+   ],
+   "within": 7
+  }
+ ]
+}

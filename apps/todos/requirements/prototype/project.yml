@@ -1,0 +1,44 @@
+# Todos prototype: a SwiftUI app for iOS and iPadOS 18.6, the design Todos' web UI is built to match.
+# Generate and build:  xcodegen && xcodebuild -scheme TodosPrototype -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' -derivedDataPath build build
+name: TodosPrototype
+options:
+  bundleIdPrefix: dev.neocloud
+  deploymentTarget:
+    iOS: "18.6"
+targets:
+  TodosPrototype:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.neocloud.todos.prototype
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Todos
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGNING_ALLOWED: NO
+  # The prototype as data for the web UI's checks: packages/tooling/prototype-spec (bun run spec:extract).
+  TodosPrototypeSpec:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+    dependencies:
+      - target: TodosPrototype
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: TodosPrototype
+schemes:
+  TodosPrototype:
+    build:
+      targets:
+        TodosPrototype: all
+    test:
+      targets: [TodosPrototypeSpec]

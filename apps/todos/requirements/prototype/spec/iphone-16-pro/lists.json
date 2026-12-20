@@ -1,0 +1,816 @@
+{
+ "screen": "lists",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736271290,
+ "screenshot": "lists.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Lists"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Lists",
+   "frame": [
+    182,
+    68,
+    38,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    296.33,
+    56.33,
+    47.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Todo",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    162.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Today, 2",
+   "frame": [
+    20,
+    162.33,
+    362,
+    44
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    40,
+    169.33,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    82,
+    174.17,
+    46,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330.33,
+    174.17,
+    10,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    178.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    206.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Scheduled, 5",
+   "frame": [
+    20,
+    206.33,
+    362,
+    44
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    40,
+    213.33,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Scheduled",
+   "frame": [
+    82,
+    218.17,
+    81,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    330,
+    218.17,
+    10.33,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    222.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    250.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "All, 7",
+   "frame": [
+    20,
+    250.33,
+    362,
+    44
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Inbox",
+   "frame": [
+    40,
+    257.33,
+    30,
+    30
+   ],
+   "identifier": "tray.fill",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "All",
+   "frame": [
+    82,
+    262.17,
+    19,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "7",
+   "frame": [
+    331,
+    262.17,
+    9.33,
+    20.33
+   ],
+   "within": 16
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    266.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    294.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Flagged, 2",
+   "frame": [
+    20,
+    294.33,
+    362,
+    44
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "img",
+   "name": "Flag",
+   "frame": [
+    40,
+    301.33,
+    30,
+    30
+   ],
+   "identifier": "flag.fill",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Flagged",
+   "frame": [
+    82,
+    306.17,
+    61.33,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330.33,
+    306.17,
+    10,
+    20.33
+   ],
+   "within": 22
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    310.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    338.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Completed, 2",
+   "frame": [
+    20,
+    338.33,
+    362,
+    44
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    40,
+    345.33,
+    30,
+    30
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Completed",
+   "frame": [
+    82,
+    350.17,
+    84,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330.33,
+    350.17,
+    10,
+    20.33
+   ],
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    354.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    400,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "MY LISTS",
+   "frame": [
+    20,
+    400,
+    362,
+    38.67
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    438.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "Personal, 3",
+   "frame": [
+    20,
+    438.67,
+    362,
+    44
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    40,
+    445.67,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Personal",
+   "frame": [
+    82,
+    450.5,
+    65.67,
+    20.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    330,
+    450.5,
+    10.33,
+    20.33
+   ],
+   "within": 36
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    455,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 36,
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    482.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Work, 3",
+   "frame": [
+    20,
+    482.67,
+    362,
+    44
+   ],
+   "within": 42
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    40,
+    489.67,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    82,
+    494.5,
+    39.67,
+    20.33
+   ],
+   "within": 42
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    330,
+    494.5,
+    10.33,
+    20.33
+   ],
+   "within": 42
+  },
+  {
+   "id": 47,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    499,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 42,
+   "optional": true
+  },
+  {
+   "id": 48,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    526.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "Home, 1",
+   "frame": [
+    20,
+    526.67,
+    362,
+    44
+   ],
+   "within": 48
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    40,
+    533.67,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 48,
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "Home",
+   "frame": [
+    82,
+    538.5,
+    45.67,
+    20.33
+   ],
+   "within": 48
+  },
+  {
+   "id": 52,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    332.67,
+    538.5,
+    7.67,
+    20.33
+   ],
+   "within": 48
+  },
+  {
+   "id": 53,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    543,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 48,
+   "optional": true
+  },
+  {
+   "id": 54,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    570.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Groceries, 0",
+   "frame": [
+    20,
+    570.67,
+    362,
+    44
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    40,
+    577.67,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 54,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "Groceries",
+   "frame": [
+    82,
+    582.5,
+    73.67,
+    20.33
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "0",
+   "frame": [
+    330,
+    582.5,
+    10.33,
+    20.33
+   ],
+   "within": 54
+  },
+  {
+   "id": 59,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    587,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 54,
+   "optional": true
+  },
+  {
+   "id": 60,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 61,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

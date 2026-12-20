@@ -1,0 +1,910 @@
+{
+ "screen": "lists",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736521142,
+ "screenshot": "lists.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Lists"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Lists",
+   "frame": [
+    141,
+    35,
+    38,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    267,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    132,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Today, 2",
+   "frame": [
+    16,
+    132,
+    288,
+    44
+   ],
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    32,
+    139,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    74,
+    143.75,
+    46,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    278,
+    143.75,
+    10,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    176,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Scheduled, 5",
+   "frame": [
+    16,
+    176,
+    288,
+    44
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    32,
+    183,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Scheduled",
+   "frame": [
+    74,
+    187.75,
+    81,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    277.5,
+    187.75,
+    10.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    220,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "All, 7",
+   "frame": [
+    16,
+    220,
+    288,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Inbox",
+   "frame": [
+    32,
+    227,
+    30,
+    30
+   ],
+   "identifier": "tray.fill",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "All",
+   "frame": [
+    74,
+    231.75,
+    19,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "7",
+   "frame": [
+    278.5,
+    231.75,
+    9.5,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    264,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Flagged, 2",
+   "frame": [
+    16,
+    264,
+    288,
+    44
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Flag",
+   "frame": [
+    32,
+    271,
+    30,
+    30
+   ],
+   "identifier": "flag.fill",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Flagged",
+   "frame": [
+    74,
+    275.75,
+    61.5,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    278,
+    275.75,
+    10,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    308,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Completed, 2",
+   "frame": [
+    16,
+    308,
+    288,
+    44
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    32,
+    315,
+    30,
+    30
+   ],
+   "identifier": "checkmark",
+   "selected": true,
+   "within": 23,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Completed",
+   "frame": [
+    74,
+    319.75,
+    84,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    278,
+    319.75,
+    10,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    369.5,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "MY LISTS",
+   "frame": [
+    16,
+    369.5,
+    288,
+    39
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    408.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Personal, 3",
+   "frame": [
+    16,
+    408.5,
+    288,
+    44
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    32,
+    415.5,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 30,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Personal",
+   "frame": [
+    74,
+    420.25,
+    66,
+    20.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    277.5,
+    420.25,
+    10.5,
+    20.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 35,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    452.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "Work, 3",
+   "frame": [
+    16,
+    452.5,
+    288,
+    44
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    32,
+    459.5,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 35,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    74,
+    464.25,
+    40,
+    20.5
+   ],
+   "within": 35
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    277.5,
+    464.25,
+    10.5,
+    20.5
+   ],
+   "within": 35
+  },
+  {
+   "id": 40,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    496.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "Home, 1",
+   "frame": [
+    16,
+    496.5,
+    288,
+    44
+   ],
+   "within": 40
+  },
+  {
+   "id": 42,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    32,
+    503.5,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 40,
+   "optional": true
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Home",
+   "frame": [
+    74,
+    508.25,
+    45.5,
+    20.5
+   ],
+   "within": 40
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    280.5,
+    508.25,
+    7.5,
+    20.5
+   ],
+   "within": 40
+  },
+  {
+   "id": 45,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    540.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "Groceries, 0",
+   "frame": [
+    16,
+    540.5,
+    288,
+    44
+   ],
+   "within": 45
+  },
+  {
+   "id": 47,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    32,
+    547.5,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 45,
+   "optional": true
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "Groceries",
+   "frame": [
+    74,
+    552.25,
+    74,
+    20.5
+   ],
+   "within": 45
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "0",
+   "frame": [
+    277.5,
+    552.25,
+    10.5,
+    20.5
+   ],
+   "within": 45
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    304,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    288,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 52,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 53,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    279,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 54,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Today"
+  },
+  {
+   "id": 55,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    328.5,
+    23,
+    49.5,
+    44
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    484,
+    35,
+    48,
+    20.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    484,
+    35,
+    48,
+    20.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    70,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 59,
+   "role": "button",
+   "name": "Complete Send the venue deposit",
+   "frame": [
+    331.5,
+    70,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 58
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "Send the venue deposit",
+   "frame": [
+    379.5,
+    81,
+    180,
+    20.5
+   ],
+   "within": 58
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "Yesterday · Personal",
+   "frame": [
+    379.5,
+    103.5,
+    139,
+    18
+   ],
+   "within": 58
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "Flagged",
+   "frame": [
+    664.5,
+    85,
+    13.5,
+    14.5
+   ],
+   "identifier": "flag.fill",
+   "within": 58,
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    132.5,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 64,
+   "role": "button",
+   "name": "Complete Review the rollout checklist",
+   "frame": [
+    331.5,
+    132.5,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 63
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "Review the rollout checklist",
+   "frame": [
+    379.5,
+    143.5,
+    207.5,
+    20.5
+   ],
+   "within": 63
+  },
+  {
+   "id": 66,
+   "role": "text",
+   "name": "Today · Work · Confirm the release owner and check that the rollback steps are current.",
+   "frame": [
+    379.5,
+    166,
+    293.5,
+    18
+   ],
+   "within": 63
+  },
+  {
+   "id": 67,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    695.5,
+    20,
+    114.5,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 68,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    703.5,
+    23,
+    44.5,
+    44
+   ],
+   "within": 67
+  },
+  {
+   "id": 69,
+   "role": "button",
+   "name": "New Todo",
+   "frame": [
+    760.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 67
+  },
+  {
+   "id": 70,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    729,
+    452,
+    48,
+    48
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 71,
+   "role": "text",
+   "name": "No Todo Open",
+   "frame": [
+    724.75,
+    452,
+    56,
+    148.75
+   ]
+  },
+  {
+   "id": 72,
+   "role": "text",
+   "name": "Choose a todo from the list.",
+   "frame": [
+    724.75,
+    603.75,
+    56,
+    78
+   ]
+  }
+ ]
+}

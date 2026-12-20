@@ -1,0 +1,339 @@
+{
+ "screen": "expanded",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736578037,
+ "screenshot": "expanded.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    810,
+    50
+   ],
+   "identifier": "Details"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Exit Full Screen",
+   "frame": [
+    12,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Details",
+   "frame": [
+    377.5,
+    35,
+    55,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Todo",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    32,
+    116,
+    746,
+    22
+   ],
+   "value": "Review the rollout checklist",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    149,
+    778,
+    86.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    32,
+    160,
+    746,
+    64.5
+   ],
+   "value": "Confirm the release owner and check that the rollback steps are current.",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    270.5,
+    778,
+    59.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "switch",
+   "name": "Due Date, Today",
+   "frame": [
+    16,
+    270.5,
+    778,
+    59.5
+   ],
+   "value": "1",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Due Date, Today",
+   "frame": [
+    31,
+    281.5,
+    116,
+    37.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Calendar",
+   "frame": [
+    31,
+    285.5,
+    30,
+    30
+   ],
+   "identifier": "calendar",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Due Date",
+   "frame": [
+    76,
+    281.5,
+    71,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    76,
+    303,
+    36.5,
+    16
+   ],
+   "within": 8
+  },
+  {
+   "id": 14,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    729,
+    285,
+    51,
+    31
+   ],
+   "value": "1",
+   "within": 8
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    330,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "switch",
+   "name": "Flag",
+   "frame": [
+    16,
+    330,
+    778,
+    44
+   ],
+   "value": "0",
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Flag",
+   "frame": [
+    31,
+    337,
+    30,
+    30
+   ],
+   "identifier": "flag.fill",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Flag",
+   "frame": [
+    31,
+    337,
+    77.5,
+    30
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    729,
+    336.5,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 15
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    409,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    31,
+    416,
+    30,
+    30
+   ],
+   "identifier": "list.bullet",
+   "within": 20,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "List",
+   "frame": [
+    31,
+    416,
+    72.5,
+    30
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    738,
+    420.75,
+    40,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    488,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Delete Todo",
+   "frame": [
+    16,
+    488,
+    778,
+    44
+   ],
+   "within": 24
+  }
+ ]
+}

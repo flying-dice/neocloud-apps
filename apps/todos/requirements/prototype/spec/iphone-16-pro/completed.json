@@ -1,0 +1,167 @@
+{
+ "screen": "completed",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736297603,
+ "screenshot": "completed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Completed"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Lists",
+   "frame": [
+    0,
+    56.33,
+    66,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Completed",
+   "frame": [
+    157.33,
+    57.33,
+    87.67,
+    42.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Completed",
+   "frame": [
+    157.33,
+    68.33,
+    87.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    100.33,
+    402,
+    62.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Restore Water the plants",
+   "frame": [
+    11,
+    100.33,
+    44,
+    44
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Water the plants",
+   "frame": [
+    59,
+    111.33,
+    125,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Home",
+   "frame": [
+    59,
+    133.67,
+    41,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    162.67,
+    402,
+    62.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Restore Share the meeting notes",
+   "frame": [
+    11,
+    162.67,
+    44,
+    44
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Share the meeting notes",
+   "frame": [
+    59,
+    173.67,
+    186,
+    20.33
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    59,
+    196,
+    35.67,
+    18
+   ],
+   "within": 8
+  }
+ ]
+}

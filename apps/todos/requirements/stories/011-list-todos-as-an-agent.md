@@ -14,3 +14,7 @@ As an agent, I want to list the person's todos, so that I know what is open befo
 - An unknown list name returns "There is no list called X."
 - completed: true returns done todos instead, most recent first, at most 500.
 - The operation changes nothing.
+
+## Related
+
+- Design: [Todos for agents](../designs/002-agent-operations.md)

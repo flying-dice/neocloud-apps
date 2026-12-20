@@ -1,0 +1,378 @@
+{
+ "screen": "adding",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736587091,
+ "screenshot": "adding.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Work"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    8,
+    23,
+    49.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    166.5,
+    35,
+    42,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Work",
+   "frame": [
+    166.5,
+    35,
+    42,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    70,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Complete Review the rollout checklist",
+   "frame": [
+    11,
+    70,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Review the rollout checklist",
+   "frame": [
+    59,
+    81,
+    207.5,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Today · Confirm the release owner and check that the rollback steps are current.",
+   "frame": [
+    59,
+    103.5,
+    296,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    132.5,
+    375,
+    62.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Complete Draft the quarterly plan",
+   "frame": [
+    11,
+    132.5,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Draft the quarterly plan",
+   "frame": [
+    59,
+    143.5,
+    176.5,
+    20.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Start from last quarter’s numbers.",
+   "frame": [
+    59,
+    166,
+    232,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    195,
+    375,
+    106.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Complete Reply to the security review with the findings from last week’s audit and a plan for the items still open",
+   "frame": [
+    11,
+    195,
+    44,
+    44
+   ],
+   "identifier": "circle",
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Reply to the security review with the findings from last week’s audit and a plan for the items still open",
+   "frame": [
+    59,
+    206,
+    281,
+    64.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "23 Dec 2026",
+   "frame": [
+    59,
+    272.5,
+    89.5,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    301.5,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    22,
+    312.5,
+    22,
+    22
+   ],
+   "identifier": "circle",
+   "within": 17,
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    0,
+    301.5,
+    375,
+    44
+   ],
+   "placeholder": "New Todo",
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    387,
+    23,
+    44.5,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    740,
+    31,
+    50,
+    28.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    568.5,
+    350,
+    48,
+    48
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "No Todo Open",
+   "frame": [
+    520.25,
+    350,
+    144.5,
+    92.75
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Choose a todo from the list.",
+   "frame": [
+    497.5,
+    445.75,
+    190,
+    18
+   ]
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 27,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 28,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:"
+  }
+ ]
+}

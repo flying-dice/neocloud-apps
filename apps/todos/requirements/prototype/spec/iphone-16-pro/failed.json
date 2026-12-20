@@ -1,0 +1,115 @@
+{
+ "screen": "failed",
+ "app": "TodosPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797736347598,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Today"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Lists",
+   "frame": [
+    0,
+    56.33,
+    66,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    177,
+    57.33,
+    48,
+    42.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Today",
+   "frame": [
+    177,
+    68.33,
+    48,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    382.67,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Todos Didn’t Load",
+   "frame": [
+    109.17,
+    382.67,
+    183.67,
+    89.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    33.83,
+    475,
+    334.33,
+    38
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    159,
+    533,
+    84,
+    28
+   ]
+  }
+ ]
+}
