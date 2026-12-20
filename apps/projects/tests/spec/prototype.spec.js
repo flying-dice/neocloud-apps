@@ -18,5 +18,13 @@ for (const screen of prototypeScreens(new URL('../../', import.meta.url))) {
     await saveReport(page, report, new URL('../../build/spec/', import.meta.url));
     await info.attach('prototype.png', { path: screen.screenshot, contentType: 'image/png' });
     expect.soft(report.failures, describeReport(report)).toEqual([]);
+    // The prototype gives a menu row's button the whole row's frame, so the comparison above can't see where its label
+    // starts. iOS 18: when a row of a menu has a checkmark, every row of every group leaves its column, so all titles
+    // share one leading edge.
+    if (screen.spec.tokens.some((t) => t.identifier === 'checkmark')) {
+      const starts = await page.locator('nc-menu').evaluateAll((menus) => menus.flatMap((m) =>
+        [...(m.shadowRoot?.querySelectorAll('.row > .text') ?? [])].map((t) => Math.round(t.getBoundingClientRect().left * 3) / 3)));
+      if (starts.length) expect.soft(new Set(starts).size, `menu titles start at ${starts.join(', ')}`).toBe(1);
+    }
   });
 }

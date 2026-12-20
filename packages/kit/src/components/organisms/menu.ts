@@ -132,15 +132,24 @@ export class NCMenuView extends NCPresentedView {
     if (!a.attributes.includes('keepsMenuPresented')) this.dismiss();
   }
 
-  private renderElements(elements: NCMenuElement[], parent: NCMenu, depth = 0): unknown[] {
+  /**
+   * iOS 18: when any row of a menu shows a checkmark, every row of that menu leaves the checkmark column, its inline
+   * groups included (a destructive group lines up with a checked one). A submenu is its own menu and decides for itself.
+   */
+  private static hasCheckColumn(elements: NCMenuElement[]): boolean {
+    return elements.some((e) => (e.kind === 'action' && e.state !== 'off') || (e.kind === 'menu' && e.displaysInline && NCMenuView.hasCheckColumn(e.children)));
+  }
+
+  private renderElements(elements: NCMenuElement[], parent: NCMenu, depth = 0, column = NCMenuView.hasCheckColumn(elements)): unknown[] {
     const out: unknown[] = [];
     const gap = groupGap;
+    // Selection semantics stay with the group that holds the checked rows; the column is the whole menu's.
     const anyChecked = elements.some((e) => e.kind === 'action' && e.state !== 'off');
     elements.forEach((e, i) => {
       if (e.kind === 'menu' && e.displaysInline) {
         // One 8 pt gap between neighbouring groups, even when both are inline groups.
         if (i > 0 && out[out.length - 1] !== gap) out.push(gap);
-        out.push(...this.renderElements(e.children, e, depth));
+        out.push(...this.renderElements(e.children, e, depth, column));
         if (i < elements.length - 1) out.push(gap);
         return;
       }
@@ -158,8 +167,8 @@ export class NCMenuView extends NCPresentedView {
       // Deferred elements are resolved before presentation (resolveDeferredElements).
       if (e.kind === 'deferred' || e.isHidden) return;
       out.push(html`<button class="row ${e.isDestructive ? 'destructive' : ''}" role=${anyChecked ? 'menuitemradio' : 'menuitem'} aria-checked=${anyChecked ? (e.state === 'on' ? 'true' : 'false') : nothing} ?disabled=${e.isDisabled} @click=${() => this.choose(e, parent)}>
-        ${anyChecked ? html`<span class="check">${e.state === 'on' ? html`<nc-image-view image="checkmark" point-size="15" symbol-weight="semibold" tint-color=${e.isDestructive ? 'systemRed' : 'label'}></nc-image-view>` : nothing}</span>` : nothing}
-        ${!anyChecked && depth === 0 && this.hasTopSubmenu ? html`<span class="check lead"></span>` : nothing}
+        ${column ? html`<span class="check">${e.state === 'on' ? html`<nc-image-view image="checkmark" point-size="15" symbol-weight="semibold" tint-color=${e.isDestructive ? 'systemRed' : 'label'}></nc-image-view>` : nothing}</span>` : nothing}
+        ${!column && depth === 0 && this.hasTopSubmenu ? html`<span class="check lead"></span>` : nothing}
         <span class="text"><span>${e.title}</span>${e.subtitle ? html`<span class="subtitle">${e.subtitle}</span>` : nothing}</span>
         ${e.image ? html`<nc-image-view .image=${e.image} data-symbol=${typeof e.image === 'string' ? e.image : nothing} point-size="17" tint-color=${e.isDestructive ? 'systemRed' : e.isDisabled ? 'secondaryLabel' : 'label'}></nc-image-view>` : nothing}
       </button>`);

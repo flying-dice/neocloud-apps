@@ -14,7 +14,7 @@
       "web": { "steps": [{ "click": { "testid": "new-project" } }] } },
     { "id": "issues", "launch": ["-project", "WEB"],
       "web": { "steps": [{ "click": { "testid": "project-WEB" } }] } },
-    { "id": "project-menu", "tolerance": { "position": 8 }, "$tolerance": "The kit's menu rows are compared by their text and symbol, without the leading checkmark column the prototype's row frame takes in.",
+    { "id": "project-menu", "tolerance": { "position": 10 }, "$tolerance": "The prototype's menu row buttons take the whole row (250 pt from x 99), the page's are compared by their title and symbol, whose middle is up to 9 pt right of the row's; tests/spec checks that every title starts on one edge.",
        "launch": ["-project", "WEB"], "steps": [{ "tap": "More" }],
       "web": { "steps": [{ "click": { "testid": "project-WEB" } }, { "click": { "testid": "more" } }] } },
     { "id": "columns", "ignore": ["Move the blog to the new template, WEB-4 · Story · High Priority", "Compress the team photos, WEB-5 · Task · Medium Priority"], "$ignore": "A card in the second column is compared by its text, 16 pt into the card; the texts inside it are checked.",
