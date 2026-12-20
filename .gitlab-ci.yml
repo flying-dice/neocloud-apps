@@ -1,6 +1,7 @@
 # NeoCloud apps monorepo: one install, then the build of every app in apps/*, the UI spec checks (each app with a SwiftUI
 # prototype spec, checked against it), the developer docs on Pages (packages/docs), and dev previews on vos-dev.
-# Barricade reviews every merge request (Claude, in the .pre stage) and approves it or asks for changes.
+# Barricade (the pinned component below) reviews every merge request with Claude in the .pre stage, and approves the
+# merge request at its current commit or asks for changes; each new push is reviewed again.
 
 include:
   - component: $CI_SERVER_FQDN/flying-dice/barricade/barricade@2.3.1
