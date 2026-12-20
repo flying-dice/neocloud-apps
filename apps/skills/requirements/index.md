@@ -44,6 +44,7 @@ and their files with no risk of losing work by accident; agents can list the ski
 - [Deleting a skill or a file asks first](decisions/004-deleting-asks-first.md)
 - [Results show where they happen: no toasts, no banners](decisions/005-results-show-where-they-happen.md)
 - [The editor takes the whole window](decisions/006-the-editor-takes-the-whole-window.md)
+- [A failure changes the list, not the screen](decisions/007-a-failure-changes-the-list-not-the-screen.md)
 
 ## Non-functional requirements
 

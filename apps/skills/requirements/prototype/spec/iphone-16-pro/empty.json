@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797752618526,
+ "launchedAt": 1797753382653,
  "screenshot": "empty.png",
  "problems": [],
  "keyboard": null,
@@ -71,7 +71,7 @@
    "name": "Bookmark",
    "frame": [
     175,
-    397.33,
+    425.33,
     52.33,
     43.67
    ],
@@ -84,7 +84,7 @@
    "name": "No Skills",
    "frame": [
     156.83,
-    397.33,
+    425.33,
     88.33,
     88.17
    ]
@@ -95,9 +95,57 @@
    "name": "A skill is instructions, and the files they refer to, that agents can be given. Tap + to add one.",
    "frame": [
     37.17,
-    488.5,
+    516.5,
     327.67,
     38
+   ]
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
    ]
   }
  ]

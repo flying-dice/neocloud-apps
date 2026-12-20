@@ -19,8 +19,8 @@ struct SkillView: View {
             ContentUnavailableView("No Skill Open", systemImage: "book",
                                    description: Text(store.skills.isEmpty ? "Add a skill to get started." : "Choose a skill from the list."))
                 .toolbar {
-                    // iPad: Add Skill top right of the rightmost panel, with or without a skill open (STYLE-GUIDE rule 20).
-                    if sizeClass == .regular && !store.failed {
+                    // iPad: Add Skill top right of the rightmost panel, with or without a skill open, loaded or not (rule 20, decision 007).
+                    if sizeClass == .regular {
                         ToolbarItem(placement: .primaryAction) { addSkill }
                     }
                 }

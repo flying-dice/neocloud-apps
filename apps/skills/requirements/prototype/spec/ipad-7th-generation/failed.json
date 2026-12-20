@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797752762284,
+ "launchedAt": 1797753567922,
  "screenshot": "failed.png",
  "problems": [],
  "keyboard": null,
@@ -60,7 +60,7 @@
    "name": "Warning",
    "frame": [
     163,
-    487.5,
+    515.5,
     49.5,
     45
    ],
@@ -73,7 +73,7 @@
    "name": "Skills Didn’t Load",
    "frame": [
     99.25,
-    487.5,
+    515.5,
     176.5,
     89.75
    ]
@@ -84,7 +84,7 @@
    "name": "The node didn’t answer. Check your connection, then try again.",
    "frame": [
     62.5,
-    580.25,
+    608.25,
     250,
     38
    ]
@@ -95,13 +95,61 @@
    "name": "Try Again",
    "frame": [
     145.5,
-    638.5,
+    666.5,
     84,
     28
    ]
   },
   {
    "id": 7,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 11,
    "role": "navigation",
    "name": "",
    "frame": [
@@ -113,7 +161,19 @@
    "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
-   "id": 8,
+   "id": 12,
+   "role": "button",
+   "name": "Add Skill",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
    "role": "img",
    "name": "Bookmark",
    "frame": [
@@ -126,7 +186,7 @@
    "optional": true
   },
   {
-   "id": 9,
+   "id": 14,
    "role": "text",
    "name": "No Skill Open",
    "frame": [
@@ -137,7 +197,7 @@
    ]
   },
   {
-   "id": 10,
+   "id": 15,
    "role": "text",
    "name": "Choose a skill from the list.",
    "frame": [

@@ -23,6 +23,10 @@ struct SkillListView: View {
             }
         }
         .listStyle(.insetGrouped)
+        // The list's own grouped ground in every state: an inset-grouped List with no rows draws white, so with no skills,
+        // or none loaded, the screen would jump from grey to white (rule 10). The ground is the List's, set once here.
+        .scrollContentBackground(.hidden)
+        .background(Color(.systemGroupedBackground))
         // The first group sits close under the search field, as the house puts a list's first header (rule 3).
         .contentMargins(.top, 10, for: .scrollContent)
         .overlay {
@@ -41,16 +45,16 @@ struct SkillListView: View {
                     description: Text("A skill is instructions, and the files they refer to, that agents can be given. Tap + to add one."))
             }
         }
-        // The house search: on the page under the bar (PageSearchBar), not in the bar's drawer.
+        // The house search: on the page under the bar (PageSearchBar), not in the bar's drawer. It stays in every state,
+        // no skills and didn't load included, as Chats' and Assistants' do (decision 007).
         .safeAreaInset(edge: .top, spacing: 0) {
-            if !store.failed && !(store.skills.isEmpty) {
-                PageSearchBar(text: $store.query).padding(.horizontal, 8).background(Color(.systemGroupedBackground))
-            }
+            PageSearchBar(text: $store.query).padding(.horizontal, 8).background(Color(.systemGroupedBackground))
         }
         .navigationTitle((store.place ?? .all).title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !wide && !store.failed {
+            // Add Skill stays in every state, didn't load included, as Chats keeps compose (decision 007).
+            if !wide {
                 ToolbarItem(placement: .primaryAction) {
                     Button { sheet = .newSkill("") } label: { Label("Add Skill", systemImage: "plus") }
                 }

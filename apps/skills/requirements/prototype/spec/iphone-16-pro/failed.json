@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797752622994,
+ "launchedAt": 1797753387197,
  "screenshot": "failed.png",
  "problems": [],
  "keyboard": null,
@@ -55,11 +55,23 @@
   },
   {
    "id": 3,
+   "role": "button",
+   "name": "Add Skill",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
    "role": "img",
    "name": "Warning",
    "frame": [
     176.33,
-    382.67,
+    410.67,
     49.33,
     44.67
    ],
@@ -67,36 +79,84 @@
    "optional": true
   },
   {
-   "id": 4,
+   "id": 5,
    "role": "text",
    "name": "Skills Didn’t Load",
    "frame": [
     112.83,
-    382.67,
+    410.67,
     176.33,
     89.33
    ]
   },
   {
-   "id": 5,
+   "id": 6,
    "role": "text",
    "name": "The node didn’t answer. Check your connection, then try again.",
    "frame": [
     33.83,
-    475,
+    503,
     334.33,
     38
    ]
   },
   {
-   "id": 6,
+   "id": 7,
    "role": "button",
    "name": "Try Again",
    "frame": [
     159,
-    533,
+    561,
     84,
     28
+   ]
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
    ]
   }
  ]

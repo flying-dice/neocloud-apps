@@ -113,7 +113,7 @@ The app opens on All Skills, with the Library behind its back button.
 
 <img src="../prototype/screens/iphone-file.png" width="200" alt="SKILL.md rendered: headings, a numbered list, a code block, bold text. Back to release-check, ⋯ and Edit."> <img src="../prototype/screens/iphone-file-source.png" width="200" alt="checks.md as source: numbered lines, a long URL wrapping with its number beside its first line."> <img src="../prototype/spec/iphone-16-pro/file-menu.png" width="200" alt="The file's ⋯: Preview ticked and Source, then Copy and Rename File, then Delete File in red."> <img src="../prototype/screens/iphone-editor.png" width="200" alt="The editor: Cancel, SKILL.md, Save (unavailable); Write and Preview; the text in a fixed-width face; 23 lines · 516 characters at the foot.">
 
-<img src="../prototype/spec/iphone-16-pro/discard.png" width="200" alt="Cancel with changes: Discard Changes in red, Keep Editing."> <img src="../prototype/spec/iphone-16-pro/save-error.png" width="200" alt="Couldn't Save: the node is busy, your text is still here. OK."> <img src="../prototype/screens/iphone-new-skill-invalid.png" width="200" alt="New Skill with Release Check! typed: the name in red and one red sentence giving the rule and an example; Add unavailable."> <img src="../prototype/screens/iphone-failed.png" width="200" alt="Skills Didn't Load: the reason and Try Again.">
+<img src="../prototype/spec/iphone-16-pro/discard.png" width="200" alt="Cancel with changes: Discard Changes in red, Keep Editing."> <img src="../prototype/spec/iphone-16-pro/save-error.png" width="200" alt="Couldn't Save: the node is busy, your text is still here. OK."> <img src="../prototype/screens/iphone-new-skill-invalid.png" width="200" alt="New Skill with Release Check! typed: the name in red and one red sentence giving the rule and an example; Add unavailable."> <img src="../prototype/screens/iphone-failed.png" width="200" alt="Skills Didn't Load on the grey ground under the search field: the reason and Try Again. Library back button, + top right.">
 
 ### iPad
 
@@ -133,8 +133,8 @@ A file opens in the skill's column, with Edit as that page's primary action (see
 | A tag | its skills, titled with the tag | `-tag release` |
 | Searching, matches | the matching skills | `-query evidence` |
 | Searching, none | No Results for “…” | `-query zebra` |
-| No skills | No Skills, what a skill is, how to add one | `-empty` |
-| Didn't load | Skills Didn’t Load, the reason, Try Again; no search, no + | `-failed` |
+| No skills | No Skills, what a skill is, how to add one, on the list's grey ground; search and + kept | `-empty` |
+| Didn't load | Skills Didn’t Load, the reason, Try Again, on the list's grey ground; search and + kept | `-failed` |
 | A skill / long name / no front matter | its page | `-skill 1` / `-skill 4` / `-skill 6` |
 | A file rendered / as source / not Markdown | its page | `-skill 1 -file SKILL.md` / `-file checks.md -source` / `-skill 3 -file rubric.txt` |
 | Editing / previewing / with changes / refused | the editor | `-edit SKILL.md` / `-preview` / `-dirty` / `-save-error` |

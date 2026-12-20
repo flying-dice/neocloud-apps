@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797752757166,
+ "launchedAt": 1797753563248,
  "screenshot": "empty.png",
  "problems": [],
  "keyboard": null,
@@ -60,7 +60,7 @@
    "name": "Bookmark",
    "frame": [
     161.5,
-    492,
+    520,
     52.5,
     44
    ],
@@ -73,7 +73,7 @@
    "name": "No Skills",
    "frame": [
     143.25,
-    492,
+    520,
     88.5,
     88.75
    ]
@@ -84,13 +84,61 @@
    "name": "A skill is instructions, and the files they refer to, that agents can be given. Tap + to add one.",
    "frame": [
     34.5,
-    583.75,
+    611.75,
     306,
     58
    ]
   },
   {
    "id": 6,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 10,
    "role": "navigation",
    "name": "",
    "frame": [
@@ -102,7 +150,7 @@
    "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
   },
   {
-   "id": 7,
+   "id": 11,
    "role": "button",
    "name": "Add Skill",
    "frame": [
@@ -111,10 +159,10 @@
     41.5,
     44
    ],
-   "within": 6
+   "within": 10
   },
   {
-   "id": 8,
+   "id": 12,
    "role": "img",
    "name": "Bookmark",
    "frame": [
@@ -127,7 +175,7 @@
    "optional": true
   },
   {
-   "id": 9,
+   "id": 13,
    "role": "text",
    "name": "No Skill Open",
    "frame": [
@@ -138,7 +186,7 @@
    ]
   },
   {
-   "id": 10,
+   "id": 14,
    "role": "text",
    "name": "Add a skill to get started.",
    "frame": [
