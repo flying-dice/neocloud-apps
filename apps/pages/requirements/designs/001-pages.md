@@ -61,7 +61,8 @@ Principles:
 | Remove | Alert (old stories); action sheet / popover from the button (built) | **Measured** on iOS 18.6: Contacts' Delete Contact is an action sheet with Cancel on iPhone and a popover anchored to the button on iPad. Pages says the one line the person needs ("“Blog” is no longer served. Its folder is not touched."). |
 | Unsaved changes | Contacts' question (built) | **Measured** on iOS 18.6: Contacts asks "Are you sure you want to discard this new contact?" with Discard Changes (red) and Keep Editing on iPhone; on iPad a popover from Cancel, without Keep Editing. Pages asks the same. A swipe down doesn't dismiss a changed form. |
 | The form | Settings' Other Network sheet: name to the left of each field, footers (built) | The refusal replaces its group's footer, in red, and the value's name turns red: which value it is about, not by colour alone (the sentence names it). |
-| Settings | Inline fields with their actions in the group (built); a page per value (reasoned) | Save and Revert sit under the port, Connect under the address: each action next to what it acts on, and no bar action that applies to only half the page. |
+| Settings | A value row per setting, each opening its own page with Save in the bar (built, round 2); inline fields with Save, Revert and Connect rows in the list (the first build) | As iOS 18 Wi-Fi's Configure IP and Configure Proxy: "Port for Hostnames 80 >" and "Docker This Machine >"; the port page a field, the Docker page This Machine / Another Machine ticked with the address under Another Machine; Save in the bar, disabled until changed and valid; going back discards. The inline rows were dimmed at rest, put commit actions in the list (rule 4) and left no clear ticked row for another machine. [Decision 008](../decisions/008-each-setting-is-changed-on-its-own-page.md). |
+| Log and Settings on iPad | In the item column beside the list (built, round 2); in the middle column in place of the list (the first build) | As iOS 18 Settings on iPad (**Measured**: a sidebar page opens in the detail column). The first build left "No Site Open: Choose a site from the list" beside a page with no list, and the log at 375 pt; now 435 pt, 810 pt expanded. [Decision 007](../decisions/007-log-and-settings-open-beside-the-list.md). |
 | The log | Plain ground, monospaced, selectable, starting at the end (built) | Rule 10 (a page of text). |
 
 ## The design
@@ -70,13 +71,15 @@ Principles:
 | --- | --- | --- | --- |
 | <img src="../prototype/screens/iphone-list.png" width="180" alt="All Sites: the server serving 5 sites, then 9 sites with their addresses or states"> | <img src="../prototype/screens/iphone-places.png" width="180" alt="Pages: All Sites, On, Off, Missing Folder with counts; Server: Log, Settings"> | <img src="../prototype/screens/iphone-site.png" width="180" alt="Blog: its switch, two addresses, its folder, Remove Site"> | <img src="../prototype/screens/iphone-site-missing.png" width="180" alt="Portfolio: the folder is not there, in red under its switch"> |
 | <img src="../prototype/screens/iphone-new.png" width="180" alt="New Site: Name, Folder, Port, Hostnames, the keyboard up"> | <img src="../prototype/screens/iphone-new-error.png" width="180" alt="New Site refusing port 80a, the Port label and the sentence in red"> | <img src="../prototype/screens/iphone-remove.png" width="180" alt="The question before removing Blog, as an action sheet"> | <img src="../prototype/screens/iphone-stopped.png" width="180" alt="The server is not running, Docker's reason, Try Again"> |
-| <img src="../prototype/screens/iphone-settings.png" width="180" alt="Settings: Port for Hostnames with Save and Revert; Docker with This Machine ticked, Address and Connect"> | <img src="../prototype/screens/iphone-log.png" width="180" alt="Log: the server's last lines, monospaced"> | <img src="../prototype/screens/iphone-swipe-off.png" width="180" alt="Blog swiped right: Turn Off, grey"> | <img src="../prototype/screens/iphone-swipe-on.png" width="180" alt="Photos swiped right: Turn On, blue"> |
-| <img src="../prototype/screens/iphone-swipe-remove.png" width="180" alt="Blog swiped left: Remove, red"> | <img src="../prototype/screens/iphone-changing.png" width="180" alt="Blog turning off: a spinner in its tile, Turning Off…; the status Restarting, Turning off Blog; + dimmed"> | <img src="../prototype/screens/iphone-changing-site.png" width="180" alt="Blog's page: the switch off and dimmed, a spinner by the name, Turning off Blog…; Edit and Remove Site dimmed"> | |
+| <img src="../prototype/screens/iphone-settings.png" width="180" alt="Settings: Port for Hostnames 80 and Docker This Machine, each with a chevron"> | <img src="../prototype/screens/iphone-log.png" width="180" alt="Log: the server's last lines, monospaced"> | <img src="../prototype/screens/iphone-swipe-off.png" width="180" alt="Blog swiped right: Turn Off, grey"> | <img src="../prototype/screens/iphone-swipe-on.png" width="180" alt="Photos swiped right: Turn On, blue"> |
+| <img src="../prototype/screens/iphone-swipe-remove.png" width="180" alt="Blog swiped left: Remove, red"> | <img src="../prototype/screens/iphone-changing.png" width="180" alt="Blog turning off: a spinner in its tile, Turning Off…; the status Restarting, Turning off Blog; + dimmed"> | <img src="../prototype/screens/iphone-changing-site.png" width="180" alt="Blog's page: the switch off and dimmed, a spinner by the name, Turning off Blog…; Edit and Remove Site dimmed"> | <img src="../prototype/screens/iphone-settings-port.png" width="180" alt="Port for Hostnames: 8081 refused, the Port label and the sentence naming Blog in red; Save dimmed in the bar"> |
+| <img src="../prototype/screens/iphone-settings-docker.png" width="180" alt="Docker: Another Machine ticked, its address under it; Save in the bar"> | | | |
 
 | iPad, light | | |
 | --- | --- | --- |
 | <img src="../prototype/screens/ipad-site.png" width="260" alt="The sites beside Blog's page; Edit and + top right"> | <img src="../prototype/screens/ipad-places.png" width="260" alt="Three columns: places, the sites, No Site Open"> | <img src="../prototype/screens/ipad-expanded.png" width="260" alt="Blog filling the window, the collapse arrows top left"> |
-| <img src="../prototype/screens/ipad-remove.png" width="260" alt="Remove as a popover from Remove Site"> | <img src="../prototype/screens/ipad-settings.png" width="260" alt="Settings in the middle column beside No Site Open"> | <img src="../prototype/screens/ipad-new.png" width="260" alt="New Site as a form sheet"> |
+| <img src="../prototype/screens/ipad-remove.png" width="260" alt="Remove as a popover from Remove Site"> | <img src="../prototype/screens/ipad-settings.png" width="260" alt="Settings in the item column beside the sites; the expand arrows and + in its bar"> | <img src="../prototype/screens/ipad-new.png" width="260" alt="New Site as a form sheet"> |
+| <img src="../prototype/screens/ipad-log.png" width="260" alt="The log in the item column beside the sites"> | <img src="../prototype/screens/ipad-log-expanded.png" width="260" alt="The log filling the window, the collapse arrows top left"> | <img src="../prototype/screens/ipad-settings-docker.png" width="260" alt="Docker pushed in the item column: Another Machine ticked, its address, Save in the bar"> |
 | <img src="../prototype/screens/ipad-swipe-off.png" width="260" alt="Blog swiped right in the list: Turn Off"> | <img src="../prototype/screens/ipad-swipe-remove.png" width="260" alt="Blog swiped left in the list: Remove"> | <img src="../prototype/screens/ipad-changing-site.png" width="260" alt="Blog turning off, in its row and in its page beside it; + and Edit dimmed"> |
 
 Dark: every state in `prototype/spec/iphone-16-pro/*.png` and `prototype/spec/ipad-7th-generation/*.png`.
@@ -88,7 +91,8 @@ iPad, rule 20).
 **iPhone:** one stack, opening on All Sites with the places back one step (Pages), as Assistants opens on its list. A
 site pushes; Log and Settings push from the places.
 **iPad:** three columns as iPadOS Notes (rule 19): at rest the sites beside the open site; the sidebar button shows the
-places; the expand arrows hide the list. Log and Settings fill the middle column; the open site stays on the right.
+places; the expand arrows hide the list. Log and Settings open in the item column beside the list, with the expand
+arrows as a site has (decision 007); Settings' value pages push there.
 
 | Screen (spec id) | State |
 | --- | --- |
@@ -101,20 +105,22 @@ places; the expand arrows hide the list. Log and Settings fill the middle column
 | `swipe-off`, `swipe-on`, `swipe-remove` | A row's swipe actions: Turn Off on a site that's on, Turn On on one that's off, Remove |
 | `changing`, `changing-site` | Blog turning off: from the list (Turn Off tapped, the end of a full swipe), and by its switch in the open site |
 | `new`, `new-error`, `new-refused`, `edit`, `discard` | The form: empty and focused; a port refused as typed; a folder refused by the disk; editing; asked to discard |
-| `settings` | Port for hostnames and Docker |
+| `settings` | Port for hostnames and Docker, each a value with a chevron |
+| `settings-port`, `settings-port-error` | The port's page at rest (Save disabled); 8081 refused, naming Blog |
+| `settings-docker`, `settings-docker-another` | The Docker page, This Machine ticked; Another Machine ticked with its address, Save enabled |
 | `log`, `log-failed`, `log-empty` | The log; a failed read keeping the last text; no server |
 | `stopped`, `rebuilding`, `docker-down`, `all-off`, `stale` | The server not running; restarting; Docker not answering; every site off; a failed refresh |
 | `empty`, `failed`, `unavailable` | No sites; Pages didn't load; this node can't host sites |
 
 Launch arguments open each (`Sources/PagesApp.swift`'s header); `-selftest` checks the stories' rules (**Measured:**
-33 of 33 pass).
+38 of 38 pass).
 
 ## Verify
 
 | Check | iPhone 16 Pro | iPad (7th gen.) |
 | --- | --- | --- |
-| Every spec screen captured, light and dark | **Measured:** 32 dark, 15 light | **Measured:** 32 dark, 10 light |
-| Model rules (`-selftest`) | **Measured:** 33/33 | n/a (same model) |
+| Every spec screen captured, light and dark | **Measured:** 36 dark, 17 light | **Measured:** 36 dark, 13 light |
+| Model rules (`-selftest`) | **Measured:** 38/38 | n/a (same model) |
 | Contrast of warning text | **Measured:** 4.8:1 light, 7.4:1 dark | same |
 | Landscape, Dynamic Type, VoiceOver, hardware keyboard | Not tested | Not tested |
 | A swipe on a row | **Measured:** both sides captured (`swipe-off`, `swipe-on`, `swipe-remove`), opened by `-swipe` through the list's own swipe machinery, since XCUITest's swipe is read as a tap as often as not; Turn Off tapped on the open swipe gives `changing` | same |
@@ -127,6 +133,13 @@ Launch arguments open each (`Sources/PagesApp.swift`'s header); `-selftest` chec
 | Severity | Finding | Disposition |
 | --- | --- | --- |
 | Major | Story 006: the list's on/off had no design you could see (no swipe, no Remove, no full swipe captured), and nothing showed which site was changing; `rebuilding` said "Restarting" and marked every site "Not served yet" without naming the one that changed. | Fixed. The swipes are captured on both devices (`swipe-off`, `swipe-on`, `swipe-remove`; decision 005, which now also gives the actions words, not symbols, and no full swipe for Remove). The changing row is designed and captured (`changing`, `changing-site`; decision 006): a spinner in its tile, "Turning Off…", the status naming the site, + and the swipe actions unavailable. The full swipe itself is not captured: a gesture whose end is `changing` (decision 005 says why). |
+
+**Reviewed** by the senior UX designer (round 2):
+
+| Severity | Finding | Disposition |
+| --- | --- | --- |
+| Major | iPad: Log and Settings replaced the list in the middle column while the item column still said "No Site Open: Choose a site from the list."; the log was squeezed into about 380 pt beside 440 pt of empty space. | Fixed. They open in the item column beside the list, with the expand arrows and Add Site in the bar, as iOS 18 Settings on iPad (decision 007). Recaptured: `log`, `log-failed`, `log-empty`, `settings` on iPad. |
+| Major | Settings: three dimmed action rows at rest (Save, Revert to 80, Connect), commit actions in the list against rule 4; a one-option checkmark group beside a bare Address field. | Fixed as suggested. "Port for Hostnames 80 >" and "Docker This Machine >", each opening a page with Save in the bar; Docker's page ticks This Machine or Another Machine with the address under it; back discards (decision 008; stories 011 and 012 reworded without interface). New screens `settings-port`, `settings-port-error`, `settings-docker`, `settings-docker-another`. |
 
 ## Handoff to the web UI
 
@@ -142,8 +155,9 @@ Launch arguments open each (`Sources/PagesApp.swift`'s header); `-selftest` chec
 | Remove | the kit's action sheet from the button (a popover on iPad), one line and Remove Site | Sheets and alerts | 18 |
 | The form | `nc-sheet` with its own bar: Cancel (testid `cancel-site`), the title, Add/Save (testid `save-site`); rows of a label and a kit text field (testids `field-name`, `field-folder`, `field-port`, `field-hostnames`); footers | Sheets and alerts | 16, 17 |
 | Discard | the kit's action sheet from Cancel: the question, Discard Changes, Keep Editing | Sheets and alerts | |
-| Settings | `nc-screen ground="grouped"`: a field row, `nc-row action` Save and Revert; `nc-row accessory="checkmark"` This Machine; the remote address; a field row; `nc-row action` Connect | Settings app | |
-| Log | `nc-screen ground="plain"` with `nc-content`, monospaced, selectable, scrolled to the end | Detail | 10 |
+| Settings | `nc-screen ground="grouped"`: two `nc-row value accessory="chevron"` (testids `setting-port`, `setting-docker`) with footers; on iPad in the item column's stack, with the expand arrows and Add Site in its bar | Settings app; iPad split view | 4, 19, 20 |
+| A setting's page | pushed `nc-screen ground="grouped"`, `nc-bar-item` Save (disabled until changed and valid); the port: a label-and-field row (testid `field-shared-port`), footer or the refusal in red; the Docker: `nc-row accessory="checkmark"` This Machine and Another Machine (testids `docker-this`, `docker-another`), under Another Machine a label-and-field row (testid `field-docker-address`); back discards | Settings app | 4 |
+| Log | `nc-screen ground="plain"` with `nc-content`, monospaced, selectable, scrolled to the end; on iPad in the item column, the expand arrows and Add Site in its bar | Detail | 10, 19, 20 |
 | Empty, failed, unavailable, no log | the kit's `nc-content-unavailable-view` | Search and empty states | |
 
 **Where the design overrides the style guide:** none known. The search field keeps the prototype's spacing (the open

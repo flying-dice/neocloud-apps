@@ -4,6 +4,8 @@
 //
 // Launch arguments set the starting state, as the web app's fixtures do:
 //   -site <id>   open a site            -place <all|on|off|missing|log|settings>   show a place's page
+//   -setting <port|docker>   with -place settings, that value's page   -draft <text>   what is typed on it
+//   -another     on the Docker page, Another Machine chosen
 //   -new         New Site               -edit (with -site)   Edit Site    -discard (with -edit)   ask to discard
 //   -error <port|folder|hostname|clash>  New Site refused    -remove (with -site)   ask to remove
 //   -search <text>   search the sites   -empty   no sites    -alloff   every site off
@@ -53,19 +55,28 @@ struct RootView: View {
     // iPhone: one stack, opening on All Sites with the places one step back, as Assistants opens on its list.
     @State private var compactColumn = NavigationSplitViewColumn.content
 
+    private var wide: Bool { windowSize == .regular }
+
     var body: some View {
         @Bindable var store = store
         NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
             PlacesView()
         } content: {
+            // iPhone: Log and Settings push from the places, in place of the list. iPad: the list stays, showing the
+            // last place of sites, and Log and Settings open in the item column beside it, as iOS 18 Settings opens a
+            // sidebar page in its detail column (STYLE-GUIDE rule 19).
             switch store.place ?? .all {
-            case .log: LogView()
-            case .settings: SettingsView()
-            case let place: SiteListView(place: place, wide: windowSize == .regular)
+            case .log where !wide: LogView()
+            case .settings where !wide: SettingsView()
+            case let place: SiteListView(place: place.isFilter ? place : store.listPlace, wide: wide)
             }
         } detail: {
             NavigationStack {
-                if let site = store.site(store.selection) {
+                if wide, store.place == .log {
+                    LogView(wide: true)
+                } else if wide, store.place == .settings {
+                    SettingsView(wide: true)
+                } else if let site = store.site(store.selection) {
                     SiteView(siteID: site.id, wide: windowSize == .regular)
                 } else {
                     ContentUnavailableView("No Site Open", systemImage: "globe",
@@ -82,8 +93,16 @@ struct RootView: View {
                 toggle: { withAnimation { columns = columns == .detailOnly ? .doubleColumn : .detailOnly } }))
         }
         .navigationSplitViewStyle(.balanced)
-        .onChange(of: store.selection) { _, id in compactColumn = id == nil ? .content : .detail }
-        .onChange(of: store.place) { _, place in if place != nil { compactColumn = .content } }
+        .onChange(of: store.selection) { _, id in
+            compactColumn = id == nil ? .content : .detail
+            // iPad: opening a site from the list beside Log or Settings puts the site in the item column.
+            if wide, id != nil, !(store.place?.isFilter ?? true) { store.place = store.listPlace }
+        }
+        .onChange(of: store.place) { _, place in
+            if place != nil { compactColumn = .content }
+            // iPad: Log and Settings take the item column, so no site stays highlighted in the list.
+            if wide, let place, !place.isFilter { store.selection = nil }
+        }
         .sheet(item: $store.sheet) { form in SiteFormView(form: form) }
         .onAppear(perform: applyLaunchArguments)
     }
@@ -128,6 +147,11 @@ struct RootView: View {
             }
             // XCUITest's tap on a Toggle row lands on its label, which doesn't flip it: the switch is flipped here.
             if let id = value("-turn").flatMap(Int.init), let site = store.site(id) { store.setEnabled(id, !site.enabled) }
+            if let page = value("-setting").flatMap(SettingPage.init(rawValue:)) {
+                store.openSetting(page)
+                if args.contains("-another") { store.dockerChoice = .another }
+                if let text = value("-draft") { if page == .port { store.draftPort = text } else { store.dockerDraft = text } }
+            }
             if args.contains("-remove") { store.removing = store.site(store.selection) }
             if let id = value("-swipe").flatMap(Int.init) {
                 let shown = store.visible(in: store.place ?? .all)

@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797749501604,
+ "launchedAt": 1797750555866,
  "screenshot": "settings.png",
  "problems": [],
  "keyboard": null,
@@ -59,275 +59,145 @@
    "name": "",
    "frame": [
     20,
-    100.33,
+    135.33,
     362,
-    38.67
+    44
    ]
   },
   {
    "id": 4,
-   "role": "text",
-   "name": "PORT FOR HOSTNAMES",
+   "role": "button",
+   "name": "Port for Hostnames",
    "frame": [
     20,
-    100.33,
+    135.33,
     362,
-    38.67
+    44
    ],
+   "value": "80",
    "within": 3
   },
   {
    "id": 5,
-   "role": "row",
-   "name": "",
+   "role": "text",
+   "name": "80",
    "frame": [
-    20,
-    139,
-    362,
-    44
-   ]
+    319.33,
+    147.17,
+    21,
+    20.33
+   ],
+   "within": 3
   },
   {
    "id": 6,
-   "role": "text",
-   "name": "Port",
+   "role": "img",
+   "name": "Forward",
    "frame": [
-    40,
-    150.83,
-    32,
-    20.33
+    354.67,
+    151.67,
+    6.67,
+    11.67
    ],
-   "within": 5
+   "identifier": "chevron.forward",
+   "within": 3,
+   "optional": true
   },
   {
    "id": 7,
-   "role": "textbox",
-   "name": "Port",
-   "frame": [
-    144,
-    150,
-    218,
-    22
-   ],
-   "value": "80",
-   "placeholder": "80",
-   "within": 5
-  },
-  {
-   "id": 8,
    "role": "row",
    "name": "",
    "frame": [
     20,
-    183,
-    362,
-    44
-   ]
-  },
-  {
-   "id": 9,
-   "role": "button",
-   "name": "Save",
-   "frame": [
-    20,
-    183,
-    362,
-    44
-   ],
-   "disabled": true,
-   "within": 8
-  },
-  {
-   "id": 10,
-   "role": "row",
-   "name": "",
-   "frame": [
-    20,
-    227,
-    362,
-    44
-   ]
-  },
-  {
-   "id": 11,
-   "role": "button",
-   "name": "Revert to 80",
-   "frame": [
-    20,
-    227,
-    362,
-    44
-   ],
-   "disabled": true,
-   "within": 10
-  },
-  {
-   "id": 12,
-   "role": "row",
-   "name": "",
-   "frame": [
-    20,
-    271,
+    179.33,
     362,
     49.67
    ]
   },
   {
-   "id": 13,
+   "id": 8,
    "role": "text",
    "name": "Every hostname is served on this port. At 80, addresses are plain names, like blog.home.",
    "frame": [
     20,
-    271,
+    179.33,
     362,
     49.67
    ],
-   "within": 12
+   "within": 7
   },
   {
-   "id": 14,
+   "id": 9,
    "role": "row",
    "name": "",
    "frame": [
     20,
-    320.67,
-    362,
-    38.67
-   ]
-  },
-  {
-   "id": 15,
-   "role": "text",
-   "name": "DOCKER",
-   "frame": [
-    20,
-    320.67,
-    362,
-    38.67
-   ],
-   "within": 14
-  },
-  {
-   "id": 16,
-   "role": "row",
-   "name": "",
-   "frame": [
-    20,
-    359.33,
+    246.67,
     362,
     44
    ]
   },
   {
-   "id": 17,
+   "id": 10,
    "role": "button",
+   "name": "Docker",
+   "frame": [
+    20,
+    246.67,
+    362,
+    44
+   ],
+   "value": "This Machine",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
    "name": "This Machine",
    "frame": [
-    20,
-    359.33,
-    362,
-    44
+    239,
+    258.5,
+    101.33,
+    20.33
    ],
-   "selected": true,
-   "within": 16
+   "within": 9
   },
   {
-   "id": 18,
+   "id": 12,
    "role": "img",
-   "name": "Selected",
+   "name": "Forward",
    "frame": [
-    345,
-    374,
-    15,
-    14.67
+    354.67,
+    263,
+    6.67,
+    11.67
    ],
-   "identifier": "checkmark",
-   "selected": true,
-   "within": 16,
+   "identifier": "chevron.forward",
+   "within": 9,
    "optional": true
   },
   {
-   "id": 19,
+   "id": 13,
    "role": "row",
    "name": "",
    "frame": [
     20,
-    403.33,
+    290.67,
     362,
-    44
+    65.67
    ]
   },
   {
-   "id": 20,
+   "id": 14,
    "role": "text",
-   "name": "Address",
-   "frame": [
-    40,
-    415.17,
-    62.67,
-    20.33
-   ],
-   "within": 19
-  },
-  {
-   "id": 21,
-   "role": "textbox",
-   "name": "Address",
-   "frame": [
-    144,
-    414.33,
-    218,
-    22
-   ],
-   "placeholder": "tcp://192.168.1.20:2375",
-   "within": 19
-  },
-  {
-   "id": 22,
-   "role": "row",
-   "name": "",
+   "name": "The server is one container on this Docker. It’s removed when no site is on, and rebuilt whenever anything changes.",
    "frame": [
     20,
-    447.33,
+    290.67,
     362,
-    44
-   ]
-  },
-  {
-   "id": 23,
-   "role": "button",
-   "name": "Connect",
-   "frame": [
-    20,
-    447.33,
-    362,
-    44
+    65.67
    ],
-   "disabled": true,
-   "within": 22
-  },
-  {
-   "id": 24,
-   "role": "row",
-   "name": "",
-   "frame": [
-    20,
-    491.33,
-    362,
-    81.67
-   ]
-  },
-  {
-   "id": 25,
-   "role": "text",
-   "name": "The server is one container on this Docker. It’s removed when no site is on, and rebuilt whenever anything changes. Folders are checked only on this machine’s Docker.",
-   "frame": [
-    20,
-    491.33,
-    362,
-    81.67
-   ],
-   "within": 24
+   "within": 13
   }
  ]
 }

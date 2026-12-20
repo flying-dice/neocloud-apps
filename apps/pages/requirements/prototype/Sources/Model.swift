@@ -111,6 +111,10 @@ struct Status: Equatable { var label: String; var tone: Tone }
 struct Problem: Equatable { var title: String; var detail: String }
 enum SiteState: Equatable { case off, missing(String), applying, served }
 enum Docker: Equatable { case thisMachine, remote(String) }
+/// Settings' own pages, each a value's page as iOS 18 Wi-Fi's Configure Proxy: the choice, its fields, Save in the bar.
+enum SettingPage: String, Hashable, Identifiable { case port, docker; var id: String { rawValue } }
+/// The Docker page's choice before it is saved.
+enum DockerChoice: Hashable { case thisMachine, another }
 enum Load: Equatable { case ready, failed, unavailable }
 
 struct SiteForm: Equatable, Identifiable {
@@ -181,7 +185,17 @@ let sampleLog = [
     var stale = false
 
     // Where the person is.
-    var place: Place? = .all
+    var place: Place? = .all {
+        // The place whose sites the list shows: on iPad the list stays beside Log and Settings (STYLE-GUIDE rule 19).
+        didSet {
+            if let place, place.isFilter { listPlace = place }
+            if place != oldValue { settingPage = nil }
+        }
+    }
+    var listPlace: Place = .all
+    /// The Settings value whose page is open, if one is.
+    var settingPage: SettingPage?
+    var dockerChoice: DockerChoice = .thisMachine
     var selection: Int?
     var query = ""
     var sheet: SiteForm?
@@ -326,6 +340,13 @@ let sampleLog = [
     }
 
     // MARK: Settings
+    // Each value is changed on its own page, a draft until Save; going back discards it (stories 011 and 012).
+    func openSetting(_ page: SettingPage) {
+        draftPort = String(sharedPort)
+        dockerChoice = local ? .thisMachine : .another
+        if case .remote(let a) = docker { dockerDraft = a } else { dockerDraft = "" }
+        settingPage = page
+    }
     var portError: String? {
         let t = draftPort.trimmingCharacters(in: .whitespaces)
         guard let p = parsePort(t), p != 0 else { return t.isEmpty ? nil : portMessage }
@@ -334,16 +355,28 @@ let sampleLog = [
     }
     var portDirty: Bool { draftPort.trimmingCharacters(in: .whitespaces) != String(sharedPort) }
     var canSavePort: Bool { !inFlight && portDirty && portError == nil && (parsePort(draftPort) ?? 0) != 0 }
-    func savePort() { guard canSavePort, let p = parsePort(draftPort) else { return }; sharedPort = p; draftPort = String(p); apply() }
-    func revertPort() { draftPort = String(sharedPort) }
+    func savePort() { guard canSavePort, let p = parsePort(draftPort) else { return }; sharedPort = p; draftPort = String(p); settingPage = nil; apply() }
     var dockerAddressError: String? {
         let t = dockerDraft.trimmingCharacters(in: .whitespaces)
         if t.isEmpty { return nil }
         return t.range(of: "^(tcp|ssh)://[A-Za-z0-9.-]+(:[0-9]{1,5})?$", options: .regularExpression) == nil ? "Use an address like tcp://192.168.1.20:2375." : nil
     }
-    var canConnect: Bool { !inFlight && !dockerDraft.trimmingCharacters(in: .whitespaces).isEmpty && dockerAddressError == nil }
-    func connect() { guard canConnect else { return }; docker = .remote(dockerDraft.trimmingCharacters(in: .whitespaces)); dockerDraft = ""; dockerDown = false; apply() }
-    func useThisMachine() { guard !inFlight, docker != .thisMachine else { return }; docker = .thisMachine; dockerDraft = ""; dockerDown = false; apply() }
+    /// The Docker the page would save, or nil while the address isn't one yet.
+    var draftDocker: Docker? {
+        switch dockerChoice {
+        case .thisMachine: return .thisMachine
+        case .another:
+            let t = dockerDraft.trimmingCharacters(in: .whitespaces)
+            return t.isEmpty || dockerAddressError != nil ? nil : .remote(t)
+        }
+    }
+    var canSaveDocker: Bool { !inFlight && draftDocker != nil && draftDocker != docker }
+    func saveDocker() { guard canSaveDocker, let d = draftDocker else { return }; docker = d; dockerDown = false; settingPage = nil; apply() }
+    /// The Docker's value on the Settings page: This Machine, or the other machine's address.
+    var dockerValue: String {
+        if case .remote(let a) = docker { return a.replacingOccurrences(of: "tcp://", with: "").replacingOccurrences(of: "ssh://", with: "") }
+        return "This Machine"
+    }
 
     // MARK: Agents (decisions/001)
     func agentList() -> (server: ServerInfo, sites: [AgentSite]) {
@@ -420,14 +453,24 @@ enum SelfTest {
         expect(p.problem?.title == "The server is not running", "009 not running is a warning")
         p.tryAgain()
         expect(p.problem == nil, "009 trying again serves and the warning goes")
-        let q = Store(); q.draftPort = "8081"
+        let q = Store(); q.openSetting(.port)
+        expect(!q.canSavePort, "011 nothing changed, nothing to save")
+        q.draftPort = "8081"
         expect(q.portError == "Port 8081 is the own port of Blog." && !q.canSavePort, "011 a site's own port is refused")
+        q.draftPort = "8080"; q.settingPage = nil; q.openSetting(.port)
+        expect(q.draftPort == "80" && q.sharedPort == 80, "011 going back discards the draft: the port is put back as it was")
         q.draftPort = "8080"; q.savePort()
-        expect(q.sharedPort == 8080 && q.line(of: q.site(1)!) == "studio.local:8081 · blog.home:8080", "011 saving shows the new port")
-        let r = Store(); r.dockerDraft = "192.168.1.20"
-        expect(r.dockerAddressError != nil && !r.canConnect, "012 an address that doesn't look like one can't connect")
-        r.dockerDraft = "tcp://192.168.1.20:2375"; r.connect()
-        expect(r.dockerLabel == "Docker at 192.168.1.20:2375" && r.folderProblem("/nowhere") == nil, "012/010 another Docker: folders aren't checked")
+        expect(q.sharedPort == 8080 && q.settingPage == nil && q.line(of: q.site(1)!) == "studio.local:8081 · blog.home:8080", "011 saving shows the new port")
+        let r = Store(); r.openSetting(.docker)
+        expect(r.dockerChoice == .thisMachine && !r.canSaveDocker, "012 this machine's Docker is the one ticked, nothing to save")
+        r.dockerChoice = .another; r.dockerDraft = "192.168.1.20"
+        expect(r.dockerAddressError != nil && !r.canSaveDocker, "012 an address that doesn't look like one can't be saved")
+        r.dockerDraft = "tcp://192.168.1.20:2375"; r.saveDocker()
+        expect(r.dockerLabel == "Docker at 192.168.1.20:2375" && r.dockerValue == "192.168.1.20:2375" && r.folderProblem("/nowhere") == nil, "012/010 another Docker: folders aren't checked")
+        r.openSetting(.docker)
+        expect(r.dockerChoice == .another && r.dockerDraft == "tcp://192.168.1.20:2375", "012 the page ticks the machine in use")
+        r.dockerChoice = .thisMachine; r.saveDocker()
+        expect(r.local, "012 back to this machine's Docker with no address to type")
         let a = Store()
         expect(a.agentAdd(name: "", folder: "/x", port: 9000, hostnames: []) == .fail("Give the site a name."), "017 a missing name is refused")
         expect(a.agentRemove(name: "Nope") == .fail("There is no such site."), "018 an unknown name is refused")

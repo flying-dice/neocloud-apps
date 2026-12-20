@@ -19,4 +19,5 @@ site and why a request failed.
 ## Related
 
 - Story: [Choose which Docker](012-choose-which-docker.md)
+- Decision: [On iPad, Log and Settings open beside the list](../decisions/007-log-and-settings-open-beside-the-list.md)
 - Design: [Pages](../designs/001-pages.md)

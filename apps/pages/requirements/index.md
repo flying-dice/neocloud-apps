@@ -49,6 +49,8 @@ get them served again when they aren't, without knowing Docker or nginx.
 - [Folders are checked only on this machine's Docker](decisions/004-folders-checked-only-on-this-machine.md)
 - [A site is turned on or off from the list by swiping, and in the site by its switch](decisions/005-turn-on-or-off-from-the-list-by-swiping.md)
 - [A site that is changing says so in its own row](decisions/006-a-changing-site-says-so-in-its-row.md)
+- [On iPad, Log and Settings open beside the list](decisions/007-log-and-settings-open-beside-the-list.md)
+- [Each setting is changed on its own page](decisions/008-each-setting-is-changed-on-its-own-page.md)
 
 ## Non-functional requirements
 
