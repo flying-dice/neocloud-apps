@@ -1,72 +1,132 @@
-<script>
+<script lang="ts">
   import { onMount } from 'svelte';
-  import F7App from 'framework7-svelte/components/app.svelte';
-  import Button from 'framework7-svelte/components/button.svelte';
-  import Icon from 'framework7-svelte/components/icon.svelte';
-  import AddSheet from './AddSheet.svelte';
-  import EmptyState from './EmptyState.svelte';
-  import Log from './Log.svelte';
-  import NameDetail from './NameDetail.svelte';
-  import Names from './Names.svelte';
-  import Overview from './Overview.svelte';
-  import Pane from './Pane.svelte';
-  import SettingDetail from './SettingDetail.svelte';
-  import Settings from './Settings.svelte';
-  import Sidebar from './Sidebar.svelte';
-  import { app, current, openBoard, setNavigation, sheet, start, undoDelete } from './dns.svelte.js';
+  import { app, closeSheet, deleteRecord, newName, poppedTo, records, start } from './store.svelte.ts';
+  import { others } from './model.ts';
+  import ServerScreen from './ServerScreen.svelte';
+  import NamesScreen from './NamesScreen.svelte';
+  import NameScreen from './NameScreen.svelte';
+  import PageScreen from './PageScreen.svelte';
+  import NewNameSheet from './NewNameSheet.svelte';
+
+  // Laid out as iOS 18 Settings, with the names as Notes' list and item (decisions 002 and 005). On a phone: one stack,
+  // DNS › Names › a name, and DNS › Log or a setting; it opens on Names. On iPad while Names is chosen: three columns as
+  // iPadOS Notes (STYLE-GUIDE rule 19), the DNS page hidden at rest. With the log or a setting open: two columns as
+  // iPadOS Settings, the DNS page beside the page.
+  type Split = HTMLElement & { isCollapsed?: boolean; displayMode?: string; splitBehavior?: string };
+  let split: Split | undefined = $state();
+  function columns(element: Split) {
+    split = element;
+    const collapse = () => (app.compact = true);
+    const expand = () => (app.compact = false);
+    // The sidebar button (the kit's) shows or hides the places: the state follows it.
+    const changed = (event: Event) => {
+      const mode = (event as CustomEvent<{ displayMode: string }>).detail?.displayMode ?? '';
+      if (pages) return;
+      app.placesShown = mode.startsWith('two');
+      app.expanded = mode === 'secondaryOnly';
+    };
+    element.addEventListener('didCollapse', collapse);
+    element.addEventListener('didExpand', expand);
+    element.addEventListener('willChangeToDisplayMode', changed);
+    app.compact = !!element.isCollapsed;
+    return () => {
+      element.removeEventListener('didCollapse', collapse);
+      element.removeEventListener('didExpand', expand);
+      element.removeEventListener('willChangeToDisplayMode', changed);
+    };
+  }
+  /** A page of the DNS page's open (iPad): two columns, the DNS page beside it. */
+  const pages = $derived(app.open?.kind === 'page');
+  $effect(() => {
+    if (!split || app.compact) return;
+    const places = split.splitBehavior === 'tile' ? 'twoBesideSecondary' : 'twoDisplaceSecondary';
+    split.displayMode = pages ? 'oneBesideSecondary' : app.expanded ? 'secondaryOnly' : app.placesShown ? places : 'oneBesideSecondary';
+  });
+
+  // Control-Command-S shows or hides the places, as in Notes.
+  function keys(event: KeyboardEvent) {
+    if (event.ctrlKey && event.metaKey && event.key.toLowerCase() === 's' && !app.compact && !pages) {
+      event.preventDefault();
+      app.placesShown = !app.placesShown;
+    }
+  }
 
   onMount(start);
-  const twoTier = () => ['names', 'settings'].includes(app.section);
 </script>
 
-<!-- Framework7's iOS theme, following the device's appearance. The shared frame supplies both control tints.
-     The sheet and the question are the
-     App's direct children, where Framework7 opens its modals. -->
-<F7App theme="ios" darkMode="auto">
-  <!-- While the board loads, the window keeps its loaded layout: the sidebar, the Names list's skeleton and the detail
-       pane; a failed read is the one state without them. -->
-  <main id="workspace" class="dn-workspace" class:dn-no-sidebar={!!app.problem}
-    class:dn-no-detail={app.board ? !twoTier() : !!app.problem} class:show-primary={app.navOpen}
-    class:show-detail={app.section === 'names' ? !!current() : app.section === 'settings' && !!app.setting}
-    data-testid="workspace" inert={Boolean(sheet.open) || app.asking}>
-    <Sidebar />
-    <section id="primary" class="dn-pane dn-list" data-section={app.section} aria-labelledby="primary-title"
-      data-testid="inventory" inert={app.navOpen}>
-      {#if !app.board && app.problem}
-        <Pane title="DNS" navigation={false}>
-          <EmptyState glyph="exclamationmark_triangle" role="status" data-testid="board-status" title="Names Didn’t Load"
-            message={app.problem} actionLabel="Retry" actionName="retry-board" onAction={openBoard} />
-        </Pane>
-      {:else if app.section === 'names'}
-        <Names />
-      {:else if app.section === 'overview'}
-        <Overview />
-      {:else if app.section === 'log'}
-        <Log />
+<svelte:window onkeydown={keys} />
+
+<nc-app data-testid="dns">
+  <nc-split-view-controller split-style={pages && !app.compact ? 'doubleColumn' : 'tripleColumn'} preferred-display-mode="oneBesideSecondary"
+    preferred-primary-column-width="320" preferred-supplementary-column-width="375"
+    display-mode-button-visibility={pages || app.expanded ? 'never' : 'automatic'} {@attach columns}>
+    {#if app.compact}
+      <nc-stack slot="compact" onpop={(event: CustomEvent<{ screen?: HTMLElement }>) => poppedTo(event.detail?.screen?.dataset.screen)}>
+        <ServerScreen wide={false} />
+        {#each app.path as route, index (route.kind === 'names' ? 'names' : route.kind + index)}
+          {#if route.kind === 'names'}
+            <NamesScreen wide={false} />
+          {:else if route.kind === 'name'}
+            <NameScreen key={route.key} />
+          {:else}
+            <PageScreen page={route.page} />
+          {/if}
+        {/each}
+      </nc-stack>
+    {:else}
+      <nc-stack slot="primary"><ServerScreen wide={true} /></nc-stack>
+      {#if pages && app.open?.kind === 'page'}
+        <nc-stack slot="secondary">{#key app.open.page}<PageScreen page={app.open.page} />{/key}</nc-stack>
       {:else}
-        <Settings />
+        <nc-stack slot="supplementary"><NamesScreen wide={true} /></nc-stack>
+        <nc-stack slot="secondary">
+          {#if app.open?.kind === 'name'}
+            {#key app.open.key}<NameScreen key={app.open.key} wide />{/key}
+          {:else}
+            <nc-screen title="" ground="grouped">
+              <nc-bar-item placement="leading" image={app.expanded ? 'arrow.down.right.and.arrow.up.left' : 'arrow.up.left.and.arrow.down.right'}
+                aria-label={app.expanded ? 'Exit Full Screen' : 'Full Screen'} onclick={() => (app.expanded = !app.expanded)}></nc-bar-item>
+              <nc-bar-item system-item="add" aria-label="New Name" data-testid="new-name" onclick={newName}></nc-bar-item>
+              <nc-content-unavailable-view class="fill" image="globe" text="No Name Selected"
+                secondary-text="Choose a name to see what the server answers for it."></nc-content-unavailable-view>
+            </nc-screen>
+          {/if}
+        </nc-stack>
       {/if}
-    </section>
-    {#if app.section === 'names' && !app.problem}
-      <NameDetail />
-    {:else if app.section === 'settings' && app.board}
-      <SettingDetail />
     {/if}
-    <button class="dn-scrim" type="button" aria-label="Close DNS navigation" tabindex="-1" data-testid="sidebar-scrim"
-      onclick={() => setNavigation(false)}></button>
-  </main>
-  {#if sheet.open}
-    {#key sheet.open.key}<AddSheet opening={sheet.open} />{/key}
+  </nc-split-view-controller>
+
+  {#if app.draft}<NewNameSheet />{/if}
+
+  {#if app.alert?.kind === 'delete'}
+    {@const record = app.alert.record}
+    {@const several = others(records(), record).length > 0}
+    <!-- Delete, asked first (decision 001): what goes, named, and that machines stop reaching it by that name. -->
+    <nc-alert-controller presented preferred-style="actionSheet" title={`Delete ${record.name} at ${record.address}?`}
+      message={several ? `The server stops answering ${record.name} with this address. Its other addresses stay.`
+        : `The server stops answering for ${record.name}. Machines can no longer reach it by this name.`}
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { if (event.detail?.index === 0) deleteRecord(record); else app.alert = null; }}
+      ondidDismiss={() => { if (app.alert?.kind === 'delete') app.alert = null; }}>
+      <nc-alert-action title={several ? 'Delete This Address' : 'Delete Name'} action-style="destructive"></nc-alert-action>
+      <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if app.alert?.kind === 'discard'}
+    <!-- Contacts' own words (iOS 18.6): the question as the title, Discard Changes, Keep Editing. -->
+    <nc-alert-controller presented preferred-style="actionSheet" title="Are you sure you want to discard this new name?"
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === 0) closeSheet(); }}
+      ondidDismiss={() => { if (app.alert?.kind === 'discard') app.alert = null; }}>
+      <nc-alert-action title="Discard Changes" action-style="destructive"></nc-alert-action>
+      <nc-alert-action title="Keep Editing" action-style="cancel"></nc-alert-action>
+    </nc-alert-controller>
+  {:else if app.alert?.kind === 'notice'}
+    <nc-alert-controller presented preferred-style="alert" title={app.alert.title} message={app.alert.message}
+      onactionTriggered={() => (app.alert = null)} ondidDismiss={() => (app.alert = null)}>
+      <nc-alert-action title="OK" action-style="default"></nc-alert-action>
+    </nc-alert-controller>
   {/if}
-  <div class="dn-feedback" role="status" aria-live="polite">
-    {#if app.toast}
-      <p class="dn-toast" data-testid="toast">
-        <Icon f7="checkmark_circle_fill" class="dn-toast-glyph" aria-hidden="true" />
-        <span>{app.toast}</span>
-        {#if app.undo}
-          <Button small type="button" data-action="undo" data-testid="undo-delete" onClick={undoDelete}>Undo</Button>
-        {/if}
-      </p>
-    {/if}
-  </div>
-</F7App>
+</nc-app>
+
+<style>
+  /* The screen's whole height under the bar, so the view sits in its middle, as SwiftUI centres ContentUnavailableView. */
+  .fill { box-sizing: border-box; min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px) - 24px); }
+</style>

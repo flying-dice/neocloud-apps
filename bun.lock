@@ -53,6 +53,24 @@
         "vite": "catalog:",
       },
     },
+    "apps/dns": {
+      "name": "@neocloud/dns",
+      "dependencies": {
+        "@neocloud/shell": "workspace:*",
+      },
+      "devDependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "apps/notes-react": {
       "name": "@neocloud/notes-react",
       "dependencies": {
@@ -134,21 +152,6 @@
     },
     "f7/containers": {
       "name": "@neocloud/containers",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
-    "f7/dns": {
-      "name": "@neocloud/dns",
       "dependencies": {
         "@neocloud/ui": "workspace:*",
         "framework7": "catalog:",
@@ -510,7 +513,7 @@
 
     "@neocloud/desktop": ["@neocloud/desktop@workspace:apps/desktop"],
 
-    "@neocloud/dns": ["@neocloud/dns@workspace:f7/dns"],
+    "@neocloud/dns": ["@neocloud/dns@workspace:apps/dns"],
 
     "@neocloud/docs": ["@neocloud/docs@workspace:packages/docs"],
 
