@@ -1,8 +1,4 @@
 <script lang="ts">
-  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/kit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
-  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
   import { commandsOf, members } from './model.ts';
   import { app, assistantById, chatById, closeSheet, nameOf } from './store.svelte.ts';
   import type { SheetOf } from './types.ts';
@@ -20,12 +16,21 @@
       } })) })).filter(section => section.rows.length) : []);
 </script>
 
-<NavigationStack bar="solid" largeTitles={false}>
-  <Screen title="Slash Commands" ground="grouped" items={{ trailing: [{ systemItem: 'done', prominent: true, onselect: () => closeSheet('commands') }] }}>
+<nc-stack>
+  <nc-screen title="Slash Commands">
+    <nc-bar-item system-item="done" prominent onclick={() => closeSheet('commands')}></nc-bar-item>
     {#if sections.length}
-      <GroupedList appearance="insetGrouped" {sections} />
+      <nc-list>
+        {#each sections as section (section.id)}
+          <nc-section header={section.header}>
+            {#each section.rows as row (row.id)}
+              <nc-row text={row.title} subtitle={row.subtitle} data-testid={row.testid} onselect={row.onselect}></nc-row>
+            {/each}
+          </nc-section>
+        {/each}
+      </nc-list>
     {:else}
-      <EmptyState symbol="command" title="No Commands" message="Give the assistant skills in Assistants to use them as commands here." />
+      <nc-content-unavailable-view image="command" text="No Commands" secondary-text="Give the assistant skills in Assistants to use them as commands here."></nc-content-unavailable-view>
     {/if}
-  </Screen>
-</NavigationStack>
+  </nc-screen>
+</nc-stack>

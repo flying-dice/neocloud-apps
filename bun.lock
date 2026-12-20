@@ -27,6 +27,7 @@
       "name": "@neocloud/chats",
       "dependencies": {
         "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
         "svelte": "catalog:",
       },
       "devDependencies": {

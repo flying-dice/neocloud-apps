@@ -1,8 +1,6 @@
 <script lang="ts">
-  import Screen from '@neocloud/kit/patterns/Screen.svelte';
-  import Composer from '@neocloud/kit/patterns/Composer.svelte';
-  import EmptyState from '@neocloud/kit/patterns/EmptyState.svelte';
-  import ConversationHeader from '@neocloud/kit/patterns/ConversationHeader.svelte';
+  import Composer from './Composer.svelte';
+  import ConversationHeader from './ConversationHeader.svelte';
   import { groupMonogram } from '@neocloud/kit/patterns/icon-tile.js';
   import { EFFORTS, MODES, joinNames, members } from './model.ts';
   import { app, assistantById, canChatWith, detach, nameOf, openSheet, reasonFor, send, showHeader, stop, update } from './store.svelte.ts';
@@ -36,27 +34,36 @@
   ] });
 </script>
 
-{#snippet header()}
-  <ConversationHeader name={heading} image={group ? groupMonogram(names, 50) : assistantById(chat.agent)?.picture || undefined}
-    label={heading} onselect={() => showHeader(chat)} data-testid="conversation-header" />
-{/snippet}
-
-<!-- iPad (STYLE-GUIDE rules 19, 20): the expand button gives the conversation the whole window; compose sits top right. -->
-<Screen title={chat.title} ground="plain" fill titleView={header} barHeight={88} barAppearance="opaque" back-button-display-mode="minimal"
-  items={app.compact ? {} : {
-    leading: [{ image: app.expanded ? 'arrow.down.right.and.arrow.up.left' : 'arrow.up.left.and.arrow.down.right',
-      label: app.expanded ? 'Exit Full Screen' : 'Full Screen', testid: 'expand', onselect: () => (app.expanded = !app.expanded) }],
-    trailing: [{ systemItem: 'compose', label: 'New Chat', testid: 'compose', onselect: () => openSheet({ kind: 'compose' }) }],
-  }}
-  data-screen="conversation" data-testid="conversation">
-  {#if !live}
-    <EmptyState symbol="info.circle" title="Chat Unavailable" message={reasonFor(chat.agent)} />
+<!-- iPad (STYLE-GUIDE rules 19, 20): the expand button gives the conversation the whole window; compose sits top right.
+     Messages' header: the picture over the name in the bar's title, the bar 88 pt tall and solid at the top. -->
+<nc-screen title={chat.title} ground="plain" scroll-edge-appearance="opaque" back-button-display-mode="minimal"
+  style="--nc-m-navigation-bar-height: 88px" data-screen="conversation" data-testid="conversation">
+  <div slot="title-view" class="title-view">
+    <ConversationHeader name={heading} image={group ? groupMonogram(names, 50) : assistantById(chat.agent)?.picture || undefined}
+      label={heading} onselect={() => showHeader(chat)} data-testid="conversation-header" />
+  </div>
+  {#if !app.compact}
+    <nc-bar-item placement="leading" image={app.expanded ? 'arrow.down.right.and.arrow.up.left' : 'arrow.up.left.and.arrow.down.right'}
+      aria-label={app.expanded ? 'Exit Full Screen' : 'Full Screen'} data-testid="expand" onclick={() => (app.expanded = !app.expanded)}></nc-bar-item>
+    <nc-bar-item system-item="compose" aria-label="New Chat" data-testid="compose" onclick={() => openSheet({ kind: 'compose' })}></nc-bar-item>
   {/if}
-  <Transcript {chat} />
-  <Attach bind:this={picker} key={chat.id} />
-  <Composer value={app.drafts[chat.id] ?? ''} placeholder={group ? 'Message the group' : live ? `Message ${names[0]}` : 'Chat unavailable'}
-    disabled={!live} working={chat.working} {menu} menuLabel="Add and options" dictation error={app.error}
-    attachments={app.attachments[chat.id] ?? []} onremove={(attachment: Attachment) => detach(chat.id, attachment)}
-    oninput={(text: string) => (app.drafts[chat.id] = text)} onsend={() => send(chat.id)} onstop={() => stop(chat.id)}
-    data-testid="composer" testids={{ menu: 'composer-menu', field: 'composer-field', send: 'composer-send', stop: 'composer-stop', dictate: 'composer-dictate' }} />
-</Screen>
+  <!-- The space between the bars, so the composer sits at its foot. -->
+  <div class="fill">
+    {#if !live}
+      <nc-content-unavailable-view image="info.circle" text="Chat Unavailable" secondary-text={reasonFor(chat.agent)}></nc-content-unavailable-view>
+    {/if}
+    <Transcript {chat} />
+    <Attach bind:this={picker} key={chat.id} />
+    <Composer value={app.drafts[chat.id] ?? ''} placeholder={group ? 'Message the group' : live ? `Message ${names[0]}` : 'Chat unavailable'}
+      disabled={!live} working={chat.working} {menu} menuLabel="Add and options" dictation error={app.error}
+      attachments={app.attachments[chat.id] ?? []} onremove={(attachment: Attachment) => detach(chat.id, attachment)}
+      oninput={(text: string) => (app.drafts[chat.id] = text)} onsend={() => send(chat.id)} onstop={() => stop(chat.id)}
+      data-testid="composer" testids={{ menu: 'composer-menu', field: 'composer-field', send: 'composer-send', stop: 'composer-stop', dictate: 'composer-dictate' }} />
+  </div>
+</nc-screen>
+
+<style>
+  .title-view { display: grid; justify-items: center; }
+  /* The window's height (it shrinks above the keyboard; 100dvh doesn't on iOS) less the bars the screen passes down. */
+  .fill { display: flex; flex-direction: column; min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px)); }
+</style>

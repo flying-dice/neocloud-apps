@@ -3,8 +3,8 @@
    * Messages' pinned conversations: large round pictures in a grid of three above the list, each with its name
    * beneath, and the blue dot when unread. `items`: [{ id, title, image, unread?, label?, onselect, testid }].
    */
-  import { presentMenu } from '../src/index.ts';
-  import { buildMenu } from './menus.js';
+  import { presentMenu } from '@neocloud/kit';
+  import { buildMenu } from '@neocloud/kit/patterns/menus.js';
 
   /** `menu` on an item (menus.js) opens on a long press or a right click, as Messages' pinned conversations (Unpin). */
   let { items = [], ...rest } = $props();

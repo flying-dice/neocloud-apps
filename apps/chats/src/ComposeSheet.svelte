@@ -1,9 +1,8 @@
 <script lang="ts">
-  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/kit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
-  import RecipientField from '@neocloud/kit/patterns/RecipientField.svelte';
-  import Composer from '@neocloud/kit/patterns/Composer.svelte';
+  import { iconTile } from '@neocloud/kit/patterns/icon-tile.js';
+  import RecipientField from './RecipientField.svelte';
+  import Composer from './Composer.svelte';
+  import TileRow from './TileRow.svelte';
   import { EFFORTS, KINDS, MODES } from './model.ts';
   import { app, assistantById, canChatWith, closeSheet, detach, reasonFor, startChat } from './store.svelte.ts';
   import Attach from './Attach.svelte';
@@ -23,12 +22,6 @@
   const suggestions = $derived(to.length >= LIMIT ? [] : app.assistants
     .filter(assistant => !to.includes(assistant.id) && (!query.trim() || assistant.name.toLowerCase().includes(query.trim().toLowerCase())))
     .sort((a, b) => a.name.localeCompare(b.name)));
-  // Each as the prototype lists it: its kind's tile, its name, and its address or kind (or why it can't chat).
-  const sections = $derived(suggestions.length ? [{ id: 'suggestions', rows: suggestions.map(assistant => ({
-    id: 'suggest-' + assistant.id, title: assistant.name, tileRow: true, symbol: KINDS[assistant.kind]?.symbol ?? 'globe', tile: KINDS[assistant.kind]?.tint,
-    subtitle: reasonFor(assistant.id) ?? (assistant.kind === 'remote' ? assistant.endpoint : KINDS[assistant.kind]?.title), disabled: !canChatWith(assistant.id),
-    testid: 'suggest-' + assistant.id, onselect: () => { to = [...to, assistant.id]; query = ''; },
-  })) }] : []);
   const recipient = $derived(assistantById(to[0]));
   const live = $derived(!!recipient && canChatWith(recipient.id));
 
@@ -47,16 +40,39 @@
   ] });
 </script>
 
-<NavigationStack bar="solid" largeTitles={false}>
-  <Screen title="New Chat" ground="plain" fill items={{ leading: [{ systemItem: 'cancel', testid: 'compose-cancel', onselect: () => closeSheet('compose') }] }}>
-    <RecipientField label="To:" chips={to.map(id => ({ id, title: assistantById(id)?.name ?? '' }))} value={query} limit={LIMIT} autofocus={!to.length}
-      oninput={(text: string) => (query = text)} onremove={(chip: { id: number }) => (to = to.filter(id => id !== chip.id))} testids={{ field: 'compose-to' }} />
-    {#if sections.length}<GroupedList appearance="plain" {sections} />{/if}
-    <Attach bind:this={picker} key="new" />
-    <Composer value={app.drafts.new ?? ''} placeholder={recipient ? `Message ${recipient.name}` : 'Message'} disabled={!live}
-      {menu} menuLabel="Add and options" dictation error={app.error}
-      attachments={app.attachments.new ?? []} onremove={(attachment: Attachment) => detach('new', attachment)}
-      oninput={(text: string) => (app.drafts.new = text)} onsend={() => recipient && startChat(recipient.id)}
-      testids={{ field: 'compose-field', send: 'compose-send' }} />
-  </Screen>
-</NavigationStack>
+<nc-stack>
+  <nc-screen title="New Chat" ground="plain">
+    <nc-bar-item system-item="cancel" placement="leading" data-testid="compose-cancel" onclick={() => closeSheet('compose')}></nc-bar-item>
+    <div class="fill">
+      <RecipientField label="To:" chips={to.map(id => ({ id, title: assistantById(id)?.name ?? '' }))} value={query} limit={LIMIT} autofocus={!to.length}
+        oninput={(text: string) => (query = text)} onremove={(chip: { id: number }) => (to = to.filter(id => id !== chip.id))} testids={{ field: 'compose-to' }} />
+      {#if suggestions.length}
+        <!-- Each as the prototype lists it: its kind's tile, its name, and its address or kind (or why it can't chat). -->
+        <nc-list appearance="plain">
+          <nc-section>
+            {#each suggestions as assistant (assistant.id)}
+              <nc-row disabled={!canChatWith(assistant.id) || undefined} data-testid={'suggest-' + assistant.id}
+                aria-label={`${assistant.name}, ${reasonFor(assistant.id) ?? (assistant.kind === 'remote' ? assistant.endpoint : KINDS[assistant.kind]?.title)}`}
+                onselect={() => { to = [...to, assistant.id]; query = ''; }}>
+                <TileRow image={iconTile(KINDS[assistant.kind]?.symbol ?? 'globe', KINDS[assistant.kind]?.tint)} title={assistant.name}
+                  subtitle={reasonFor(assistant.id) ?? (assistant.kind === 'remote' ? assistant.endpoint : KINDS[assistant.kind]?.title)}
+                  disabled={!canChatWith(assistant.id)} />
+              </nc-row>
+            {/each}
+          </nc-section>
+        </nc-list>
+      {/if}
+      <Attach bind:this={picker} key="new" />
+      <Composer value={app.drafts.new ?? ''} placeholder={recipient ? `Message ${recipient.name}` : 'Message'} disabled={!live}
+        {menu} menuLabel="Add and options" dictation error={app.error}
+        attachments={app.attachments.new ?? []} onremove={(attachment: Attachment) => detach('new', attachment)}
+        oninput={(text: string) => (app.drafts.new = text)} onsend={() => recipient && startChat(recipient.id)}
+        testids={{ field: 'compose-field', send: 'compose-send' }} />
+    </div>
+  </nc-screen>
+</nc-stack>
+
+<style>
+  /* The space between the bars, so the composer sits at its foot. */
+  .fill { display: flex; flex-direction: column; min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px)); }
+</style>

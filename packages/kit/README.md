@@ -47,9 +47,11 @@ import { menu, action, NCCellAccessory } from '@neocloud/kit';
 
 ## Patterns
 
-Chats and Assistants build their screens from the Svelte patterns below, each taken from an iOS 18 app. New apps use
-`@neocloud/shell`'s elements instead (framework-neutral). Every kit component, every shell element and the patterns
-that combine them are in the developer docs (`packages/docs`).
+The Svelte patterns below, each taken from an iOS 18 app, predate `@neocloud/shell`; pwadebug still builds from some of
+them. Apps use the shell's elements instead (framework-neutral), as Chats and Assistants now do; the pieces only Chats
+needs (its composer, bubbles, conversation header, To: line, pinned grid and profile header) are its own, in
+`apps/chats/src`. Every kit component, every shell element and the patterns that combine them are in the developer docs
+(`packages/docs`).
 
 | Pattern | Taken from | Use it for |
 | --- | --- | --- |
@@ -59,22 +61,18 @@ that combine them are in the developer docs (`packages/docs`).
 | `GroupedList` | Settings, About, Keyboard, Contacts | Every list: icon-tile rows, values, switches, counts, plain lettered sections, stacked label/value fields, ⓘ, destructive rows |
 | `AccountRow` | Settings | The large account row at the top of a list |
 | `HeaderCard` | Settings › General | The card that opens a page: icon, name, what the page is for |
-| `ProfileHeader` | Contacts | A record's header: picture or monogram, caption, name, quick actions |
 | `FormList` | Contacts › Edit | Editing: text fields, repeating rows with ⊖ and ⊕ |
 | `EmptyState` | everywhere | Empty, failed and loading screens |
 | `ConfirmAlert` | everywhere | The question before something destructive |
 | `NoticeAlert` | everywhere | An alert that only tells something, with OK |
 | `SectionIndex` | Contacts | The A–Z letters down a lettered list's edge |
-| `PinnedGrid` | Messages | Pinned conversations as large pictures above the list |
-| `RecipientField` | Messages' New Message, Add Contact | The To: or Add: line with chips |
-| `Composer`, `ConversationHeader`, `MessageBubble` | Messages | A conversation's composer, bar title and bubbles |
-| `Markdown` | Notes, Messages | Text written in Markdown (`markdown.js` also strips it for previews) |
+| `Composer` | Messages | A conversation's composer |
 
 `GroupedList` rows also take `parts` (a name with the surname bold), `swipe` (leading and trailing swipe actions) and,
 for `message` rows, `lines: 2`, `unread`, a chevron and `check` (Mail's selection circle). The list's own tap
 selection is handed back to what the rows' `selected` says, so the app's data decides which row is open.
 `Composer` dictates through the browser's speech recognition (`dictation.js`), shows `attachments` as chips and an
-`error` line. `PinnedGrid` items take a long-press `menu`. The page's own `nc-window` follows `visualViewport`, so its
+`error` line. The page's own `nc-window` follows `visualViewport`, so its
 bars stay on screen above the keyboard (`--nc-window-height`). `Screen` bar items and `Composer`'s + take a `menu`
 (`menus.js`), with submenus and checked choices.
 

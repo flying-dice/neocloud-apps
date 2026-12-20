@@ -112,5 +112,5 @@ items, which keep the app's tint (iOS 18 Reminders).
 
 - A text editor's toolbar (Notes' checklist, attachments, markup) against rule 4: not settled, because iOS 18 Notes isn't
   on the simulator to check.
-- Chats and Assistants still use the older Svelte patterns, with the search field tucked under the bar as their
-  prototypes have it; moving them onto the shell brings them under this guide.
+- Chats and Assistants are on the shell, but their prototypes keep the search field closer under the bar than the
+  shell puts it (each README says so): whether the prototypes follow the shell's place is open.

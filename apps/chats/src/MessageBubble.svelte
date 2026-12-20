@@ -5,7 +5,7 @@
    * (`tail`). `caption` is the small centred line above a run ("Today 16:18"); `status` the small trailing line
    * beneath ("Delivered"). The text keeps its line breaks.
    */
-  let { from = 'them', tail = true, caption, status, children, ...rest } = $props();
+  let { from = 'them', tail = true, caption = undefined, status = undefined, children = undefined, ...rest } = $props();
 
   /** A wrapped bubble as wide as its longest line, as Messages (and SwiftUI's Text) draws it: CSS alone keeps a
    *  wrapped box at the full width it was offered. Measured again when the space it has changes. */

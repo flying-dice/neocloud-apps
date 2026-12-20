@@ -1,6 +1,6 @@
 <script lang="ts">
-  import MessageBubble from '@neocloud/kit/patterns/MessageBubble.svelte';
-  import Markdown from '@neocloud/kit/patterns/Markdown.svelte';
+  import MessageBubble from './MessageBubble.svelte';
+  import Markdown from './Markdown.svelte';
   import { attrs } from '@neocloud/kit/patterns/attrs.js';
   import { monogram } from '@neocloud/kit/patterns/icon-tile.js';
   import { isGroup, rows, sender, stamp } from './model.ts';

@@ -6,15 +6,11 @@
    * `label` ("To:", "Add:"), `chips`: [{ id, title }], `value`, `oninput(text)`, `onremove(chip)`, `onadd()` (⊕),
    * `limit`: how many chips it takes (the field hides once full), `autofocus`.
    */
-  let { label = 'To:', chips = [], value = '', oninput, onremove, onadd, limit = Infinity, autofocus = false, testids = {}, ...rest } = $props();
+  let { label = 'To:', chips = [], value = '', oninput = undefined, onremove = undefined, onadd = undefined, limit = Infinity, autofocus = false, testids = {}, ...rest } = $props();
 
-  let input = $state();
-  // In a sheet the field can't take focus until the sheet has finished presenting.
-  $effect(() => {
-    if (!autofocus || !input) return;
-    const timer = setTimeout(() => input?.focus(), 400);
-    return () => clearTimeout(timer);
-  });
+  // Focused by its screen as the screen comes on top (the shell's [autofocus]), once a sheet has finished presenting.
+  // Set here, not as Svelte's autofocus, which would focus it at once, mid-slide.
+  const focusFirst = (input) => { input.toggleAttribute('autofocus', !!autofocus); };
   const full = $derived(chips.length >= limit);
 </script>
 
@@ -24,7 +20,7 @@
     <button type="button" class="chip" aria-label={`${chip.title}, remove`} onclick={() => onremove?.(chip)} data-testid={testids.chip}>{chip.title}</button>
   {/each}
   {#if !full}
-    <input bind:this={input} {value} aria-label={label.replace(':', '')} autocomplete="off" autocapitalize="off" spellcheck="false"
+    <input {@attach focusFirst} {value} aria-label={label.replace(':', '')} autocomplete="off" autocapitalize="off" spellcheck="false"
       oninput={event => oninput?.(event.currentTarget.value)} data-testid={testids.field} />
     {#if onadd}
       <nc-button class="add" image="plus.circle" aria-label="Choose from all" onprimaryActionTriggered={() => onadd?.()} data-testid={testids.add}></nc-button>

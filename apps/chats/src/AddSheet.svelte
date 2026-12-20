@@ -1,8 +1,6 @@
 <script lang="ts">
-  import NavigationStack from '@neocloud/kit/patterns/NavigationStack.svelte';
-  import Screen from '@neocloud/kit/patterns/Screen.svelte';
-  import GroupedList from '@neocloud/kit/patterns/GroupedList.svelte';
-  import RecipientField from '@neocloud/kit/patterns/RecipientField.svelte';
+  import RecipientField from './RecipientField.svelte';
+  import TileRow from './TileRow.svelte';
   import { monogram } from '@neocloud/kit/patterns/icon-tile.js';
   import { KINDS, members } from './model.ts';
   import { addMembers, app, assistantById, canChatWith, chatById, closeSheet, reasonFor } from './store.svelte.ts';
@@ -19,10 +17,6 @@
   const left = $derived(chat ? app.assistants.filter(a => !members(chat).includes(a.id) && !chosen.includes(a.id)) : []);
   const matches = $derived(left.filter(a => browsing ? true : query.trim() && (a.name.toLowerCase().includes(query.trim().toLowerCase())
     || (KINDS[a.kind]?.title ?? '').toLowerCase().includes(query.trim().toLowerCase()))));
-  const sections = $derived(matches.length ? [{ id: 'matches', rows: matches.map(a => ({
-    id: 'add-' + a.id, title: a.name, avatar: a.picture || monogram(a.name, 40), subtitle: reasonFor(a.id) ?? KINDS[a.kind]?.title,
-    disabled: !canChatWith(a.id), testid: 'add-' + a.id, onselect: () => { chosen = [...chosen, a.id]; query = ''; browsing = false; },
-  })) }] : []);
 
   async function done() {
     if (chat) await addMembers(chat.id, chosen);
@@ -31,21 +25,29 @@
   }
 </script>
 
-<NavigationStack bar="solid" largeTitles={false}>
-  <Screen title={chat?.title ?? ''} ground="plain" items={{
-    leading: [{ systemItem: 'cancel', testid: 'add-cancel', onselect: () => closeSheet('add') }],
-    trailing: [{ systemItem: 'done', prominent: true, disabled: !chosen.length, testid: 'add-done', onselect: done }],
-  }}>
+<nc-stack>
+  <nc-screen title={chat?.title ?? ''} ground="plain">
+    <nc-bar-item system-item="cancel" placement="leading" data-testid="add-cancel" onclick={() => closeSheet('add')}></nc-bar-item>
+    <nc-bar-item system-item="done" prominent disabled={!chosen.length || undefined} data-testid="add-done" onclick={done}></nc-bar-item>
     <RecipientField label="Add:" chips={chosen.map(id => ({ id, title: assistantById(id)?.name ?? '' }))} value={query} autofocus
       oninput={(text: string) => { query = text; if (text) browsing = false; }} onremove={(chip: { id: number }) => (chosen = chosen.filter(id => id !== chip.id))}
       onadd={() => { browsing = !browsing; query = ''; }} testids={{ field: 'add-field', add: 'add-browse' }} />
-    {#if sections.length}
-      <GroupedList appearance="plain" {sections} />
+    {#if matches.length}
+      <nc-list appearance="plain">
+        <nc-section>
+          {#each matches as a (a.id)}
+            <nc-row disabled={!canChatWith(a.id) || undefined} aria-label={`${a.name}, ${reasonFor(a.id) ?? KINDS[a.kind]?.title}`} data-testid={'add-' + a.id}
+              onselect={() => { chosen = [...chosen, a.id]; query = ''; browsing = false; }}>
+              <TileRow avatar image={a.picture || monogram(a.name, 40)} title={a.name} subtitle={reasonFor(a.id) ?? KINDS[a.kind]?.title} disabled={!canChatWith(a.id)} />
+            </nc-row>
+          {/each}
+        </nc-section>
+      </nc-list>
     {:else if query.trim()}
       <p class="none">No Results for “{query.trim()}”</p>
     {/if}
-  </Screen>
-</NavigationStack>
+  </nc-screen>
+</nc-stack>
 
 <style>
   .none { margin: 24px 16px; text-align: center; font: var(--nc-font-body); color: var(--nc-color-secondary-label); }

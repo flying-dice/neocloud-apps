@@ -1,6 +1,6 @@
 <script>
-  import { monogram } from './icon-tile.js';
-  import { attrs } from './attrs.js';
+  import { monogram } from '@neocloud/kit/patterns/icon-tile.js';
+  import { attrs } from '@neocloud/kit/patterns/attrs.js';
 
   /**
    * The header of a record (a contact, an agent): a large round picture or monogram, a small caption, the name, and a
@@ -10,7 +10,8 @@
    * `size`: the picture's diameter (96); `imageMargin`: space above and below it (a group's portrait, its members around it). `titleStyle`: 'title1' sets the name in bold Title 1 (Messages' group details). `backdrop`: Contacts' card, the header on a grey gradient that runs up under
    * the navigation bar, the name large and white, the actions white on darker tiles.
    */
-  let { title, caption, image, actions = [], link, size, backdrop = false, titleStyle, imageMargin, ...rest } = $props();
+  let { title = undefined, caption = undefined, image = undefined, actions = [], link = undefined, size = undefined, backdrop = false,
+    titleStyle = undefined, imageMargin = undefined, ...rest } = $props();
   const diameter = $derived(size ?? (backdrop ? 100 : 96));
 </script>
 

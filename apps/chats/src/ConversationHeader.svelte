@@ -1,5 +1,5 @@
 <script>
-  import { monogram } from './icon-tile.js';
+  import { monogram } from '@neocloud/kit/patterns/icon-tile.js';
 
   /**
    * The middle of a conversation's bar, as iOS 18 Messages: the other party's round picture over their name; tapping

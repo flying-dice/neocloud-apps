@@ -1,5 +1,5 @@
 <script>
-  import { renderMarkdown } from './markdown.js';
+  import { renderMarkdown } from '@neocloud/kit/patterns/markdown.js';
 
   /**
    * Text written in Markdown (an assistant's reply, a note), in the kit's type: headings, paragraphs, lists, inline
