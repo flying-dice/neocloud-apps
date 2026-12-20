@@ -212,6 +212,24 @@
         "vite": "catalog:",
       },
     },
+    "apps/projects": {
+      "name": "@neocloud/projects",
+      "dependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
+        "svelte": "catalog:",
+      },
+      "devDependencies": {
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "apps/pwadebug": {
       "name": "@neocloud/pwadebug",
       "dependencies": {
@@ -296,22 +314,6 @@
     },
     "f7/notebooks": {
       "name": "@neocloud/notebooks",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "markdown-it": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
-    "f7/projects": {
-      "name": "@neocloud/projects",
       "dependencies": {
         "@neocloud/ui": "workspace:*",
         "framework7": "catalog:",
@@ -560,7 +562,7 @@
 
     "@neocloud/processes": ["@neocloud/processes@workspace:apps/processes"],
 
-    "@neocloud/projects": ["@neocloud/projects@workspace:f7/projects"],
+    "@neocloud/projects": ["@neocloud/projects@workspace:apps/projects"],
 
     "@neocloud/pwa": ["@neocloud/pwa@workspace:packages/pwa"],
 

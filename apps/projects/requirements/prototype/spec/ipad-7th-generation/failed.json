@@ -1,0 +1,129 @@
+{
+ "screen": "failed",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749997303,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Projects"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    155,
+    35,
+    65.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    163,
+    487.5,
+    49.5,
+    45
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Projects Didn’t Load",
+   "frame": [
+    84.25,
+    487.5,
+    206.5,
+    89.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    62.5,
+    580.25,
+    250,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    145.5,
+    638.5,
+    84,
+    28
+   ]
+  },
+  {
+   "id": 7,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "disabled": true,
+   "within": 7
+  }
+ ]
+}

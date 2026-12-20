@@ -1,0 +1,65 @@
+{
+ "screen": "delete-issue",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749580616,
+ "screenshot": "delete-issue.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Delete “Fix the footer links”?",
+   "frame": [
+    24,
+    655.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "You can’t undo this.",
+   "frame": [
+    24,
+    677.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Delete Issue",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

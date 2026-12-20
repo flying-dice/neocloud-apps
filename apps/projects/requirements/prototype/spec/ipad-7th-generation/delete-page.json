@@ -1,0 +1,66 @@
+{
+ "screen": "delete-page",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749971211,
+ "screenshot": "delete-page.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    290,
+    23,
+    604,
+    452.5
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Delete “Design”?",
+   "frame": [
+    456,
+    187.5,
+    272,
+    16
+   ]
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "The 2 pages under it are deleted with it. You can’t undo this.",
+   "frame": [
+    456,
+    209.5,
+    272,
+    34
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Delete Page",
+   "frame": [
+    440,
+    268.5,
+    304,
+    57
+   ]
+  }
+ ]
+}

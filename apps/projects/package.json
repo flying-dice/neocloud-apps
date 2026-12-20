@@ -1,0 +1,30 @@
+{
+  "name": "@neocloud/projects",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "dev": "vite --host 127.0.0.1",
+    "deploy:dev": "cd ../.. && bun scripts/deploy.mjs projects",
+    "icons": "bun ../../packages/pwa/app-icon.mjs square_grid_2x2",
+    "spec:extract": "bun ../../packages/tooling/prototype-spec/extract.mjs",
+    "test:spec": "bun run build && playwright test -c playwright.spec.config.js",
+    "test:spec:built": "playwright test -c playwright.spec.config.js"
+  },
+  "dependencies": {
+    "@neocloud/shell": "workspace:*",
+    "svelte": "catalog:",
+    "@neocloud/kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@sveltejs/ts-content-mapper": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "svelte-check": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "@neocloud/tooling": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@neocloud/pwa": "workspace:*"
+  }
+}

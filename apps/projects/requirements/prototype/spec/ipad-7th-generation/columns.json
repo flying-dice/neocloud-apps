@@ -1,0 +1,467 @@
+{
+ "screen": "columns",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749870012,
+ "screenshot": "columns.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    810,
+    50
+   ],
+   "identifier": "Website"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    9,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    373,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    373,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    700.5,
+    23,
+    48,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "New Issue",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "To Do, 3",
+   "frame": [
+    32,
+    131,
+    219.33,
+    16
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "To Do",
+   "frame": [
+    32,
+    131,
+    41,
+    16
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    242.83,
+    131,
+    8.5,
+    16
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "In Progress, 2",
+   "frame": [
+    295.33,
+    131,
+    219.33,
+    16
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "In Progress",
+   "frame": [
+    295.33,
+    131,
+    85.5,
+    16
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    506.17,
+    131,
+    8.5,
+    16
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Done, 2",
+   "frame": [
+    558.58,
+    131,
+    219.33,
+    16
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Done",
+   "frame": [
+    558.58,
+    131,
+    37,
+    16
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    769.42,
+    131,
+    8.5,
+    16
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Fix the footer links, WEB-1 · Bug · High Priority",
+   "frame": [
+    16,
+    153,
+    251.5,
+    62.5
+   ],
+   "identifier": "issue-WEB-1"
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Fix the footer links",
+   "frame": [
+    32,
+    164,
+    139,
+    20.5
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "WEB-1 · Bug · High Priority",
+   "frame": [
+    32,
+    186.5,
+    182.5,
+    18
+   ]
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Write the pricing copy, WEB-2 · Task · Medium Priority",
+   "frame": [
+    16,
+    216,
+    251.5,
+    62.5
+   ],
+   "identifier": "issue-WEB-2"
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Write the pricing copy",
+   "frame": [
+    32,
+    227,
+    167.5,
+    20.5
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "WEB-2 · Task · Medium Priority",
+   "frame": [
+    32,
+    249.5,
+    211,
+    18
+   ]
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Choose a hero image, WEB-3 · Story · Low Priority",
+   "frame": [
+    16,
+    279,
+    251.5,
+    62.5
+   ],
+   "identifier": "issue-WEB-3"
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Choose a hero image",
+   "frame": [
+    32,
+    290,
+    161,
+    20.5
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "WEB-3 · Story · Low Priority",
+   "frame": [
+    32,
+    312.5,
+    190.5,
+    18
+   ]
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Move the blog to the new template, WEB-4 · Story · High Priority",
+   "frame": [
+    279.5,
+    153,
+    251,
+    84.5
+   ],
+   "identifier": "issue-WEB-4"
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "Move the blog to the new template",
+   "frame": [
+    295.5,
+    164,
+    161.5,
+    42.5
+   ]
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "WEB-4 · Story · High Priority",
+   "frame": [
+    295.5,
+    208.5,
+    195,
+    18
+   ]
+  },
+  {
+   "id": 27,
+   "role": "button",
+   "name": "Compress the team photos, WEB-5 · Task · Medium Priority",
+   "frame": [
+    279.5,
+    238,
+    251,
+    62.5
+   ],
+   "identifier": "issue-WEB-5"
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Compress the team photos",
+   "frame": [
+    295.5,
+    249,
+    206.5,
+    20.5
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "WEB-5 · Task · Medium Priority",
+   "frame": [
+    295.5,
+    271.5,
+    211,
+    18
+   ]
+  },
+  {
+   "id": 30,
+   "role": "button",
+   "name": "Set up analytics, WEB-6 · Task · Medium Priority",
+   "frame": [
+    542.5,
+    153,
+    251.5,
+    62.5
+   ],
+   "identifier": "issue-WEB-6"
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Set up analytics",
+   "frame": [
+    558.5,
+    164,
+    121,
+    20.5
+   ]
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "WEB-6 · Task · Medium Priority",
+   "frame": [
+    558.5,
+    186.5,
+    211.5,
+    18
+   ]
+  },
+  {
+   "id": 33,
+   "role": "button",
+   "name": "Register the domain, WEB-7 · Task · Low Priority",
+   "frame": [
+    542.5,
+    216,
+    251.5,
+    62.5
+   ],
+   "identifier": "issue-WEB-7"
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Register the domain",
+   "frame": [
+    558.5,
+    227,
+    152.5,
+    20.5
+   ]
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "WEB-7 · Task · Low Priority",
+   "frame": [
+    558.5,
+    249.5,
+    184,
+    18
+   ]
+  },
+  {
+   "id": 36,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    16,
+    80,
+    778,
+    31
+   ]
+  },
+  {
+   "id": 37,
+   "role": "button",
+   "name": "Issues",
+   "frame": [
+    16,
+    80,
+    388,
+    32
+   ],
+   "selected": true,
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    405,
+    80,
+    389,
+    32
+   ],
+   "within": 36
+  }
+ ]
+}

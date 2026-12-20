@@ -1,0 +1,991 @@
+{
+ "screen": "search",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749836666,
+ "screenshot": "search.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Projects"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    127.5,
+    35,
+    65.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    270.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    126,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Issues",
+   "frame": [
+    16,
+    126,
+    288,
+    39
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    165,
+    288,
+    62.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Write the pricing copy, WEB-2 · To Do · Website",
+   "frame": [
+    16,
+    165,
+    288,
+    62.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Write the pricing copy",
+   "frame": [
+    32,
+    176,
+    167.5,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "WEB-2 · To Do · Website",
+   "frame": [
+    32,
+    198.5,
+    168,
+    18
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    245,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Pages",
+   "frame": [
+    16,
+    245,
+    288,
+    39
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    284,
+    288,
+    84.5
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Decisions about the footer, the cookie banner, the pricing page and the redirect map, Page · The Quarterly Website Redesign And Migration Programme 2027",
+   "frame": [
+    16,
+    284,
+    288,
+    84.5
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Decisions about the footer, the cookie banner, the pricing page and the redirect map",
+   "frame": [
+    32,
+    295,
+    252.5,
+    42.5
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Page · The Quarterly Website Redesign And Migration Programme 2027",
+   "frame": [
+    32,
+    339.5,
+    251,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    304,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    288,
+    36
+   ],
+   "value": "pri",
+   "placeholder": "Search"
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "microphone",
+   "frame": [
+    279,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 20,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Website"
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    476,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    476,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    642.5,
+    23,
+    45,
+    44
+   ],
+   "within": 20
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    117,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "To Do, 3",
+   "frame": [
+    336.5,
+    117,
+    343,
+    39
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "To Do",
+   "frame": [
+    352.5,
+    134,
+    41,
+    16
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    655,
+    134,
+    8.5,
+    16
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    156,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Fix the footer links, WEB-1 · Bug · High Priority",
+   "frame": [
+    336.5,
+    156,
+    343,
+    66.5
+   ],
+   "identifier": "issue-WEB-1",
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Fix the footer links",
+   "frame": [
+    352.5,
+    169,
+    139,
+    20.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "WEB-1 · Bug · High Priority",
+   "frame": [
+    352.5,
+    191.5,
+    182.5,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    655.5,
+    183.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    222.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Write the pricing copy, WEB-2 · Task · Medium Priority",
+   "frame": [
+    336.5,
+    222.5,
+    343,
+    66.5
+   ],
+   "identifier": "issue-WEB-2",
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "Write the pricing copy",
+   "frame": [
+    352.5,
+    235.5,
+    167.5,
+    20.5
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "WEB-2 · Task · Medium Priority",
+   "frame": [
+    352.5,
+    258,
+    212,
+    18
+   ],
+   "within": 33
+  },
+  {
+   "id": 37,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    655.5,
+    250,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 33,
+   "optional": true
+  },
+  {
+   "id": 38,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    289,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Choose a hero image, WEB-3 · Story · Low Priority",
+   "frame": [
+    336.5,
+    289,
+    343,
+    66.5
+   ],
+   "identifier": "issue-WEB-3",
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Choose a hero image",
+   "frame": [
+    352.5,
+    302,
+    161,
+    20.5
+   ],
+   "within": 38
+  },
+  {
+   "id": 41,
+   "role": "text",
+   "name": "WEB-3 · Story · Low Priority",
+   "frame": [
+    352.5,
+    324.5,
+    190.5,
+    18
+   ],
+   "within": 38
+  },
+  {
+   "id": 42,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    655.5,
+    316.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 38,
+   "optional": true
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    373,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "In Progress, 2",
+   "frame": [
+    336.5,
+    373,
+    343,
+    39
+   ],
+   "within": 43
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "In Progress",
+   "frame": [
+    352.5,
+    390,
+    85.5,
+    16
+   ],
+   "within": 43
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    655,
+    390,
+    8.5,
+    16
+   ],
+   "within": 43
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    412,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "Move the blog to the new template, WEB-4 · Story · High Priority",
+   "frame": [
+    336.5,
+    412,
+    343,
+    66.5
+   ],
+   "identifier": "issue-WEB-4",
+   "within": 47
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "Move the blog to the new template",
+   "frame": [
+    352.5,
+    425,
+    264,
+    20.5
+   ],
+   "within": 47
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "WEB-4 · Story · High Priority",
+   "frame": [
+    352.5,
+    447.5,
+    195,
+    18
+   ],
+   "within": 47
+  },
+  {
+   "id": 51,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    655.5,
+    439.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 47,
+   "optional": true
+  },
+  {
+   "id": 52,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    478.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "Compress the team photos, WEB-5 · Task · Medium Priority",
+   "frame": [
+    336.5,
+    478.5,
+    343,
+    66.5
+   ],
+   "identifier": "issue-WEB-5",
+   "within": 52
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "Compress the team photos",
+   "frame": [
+    352.5,
+    491.5,
+    206.5,
+    20.5
+   ],
+   "within": 52
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "WEB-5 · Task · Medium Priority",
+   "frame": [
+    352.5,
+    514,
+    212.5,
+    18
+   ],
+   "within": 52
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    655.5,
+    506,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 52,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    562.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "Done, 2",
+   "frame": [
+    336.5,
+    562.5,
+    343,
+    39
+   ],
+   "within": 57
+  },
+  {
+   "id": 59,
+   "role": "text",
+   "name": "Done",
+   "frame": [
+    352.5,
+    579.5,
+    37,
+    16
+   ],
+   "within": 57
+  },
+  {
+   "id": 60,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    655,
+    579.5,
+    8.5,
+    16
+   ],
+   "within": 57
+  },
+  {
+   "id": 61,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    601.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 62,
+   "role": "text",
+   "name": "Set up analytics, WEB-6 · Task · Medium Priority",
+   "frame": [
+    336.5,
+    601.5,
+    343,
+    66.5
+   ],
+   "identifier": "issue-WEB-6",
+   "within": 61
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "Set up analytics",
+   "frame": [
+    352.5,
+    614.5,
+    121,
+    20.5
+   ],
+   "within": 61
+  },
+  {
+   "id": 64,
+   "role": "text",
+   "name": "WEB-6 · Task · Medium Priority",
+   "frame": [
+    352.5,
+    637,
+    212.5,
+    18
+   ],
+   "within": 61
+  },
+  {
+   "id": 65,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    655.5,
+    629,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 61,
+   "optional": true
+  },
+  {
+   "id": 66,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    668,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "Register the domain, WEB-7 · Task · Low Priority",
+   "frame": [
+    336.5,
+    668,
+    343,
+    66.5
+   ],
+   "identifier": "issue-WEB-7",
+   "within": 66
+  },
+  {
+   "id": 68,
+   "role": "text",
+   "name": "Register the domain",
+   "frame": [
+    352.5,
+    681,
+    152.5,
+    20.5
+   ],
+   "within": 66
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "WEB-7 · Task · Low Priority",
+   "frame": [
+    352.5,
+    703.5,
+    184,
+    18
+   ],
+   "within": 66
+  },
+  {
+   "id": 70,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    655.5,
+    695.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 66,
+   "optional": true
+  },
+  {
+   "id": 71,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    336.5,
+    80,
+    343,
+    31
+   ]
+  },
+  {
+   "id": 72,
+   "role": "button",
+   "name": "Issues",
+   "frame": [
+    336.5,
+    80,
+    171,
+    32
+   ],
+   "selected": true,
+   "within": 71
+  },
+  {
+   "id": 73,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    508.5,
+    80,
+    171,
+    32
+   ],
+   "within": 71
+  },
+  {
+   "id": 74,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    695.5,
+    20,
+    114.5,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 75,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    711.5,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 74
+  },
+  {
+   "id": 76,
+   "role": "button",
+   "name": "New Issue",
+   "frame": [
+    760.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 74
+  },
+  {
+   "id": 77,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    731,
+    444,
+    43.5,
+    43.5
+   ],
+   "identifier": "checkmark.square",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 78,
+   "role": "text",
+   "name": "No Issue Open",
+   "frame": [
+    725,
+    444,
+    55.5,
+    144.5
+   ]
+  },
+  {
+   "id": 79,
+   "role": "text",
+   "name": "Choose an issue from the list.",
+   "frame": [
+    725,
+    591.5,
+    55.5,
+    98
+   ]
+  }
+ ]
+}

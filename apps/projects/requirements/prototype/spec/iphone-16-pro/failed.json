@@ -1,0 +1,104 @@
+{
+ "screen": "failed",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749713982,
+ "screenshot": "failed.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Projects"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    168.33,
+    68,
+    65.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    176.33,
+    382.67,
+    49.33,
+    44.67
+   ],
+   "identifier": "exclamationmark.triangle",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Projects Didn’t Load",
+   "frame": [
+    97.83,
+    382.67,
+    206.33,
+    89.33
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The node didn’t answer. Check your connection, then try again.",
+   "frame": [
+    33.83,
+    475,
+    334.33,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Try Again",
+   "frame": [
+    159,
+    533,
+    84,
+    28
+   ]
+  }
+ ]
+}

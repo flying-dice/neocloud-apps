@@ -1,0 +1,93 @@
+{
+ "screen": "page-editing",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749603119,
+ "screenshot": "page-editing.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    64.33,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    336.33,
+    64.33,
+    49.67,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    116.33,
+    362,
+    28
+   ],
+   "value": "Design"
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    168.67,
+    362,
+    198
+   ],
+   "value": "The site should feel calm and quick. We use **two** typefaces and one accent colour.\n\n## Principles\n- Say less, and mean it\n- One action per screen\n- Keep the footer honest\n\nSee the pages under this one for the details."
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "Delete Page",
+   "frame": [
+    20,
+    396.67,
+    362,
+    44
+   ]
+  }
+ ]
+}

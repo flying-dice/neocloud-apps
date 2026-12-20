@@ -1,0 +1,128 @@
+{
+ "screen": "empty",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749992858,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Projects"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    155,
+    35,
+    65.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    161,
+    488.5,
+    53.5,
+    43
+   ],
+   "identifier": "folder",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Projects",
+   "frame": [
+    128.25,
+    488.5,
+    118.5,
+    87.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Start a project to keep its issues and pages together.",
+   "frame": [
+    60.75,
+    579.25,
+    253.5,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    136,
+    637.5,
+    103.5,
+    28
+   ]
+  },
+  {
+   "id": 7,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 7
+  }
+ ]
+}

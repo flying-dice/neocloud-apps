@@ -1,0 +1,315 @@
+{
+ "screen": "issue",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749574491,
+ "screenshot": "issue.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "WEB-1"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Website",
+   "frame": [
+    0,
+    56.33,
+    92,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "WEB-1",
+   "frame": [
+    174.33,
+    68,
+    53.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    146.33,
+    322,
+    22
+   ],
+   "value": "Fix the footer links",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    214.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Status",
+   "frame": [
+    40,
+    226.5,
+    49,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Status, To Do",
+   "frame": [
+    20,
+    214.67,
+    362,
+    44
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "To Do",
+   "frame": [
+    301.33,
+    226.33,
+    44.33,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    258.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Type",
+   "frame": [
+    40,
+    270.5,
+    37.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "button",
+   "name": "Type, Bug",
+   "frame": [
+    20,
+    258.67,
+    362,
+    44
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Bug",
+   "frame": [
+    315.33,
+    270.33,
+    30.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    302.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Priority",
+   "frame": [
+    40,
+    314.5,
+    54.33,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Priority, High",
+   "frame": [
+    20,
+    302.67,
+    362,
+    44
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "High",
+   "frame": [
+    310,
+    314.33,
+    35.67,
+    20.33
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    364.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "DESCRIPTION",
+   "frame": [
+    20,
+    364.33,
+    362,
+    38.67
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    403,
+    362,
+    108.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    40,
+    414,
+    322,
+    86.33
+   ],
+   "value": "The Privacy and Terms links in the footer both open the home page.",
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    511.33,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Updated 12 min ago",
+   "frame": [
+    20,
+    511.33,
+    362,
+    33.67
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    562.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Delete Issue",
+   "frame": [
+    20,
+    562.67,
+    362,
+    44
+   ],
+   "within": 23
+  }
+ ]
+}

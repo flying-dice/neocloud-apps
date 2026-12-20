@@ -1,0 +1,246 @@
+{
+ "screen": "search",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749507462,
+ "screenshot": "search.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Projects"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    168.33,
+    68,
+    65.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Issues",
+   "frame": [
+    20,
+    156.33,
+    362,
+    38.67
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    195,
+    362,
+    62.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Write the pricing copy, WEB-2 · To Do · Website",
+   "frame": [
+    20,
+    195,
+    362,
+    62.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Write the pricing copy",
+   "frame": [
+    40,
+    206,
+    167.33,
+    20.33
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "WEB-2 · To Do · Website",
+   "frame": [
+    40,
+    228.33,
+    168,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    275,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Pages",
+   "frame": [
+    20,
+    275,
+    362,
+    38.67
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    313.67,
+    362,
+    84.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Decisions about the footer, the cookie banner, the pricing page and the redirect map, Page · The Quarterly Website Redesign And Migration Programme 2027",
+   "frame": [
+    20,
+    313.67,
+    362,
+    84.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Decisions about the footer, the cookie banner, the pricing page and the redirect map",
+   "frame": [
+    40,
+    324.67,
+    317.33,
+    42.33
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Page · The Quarterly Website Redesign And Migration Programme 2027",
+   "frame": [
+    40,
+    369,
+    310.67,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "value": "pri",
+   "placeholder": "Search"
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}
