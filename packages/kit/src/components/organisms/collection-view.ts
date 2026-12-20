@@ -740,7 +740,11 @@ export class NCListSection extends NCView {
     const rows = (e.target as HTMLSlotElement).assignedElements();
     // UIKit's .automatic top separator is not drawn at the very top of the list: only under a header or after another section
     // (probe: list-subtitle-lines, a headerless plain list, has none above its first row; list-plain, with a header, has one).
-    const atListTop = !this.hasAttribute('has-header') && !this.previousElementSibling;
+    // Under a screen's search field it is drawn (iOS 18.6: a SwiftUI List under .searchable has a line between the
+    // field and the first row, as the DNS prototype's Names shows).
+    const controller = closestKind(this, 'viewController') as HTMLElement | null;
+    const underSearch = !this.previousElementSibling && !!controller?.querySelector(':scope > [slot=search]');
+    const atListTop = !this.hasAttribute('has-header') && !this.previousElementSibling && !underSearch;
     rows.forEach((row, n) => row.toggleAttribute('first-in-section', n === 0 && !atListTop));
   };
 

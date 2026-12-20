@@ -1,0 +1,622 @@
+{
+ "screen": "port",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741497799,
+ "screenshot": "port.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "DNS"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "DNS",
+   "frame": [
+    142.5,
+    35,
+    35.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    288,
+    62.5
+   ]
+  },
+  {
+   "id": 3,
+   "role": "switch",
+   "name": "DNS Server, Answering on port 53",
+   "frame": [
+    16,
+    105,
+    288,
+    62.5
+   ],
+   "value": "Answering on port 53",
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    32,
+    122,
+    29,
+    29
+   ],
+   "identifier": "server.rack",
+   "within": 2,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "DNS Server",
+   "frame": [
+    73,
+    116,
+    88.5,
+    20.5
+   ],
+   "within": 2
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Answering on port 53",
+   "frame": [
+    73,
+    138.5,
+    147.5,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 7,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    239,
+    121,
+    51,
+    31
+   ],
+   "value": "1",
+   "within": 2
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    202.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    210,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    73,
+    214.25,
+    53.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "7",
+   "frame": [
+    256,
+    214.25,
+    9.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    219,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    246.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    32,
+    254,
+    29,
+    29
+   ],
+   "identifier": "doc.text",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    73,
+    258.25,
+    28.5,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    263,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    308,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "SETTINGS",
+   "frame": [
+    16,
+    308,
+    288,
+    39
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    347,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    32,
+    354.5,
+    29,
+    29
+   ],
+   "identifier": "number",
+   "selected": true,
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    73,
+    358.75,
+    32,
+    20.5
+   ],
+   "selected": true,
+   "within": 19
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "53",
+   "frame": [
+    245,
+    358.75,
+    20.5,
+    20.5
+   ],
+   "selected": true,
+   "within": 19
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    363.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "selected": true,
+   "within": 19,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    391,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Link",
+   "frame": [
+    32,
+    398.5,
+    29,
+    29
+   ],
+   "identifier": "link",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Upstream Servers",
+   "frame": [
+    73,
+    402.75,
+    137,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    255.5,
+    402.75,
+    10,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    407.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 24,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    435,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 30,
+   "role": "switch",
+   "name": "Log Every Question",
+   "frame": [
+    16,
+    435,
+    288,
+    44
+   ],
+   "value": "0",
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Align Left",
+   "frame": [
+    32,
+    442.5,
+    29,
+    29
+   ],
+   "identifier": "text.alignleft",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Log Every Question",
+   "frame": [
+    73,
+    446.75,
+    148,
+    20.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 33,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    239,
+    441.5,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 29
+  },
+  {
+   "id": 34,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    479,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Box",
+   "frame": [
+    32,
+    486.5,
+    29,
+    29
+   ],
+   "identifier": "shippingbox",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "Docker",
+   "frame": [
+    73,
+    490.75,
+    54.5,
+    20.5
+   ],
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "This Machine",
+   "frame": [
+    164,
+    490.75,
+    101.5,
+    20.5
+   ],
+   "within": 34
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    495.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 34,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    523,
+    288,
+    50
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Changing a setting while the server is on makes it again with the new settings.",
+   "frame": [
+    16,
+    523,
+    288,
+    50
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320,
+    20,
+    490,
+    50
+   ],
+   "identifier": "Port"
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    548,
+    35,
+    34,
+    20.5
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    743.5,
+    31,
+    46.5,
+    28.5
+   ],
+   "disabled": true,
+   "within": 41
+  },
+  {
+   "id": 44,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336,
+    105,
+    458,
+    44
+   ]
+  },
+  {
+   "id": 45,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    336,
+    105,
+    458,
+    44
+   ],
+   "value": "53",
+   "placeholder": "53",
+   "within": 44
+  },
+  {
+   "id": 46,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336,
+    149,
+    458,
+    34
+   ]
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "The port your machines ask on. Most networks use 53.",
+   "frame": [
+    336,
+    149,
+    458,
+    34
+   ],
+   "within": 46
+  }
+ ]
+}

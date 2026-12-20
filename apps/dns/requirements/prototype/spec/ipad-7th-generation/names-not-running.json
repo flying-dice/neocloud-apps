@@ -1,0 +1,627 @@
+{
+ "screen": "names-not-running",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741517800,
+ "screenshot": "names-not-running.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Names"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    160,
+    35,
+    55.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    126,
+    375,
+    86.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "The Server Isn’t Running, Port 53 is already taken on this machine.",
+   "frame": [
+    0,
+    126,
+    375,
+    86.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    16,
+    155,
+    29,
+    29
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "The Server Isn’t Running",
+   "frame": [
+    57,
+    139,
+    187,
+    20.5
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Port 53 is already taken on this machine.",
+   "frame": [
+    57,
+    161.5,
+    187,
+    38
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    351,
+    163.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    212.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "host2.home",
+   "frame": [
+    16,
+    225.5,
+    90.5,
+    20.5
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "192.168.1.52",
+   "frame": [
+    16,
+    248,
+    85.5,
+    18
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    279,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "host10.home",
+   "frame": [
+    16,
+    292,
+    98,
+    20.5
+   ],
+   "within": 12
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "192.168.1.60",
+   "frame": [
+    16,
+    314.5,
+    86,
+    18
+   ],
+   "within": 12
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    345.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "lab.home",
+   "frame": [
+    16,
+    358.5,
+    70.5,
+    20.5
+   ],
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "10.0.0.5 · Also *.lab.home",
+   "frame": [
+    16,
+    381,
+    171,
+    18
+   ],
+   "within": 15
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    412,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "media-server-livingroom.home",
+   "frame": [
+    16,
+    425,
+    235,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "192.168.1.40",
+   "frame": [
+    16,
+    447.5,
+    86,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    478.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    16,
+    491.5,
+    74.5,
+    20.5
+   ],
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "192.168.1.10",
+   "frame": [
+    16,
+    514,
+    83.5,
+    18
+   ],
+   "within": 21
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    545,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    16,
+    558,
+    74.5,
+    20.5
+   ],
+   "within": 24
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "fd00::10",
+   "frame": [
+    16,
+    580.5,
+    57,
+    18
+   ],
+   "within": 24
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    611.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    16,
+    624.5,
+    79,
+    20.5
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "192.168.1.20",
+   "frame": [
+    16,
+    647,
+    85.5,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    678,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    16,
+    691,
+    79,
+    20.5
+   ],
+   "within": 30
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "192.168.1.21",
+   "frame": [
+    16,
+    713.5,
+    83,
+    18
+   ],
+   "within": 30
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    744.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    16,
+    757.5,
+    79,
+    20.5
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "fd00::20",
+   "frame": [
+    16,
+    780,
+    59,
+    18
+   ],
+   "within": 33
+  },
+  {
+   "id": 36,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    811,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 37,
+   "role": "text",
+   "name": "printer.home",
+   "frame": [
+    16,
+    824,
+    97,
+    20.5
+   ],
+   "within": 36
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "192.168.1.30",
+   "frame": [
+    16,
+    846.5,
+    86,
+    18
+   ],
+   "within": 36
+  },
+  {
+   "id": 39,
+   "role": "row",
+   "name": "",
+   "frame": [
+    0,
+    877.5,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "7 Names, 10 Addresses",
+   "frame": [
+    0,
+    877.5,
+    375,
+    44
+   ],
+   "within": 39
+  },
+  {
+   "id": 41,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 42,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    334,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 45,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 46,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 45
+  },
+  {
+   "id": 47,
+   "role": "button",
+   "name": "New Name",
+   "frame": [
+    759.5,
+    30.5,
+    30.5,
+    29.5
+   ],
+   "identifier": "plus",
+   "within": 45
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "No Name Selected",
+   "frame": [
+    498,
+    510,
+    189,
+    92.75
+   ]
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "Choose a name to see what the server answers for it.",
+   "frame": [
+    411.25,
+    605.75,
+    362.5,
+    18
+   ]
+  }
+ ]
+}

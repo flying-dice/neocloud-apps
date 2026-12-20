@@ -1,0 +1,1107 @@
+{
+ "screen": "docker-unreachable",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797742538472,
+ "screenshot": "docker-unreachable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Names"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    480.5,
+    35,
+    55.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    126,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "host2.home",
+   "frame": [
+    336.5,
+    139,
+    90.5,
+    20.5
+   ],
+   "within": 2
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "192.168.1.52",
+   "frame": [
+    336.5,
+    161.5,
+    85.5,
+    18
+   ],
+   "within": 2
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    192.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "host10.home",
+   "frame": [
+    336.5,
+    205.5,
+    98,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "192.168.1.60",
+   "frame": [
+    336.5,
+    228,
+    86,
+    18
+   ],
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    259,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "lab.home",
+   "frame": [
+    336.5,
+    272,
+    70.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "10.0.0.5 · Also *.lab.home",
+   "frame": [
+    336.5,
+    294.5,
+    171,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    325.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "media-server-livingroom.home",
+   "frame": [
+    336.5,
+    338.5,
+    235,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "192.168.1.40",
+   "frame": [
+    336.5,
+    361,
+    86,
+    18
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    392,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    336.5,
+    405,
+    74.5,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "192.168.1.10",
+   "frame": [
+    336.5,
+    427.5,
+    83.5,
+    18
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    458.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "nas.home",
+   "frame": [
+    336.5,
+    471.5,
+    74.5,
+    20.5
+   ],
+   "within": 17
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "fd00::10",
+   "frame": [
+    336.5,
+    494,
+    57,
+    18
+   ],
+   "within": 17
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    525,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    336.5,
+    538,
+    79,
+    20.5
+   ],
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "192.168.1.20",
+   "frame": [
+    336.5,
+    560.5,
+    85.5,
+    18
+   ],
+   "within": 20
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    591.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    336.5,
+    604.5,
+    79,
+    20.5
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "192.168.1.21",
+   "frame": [
+    336.5,
+    627,
+    83,
+    18
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    658,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "plex.home",
+   "frame": [
+    336.5,
+    671,
+    79,
+    20.5
+   ],
+   "within": 26
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "fd00::20",
+   "frame": [
+    336.5,
+    693.5,
+    59,
+    18
+   ],
+   "within": 26
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    724.5,
+    375,
+    66.5
+   ]
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "printer.home",
+   "frame": [
+    336.5,
+    737.5,
+    97,
+    20.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "192.168.1.30",
+   "frame": [
+    336.5,
+    760,
+    86,
+    18
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    320.5,
+    791,
+    375,
+    44
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "7 Names, 10 Addresses",
+   "frame": [
+    320.5,
+    791,
+    375,
+    44
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "img",
+   "name": "",
+   "frame": [
+    328.5,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 35,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    336.5,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    342.5,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    654.5,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 38,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "DNS"
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 38
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "DNS",
+   "frame": [
+    142.5,
+    35,
+    35.5,
+    20.5
+   ],
+   "within": 38
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    288,
+    82.5
+   ]
+  },
+  {
+   "id": 42,
+   "role": "switch",
+   "name": "DNS Server, Docker can’t be reached",
+   "frame": [
+    16,
+    105,
+    288,
+    82.5
+   ],
+   "value": "Docker can’t be reached",
+   "disabled": true,
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "img",
+   "name": "server.rack",
+   "frame": [
+    32,
+    132,
+    29,
+    29
+   ],
+   "identifier": "server.rack",
+   "disabled": true,
+   "within": 41,
+   "optional": true
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "DNS Server",
+   "frame": [
+    73,
+    116,
+    88.5,
+    20.5
+   ],
+   "disabled": true,
+   "within": 41
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Docker can’t be reached",
+   "frame": [
+    73,
+    138.5,
+    91,
+    38
+   ],
+   "disabled": true,
+   "within": 41
+  },
+  {
+   "id": 46,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    239,
+    131,
+    51,
+    31
+   ],
+   "value": "1",
+   "disabled": true,
+   "within": 41
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    222.5,
+    288,
+    86.5
+   ]
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "Docker Can’t Be Reached, tcp://192.168.1.5:2375 didn’t answer.",
+   "frame": [
+    16,
+    222.5,
+    288,
+    86.5
+   ],
+   "within": 47
+  },
+  {
+   "id": 49,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    32,
+    251.5,
+    29,
+    29
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 47,
+   "optional": true
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "Docker Can’t Be Reached",
+   "frame": [
+    73,
+    235.5,
+    195,
+    20.5
+   ],
+   "within": 47
+  },
+  {
+   "id": 51,
+   "role": "text",
+   "name": "tcp://192.168.1.5:2375 didn’t answer.",
+   "frame": [
+    73,
+    258,
+    155,
+    38
+   ],
+   "within": 47
+  },
+  {
+   "id": 52,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    309,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 53,
+   "role": "button",
+   "name": "Choose Docker",
+   "frame": [
+    16,
+    309,
+    288,
+    44
+   ],
+   "within": 52
+  },
+  {
+   "id": 54,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    353,
+    288,
+    50
+   ]
+  },
+  {
+   "id": 55,
+   "role": "text",
+   "name": "Your names and settings are kept. The server runs again once Docker answers.",
+   "frame": [
+    16,
+    353,
+    288,
+    50
+   ],
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    420.5,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 57,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    32,
+    428,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "selected": true,
+   "within": 56,
+   "optional": true
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "Names",
+   "frame": [
+    73,
+    432.25,
+    53.5,
+    20.5
+   ],
+   "selected": true,
+   "within": 56
+  },
+  {
+   "id": 59,
+   "role": "text",
+   "name": "7",
+   "frame": [
+    256,
+    432.25,
+    9.5,
+    20.5
+   ],
+   "selected": true,
+   "within": 56
+  },
+  {
+   "id": 60,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    437,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "selected": true,
+   "within": 56,
+   "optional": true
+  },
+  {
+   "id": 61,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    464.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 62,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    32,
+    472,
+    29,
+    29
+   ],
+   "identifier": "doc.text",
+   "within": 61,
+   "optional": true
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    73,
+    476.25,
+    28.5,
+    20.5
+   ],
+   "within": 61
+  },
+  {
+   "id": 64,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    481,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 61,
+   "optional": true
+  },
+  {
+   "id": 65,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    526,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 66,
+   "role": "text",
+   "name": "SETTINGS",
+   "frame": [
+    16,
+    526,
+    288,
+    39
+   ],
+   "within": 65
+  },
+  {
+   "id": 67,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    565,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 68,
+   "role": "img",
+   "name": "number",
+   "frame": [
+    32,
+    572.5,
+    29,
+    29
+   ],
+   "identifier": "number",
+   "within": 67,
+   "optional": true
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    73,
+    576.75,
+    32,
+    20.5
+   ],
+   "within": 67
+  },
+  {
+   "id": 70,
+   "role": "text",
+   "name": "53",
+   "frame": [
+    245,
+    576.75,
+    20.5,
+    20.5
+   ],
+   "within": 67
+  },
+  {
+   "id": 71,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    581.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 67,
+   "optional": true
+  },
+  {
+   "id": 72,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    609,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 73,
+   "role": "img",
+   "name": "Link",
+   "frame": [
+    32,
+    616.5,
+    29,
+    29
+   ],
+   "identifier": "link",
+   "within": 72,
+   "optional": true
+  },
+  {
+   "id": 74,
+   "role": "text",
+   "name": "Upstream Servers",
+   "frame": [
+    73,
+    620.75,
+    137,
+    20.5
+   ],
+   "within": 72
+  },
+  {
+   "id": 75,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    255.5,
+    620.75,
+    10,
+    20.5
+   ],
+   "within": 72
+  },
+  {
+   "id": 76,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    625.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 72,
+   "optional": true
+  },
+  {
+   "id": 77,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    653,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 78,
+   "role": "switch",
+   "name": "Log Every Question",
+   "frame": [
+    16,
+    653,
+    288,
+    44
+   ],
+   "value": "0",
+   "within": 77
+  },
+  {
+   "id": 79,
+   "role": "img",
+   "name": "Align Left",
+   "frame": [
+    32,
+    660.5,
+    29,
+    29
+   ],
+   "identifier": "text.alignleft",
+   "within": 77,
+   "optional": true
+  },
+  {
+   "id": 80,
+   "role": "text",
+   "name": "Log Every Question",
+   "frame": [
+    73,
+    664.75,
+    148,
+    20.5
+   ],
+   "within": 77
+  },
+  {
+   "id": 81,
+   "role": "switch",
+   "name": "",
+   "frame": [
+    239,
+    659.5,
+    51,
+    31
+   ],
+   "value": "0",
+   "within": 77
+  },
+  {
+   "id": 82,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    697,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 83,
+   "role": "img",
+   "name": "Box",
+   "frame": [
+    32,
+    704.5,
+    29,
+    29
+   ],
+   "identifier": "shippingbox",
+   "within": 82,
+   "optional": true
+  },
+  {
+   "id": 84,
+   "role": "text",
+   "name": "Docker",
+   "frame": [
+    73,
+    708.75,
+    54.5,
+    20.5
+   ],
+   "within": 82
+  },
+  {
+   "id": 85,
+   "role": "text",
+   "name": "tcp://192.168.1.5:2375",
+   "frame": [
+    164,
+    708.75,
+    101.5,
+    20.5
+   ],
+   "within": 82
+  },
+  {
+   "id": 86,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    713.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 82,
+   "optional": true
+  },
+  {
+   "id": 87,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    741,
+    288,
+    50
+   ]
+  },
+  {
+   "id": 88,
+   "role": "text",
+   "name": "Changing a setting while the server is on makes it again with the new settings.",
+   "frame": [
+    16,
+    741,
+    288,
+    50
+   ],
+   "within": 87
+  }
+ ]
+}

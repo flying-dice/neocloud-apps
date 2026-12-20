@@ -1,0 +1,259 @@
+{
+ "screen": "upstream",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741347356,
+ "screenshot": "upstream.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Upstream Servers"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "DNS",
+   "frame": [
+    0,
+    56.33,
+    65,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Upstream Servers",
+   "frame": [
+    129.33,
+    68,
+    143.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    339.67,
+    64.33,
+    46.33,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    100.33,
+    362,
+    38.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "SERVERS",
+   "frame": [
+    20,
+    100.33,
+    362,
+    38.67
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    139,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    139,
+    362,
+    44
+   ],
+   "value": "1.1.1.1",
+   "placeholder": "Address",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "remove",
+   "frame": [
+    39.17,
+    148,
+    25.67,
+    25.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "remove",
+   "frame": [
+    39.17,
+    148,
+    25.67,
+    25.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 6,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    183,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    183,
+    362,
+    44
+   ],
+   "value": "9.9.9.9",
+   "placeholder": "Address",
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "remove",
+   "frame": [
+    39.17,
+    192,
+    25.67,
+    25.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "remove",
+   "frame": [
+    39.17,
+    192,
+    25.67,
+    25.67
+   ],
+   "identifier": "minus.circle.fill",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    227,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Add Server",
+   "frame": [
+    20,
+    227,
+    362,
+    44
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Add",
+   "frame": [
+    41.67,
+    239,
+    20,
+    20
+   ],
+   "identifier": "plus.circle.fill",
+   "within": 14,
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    271,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Names the server doesn’t hold are asked of these, in order.",
+   "frame": [
+    20,
+    271,
+    362,
+    49.67
+   ],
+   "within": 17
+  }
+ ]
+}

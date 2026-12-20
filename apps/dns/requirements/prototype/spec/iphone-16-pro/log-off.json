@@ -1,0 +1,92 @@
+{
+ "screen": "log-off",
+ "app": "DnsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797741332409,
+ "screenshot": "log-off.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Log"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "DNS",
+   "frame": [
+    0,
+    56.33,
+    65,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    186.33,
+    68,
+    29.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    181.33,
+    404,
+    39.67,
+    50.33
+   ],
+   "identifier": "doc.text",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Log Yet",
+   "frame": [
+    146.17,
+    404,
+    109.67,
+    94.83
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The server writes here once it’s turned on.",
+   "frame": [
+    56.5,
+    501.83,
+    289,
+    18
+   ]
+  }
+ ]
+}
