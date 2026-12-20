@@ -1,0 +1,153 @@
+{
+ "screen": "empty-project",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746779528,
+ "screenshot": "empty-project.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Garden"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Projects",
+   "frame": [
+    0,
+    56.33,
+    92.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Garden",
+   "frame": [
+    172,
+    68,
+    58.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Issue",
+   "frame": [
+    296.33,
+    56.33,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    179.33,
+    431,
+    43.33,
+    43.33
+   ],
+   "identifier": "checkmark.square",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "No Issues",
+   "frame": [
+    151,
+    431,
+    100,
+    87.83
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Issues you add appear here.",
+   "frame": [
+    104.67,
+    521.83,
+    192.67,
+    18
+   ]
+  },
+  {
+   "id": 8,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    16,
+    110.33,
+    370,
+    31
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Issues",
+   "frame": [
+    16,
+    110.33,
+    184,
+    32
+   ],
+   "selected": true,
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    201,
+    110.33,
+    185,
+    32
+   ],
+   "within": 8
+  }
+ ]
+}

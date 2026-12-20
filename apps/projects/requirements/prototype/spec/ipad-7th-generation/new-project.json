@@ -1,0 +1,255 @@
+{
+ "screen": "new-project",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746912078,
+ "screenshot": "new-project.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    -90,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    60,
+    580,
+    56
+   ],
+   "identifier": "New Project"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    74,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Project",
+   "frame": [
+    357,
+    78,
+    96.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    635,
+    74,
+    40,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    151,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    131,
+    151,
+    548,
+    44
+   ],
+   "placeholder": "Name",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    195,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 8,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    131,
+    195,
+    548,
+    44
+   ],
+   "placeholder": "Key",
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    239,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "The key starts the name of each of its issues, like WEB-1.",
+   "frame": [
+    131,
+    239,
+    548,
+    34
+   ],
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    290.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Colour",
+   "frame": [
+    147,
+    302.25,
+    50.5,
+    20.5
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Colour, Teal",
+   "frame": [
+    131,
+    290.5,
+    548,
+    44
+   ],
+   "within": 11
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    334.5,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Each new project takes the next colour.",
+   "frame": [
+    131,
+    334.5,
+    548,
+    34
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

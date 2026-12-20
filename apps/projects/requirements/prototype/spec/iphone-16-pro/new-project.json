@@ -1,0 +1,204 @@
+{
+ "screen": "new-project",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746734178,
+ "screenshot": "new-project.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  583,
+  402,
+  233
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    72,
+    402,
+    56
+   ],
+   "identifier": "New Project"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    16,
+    86,
+    60.67,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "New Project",
+   "frame": [
+    153,
+    89.67,
+    96.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    346,
+    86,
+    40,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    163,
+    362,
+    44
+   ],
+   "placeholder": "Name",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    20,
+    207,
+    362,
+    44
+   ],
+   "placeholder": "Key",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    251,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "The key starts the name of each of its issues, like WEB-1.",
+   "frame": [
+    20,
+    251,
+    362,
+    49.67
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    318.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Colour",
+   "frame": [
+    40,
+    330.17,
+    50.67,
+    20.33
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Colour, Teal",
+   "frame": [
+    20,
+    318.33,
+    362,
+    44
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    362.33,
+    362,
+    33.67
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Each new project takes the next colour.",
+   "frame": [
+    20,
+    362.33,
+    362,
+    33.67
+   ],
+   "within": 13
+  }
+ ]
+}

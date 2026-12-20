@@ -1,0 +1,43 @@
+{
+ "screen": "page-discard",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746825905,
+ "screenshot": "page-discard.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "button",
+   "name": "Discard Changes",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Keep Editing",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

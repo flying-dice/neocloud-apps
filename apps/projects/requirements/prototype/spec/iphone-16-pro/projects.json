@@ -1,0 +1,485 @@
+{
+ "screen": "projects",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746722831,
+ "screenshot": "projects.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Projects"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    168.33,
+    68,
+    65.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    191.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Website, 5",
+   "frame": [
+    20,
+    191.33,
+    362,
+    44
+   ],
+   "value": "5 open",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    40,
+    199,
+    29,
+    29
+   ],
+   "identifier": "folder.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    81,
+    203.17,
+    61.67,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "5",
+   "frame": [
+    330,
+    203.17,
+    10.33,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    207.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    235.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Mobile App, 2",
+   "frame": [
+    20,
+    235.33,
+    362,
+    44
+   ],
+   "value": "2 open",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    40,
+    243,
+    29,
+    29
+   ],
+   "identifier": "folder.fill",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Mobile App",
+   "frame": [
+    81,
+    247.17,
+    86.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    330,
+    247.17,
+    10.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    251.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    279.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "Home Lab, 1",
+   "frame": [
+    20,
+    279.33,
+    362,
+    44
+   ],
+   "value": "1 open",
+   "within": 15
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    40,
+    287,
+    29,
+    29
+   ],
+   "identifier": "folder.fill",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Home Lab",
+   "frame": [
+    81,
+    291.17,
+    78,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    330,
+    291.17,
+    10.33,
+    20.33
+   ],
+   "within": 15
+  },
+  {
+   "id": 20,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    295.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 15,
+   "optional": true
+  },
+  {
+   "id": 21,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    323.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 22,
+   "role": "text",
+   "name": "Garden, 0",
+   "frame": [
+    20,
+    323.33,
+    362,
+    44
+   ],
+   "value": "0 open",
+   "within": 21
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    40,
+    331,
+    29,
+    29
+   ],
+   "identifier": "folder.fill",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Garden",
+   "frame": [
+    81,
+    335.17,
+    56,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "0",
+   "frame": [
+    330,
+    335.17,
+    10.33,
+    20.33
+   ],
+   "within": 21
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    339.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 21,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    367.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "The Quarterly Website Redesign And Migration Programme 2027, 3",
+   "frame": [
+    20,
+    367.33,
+    362,
+    44
+   ],
+   "value": "3 open",
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    40,
+    375,
+    29,
+    29
+   ],
+   "identifier": "folder.fill",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "The Quarterly Website Redesign And Migration Programme 2027",
+   "frame": [
+    81,
+    379.17,
+    208,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    330,
+    379.17,
+    10.33,
+    20.33
+   ],
+   "within": 27
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    383.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "",
+   "frame": [
+    8,
+    100.33,
+    386,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    16,
+    110.33,
+    370,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 35,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    22,
+    118.67,
+    20.33,
+    18.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    360.67,
+    117.33,
+    17.33,
+    22
+   ]
+  }
+ ]
+}

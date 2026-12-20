@@ -1,0 +1,576 @@
+{
+ "screen": "new-page",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747000177,
+ "screenshot": "new-page.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Website"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    155.5,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    152,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Design, 25 min ago, The site should feel calm and quick. We use two typefaces and one accent colour.",
+   "frame": [
+    16,
+    152,
+    343,
+    66.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Design",
+   "frame": [
+    32,
+    165,
+    55.5,
+    20.5
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "25 min ago",
+   "frame": [
+    32,
+    187.5,
+    76.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "The site should feel calm and quick. We use two typefaces and one accent colour.",
+   "frame": [
+    114.5,
+    187.5,
+    194.5,
+    18
+   ],
+   "within": 4
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    179.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 4,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    218.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Colours, 2 hr ago, The accent is a deep blue. Body text is near black.",
+   "frame": [
+    16,
+    218.5,
+    343,
+    66.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Colours",
+   "frame": [
+    52,
+    231.5,
+    61.5,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "2 hr ago",
+   "frame": [
+    52,
+    254,
+    56.5,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "The accent is a deep blue. Body text is near black.",
+   "frame": [
+    114.5,
+    254,
+    192,
+    18
+   ],
+   "within": 10
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    246,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 10,
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    285,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Typography, 2 days ago, Headlines are semibold. Body text is 17 points.",
+   "frame": [
+    16,
+    285,
+    343,
+    66.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "Typography",
+   "frame": [
+    52,
+    298,
+    95.5,
+    20.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "2 days ago",
+   "frame": [
+    52,
+    320.5,
+    74.5,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Headlines are semibold. Body text is 17 points.",
+   "frame": [
+    132.5,
+    320.5,
+    176,
+    18
+   ],
+   "within": 16
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    312.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 16,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    351.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Launch plan, 13 hr ago, Soft launch on a Tuesday, then tell the newsletter.",
+   "frame": [
+    16,
+    351.5,
+    343,
+    66.5
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "Launch plan",
+   "frame": [
+    32,
+    364.5,
+    96.5,
+    20.5
+   ],
+   "within": 22
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "13 hr ago",
+   "frame": [
+    32,
+    387,
+    64,
+    18
+   ],
+   "within": 22
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "Soft launch on a Tuesday, then tell the newsletter.",
+   "frame": [
+    102,
+    387,
+    213.5,
+    18
+   ],
+   "within": 22
+  },
+  {
+   "id": 27,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    379,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 22,
+   "optional": true
+  },
+  {
+   "id": 28,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    418,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Notes, 4 days ago, Ideas to sort later.",
+   "frame": [
+    16,
+    418,
+    343,
+    66.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "Notes",
+   "frame": [
+    32,
+    431,
+    47.5,
+    20.5
+   ],
+   "within": 28
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "4 days ago",
+   "frame": [
+    32,
+    453.5,
+    75,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 32,
+   "role": "text",
+   "name": "Ideas to sort later.",
+   "frame": [
+    113,
+    453.5,
+    123.5,
+    18
+   ],
+   "within": 28
+  },
+  {
+   "id": 33,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    445.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 28,
+   "optional": true
+  },
+  {
+   "id": 34,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    16,
+    80,
+    343,
+    31
+   ]
+  },
+  {
+   "id": 35,
+   "role": "button",
+   "name": "Issues",
+   "frame": [
+    16,
+    80,
+    171,
+    32
+   ],
+   "within": 34
+  },
+  {
+   "id": 36,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    188,
+    80,
+    171,
+    32
+   ],
+   "selected": true,
+   "within": 34
+  },
+  {
+   "id": 37,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 38,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    395,
+    31,
+    60.5,
+    28.5
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "button",
+   "name": "Done",
+   "frame": [
+    740,
+    31,
+    50,
+    28.5
+   ],
+   "disabled": true,
+   "within": 37
+  },
+  {
+   "id": 40,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    395,
+    86,
+    395,
+    28
+   ],
+   "placeholder": "Title"
+  },
+  {
+   "id": 41,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    395,
+    138.5,
+    395,
+    22
+   ],
+   "placeholder": "Start writing"
+  },
+  {
+   "id": 42,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 43,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 44,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

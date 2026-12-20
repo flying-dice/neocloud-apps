@@ -1,0 +1,983 @@
+{
+ "screen": "issue",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746956950,
+ "screenshot": "issue.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "Website"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    155.5,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    322,
+    23,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    117,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "To Do, 3",
+   "frame": [
+    16,
+    117,
+    343,
+    39
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "To Do",
+   "frame": [
+    32,
+    134,
+    41,
+    16
+   ],
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    334.5,
+    134,
+    8.5,
+    16
+   ],
+   "within": 4
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    156,
+    343,
+    66.5
+   ],
+   "selected": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Fix the footer links, WEB-1 · Bug · High Priority",
+   "frame": [
+    16,
+    156,
+    343,
+    66.5
+   ],
+   "selected": true,
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Fix the footer links",
+   "frame": [
+    32,
+    169,
+    139,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "WEB-1 · Bug · High Priority",
+   "frame": [
+    32,
+    191.5,
+    182.5,
+    18
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    183.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    222.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Write the pricing copy, WEB-2 · Task · Medium Priority",
+   "frame": [
+    16,
+    222.5,
+    343,
+    66.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Write the pricing copy",
+   "frame": [
+    32,
+    235.5,
+    167.5,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "WEB-2 · Task · Medium Priority",
+   "frame": [
+    32,
+    258,
+    212,
+    18
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    250,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    289,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "Choose a hero image, WEB-3 · Story · Low Priority",
+   "frame": [
+    16,
+    289,
+    343,
+    66.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Choose a hero image",
+   "frame": [
+    32,
+    302,
+    161,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "WEB-3 · Story · Low Priority",
+   "frame": [
+    32,
+    324.5,
+    190.5,
+    18
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    316.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    373,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "In Progress, 2",
+   "frame": [
+    16,
+    373,
+    343,
+    39
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "text",
+   "name": "In Progress",
+   "frame": [
+    32,
+    390,
+    85.5,
+    16
+   ],
+   "within": 23
+  },
+  {
+   "id": 26,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    334.5,
+    390,
+    8.5,
+    16
+   ],
+   "within": 23
+  },
+  {
+   "id": 27,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    412,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 28,
+   "role": "text",
+   "name": "Move the blog to the new template, WEB-4 · Story · High Priority",
+   "frame": [
+    16,
+    412,
+    343,
+    66.5
+   ],
+   "within": 27
+  },
+  {
+   "id": 29,
+   "role": "text",
+   "name": "Move the blog to the new template",
+   "frame": [
+    32,
+    425,
+    264,
+    20.5
+   ],
+   "within": 27
+  },
+  {
+   "id": 30,
+   "role": "text",
+   "name": "WEB-4 · Story · High Priority",
+   "frame": [
+    32,
+    447.5,
+    195,
+    18
+   ],
+   "within": 27
+  },
+  {
+   "id": 31,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    439.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 27,
+   "optional": true
+  },
+  {
+   "id": 32,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    478.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 33,
+   "role": "text",
+   "name": "Compress the team photos, WEB-5 · Task · Medium Priority",
+   "frame": [
+    16,
+    478.5,
+    343,
+    66.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "Compress the team photos",
+   "frame": [
+    32,
+    491.5,
+    206.5,
+    20.5
+   ],
+   "within": 32
+  },
+  {
+   "id": 35,
+   "role": "text",
+   "name": "WEB-5 · Task · Medium Priority",
+   "frame": [
+    32,
+    514,
+    212.5,
+    18
+   ],
+   "within": 32
+  },
+  {
+   "id": 36,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    506,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 32,
+   "optional": true
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    562.5,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 38,
+   "role": "text",
+   "name": "Done, 2",
+   "frame": [
+    16,
+    562.5,
+    343,
+    39
+   ],
+   "within": 37
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Done",
+   "frame": [
+    32,
+    579.5,
+    37,
+    16
+   ],
+   "within": 37
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "2",
+   "frame": [
+    334.5,
+    579.5,
+    8.5,
+    16
+   ],
+   "within": 37
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    601.5,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "Set up analytics, WEB-6 · Task · Medium Priority",
+   "frame": [
+    16,
+    601.5,
+    343,
+    66.5
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "text",
+   "name": "Set up analytics",
+   "frame": [
+    32,
+    614.5,
+    121,
+    20.5
+   ],
+   "within": 41
+  },
+  {
+   "id": 44,
+   "role": "text",
+   "name": "WEB-6 · Task · Medium Priority",
+   "frame": [
+    32,
+    637,
+    212.5,
+    18
+   ],
+   "within": 41
+  },
+  {
+   "id": 45,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    629,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 41,
+   "optional": true
+  },
+  {
+   "id": 46,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    668,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 47,
+   "role": "text",
+   "name": "Register the domain, WEB-7 · Task · Low Priority",
+   "frame": [
+    16,
+    668,
+    343,
+    66.5
+   ],
+   "within": 46
+  },
+  {
+   "id": 48,
+   "role": "text",
+   "name": "Register the domain",
+   "frame": [
+    32,
+    681,
+    152.5,
+    20.5
+   ],
+   "within": 46
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "WEB-7 · Task · Low Priority",
+   "frame": [
+    32,
+    703.5,
+    184,
+    18
+   ],
+   "within": 46
+  },
+  {
+   "id": 50,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    335,
+    695.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 46,
+   "optional": true
+  },
+  {
+   "id": 51,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    16,
+    80,
+    343,
+    31
+   ]
+  },
+  {
+   "id": 52,
+   "role": "button",
+   "name": "Issues",
+   "frame": [
+    16,
+    80,
+    171,
+    32
+   ],
+   "selected": true,
+   "within": 51
+  },
+  {
+   "id": 53,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    188,
+    80,
+    171,
+    32
+   ],
+   "within": 51
+  },
+  {
+   "id": 54,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "WEB-1"
+  },
+  {
+   "id": 55,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 54
+  },
+  {
+   "id": 56,
+   "role": "text",
+   "name": "WEB-1",
+   "frame": [
+    566,
+    35,
+    53.5,
+    20.5
+   ],
+   "within": 54
+  },
+  {
+   "id": 57,
+   "role": "button",
+   "name": "New Issue",
+   "frame": [
+    756.5,
+    23,
+    41.5,
+    44
+   ],
+   "within": 54
+  },
+  {
+   "id": 58,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    105,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 59,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    407,
+    116,
+    371,
+    22
+   ],
+   "value": "Fix the footer links",
+   "within": 58
+  },
+  {
+   "id": 60,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    184,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "Status",
+   "frame": [
+    407,
+    195.75,
+    49,
+    20.5
+   ],
+   "within": 60
+  },
+  {
+   "id": 62,
+   "role": "button",
+   "name": "Status, To Do",
+   "frame": [
+    391,
+    184,
+    403,
+    44
+   ],
+   "within": 60
+  },
+  {
+   "id": 63,
+   "role": "text",
+   "name": "To Do",
+   "frame": [
+    717.5,
+    196,
+    44.5,
+    20.5
+   ],
+   "within": 60
+  },
+  {
+   "id": 64,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    228,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "Type",
+   "frame": [
+    407,
+    239.75,
+    37.5,
+    20.5
+   ],
+   "within": 64
+  },
+  {
+   "id": 66,
+   "role": "button",
+   "name": "Type, Bug",
+   "frame": [
+    391,
+    228,
+    403,
+    44
+   ],
+   "within": 64
+  },
+  {
+   "id": 67,
+   "role": "text",
+   "name": "Bug",
+   "frame": [
+    731.5,
+    240,
+    30.5,
+    20.5
+   ],
+   "within": 64
+  },
+  {
+   "id": 68,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    272,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "Priority",
+   "frame": [
+    407,
+    283.75,
+    54.5,
+    20.5
+   ],
+   "within": 68
+  },
+  {
+   "id": 70,
+   "role": "button",
+   "name": "Priority, High",
+   "frame": [
+    391,
+    272,
+    403,
+    44
+   ],
+   "within": 68
+  },
+  {
+   "id": 71,
+   "role": "text",
+   "name": "High",
+   "frame": [
+    726.5,
+    284,
+    35.5,
+    20.5
+   ],
+   "within": 68
+  },
+  {
+   "id": 72,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    333.5,
+    403,
+    39
+   ]
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "DESCRIPTION",
+   "frame": [
+    391,
+    333.5,
+    403,
+    39
+   ],
+   "within": 72
+  },
+  {
+   "id": 74,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    372.5,
+    403,
+    108.5
+   ]
+  },
+  {
+   "id": 75,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    407,
+    383.5,
+    371,
+    86.5
+   ],
+   "value": "The Privacy and Terms links in the footer both open the home page.",
+   "within": 74
+  },
+  {
+   "id": 76,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    481,
+    403,
+    34
+   ]
+  },
+  {
+   "id": 77,
+   "role": "text",
+   "name": "Updated 12 min ago",
+   "frame": [
+    391,
+    481,
+    403,
+    34
+   ],
+   "within": 76
+  },
+  {
+   "id": 78,
+   "role": "row",
+   "name": "",
+   "frame": [
+    391,
+    532.5,
+    403,
+    44
+   ]
+  },
+  {
+   "id": 79,
+   "role": "button",
+   "name": "Delete Issue",
+   "frame": [
+    391,
+    532.5,
+    403,
+    44
+   ],
+   "within": 78
+  }
+ ]
+}

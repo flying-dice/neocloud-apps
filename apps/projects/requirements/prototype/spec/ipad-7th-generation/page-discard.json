@@ -1,0 +1,44 @@
+{
+ "screen": "page-discard",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746989178,
+ "screenshot": "page-discard.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    123,
+    -77,
+    604,
+    357
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Discard Changes",
+   "frame": [
+    273,
+    73,
+    304,
+    57
+   ]
+  }
+ ]
+}

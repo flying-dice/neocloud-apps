@@ -1,0 +1,162 @@
+{
+ "screen": "project-menu",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746748957,
+ "screenshot": "project-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -6,
+    -49.33,
+    550,
+    439.33
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "View as List",
+   "frame": [
+    144,
+    100.67,
+    250,
+    43.67
+   ],
+   "identifier": "list.bullet",
+   "selected": true,
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    155,
+    116,
+    15.33,
+    13.67
+   ],
+   "identifier": "checkmark",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "List",
+   "frame": [
+    355.67,
+    115.33,
+    21,
+    14.33
+   ],
+   "identifier": "list.bullet",
+   "within": 1,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    144.67,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "View as Columns",
+   "frame": [
+    144,
+    144.67,
+    250,
+    43.67
+   ],
+   "identifier": "rectangle.split.3x1",
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "column view",
+   "frame": [
+    354.33,
+    158,
+    23.67,
+    17.33
+   ],
+   "identifier": "rectangle.split.3x1",
+   "within": 5,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    144,
+    196.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "button",
+   "name": "Delete Project",
+   "frame": [
+    144,
+    196.33,
+    250,
+    43.67
+   ],
+   "identifier": "trash",
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    356.67,
+    207.33,
+    19,
+    20.67
+   ],
+   "identifier": "trash",
+   "within": 8,
+   "optional": true
+  }
+ ]
+}

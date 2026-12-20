@@ -1,0 +1,103 @@
+{
+ "screen": "empty",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746859151,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Projects"
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "Projects",
+   "frame": [
+    168.33,
+    68,
+    65.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    352,
+    56.33,
+    42,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    174.33,
+    383.67,
+    53.33,
+    43
+   ],
+   "identifier": "folder",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "No Projects",
+   "frame": [
+    141.83,
+    383.67,
+    118.33,
+    87.5
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Start a project to keep its issues and pages together.",
+   "frame": [
+    74.33,
+    474.17,
+    253.33,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    149.33,
+    532.33,
+    103.33,
+    28
+   ]
+  }
+ ]
+}

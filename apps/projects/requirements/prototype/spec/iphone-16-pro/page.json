@@ -1,0 +1,248 @@
+{
+ "screen": "page",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746813915,
+ "screenshot": "page.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Website",
+   "frame": [
+    0,
+    56.33,
+    92,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Edit",
+   "frame": [
+    348.67,
+    64.33,
+    37.33,
+    28.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "Design",
+   "frame": [
+    20,
+    116.33,
+    71.67,
+    26.33
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Updated 25 min ago",
+   "frame": [
+    20,
+    146.67,
+    123.33,
+    15.67
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "The site should feel calm and quick. We use two typefaces and one accent colour.",
+   "frame": [
+    20,
+    178.33,
+    336.67,
+    42.33
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Principles",
+   "frame": [
+    20,
+    238.67,
+    78.33,
+    20.33
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "•",
+   "frame": [
+    20,
+    271,
+    7.67,
+    20.33
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Say less, and mean it",
+   "frame": [
+    35.67,
+    271,
+    160,
+    20.33
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "•",
+   "frame": [
+    20,
+    297.33,
+    7.67,
+    20.33
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "One action per screen",
+   "frame": [
+    35.67,
+    297.33,
+    168,
+    20.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "•",
+   "frame": [
+    20,
+    323.67,
+    7.67,
+    20.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "Keep the footer honest",
+   "frame": [
+    35.67,
+    323.67,
+    174,
+    20.33
+   ]
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "See the pages under this one for the details.",
+   "frame": [
+    20,
+    356,
+    335.67,
+    20.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Pages Under It",
+   "frame": [
+    20,
+    408.33,
+    117,
+    20.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "button",
+   "name": "Colours",
+   "frame": [
+    20,
+    435,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 16,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    451.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "optional": true
+  },
+  {
+   "id": 17,
+   "role": "button",
+   "name": "Typography",
+   "frame": [
+    20,
+    479.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 18,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    374.67,
+    495.33,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "optional": true
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Add Page Under It",
+   "frame": [
+    20,
+    523.67,
+    362,
+    44
+   ]
+  }
+ ]
+}

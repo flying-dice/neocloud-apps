@@ -1,0 +1,337 @@
+{
+ "screen": "columns",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797746757906,
+ "screenshot": "columns.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Website"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Projects",
+   "frame": [
+    0,
+    56.33,
+    92.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Website",
+   "frame": [
+    168.67,
+    68,
+    64.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "New Issue",
+   "frame": [
+    296.33,
+    56.33,
+    45,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "More",
+   "frame": [
+    349.33,
+    56.33,
+    44.67,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "To Do, 3",
+   "frame": [
+    32,
+    161.33,
+    288,
+    15.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "To Do",
+   "frame": [
+    32,
+    161.33,
+    40.67,
+    15.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    311.67,
+    161.33,
+    8.33,
+    15.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "In Progress, 2",
+   "frame": [
+    364,
+    161.33,
+    288,
+    15.67
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "In Progress",
+   "frame": [
+    364,
+    161.33,
+    85.33,
+    15.67
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Fix the footer links, WEB-1 · Bug · High Priority",
+   "frame": [
+    16,
+    183,
+    320,
+    62.33
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Fix the footer links",
+   "frame": [
+    32,
+    194,
+    139,
+    20.33
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "WEB-1 · Bug · High Priority",
+   "frame": [
+    32,
+    216.33,
+    182.67,
+    18
+   ]
+  },
+  {
+   "id": 13,
+   "role": "button",
+   "name": "Write the pricing copy, WEB-2 · Task · Medium Priority",
+   "frame": [
+    16,
+    245.67,
+    320,
+    62.33
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Write the pricing copy",
+   "frame": [
+    32,
+    256.67,
+    167.33,
+    20.33
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "WEB-2 · Task · Medium Priority",
+   "frame": [
+    32,
+    279,
+    212,
+    18
+   ]
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Choose a hero image, WEB-3 · Story · Low Priority",
+   "frame": [
+    16,
+    308.33,
+    320,
+    62.33
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Choose a hero image",
+   "frame": [
+    32,
+    319.33,
+    161,
+    20.33
+   ]
+  },
+  {
+   "id": 18,
+   "role": "text",
+   "name": "WEB-3 · Story · Low Priority",
+   "frame": [
+    32,
+    341.67,
+    190.33,
+    18
+   ]
+  },
+  {
+   "id": 19,
+   "role": "button",
+   "name": "Move the blog to the new template, WEB-4 · Story · High Priority",
+   "frame": [
+    348,
+    183,
+    320,
+    62.33
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Move the blog to the new template",
+   "frame": [
+    364,
+    194,
+    264,
+    20.33
+   ]
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "WEB-4 · Story · High Priority",
+   "frame": [
+    364,
+    216.33,
+    194.67,
+    18
+   ]
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Compress the team photos, WEB-5 · Task · Medium Priority",
+   "frame": [
+    348,
+    245.67,
+    320,
+    62.33
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Compress the team photos",
+   "frame": [
+    364,
+    256.67,
+    206.33,
+    20.33
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "WEB-5 · Task · Medium Priority",
+   "frame": [
+    364,
+    279,
+    212.33,
+    18
+   ]
+  },
+  {
+   "id": 25,
+   "role": "tablist",
+   "name": "",
+   "frame": [
+    16,
+    110.33,
+    370,
+    31
+   ]
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Issues",
+   "frame": [
+    16,
+    110.33,
+    184,
+    32
+   ],
+   "selected": true,
+   "within": 25
+  },
+  {
+   "id": 27,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    201,
+    110.33,
+    185,
+    32
+   ],
+   "within": 25
+  }
+ ]
+}

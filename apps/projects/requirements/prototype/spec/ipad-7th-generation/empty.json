@@ -1,0 +1,153 @@
+{
+ "screen": "empty",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797747029985,
+ "screenshot": "empty.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "Move",
+   "frame": [
+    161,
+    488.5,
+    53.5,
+    43
+   ],
+   "identifier": "folder",
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "No Projects",
+   "frame": [
+    128.25,
+    488.5,
+    118.5,
+    87.75
+   ]
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Start a project to keep its issues and pages together.",
+   "frame": [
+    60.75,
+    579.25,
+    253.5,
+    38
+   ]
+  },
+  {
+   "id": 5,
+   "role": "button",
+   "name": "New Project",
+   "frame": [
+    136,
+    637.5,
+    103.5,
+    28
+   ]
+  },
+  {
+   "id": 6,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Full Screen",
+   "frame": [
+    395,
+    29,
+    33.5,
+    32.5
+   ],
+   "identifier": "arrow.up.left.and.arrow.down.right",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    571,
+    512,
+    43.5,
+    43.5
+   ],
+   "identifier": "checkmark.square",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "No Issue Open",
+   "frame": [
+    518.25,
+    512,
+    148.5,
+    88.5
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Choose an issue from the list.",
+   "frame": [
+    491.25,
+    603.5,
+    202.5,
+    18
+   ]
+  }
+ ]
+}
