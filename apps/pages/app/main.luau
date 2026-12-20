@@ -70,9 +70,10 @@ local function site(c)
 		return nil
 	end
 	local running = c.State == "running"
+	-- `problem` is a site's own (a folder that isn't there); a server that isn't running is the server's (`server`).
 	return {
 		id = id, name = labels["pages.name"], folder = labels["pages.folder"], port = port, hostnames = json.array():to_table(),
-		enabled = true, served = running, problem = (not running) and ("The server is " .. tostring(c.State) .. ".") or nil,
+		enabled = true, served = running,
 		container = { id = c.Id, name = name, state = c.State, image = c.Image },
 	}
 end
@@ -92,18 +93,24 @@ local function sites(client)
 	return out
 end
 
-local function server(list)
+-- The node's name as the person reached it (the request's Host, without its port): a site's own-port address.
+local function host_of(req)
+	local given = req:header("host") or ""
+	return (given:gsub(":%d+$", ""))
+end
+
+-- The server as the web UI reads it (src/types.ts): its state, and the settings it runs with. Sites are served on their
+-- own ports by this machine's Docker; the port for hostnames and another machine's Docker aren't offered yet.
+local function server(list, host)
 	local stopped = 0
 	for _, s in list do
 		if not s.served then
 			stopped += 1
 		end
 	end
-	if #list == 0 then
-		return { state = "absent" }
-	end
 	return {
-		state = stopped > 0 and "stopped" or "running",
+		state = #list == 0 and "absent" or (stopped > 0 and "stopped" or "running"),
+		host = host, current = true, rebuilding = false, sharedPort = 80, dockerAnswering = true,
 		problem = stopped > 0 and (stopped .. " of " .. #list .. " servers are not running.") or nil,
 	}
 end
@@ -244,30 +251,33 @@ local function add_site(req)
 			added = s
 		end
 	end
-	return 201, { added = true, id = next_id, site = added, server = server(now) }
+	return 201, { added = true, id = next_id, site = added, server = server(now, host_of(req)) }
 end
 
-local function remove_site(id)
+local function remove_site(id, host)
 	local client = docker()
 	for _, s in sites(client) do
 		if s.id == id then
 			must(client:remove_container(s.container.id, { force = true }))
-			return 200, { removed = 1, server = server(sites(client)) }
+			return 200, { removed = 1, server = server(sites(client), host) }
 		end
 	end
 	return refuse(404, "There is no such site.")
 end
 
-local function list_sites()
+local function list_sites(host)
 	local ok, list = pcall(function()
 		return sites(docker())
 	end)
 	if not ok then
 		-- listing never fails because Docker is down: the problem is in `server`
 		tracing.warn("could not list the sites", { error = type(list) == "table" and list.message or tostring(list) })
-		return 200, { server = { state = "absent", problem = "Docker is not reachable." }, sites = json.array():to_table() }
+		local down = server({}, host)
+		down.dockerAnswering = false
+		down.problem = "Docker is not reachable."
+		return 200, { hosting = true, server = down, sites = json.array():to_table() }
 	end
-	return 200, { server = server(list), sites = array(list) }
+	return 200, { hosting = true, server = server(list, host), sites = array(list) }
 end
 
 local function authorize_workspace(req)
@@ -292,7 +302,7 @@ local function route(req)
 	if path == "/api/workspace/sites" then
 		authorize_workspace(req)
 		if method == "GET" then
-			return list_sites()
+			return list_sites(host_of(req))
 		elseif method == "POST" then
 			return add_site(req)
 		end
@@ -302,7 +312,7 @@ local function route(req)
 	if id then
 		authorize_workspace(req)
 		if method == "DELETE" and #id <= 9 then
-			return remove_site(tonumber(id))
+			return remove_site(tonumber(id), host_of(req))
 		end
 		refuse(405, "Method not allowed")
 	end
