@@ -4,12 +4,10 @@ dist/
 .env
 .env.*
 .DS_Store
-
 node_modules/
-app/public/vendor/
-
 /app/public/
 /build/storybook/
+/build/public/
 /test-results/
 /playwright-report/
 /storybook-static/
