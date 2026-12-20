@@ -21,7 +21,7 @@ export class NCList extends NCCollectionView {
 
 /**
  * <nc-section>: a group of rows, with an optional `header` and `footer`. Its last row draws no separator, whatever
- * the framework adds or takes away. Its rows' swipe actions (<nc-action swipe> children of an <nc-row>) are handed to
+ * the framework adds or takes away, except in a plain list, which draws one under its last row too (as iOS 18's). Its rows' swipe actions (<nc-action swipe> children of an <nc-row>) are handed to
  * the kit here.
  */
 export class NCSection extends NCListSection {
@@ -56,9 +56,14 @@ export class NCSection extends NCListSection {
       leadingSwipeActionsConfigurationProvider: provide('leading'), trailingSwipeActionsConfigurationProvider: provide('trailing') } as never;
   }
   override disconnectedCallback() { super.disconnectedCallback(); this.#rows.disconnect(); }
+  protected override updated(changed: PropertyValues) {
+    super.updated(changed);
+    if (changed.has('env') || changed.has('listConfiguration')) this.#separators();
+  }
   #separators() {
     const rows = [...this.children].filter((child) => child instanceof NCCollectionViewListCell) as NCCollectionViewListCell[];
-    rows.forEach((row, index) => { row.separatorHidden = index === rows.length - 1; });
+    const plain = this.sectionEnvironment.appearance === 'plain';
+    rows.forEach((row, index) => { row.separatorHidden = !plain && index === rows.length - 1; });
   }
 }
 

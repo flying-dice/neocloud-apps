@@ -460,10 +460,37 @@ export class NCCollectionViewListCell extends NCView {
       // probe (backlog-selection): with the multiselect accessory leading, UIKit's separator starts 4 pt past the text.
       if (this.renderRoot.querySelector('.leading [data-accessory="multiselect"]')) inset += 4;
     } else {
-      // A custom contentView (no list content view): UIKit's separator starts at its leading layout margin (the row padding plus any leading accessory).
-      inset = this.autoLayoutMargins().leading;
+      // Content the app slots into the row (the shell's rows: a SwiftUI row's HStack): the separator starts at its first
+      // text, as SwiftUI's listRowSeparatorLeading does, so a row led by an icon tile keeps the line clear of the tile
+      // (Settings). A custom contentView, or slotted content with no text: UIKit's separator starts at its leading layout
+      // margin (the row padding plus any leading accessory).
+      // Slotted content in an editing row (a field behind its red −): the separator starts at the row's margin, under the
+      // control, as SwiftUI's does (iOS 18.6, the DNS prototype's Upstream Servers).
+      const slotted = !this.hasAttribute('auto-layout');
+      const first = slotted ? this.#firstSlottedText() : null;
+      const rtl = getComputedStyle(this).direction === 'rtl';
+      const row = this.renderRoot.querySelector('.row') as HTMLElement | null;
+      const editControl = slotted && row && this.renderRoot.querySelector('.leading [data-accessory="delete"], .leading [data-accessory="insert"]');
+      inset = first ? (rtl ? host.right - first.right : first.left - host.left)
+        : editControl ? parseFloat(getComputedStyle(row).paddingInlineStart) || 0 : this.autoLayoutMargins().leading;
     }
     if (Math.abs(inset - this.separatorInset) > 0.25) this.separatorInset = inset;
+  }
+
+  /** The box of the first visible text in the row's slotted content (not its accessories or swipe actions), or null. */
+  #firstSlottedText(): DOMRect | null {
+    const range = document.createRange();
+    for (const child of this.children) {
+      if (child.hasAttribute('slot') || child.localName === 'nc-action' || child.localName === 'nc-switch') continue;
+      const walker = document.createTreeWalker(child, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent?.trim()) continue;
+        range.selectNodeContents(node);
+        const box = range.getBoundingClientRect();
+        if (box.width > 0) return box;
+      }
+    }
+    return null;
   }
 
   protected override render() {
