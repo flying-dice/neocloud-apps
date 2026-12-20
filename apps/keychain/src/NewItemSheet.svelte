@@ -33,6 +33,8 @@
     view.setAttribute('role', 'progressbar');
     view.setAttribute('aria-label', 'Saving');
     view.className = 'saving';
+    // As tall as the spinner: an inline box would take the font's line height instead.
+    view.style.display = 'inline-flex';
     view.append(document.createElement('nc-activity-indicator-view'));
     (view.firstElementChild as HTMLElement & { animating?: boolean }).animating = true;
     item.customView = view;

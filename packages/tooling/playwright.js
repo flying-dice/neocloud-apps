@@ -9,8 +9,12 @@ import { defineConfig } from '@playwright/test';
  * with SwiftShader, which leaves some composited layers out of a `backdrop-filter`'s backdrop: a material then shows the
  * page through it unblurred (an action sheet showed the 'Force Terminate' row beneath it legibly), where Metal, Safari
  * and iOS blur it to a faint band. Elsewhere (CI's Linux runners) there is no GPU and SwiftShader stays.
+ *
+ * On Linux, Chromium hints glyphs to the pixel grid, which changes their advances: a line set in the same font comes out
+ * a point or two wider or narrower than on a Mac, and one that only just fits wraps (flying-dice/nc/neocloud-apps#9).
+ * With hinting off it measures as macOS and iOS do.
  */
-const gpu = process.platform === 'darwin' ? ['--use-angle=metal'] : [];
+const platformArgs = process.platform === 'darwin' ? ['--use-angle=metal'] : ['--font-render-hinting=none'];
 
 export function prototypeSpecConfig(overrides = {}) {
   const port = Number(process.env.SPEC_PORT || 6206);
@@ -21,7 +25,7 @@ export function prototypeSpecConfig(overrides = {}) {
     forbidOnly: true,
     reporter: [['list'], ['html', { open: 'never', outputFolder: 'build/spec-report' }]],
     outputDir: 'build/spec-results',
-    use: { baseURL, browserName: 'chromium', deviceScaleFactor: 3, locale: 'en-GB', launchOptions: { args: gpu }, trace: 'retain-on-failure' },
+    use: { baseURL, browserName: 'chromium', deviceScaleFactor: 3, locale: 'en-GB', launchOptions: { args: platformArgs }, trace: 'retain-on-failure' },
     webServer: { command: 'vite preview --outDir build/public --host 127.0.0.1 --strictPort --port ' + port, url: baseURL },
     ...overrides,
   });
