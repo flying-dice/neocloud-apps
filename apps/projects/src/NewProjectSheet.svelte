@@ -76,7 +76,8 @@
 {/if}
 
 <style>
-  .field { display: block; width: 100%; min-height: 44px; }
+  /* The kit's field is a flex box that centres its text: the row's 44 pt, text on its centre line. */
+  .field { width: 100%; min-height: 44px; }
   /* A grouped footer's type and place; red when it names the rule that is unmet. */
   .footer { margin: 0; padding-top: 6px; padding-bottom: 6px; font: var(--nc-font-footnote); line-height: 18px; color: var(--nc-color-secondary-label); }
   .problem { color: var(--nc-color-system-red); }

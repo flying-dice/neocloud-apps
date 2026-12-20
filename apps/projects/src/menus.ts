@@ -9,13 +9,54 @@ let held = false;
 /** Whether a press and hold just opened a menu: the release that follows isn't a tap on the row (asked once). */
 export const justHeld = () => { const was = held; held = false; return was; };
 
+/**
+ * A list row lifted over the blur on iPhone, as iOS 18 lifts it (prototype issue-menu): one card, rounded on every
+ * corner, as wide as the window less 16 pt each side (a 362 pt row becomes 370 x 67.8 pt), the row's own content and
+ * padding scaled with it, and no separator. The preview is the card, so the row itself isn't touched. On iPad the
+ * kit's own lift in place is right; on iPhone it isn't yet (its 1.069 x 1.072 scale re-snaps the row's height, the
+ * section's corner clip comes back, and the separator shows: a shared need), so the app gives the card itself.
+ */
+function liftedRow(row: HTMLElement): HTMLElement | null {
+  const box = row.getBoundingClientRect();
+  const content = row.querySelector(':scope > .two-lines') as HTMLElement | null;
+  const chevron = row.shadowRoot?.querySelector('.accessory nc-image-view') as HTMLElement | null;
+  if (!box.width || !content) return null;
+  const windowWidth = (row as HTMLElement & { window?: HTMLElement | null }).window?.getBoundingClientRect().width ?? innerWidth;
+  const scale = (windowWidth - 32) / box.width;
+  const at = (element: Element) => { const r = element.getBoundingClientRect(); return `left:${r.left - box.left}px;top:${r.top - box.top}px;width:${r.width}px;height:${r.height}px`; };
+  const card = document.createElement('div');
+  // The row's own tertiary background, resolved where the row is: inside the presentation it would read as elevated.
+  const background = getComputedStyle(row).getPropertyValue('--nc-color-tertiary-system-background').trim() || 'var(--nc-color-tertiary-system-background)';
+  card.style.cssText = `width:100%;height:100%;overflow:hidden;background:${background}`;
+  const inner = document.createElement('div');
+  inner.style.cssText = `position:relative;width:${box.width}px;height:${box.height}px;transform:scale(${scale});transform-origin:0 0`;
+  const text = content.cloneNode(true) as HTMLElement;
+  text.style.cssText += `;position:absolute;${at(content)}`;
+  inner.append(text);
+  if (chevron) {
+    const image = document.createElement('nc-image-view');
+    // The kit's disclosure indicator: chevron.forward, 14 pt semibold, tertiary label.
+    Object.assign(image, { image: 'chevron.forward' });
+    image.setAttribute('point-size', '14');
+    image.setAttribute('symbol-weight', 'semibold');
+    image.setAttribute('tint-color', 'tertiaryLabel');
+    image.setAttribute('aria-hidden', 'true');
+    image.style.cssText = `position:absolute;${at(chevron)}`;
+    inner.append(image);
+  }
+  card.append(inner);
+  card.setAttribute('aria-label', row.getAttribute('aria-label') ?? '');
+  return Object.assign(card, { preferredContentSize: { width: box.width * scale, height: box.height * scale } });
+}
+
 /** `{@attach issueMenu(id)}` on the issue's row or card. */
 export const issueMenu = (id: number) => (view: HTMLElement & { addInteraction?: (interaction: unknown) => void }) => {
   const interaction = new NCContextMenuInteraction({
     configurationForMenuAtLocation: () => {
       const issue = issueById(id);
       if (!issue) return null;
-      return new NCContextMenuConfiguration({ actionProvider: () => menu({ children: [
+      return new NCContextMenuConfiguration({ previewProvider: view.localName === 'nc-row' && app.compact ? () => liftedRow(view) : null,
+        actionProvider: () => menu({ children: [
         menu({ options: ['displayInline'], children: STATUSES.filter(status => status.id !== issue.status).map(status =>
           action({ title: `Move to ${status.title}`, image: status.symbol, handler: () => move(id, status.id) })) }),
         action({ title: 'Delete', image: 'trash', attributes: ['destructive'], handler: () => (app.alert = { kind: 'delete-issue', id }) }),

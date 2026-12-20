@@ -34,5 +34,6 @@
 {#if bare}{@render input()}{:else}<nc-row aria-label="New Issue" data-testid="quick-add">{@render input()}</nc-row>{/if}
 
 <style>
-  .field { display: block; width: 100%; min-height: 44px; }
+  /* The kit's field is a flex box that centres its text: the row's 44 pt, text on its centre line. */
+  .field { width: 100%; min-height: 44px; }
 </style>
