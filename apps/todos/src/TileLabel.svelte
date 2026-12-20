@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { iconTile } from '@neocloud/kit/patterns/icon-tile.js';
+  import Tile from './Tile.svelte';
 
   /**
    * A row's content as the prototype's rows draw it: a symbol on a 30 pt tile of its colour, the name, and a value in
@@ -11,14 +11,13 @@
 </script>
 
 <span class="label" data-separator={`tile-${gap}`} style:column-gap={gap + 'px'}>
-  <img src={iconTile(symbol, colour, 30)} alt="" width="30" height="30" />
+  <Tile {symbol} {colour} />
   <span class="text">{text}</span>
   {#if value != null}<span class="value">{value}</span>{/if}
 </span>
 
 <style>
   .label { display: flex; align-items: center; width: 100%; min-width: 0; min-height: 44px; }
-  img { flex: none; display: block; }
   .text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     font: var(--nc-font-body); letter-spacing: var(--nc-tracking-body); color: var(--nc-color-label); }
   .value { flex: none; margin-inline-start: 8px; font: var(--nc-font-body); letter-spacing: var(--nc-tracking-body); color: var(--nc-color-secondary-label); }

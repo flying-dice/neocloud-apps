@@ -30,6 +30,10 @@ The backend's `PUT /api/lists/<id>` (a list's name and colour, story 015) was ad
 
 - **Rows of 44 pt with a 30 pt tile** (`TileLabel.svelte`): the shell's `nc-row symbol tile` draws Settings' 29 pt tile
   with 11 pt above and below (51 pt rows); the prototype's rows are 44 pt.
+- **Tiles that follow dark** (`Tile.svelte`): the kit's `iconTile` fills its square with UIKit's light values in both
+  appearances (Settings' icons), where the prototype's tiles take the dark ones (sampled in dark: blue 10,132,255, not
+  0,122,255), as its titles and swatches do. The tile is one image: the white symbol from `iconTile` on a clear square,
+  the square its background in the colour's CSS variable.
 - **Row separators** (`src/rows.css`), three gaps in the kit and shell, each seen on every list (Chats' too):
   - *Drawn at all, one device pixel thick.* The kit's hairline is a box of 1/scale px, which Chromium on macOS lays out
     in whole CSS pixels: measured on Work, the line under row 2 (y 162.67–163.0) was never drawn and the My Lists lines

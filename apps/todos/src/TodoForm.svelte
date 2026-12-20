@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { iconTile } from '@neocloud/kit/patterns/icon-tile.js';
+  import Tile from './Tile.svelte';
   import AutoText from './AutoText.svelte';
   import TileLabel from './TileLabel.svelte';
   import { app, deleteTodo, setDue, setFlag, updateTodo } from './store.svelte.ts';
@@ -65,7 +65,7 @@
       <span class="due" data-separator="tile-15">
         <button class="label" data-action data-testid="due-date" aria-label={todo.due ? `Due Date, ${dueText}` : 'Due Date'}
           onclick={() => { if (todo.due) app.calendar = !app.calendar; }}>
-          <img src={iconTile('calendar', 'systemRed', 30)} alt="" width="30" height="30" />
+          <Tile symbol="calendar" colour="systemRed" />
           <span class="names">
             <span class="name">Due Date</span>
             {#if todo.due}<span class="day" style:color={isOverdue(todo, app.now) ? colourVar('systemRed') : 'var(--nc-tint)'}>{dueText}</span>{/if}
@@ -103,7 +103,6 @@
   .refused { font: var(--nc-font-footnote); letter-spacing: var(--nc-tracking-footnote); color: var(--nc-color-system-red); }
   .due { display: flex; align-items: center; width: 100%; min-height: 59px; }
   .label { all: unset; display: flex; align-items: center; gap: 15px; cursor: default; }
-  .label img { flex: none; display: block; }
   .names { display: grid; row-gap: 1px; }
   .name { font: var(--nc-font-body); letter-spacing: var(--nc-tracking-body); color: var(--nc-color-label); }
   .day { font: var(--nc-font-footnote); letter-spacing: var(--nc-tracking-footnote); }

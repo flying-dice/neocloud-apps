@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { iconTile } from '@neocloud/kit/patterns/icon-tile.js';
+  import Tile from './Tile.svelte';
   import { colourVar } from './colour.ts';
   import { app, canSaveList, closeSheet, listSheetProblem, saveList, sheetGone } from './store.svelte.ts';
   import { COLOURS, colourName, systemColour } from './todos.ts';
@@ -35,7 +35,7 @@
           <nc-section>
             <nc-row selectable="false">
               <span class="card">
-                <img src={iconTile('list.bullet', systemColour(sheet.colour), 58)} alt="" width="58" height="58" />
+                <span class="tile"><Tile symbol="list.bullet" colour={systemColour(sheet.colour)} size={58} /></span>
                 <!-- svelte-ignore a11y_autofocus -->
                 <nc-text-field class="name" border-style="none" placeholder="List Name" text-alignment="center" return-key-type="done" font="title3.emphasized"
                   text-color={systemColour(sheet.colour)} autofocus={sheet.id === null || undefined} data-testid="list-name"
@@ -66,7 +66,7 @@
   /* Measured on the prototype: the 58 pt tile 19 pt below the row's top, the name's field 12 pt under it (12 pt of padding
      round title-3 bold text, on the tertiary fill, 12 pt corners), the refusal 12 pt under that. */
   .card { display: grid; justify-items: center; row-gap: 12px; width: 100%; padding-block: 8px; }
-  .card img { display: block; margin-top: 11px; }
+  .tile { display: block; margin-top: 11px; }
   .name { box-sizing: border-box; width: 100%; min-height: 49.67px; padding-block: 12px; border-radius: 12px; background: var(--nc-color-tertiary-system-fill); }
   .card:not(:has(.refused)) { padding-bottom: 19px; }
   .refused { font: var(--nc-font-footnote); letter-spacing: var(--nc-tracking-footnote); color: var(--nc-color-system-red); text-align: center; margin-bottom: 11px; }
