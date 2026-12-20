@@ -41,6 +41,24 @@
         "vite": "catalog:",
       },
     },
+    "apps/containers": {
+      "name": "@neocloud/containers",
+      "dependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
+        "svelte": "catalog:",
+      },
+      "devDependencies": {
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "apps/desktop": {
       "name": "@neocloud/desktop",
       "dependencies": {
@@ -119,21 +137,6 @@
     },
     "f7/agents": {
       "name": "@neocloud/agents",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
-    "f7/containers": {
-      "name": "@neocloud/containers",
       "dependencies": {
         "@neocloud/ui": "workspace:*",
         "framework7": "catalog:",
@@ -506,7 +509,7 @@
 
     "@neocloud/chats": ["@neocloud/chats@workspace:apps/chats"],
 
-    "@neocloud/containers": ["@neocloud/containers@workspace:f7/containers"],
+    "@neocloud/containers": ["@neocloud/containers@workspace:apps/containers"],
 
     "@neocloud/desktop": ["@neocloud/desktop@workspace:apps/desktop"],
 

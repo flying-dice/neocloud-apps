@@ -12,10 +12,62 @@ App id `containers`. Rules and commands are in the [root AGENTS.md](../../AGENTS
   web UI is checked against (`bun run spec:extract`). Its baselines are `spec/<device>/<screen>.png` (dark) and
   `screens/` (light).
 - `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`).
-- `src/`: the web UI. Still the Framework7 one: the shell build follows the design.
+- `src/`: the web UI, Svelte on `@neocloud/shell`, laid out as `apps/notes-svelte` (below).
+- `tests/spec/`: the UI spec. `bun run test:spec` builds the app and checks every screen of the prototype on the web
+  build, with the API answered by `fixtures.js` (the prototype's sample data); reports go to `build/spec/`.
+
+`bun run dev` for the dev server (`CONTAINERS_API_ORIGIN=https://<node>` answers the API from a node), `bun run build`
+for the release build, `bun run check` to type-check, `bun run deploy:dev -- containers` (from the root) to deploy.
+
+## How it's built
+
+Places › a place's list › an item's card › its logs (or a recipe's build output), in shell stacks; on iPad the kit's
+`nc-split-view-controller` in three columns (rule 19), the place's + top right of the item's panel (rule 20). The state
+and its rules are `src/store.svelte.ts` and `src/model.ts`; the backend's routes are `src/api.ts`. Sheets are `nc-sheet`s
+(`ContainerSheet.svelte`, `Sheets.svelte`), questions and refusals `nc-alert-controller`s (`Alerts.svelte`), empty and
+failed states `nc-content-unavailable-view`. A container's swipe actions are `nc-action swipe` children of its row; its
+touch-and-hold menu is the kit's `NCContextMenuInteraction`.
+
+The shell has no state tile, item row, card header or repeating form field, so these are the app's own, from kit atoms:
+`Tile.svelte` (a state or resource as a Settings icon, a spinner while Docker works), `ItemRow.svelte` (Files' row, its
+name shortened in the middle), `CardHeader.svelte` (Assistants' card header with its action tiles) and the forms' −/⊕
+rows.
+
+What the node's Docker shares (story 025) comes from `operations` in `GET workspace/docker`: `start`, `stop` and
+`restart` make starting and stopping, `logs` logs, `create` changes, `images`, `volumes` and `networks` their places,
+`build` building. Until the node answers, everything is taken as shared.
+
+## Routes the web UI uses that the backend doesn't serve yet
+
+The backend (`app/main.luau`) lists, inspects, creates, starts, stops and restarts containers, reads logs, lists images,
+volumes and networks and keeps recipes. The web UI also uses, and the fixtures answer, the routes the stories need:
+`DELETE workspace/containers/<id>[?volumes=1]`, `PUT workspace/containers/<id>` (recreate), `POST
+workspace/stacks/<name>/start|stop|restart` (a refusal names `container` and `started`), `DELETE workspace/stacks/<name>`,
+`POST workspace/images/pull`, `POST workspace/images/pull/cancel`, `POST workspace/images/prune` (`freed` bytes), `DELETE
+workspace/images/<id>`, `POST|DELETE workspace/volumes[/<name>]`, `POST workspace/volumes/prune` (`removed` names), `POST|DELETE
+workspace/networks[/<name>]`, `PUT workspace/docker` (`address`), `POST|DELETE recipes/<id>/build`. It reads richer
+shapes than the backend gives today: an inspection's `command`, `entrypoint`, `restart_retries`, `health`, `mounts` (a
+list), `networks`, `env`; a row's `pending` (Docker starting or stopping it); images with `name`, `digest`, `size`
+(bytes), `created` (Docker's words) and `containers` (names); volumes and networks with `created`, `containers`,
+`builtin`; recipes with `last`, `building`, `cancelled` and `output`. Until the backend grows them, its `operations` keep
+the unserved actions out of sight.
 
 ## Where the design departs from the style guide
 
 - The search field sits closer under the bar than the shell puts it, as in Chats and Assistants (the style guide's open
   question).
 - Items' cards draw no title in the bar (the header names the item), as Assistants' card, as Contacts.
+- The search field stays under the bar as the list scrolls (the prototype's), where the shell lets it scroll away.
+- Empty states on a page without search sit about 12 pt above the middle, as SwiftUI sets them (measured).
+
+## Shared needs (the kit and the spec tools)
+
+- Symbols not in the kit's bundled set: `opticaldisc` (Images: `target` stands in), `arrow.clockwise.circle.fill` (the
+  restart tile: `arrow.clockwise`), `arrow.right` (a port's arrow: the → character).
+- `nc-alert-controller`'s card has no `alertdialog` role or name (the app sets them); its message runs paragraphs
+  together; its action sheet's header sits a few points off UIKit's (screens.json `tolerance`).
+- The kit's context menu hangs below a row near the screen's foot, where iOS 18 puts it above (`hold`'s tolerance).
+- `nc-content-unavailable-view`'s secondary button fires nothing (the app slots its own).
+- `nc-list-section` takes a footer's spacing only when it updates itself, not when the section before it gains a footer.
+- The spec tools have no `swipeRight` step, and their `longPress` uses the mouse, which the kit's context menu ignores:
+  `tests/spec/prototype.spec.js` makes both gestures as a finger does.
