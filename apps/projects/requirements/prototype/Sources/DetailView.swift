@@ -9,8 +9,8 @@ struct DetailView: View {
         if let item = model.item, model.showsProject {
             ItemView(item: item, wide: wide)
         } else if !model.showsProject {
-            // No project to open (none yet, or they didn't load): the list column says why; this panel stays blank,
-            // with New Project top right (STYLE-GUIDE rule 20).
+            // No project to open (none yet, still loading, or they didn't load): the list column says why; this panel
+            // stays blank, with New Project top right (STYLE-GUIDE rule 20).
             Color(.systemBackground).ignoresSafeArea()
                 .toolbar { ItemBar(wide: wide) }
         } else {
@@ -54,7 +54,7 @@ struct ItemBar: ToolbarContent {
         } else if wide {
             ToolbarItem(placement: .primaryAction) {
                 Button { model.newProject = true } label: { Label("New Project", systemImage: "plus") }
-                    .disabled(model.failed)
+                    .disabled(model.failed || model.loading)
             }
         }
     }
@@ -241,8 +241,8 @@ struct PageView: View {
                     TextField("Start writing", text: Binding(get: { draft.body }, set: { model.draft?.body = capped($0, Limits.pageBody) }), axis: .vertical)
                         .font(.body)
                         .frame(minHeight: 200, alignment: .topLeading)
-                    if let id {
-                        // As Contacts ends a card being edited with Delete Contact.
+                    if let id, !draft.deletedElsewhere {
+                        // As Contacts ends a card being edited with Delete Contact (not once it is gone).
                         Button(role: .destructive) { deleting = true } label: {
                             Text("Delete Page").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                         }

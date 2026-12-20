@@ -1,0 +1,136 @@
+{
+ "screen": "issue-menu",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749946571,
+ "screenshot": "issue-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    501.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Move to To Do",
+   "frame": [
+    20,
+    501.5,
+    250,
+    43.5
+   ],
+   "identifier": "circle",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    232,
+    514,
+    20,
+    19
+   ],
+   "identifier": "circle",
+   "within": 0,
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    545.5,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Move to Done",
+   "frame": [
+    20,
+    545.5,
+    250,
+    43.5
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    232,
+    558,
+    20,
+    19
+   ],
+   "identifier": "checkmark.circle.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    597,
+    250,
+    43.5
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Delete",
+   "frame": [
+    20,
+    597,
+    250,
+    43.5
+   ],
+   "identifier": "trash",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    232.5,
+    608,
+    19.5,
+    20.5
+   ],
+   "identifier": "trash",
+   "within": 6,
+   "optional": true
+  }
+ ]
+}

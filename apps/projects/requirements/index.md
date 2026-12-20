@@ -54,6 +54,7 @@ never overwrites what they are typing.
 - [An issue is kept as it is changed; a page is kept when the person is done](decisions/005-when-changes-are-kept.md)
 - [The person's version of a page wins over an agent's, once they are told](decisions/006-the-person-wins.md)
 - [On iPad with no project to show, the item panel is blank and offers New Project](decisions/007-ipad-with-no-project.md)
+- [On iPad the board takes the window, and an issue opens over it](decisions/008-the-board-takes-the-window-on-ipad.md)
 
 ## Non-functional requirements
 
@@ -88,8 +89,10 @@ never overwrites what they are typing.
 
 ## Open questions
 
-- On an iPad, the board's three statuses share the list's column, so one status shows with the next peeking, as on a
-  phone. Giving the board the whole window when it is chosen would need a fourth layout; is that wanted?
+- A project's colour tints its name and its add button, as iOS 18 Reminders does. Measured against the bar, in light
+  seven of the eight colours fall short of 4.5:1 for a 17-point title (orange 2.1, green 2.1, teal 2.4, red 3.4, pink
+  3.5, blue 3.8, purple 3.9; indigo 5.4), as the system blue every bar button uses does (3.8); in dark only indigo does
+  (3.4). Follow iOS (as now), or use darker colours for text in light and keep these for tiles?
 - Should an agent be able to delete an issue or a page? Today it can't (stories 016 to 020).
 
 ## Reference links

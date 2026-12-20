@@ -11,7 +11,7 @@ struct ProjectView: View {
 
     var body: some View {
         @Bindable var model = model
-        if let project = model.current, !model.failed {
+        if model.showsProject, let project = model.current {
             Group {
                 switch model.segment {
                 case .issues where project.view == .columns: BoardView(project: project)
@@ -34,6 +34,10 @@ struct ProjectView: View {
             .navigationTitle(project.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar(project) }
+        } else if model.loading {
+            LoadingView()
+                .navigationTitle("Projects")
+                .navigationBarTitleDisplayMode(.inline)
         } else if model.failed {
             ContentUnavailableView {
                 Label("Projects Didn’t Load", systemImage: "exclamationmark.triangle")
@@ -58,6 +62,12 @@ struct ProjectView: View {
     }
 
     @ToolbarContentBuilder private func toolbar(_ project: Project) -> some ToolbarContent {
+        // The project's colour tints its title, as a Reminders list's colour tints its name (STYLE-GUIDE, Colour and
+        // light); the back button and ⋯ keep the app's tint.
+        ToolbarItem(placement: .principal) {
+            Text(project.name).font(.headline).foregroundStyle(project.tint).lineLimit(1).truncationMode(.tail)
+                .accessibilityAddTraits(.isHeader)
+        }
         if model.adding {
             // As Reminders while a new reminder is typed: Done ends adding (STYLE-GUIDE rule 4's add makes way for it).
             ToolbarItem(placement: .confirmationAction) {
@@ -86,15 +96,20 @@ struct ProjectView: View {
     }
 }
 
-/// The primary action of the open project: a new issue (typed in place) or a new page (opened ready to write).
+/// The primary action of the open project: a new issue (typed in place) or a new page (opened ready to write), in the
+/// project's colour (STYLE-GUIDE, Colour and light), wherever it sits: the project's bar (iPhone, the iPad board) or the
+/// item panel's (iPad).
 struct AddButton: View {
     @Environment(AppModel.self) private var model
     var body: some View {
-        if model.segment == .issues {
-            Button { model.adding = true } label: { Label("New Issue", systemImage: "plus") }
-        } else {
-            Button { model.newPage() } label: { Label("New Page", systemImage: "plus") }
+        Group {
+            if model.segment == .issues {
+                Button { model.adding = true } label: { Label("New Issue", systemImage: "plus") }
+            } else {
+                Button { model.newPage() } label: { Label("New Page", systemImage: "plus") }
+            }
         }
+        .tint(model.current?.tint ?? .accentColor)
     }
 }
 
@@ -115,6 +130,7 @@ struct IssueListView: View {
                     Section {
                         ForEach(issues) { issue in
                             IssueRow(project: project, issue: issue, chevron: sizeClass == .compact)
+                                .accessibilityIdentifier("issue-\(project.key(of: issue))")
                                 .tag(Item.issue(project.key(of: issue)))
                                 .draggable(project.key(of: issue))
                                 .contextMenu { IssueMenu(key: project.key(of: issue), status: issue.status, deleting: $deleting) }
@@ -233,8 +249,9 @@ private struct DeleteIssueDialog: ViewModifier {
 
 // MARK: - Issues side by side, as a board
 
-/// Reminders' View as Columns: each status a column of its issues in a rounded group, side by side. Where the three
-/// don't fit, each column is narrower than the space and the next one peeks, and the columns scroll sideways inside
+/// Reminders' View as Columns: each status a column of its issues in a rounded group, side by side. The three share the
+/// width when each gets at least 240 points (an iPad, whose board has the window: decision 008); where they don't fit
+/// (a phone), each column is narrower than the space and the next one peeks, and the columns scroll sideways inside
 /// their own space; the screen never does (story 004).
 struct BoardView: View {
     @Environment(AppModel.self) private var model
@@ -244,7 +261,7 @@ struct BoardView: View {
 
     var body: some View {
         GeometryReader { space in
-            let fits = space.size.width >= 3 * 280 + 2 * 12 + 32
+            let fits = space.size.width >= 3 * 240 + 2 * 12 + 32
             let width = fits ? (space.size.width - 32 - 24) / 3 : min(320, space.size.width - 32 - 40)
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: 12) {
@@ -278,6 +295,7 @@ struct BoardView: View {
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("issue-\(project.key(of: issue))")
                         .draggable(project.key(of: issue)) { IssueRow(project: project, issue: issue, chevron: false).padding(10).frame(width: width) }
                         .contextMenu { IssueMenu(key: project.key(of: issue), status: issue.status, deleting: $deleting) }
                     }

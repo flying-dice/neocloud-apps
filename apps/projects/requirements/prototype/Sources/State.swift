@@ -48,6 +48,8 @@ struct Failure: Equatable { var title: String; var message: String }
     var newProject = false
     /// The projects didn't load.
     var failed = false
+    /// The projects are still loading (story 022): where they will be says so, once.
+    var loading = false
     /// The pages pushed over the open item: a page under the one open, and so on (story 012).
     var path: [Item] = []
     /// Asking whether to delete this project.
@@ -62,8 +64,8 @@ struct Failure: Equatable { var title: String; var message: String }
     }
 
     var current: Project? { store.project(project) }
-    /// A project is open and shown: there are projects, they loaded, and one is chosen.
-    var showsProject: Bool { current != nil && !failed }
+    /// A project is open and shown: there are projects, they have loaded, and one is chosen.
+    var showsProject: Bool { current != nil && !failed && !loading }
 
     func open(project key: String) {
         if project != key { item = nil; path = []; adding = false; draft = nil }

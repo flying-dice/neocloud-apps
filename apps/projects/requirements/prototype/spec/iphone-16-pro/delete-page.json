@@ -1,0 +1,65 @@
+{
+ "screen": "delete-page",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749683186,
+ "screenshot": "delete-page.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "text",
+   "name": "Delete “Design”?",
+   "frame": [
+    24,
+    637.33,
+    354,
+    15.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "text",
+   "name": "The 2 pages under it are deleted with it. You can’t undo this.",
+   "frame": [
+    24,
+    659.33,
+    354,
+    33.67
+   ]
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Delete Page",
+   "frame": [
+    8,
+    718,
+    386,
+    57
+   ]
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    8,
+    783,
+    386,
+    57
+   ]
+  }
+ ]
+}

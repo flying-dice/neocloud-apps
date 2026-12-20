@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797748633444,
+ "launchedAt": 1797749568956,
  "screenshot": "empty-project.png",
  "problems": [],
  "keyboard": null,
@@ -47,7 +47,7 @@
    "name": "Garden",
    "frame": [
     172,
-    68,
+    68.33,
     58.33,
     20.33
    ],
@@ -55,6 +55,18 @@
   },
   {
    "id": 3,
+   "role": "text",
+   "name": "Garden",
+   "frame": [
+    172,
+    68.33,
+    58.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
    "role": "button",
    "name": "More",
    "frame": [
@@ -66,7 +78,7 @@
    "within": 0
   },
   {
-   "id": 4,
+   "id": 5,
    "role": "button",
    "name": "New Issue",
    "frame": [
@@ -78,7 +90,7 @@
    "within": 0
   },
   {
-   "id": 5,
+   "id": 6,
    "role": "img",
    "name": "Selected",
    "frame": [
@@ -92,7 +104,7 @@
    "optional": true
   },
   {
-   "id": 6,
+   "id": 7,
    "role": "text",
    "name": "No Issues",
    "frame": [
@@ -103,7 +115,7 @@
    ]
   },
   {
-   "id": 7,
+   "id": 8,
    "role": "text",
    "name": "Issues you add appear here.",
    "frame": [
@@ -114,7 +126,7 @@
    ]
   },
   {
-   "id": 8,
+   "id": 9,
    "role": "tablist",
    "name": "",
    "frame": [
@@ -125,7 +137,7 @@
    ]
   },
   {
-   "id": 9,
+   "id": 10,
    "role": "button",
    "name": "Issues",
    "frame": [
@@ -135,10 +147,10 @@
     32
    ],
    "selected": true,
-   "within": 8
+   "within": 9
   },
   {
-   "id": 10,
+   "id": 11,
    "role": "button",
    "name": "Pages",
    "frame": [
@@ -147,7 +159,7 @@
     185,
     32
    ],
-   "within": 8
+   "within": 9
   }
  ]
 }

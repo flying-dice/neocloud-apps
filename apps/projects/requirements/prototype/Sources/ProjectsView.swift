@@ -16,7 +16,7 @@ struct ProjectsView: View {
         let matches = model.store.search(model.query)
         List(selection: Binding(get: { wide ? model.project : nil },
                                 set: { if let key = $0 { model.open(project: key); openProject() } })) {
-            if !model.failed {
+            if !model.failed && !model.loading {
                 if model.query.isEmpty {
                     // A list of places: white rows in a rounded group on the grey ground (STYLE-GUIDE rules 10, 11).
                     Section {
@@ -36,7 +36,9 @@ struct ProjectsView: View {
         }
         .listStyle(.insetGrouped)
         .overlay {
-            if model.failed {
+            if model.loading {
+                LoadingView()
+            } else if model.failed {
                 ContentUnavailableView {
                     Label("Projects Didn’t Load", systemImage: "exclamationmark.triangle")
                 } description: {
@@ -58,7 +60,7 @@ struct ProjectsView: View {
         }
         // The house search: on the page's ground under the bar (STYLE-GUIDE rule 3), not in the bar's drawer.
         .safeAreaInset(edge: .top, spacing: 0) {
-            if !model.failed && !model.store.projects.isEmpty {
+            if !model.failed && !model.loading && !model.store.projects.isEmpty {
                 PageSearchBar(text: $model.query).padding(.horizontal, 8).background(Color(.systemGroupedBackground))
             }
         }
@@ -67,8 +69,20 @@ struct ProjectsView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { model.newProject = true } label: { Label("New Project", systemImage: "plus") }
-                    .disabled(model.failed)
+                    .disabled(model.failed || model.loading)
             }
+        }
+    }
+}
+
+/// While the projects load: a spinner and what is coming, where the list will be, read as one status (story 022), as
+/// UIKit's loading configuration and Chats' Loading Chats.
+struct LoadingView: View {
+    var body: some View {
+        // The spinner is silent: the words are the one status read.
+        VStack(spacing: 10) {
+            ProgressView().accessibilityHidden(true)
+            Text("Loading Projects").foregroundStyle(.secondary)
         }
     }
 }
@@ -212,7 +226,14 @@ struct NewProjectView: View {
                 }
             }
             .interactiveDismissDisabled(dirty)
-            .onAppear { nameFocused = true }
+            .onAppear {
+                // The spec's -name and -key: fields as if typed, so the unmet rule shows (story 002).
+                let args = ProcessInfo.processInfo.arguments
+                func value(_ flag: String) -> String? { args.firstIndex(of: flag).flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil } }
+                if let typed = value("-name") { name = capped(typed, Limits.name); key = freeKey(suggestKey(name)) }
+                if let typed = value("-key") { key = capped(typed.uppercased(), Limits.key); keyTouched = true }
+                nameFocused = true
+            }
         }
     }
 

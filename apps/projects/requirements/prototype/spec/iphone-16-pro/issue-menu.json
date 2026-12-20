@@ -1,0 +1,136 @@
+{
+ "screen": "issue-menu",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749651814,
+ "screenshot": "issue-menu.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "row",
+   "name": "",
+   "frame": [
+    76,
+    285.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Move to To Do",
+   "frame": [
+    76,
+    285.33,
+    250,
+    43.67
+   ],
+   "identifier": "circle",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    288.33,
+    297.67,
+    19.67,
+    19
+   ],
+   "identifier": "circle",
+   "within": 0,
+   "optional": true
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    76,
+    329.33,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Move to Done",
+   "frame": [
+    76,
+    329.33,
+    250,
+    43.67
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "selected",
+   "frame": [
+    288.33,
+    341.67,
+    19.67,
+    19
+   ],
+   "identifier": "checkmark.circle.fill",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    76,
+    381,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Delete",
+   "frame": [
+    76,
+    381,
+    250,
+    43.67
+   ],
+   "identifier": "trash",
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "trash",
+   "frame": [
+    288.67,
+    392,
+    19,
+    20.67
+   ],
+   "identifier": "trash",
+   "within": 6,
+   "optional": true
+  }
+ ]
+}

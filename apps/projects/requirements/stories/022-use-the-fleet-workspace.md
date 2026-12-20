@@ -12,8 +12,9 @@ so that I can move between my projects, their issues and their pages wherever I 
 
 - Every other story can be done on an iPhone and on an iPad, portrait and landscape, by touch and with a hardware
   keyboard.
-- On an iPad, the person can read or edit an issue or a page while still seeing the project's list, and can give the
-  issue or page the whole window when they want room.
+- On an iPad, the person can read or edit an issue or a page while still seeing the project's list (its issues one
+  after another, or its pages), and can give the issue or page the whole window when they want room. Side by side, the
+  statuses have the window, and an issue opens over them.
 - While a project loads, the person can tell what is coming and where it will be, and hears one spoken status. A first
   load that fails says so and offers to try again, with nothing left half-drawn.
 - After closing an issue, a question or a new project, the person is back on the thing that opened it, and the keyboard's

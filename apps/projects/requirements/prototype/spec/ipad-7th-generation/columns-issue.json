@@ -1,0 +1,328 @@
+{
+ "screen": "columns-issue",
+ "app": "ProjectsPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797749937031,
+ "screenshot": "columns-issue.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    810,
+    50
+   ],
+   "identifier": "WEB-1"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Website",
+   "frame": [
+    67.5,
+    23,
+    96.5,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    9,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "WEB-1",
+   "frame": [
+    378.5,
+    35,
+    53.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    32,
+    116,
+    746,
+    22
+   ],
+   "value": "Fix the footer links",
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    184,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 7,
+   "role": "text",
+   "name": "Status",
+   "frame": [
+    32,
+    195.75,
+    49,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Status, To Do",
+   "frame": [
+    16,
+    184,
+    778,
+    44
+   ],
+   "within": 6
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "To Do",
+   "frame": [
+    717.5,
+    196,
+    44.5,
+    20.5
+   ],
+   "within": 6
+  },
+  {
+   "id": 10,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    228,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "Type",
+   "frame": [
+    32,
+    239.75,
+    37.5,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Type, Bug",
+   "frame": [
+    16,
+    228,
+    778,
+    44
+   ],
+   "within": 10
+  },
+  {
+   "id": 13,
+   "role": "text",
+   "name": "Bug",
+   "frame": [
+    731.5,
+    240,
+    30.5,
+    20.5
+   ],
+   "within": 10
+  },
+  {
+   "id": 14,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    272,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Priority",
+   "frame": [
+    32,
+    283.75,
+    54.5,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Priority, High",
+   "frame": [
+    16,
+    272,
+    778,
+    44
+   ],
+   "within": 14
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "High",
+   "frame": [
+    726.5,
+    284,
+    35.5,
+    20.5
+   ],
+   "within": 14
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    333.5,
+    778,
+    39
+   ]
+  },
+  {
+   "id": 19,
+   "role": "text",
+   "name": "DESCRIPTION",
+   "frame": [
+    16,
+    333.5,
+    778,
+    39
+   ],
+   "within": 18
+  },
+  {
+   "id": 20,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    372.5,
+    778,
+    108.5
+   ]
+  },
+  {
+   "id": 21,
+   "role": "textbox",
+   "name": "",
+   "frame": [
+    32,
+    383.5,
+    746,
+    86.5
+   ],
+   "value": "The Privacy and Terms links in the footer both open the home page.",
+   "within": 20
+  },
+  {
+   "id": 22,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    481,
+    778,
+    34
+   ]
+  },
+  {
+   "id": 23,
+   "role": "text",
+   "name": "Updated 12 min ago",
+   "frame": [
+    16,
+    481,
+    778,
+    34
+   ],
+   "within": 22
+  },
+  {
+   "id": 24,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    532.5,
+    778,
+    44
+   ]
+  },
+  {
+   "id": 25,
+   "role": "button",
+   "name": "Delete Issue",
+   "frame": [
+    16,
+    532.5,
+    778,
+    44
+   ],
+   "within": 24
+  }
+ ]
+}
