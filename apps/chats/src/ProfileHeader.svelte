@@ -54,19 +54,14 @@
   /* Contacts' card: a grey gradient behind the picture, name and actions, starting below the solid bar (so it is the
      same height wherever the bar sits); light grey in light mode, dark grey in dark mode, where the tiles lighten it
      rather than darken it. */
-  .backdrop { gap: 14px; padding: 8px 16px 16px; background: linear-gradient(rgb(189, 189, 189), rgb(163, 163, 163)); }
+  .backdrop { gap: 14px; padding: 8px 16px 16px;
+    background: linear-gradient(light-dark(rgb(189, 189, 189), rgb(61, 61, 61)), light-dark(rgb(163, 163, 163), rgb(38, 38, 38))); }
   .backdrop h1 { font: var(--nc-font-large-title); font-size: 36px; font-weight: 400; line-height: 1.15; color: #fff; overflow-wrap: anywhere; }
   .backdrop .caption { color: rgba(255, 255, 255, 0.8); }
   .backdrop .actions { margin-top: 4px; }
   .tile { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 58px; padding: 0; border: 0; border-radius: 12px;
-    background: rgba(0, 0, 0, 0.12); color: #fff; font: var(--nc-font-caption1); cursor: pointer; }
+    background: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.1)); color: #fff; font: var(--nc-font-caption1); cursor: pointer; }
   .tile nc-image-view { height: 24px; display: grid; place-items: center; }
   .tile:disabled { opacity: 0.35; cursor: default; }
-  /* Dark mode, as the window takes it from the system (light-dark() would be rewritten by the build to depend on a
-     color-scheme the stylesheet doesn't set). */
-  @media (prefers-color-scheme: dark) {
-    .backdrop { background: linear-gradient(rgb(61, 61, 61), rgb(38, 38, 38)); }
-    .tile { background: rgba(255, 255, 255, 0.1); }
-  }
   .tile:focus-visible { outline: 2px solid var(--nc-tint); outline-offset: 2px; }
 </style>
