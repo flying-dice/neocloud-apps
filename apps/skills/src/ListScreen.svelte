@@ -1,6 +1,7 @@
 <script lang="ts">
   import { counted, placeTitle, visibleSkills } from './model.ts';
   import { app, openForm, openSkill, retry, search } from './store.svelte.ts';
+  import { attrs } from '@neocloud/kit/patterns/attrs.js';
   import TwoLines from './TwoLines.svelte';
 
   // The skills in the chosen place, by name: each its name over the start of its description (rule 11), the search
@@ -12,7 +13,7 @@
 
 {#snippet empty(attributes: Record<string, unknown>)}
   <!-- In the middle of the space below the search field, as SwiftUI lays ContentUnavailableView over a List. -->
-  <nc-content-unavailable-view class={['centered', !!attributes['button-title'] && 'with-action']} {...attributes}></nc-content-unavailable-view>
+  <nc-content-unavailable-view class="centered" {...attributes}></nc-content-unavailable-view>
 {/snippet}
 
 <nc-screen title={placeTitle(app.place)} data-screen="list" data-testid="skills-list">
@@ -23,8 +24,14 @@
   <nc-search placeholder="Search" text={search.text} onsearch={(event: CustomEvent<{ text: string }>) => (search.text = event.detail.text)}></nc-search>
 
   {#if app.failed}
-    {@render empty({ image: 'exclamationmark.triangle', text: 'Skills Didn’t Load', 'secondary-text': 'The node didn’t answer. Check your connection, then try again.',
-      'button-title': 'Try Again', 'button-style': 'gray', onbuttonTapped: retry })}
+    <!-- Try Again is the prototype's .bordered button in ContentUnavailableView's actions: a small grey capsule
+         (84 × 28 pt, subheadline; the kit's small size draws 86 × 28), 20 pt under the description. The view's
+         button-title draws a medium rounded rectangle (96 × 34 pt, body), so the button is its slotted child. -->
+    <nc-content-unavailable-view class="centered with-action" image="exclamationmark.triangle" text="Skills Didn’t Load"
+      secondary-text="The node didn’t answer. Check your connection, then try again.">
+      <nc-button class="action" {@attach attrs({ configuration: 'gray' })} button-size="small" corner-style="capsule"
+        title="Try Again" data-testid="try-again" onprimaryActionTriggered={retry}></nc-button>
+    </nc-content-unavailable-view>
   {:else if !app.loaded}
     {@render empty({ configuration: 'loading', text: 'Loading Skills' })}
   {:else if !skills.length}
@@ -52,7 +59,8 @@
 <style>
   .count { padding: 7px 20px 12px; font: var(--nc-font-footnote); color: var(--nc-color-secondary-label); text-align: center; }
   .centered { box-sizing: border-box; min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px) - 52px - 5px); }
-  /* The prototype's Skills Didn’t Load starts 14 pt above No Skills; centring its taller content (the kit's button is
-     6 pt taller than SwiftUI's) would put it 26 pt above, so a view with a button sits 10 pt lower. */
+  .action { margin-top: 20px; }
+  /* The prototype's Skills Didn’t Load starts 14 pt above No Skills, not the 24 pt that centring its 48.5 pt taller
+     content would put it: SwiftUI sets a view with actions 10 pt lower than centred, so this one sits 10 pt lower. */
   .centered.with-action { margin-top: 20px; min-height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px) - var(--_parent-content-bottom, 0px) - 52px - 5px - 20px); }
 </style>
