@@ -1,0 +1,106 @@
+{
+ "screen": "unavailable",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797750638029,
+ "screenshot": "unavailable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "All Sites"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    0,
+    56.33,
+    77,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    169,
+    68,
+    64.33,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    354.67,
+    63.33,
+    31.33,
+    30
+   ],
+   "identifier": "plus",
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    177,
+    395,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Hosting Unavailable",
+   "frame": [
+    98.5,
+    395,
+    205,
+    92.67
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "This node has no way to publish sites. Whoever runs it can turn hosting on.",
+   "frame": [
+    36.67,
+    490.67,
+    328.67,
+    38
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1110 @@
+{
+ "screen": "places",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797750658484,
+ "screenshot": "places.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    -100,
+    20,
+    420,
+    50
+   ],
+   "identifier": "Pages"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Hide Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Pages",
+   "frame": [
+    135.5,
+    35,
+    49,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    105,
+    288,
+    44
+   ],
+   "selected": true
+  },
+  {
+   "id": 4,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    37.5,
+    118.5,
+    17,
+    17
+   ],
+   "identifier": "globe",
+   "selected": true,
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    72,
+    116.75,
+    61,
+    20.5
+   ],
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "9",
+   "frame": [
+    255,
+    116.75,
+    10.5,
+    20.5
+   ],
+   "selected": true,
+   "within": 3
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    121.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "selected": true,
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    149,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    37.5,
+    162.5,
+    17,
+    17
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "On",
+   "frame": [
+    72,
+    160.75,
+    22.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "6",
+   "frame": [
+    255,
+    160.75,
+    10.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    165.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 8,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    193,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "img",
+   "name": "circle",
+   "frame": [
+    37.5,
+    206.5,
+    17,
+    17
+   ],
+   "identifier": "circle",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 15,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    72,
+    204.75,
+    24.5,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "text",
+   "name": "3",
+   "frame": [
+    255,
+    204.75,
+    10.5,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    209.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 13,
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    237,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    37.5,
+    251,
+    17.5,
+    16
+   ],
+   "identifier": "exclamationmark.triangle",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Missing Folder",
+   "frame": [
+    72,
+    248.75,
+    111,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 21,
+   "role": "text",
+   "name": "1",
+   "frame": [
+    258,
+    248.75,
+    7.5,
+    20.5
+   ],
+   "within": 18
+  },
+  {
+   "id": 22,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    253.5,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 18,
+   "optional": true
+  },
+  {
+   "id": 23,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    298.5,
+    288,
+    39
+   ]
+  },
+  {
+   "id": 24,
+   "role": "text",
+   "name": "SERVER",
+   "frame": [
+    16,
+    298.5,
+    288,
+    39
+   ],
+   "within": 23
+  },
+  {
+   "id": 25,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    337.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 26,
+   "role": "img",
+   "name": "Plain Text Document",
+   "frame": [
+    39,
+    350.5,
+    14,
+    18
+   ],
+   "identifier": "doc.text",
+   "within": 25,
+   "optional": true
+  },
+  {
+   "id": 27,
+   "role": "text",
+   "name": "Log",
+   "frame": [
+    72,
+    349.25,
+    28.5,
+    20.5
+   ],
+   "within": 25
+  },
+  {
+   "id": 28,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    354,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 25,
+   "optional": true
+  },
+  {
+   "id": 29,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    381.5,
+    288,
+    44
+   ]
+  },
+  {
+   "id": 30,
+   "role": "img",
+   "name": "gearshape",
+   "frame": [
+    37,
+    394.5,
+    18,
+    18
+   ],
+   "identifier": "gearshape",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 31,
+   "role": "text",
+   "name": "Settings",
+   "frame": [
+    72,
+    393.25,
+    63,
+    20.5
+   ],
+   "within": 29
+  },
+  {
+   "id": 32,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    280,
+    398,
+    7,
+    11.5
+   ],
+   "identifier": "chevron.forward",
+   "within": 29,
+   "optional": true
+  },
+  {
+   "id": 33,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    425.5,
+    288,
+    34
+   ]
+  },
+  {
+   "id": 34,
+   "role": "text",
+   "name": "The server runs on this machine’s Docker.",
+   "frame": [
+    16,
+    425.5,
+    288,
+    34
+   ],
+   "within": 33
+  },
+  {
+   "id": 35,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    320.5,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Sites"
+  },
+  {
+   "id": 36,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    476,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 35
+  },
+  {
+   "id": 37,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    161,
+    343,
+    66.5
+   ]
+  },
+  {
+   "id": 38,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    357,
+    184.5,
+    20,
+    20
+   ],
+   "identifier": "checkmark.circle.fill",
+   "selected": true,
+   "within": 37,
+   "optional": true
+  },
+  {
+   "id": 39,
+   "role": "text",
+   "name": "Serving 5 Sites",
+   "frame": [
+    393.5,
+    174,
+    114.5,
+    20.5
+   ],
+   "within": 37
+  },
+  {
+   "id": 40,
+   "role": "text",
+   "name": "Docker on this machine",
+   "frame": [
+    393.5,
+    196.5,
+    161,
+    18
+   ],
+   "within": 37
+  },
+  {
+   "id": 41,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    245,
+    343,
+    39
+   ]
+  },
+  {
+   "id": 42,
+   "role": "text",
+   "name": "9 SITES",
+   "frame": [
+    336.5,
+    245,
+    343,
+    39
+   ],
+   "within": 41
+  },
+  {
+   "id": 43,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    284,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 44,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    302,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 43,
+   "optional": true
+  },
+  {
+   "id": 45,
+   "role": "text",
+   "name": "Blog",
+   "frame": [
+    393.5,
+    296,
+    34.5,
+    20.5
+   ],
+   "within": 43
+  },
+  {
+   "id": 46,
+   "role": "text",
+   "name": "studio.local:8081 · blog.home",
+   "frame": [
+    393.5,
+    318.5,
+    202.5,
+    18
+   ],
+   "within": 43
+  },
+  {
+   "id": 47,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    348.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 48,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    366.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 47,
+   "optional": true
+  },
+  {
+   "id": 49,
+   "role": "text",
+   "name": "Demo",
+   "frame": [
+    393.5,
+    360.5,
+    45.5,
+    20.5
+   ],
+   "within": 47
+  },
+  {
+   "id": 50,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    393.5,
+    383,
+    22,
+    18
+   ],
+   "within": 47
+  },
+  {
+   "id": 51,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    413,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 52,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    431,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 51,
+   "optional": true
+  },
+  {
+   "id": 53,
+   "role": "text",
+   "name": "Docs",
+   "frame": [
+    393.5,
+    425,
+    39.5,
+    20.5
+   ],
+   "within": 51
+  },
+  {
+   "id": 54,
+   "role": "text",
+   "name": "docs.home · handbook.home",
+   "frame": [
+    393.5,
+    447.5,
+    199.5,
+    18
+   ],
+   "within": 51
+  },
+  {
+   "id": 55,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    477.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 56,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    495.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 55,
+   "optional": true
+  },
+  {
+   "id": 57,
+   "role": "text",
+   "name": "Photos",
+   "frame": [
+    393.5,
+    489.5,
+    53.5,
+    20.5
+   ],
+   "within": 55
+  },
+  {
+   "id": 58,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    393.5,
+    512,
+    22,
+    18
+   ],
+   "within": 55
+  },
+  {
+   "id": 59,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    542,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 60,
+   "role": "img",
+   "name": "Warning",
+   "frame": [
+    352.5,
+    560,
+    29,
+    29
+   ],
+   "identifier": "exclamationmark.triangle.fill",
+   "within": 59,
+   "optional": true
+  },
+  {
+   "id": 61,
+   "role": "text",
+   "name": "Portfolio",
+   "frame": [
+    393.5,
+    554,
+    64,
+    20.5
+   ],
+   "within": 59
+  },
+  {
+   "id": 62,
+   "role": "text",
+   "name": "The folder is not there.",
+   "frame": [
+    393.5,
+    576.5,
+    155.5,
+    18
+   ],
+   "within": 59
+  },
+  {
+   "id": 63,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    606.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 64,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    624.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 63,
+   "optional": true
+  },
+  {
+   "id": 65,
+   "role": "text",
+   "name": "Recipes and Kitchen Notes from the Allotment",
+   "frame": [
+    393.5,
+    618.5,
+    243.5,
+    20.5
+   ],
+   "within": 63
+  },
+  {
+   "id": 66,
+   "role": "text",
+   "name": "studio.local:8087",
+   "frame": [
+    393.5,
+    641,
+    119,
+    18
+   ],
+   "within": 63
+  },
+  {
+   "id": 67,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    671,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 68,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    689,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 67,
+   "optional": true
+  },
+  {
+   "id": 69,
+   "role": "text",
+   "name": "Shop",
+   "frame": [
+    393.5,
+    683,
+    40,
+    20.5
+   ],
+   "within": 67
+  },
+  {
+   "id": 70,
+   "role": "text",
+   "name": "Off",
+   "frame": [
+    393.5,
+    705.5,
+    22,
+    18
+   ],
+   "within": 67
+  },
+  {
+   "id": 71,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    735.5,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 72,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    753.5,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 71,
+   "optional": true
+  },
+  {
+   "id": 73,
+   "role": "text",
+   "name": "Status",
+   "frame": [
+    393.5,
+    747.5,
+    49,
+    20.5
+   ],
+   "within": 71
+  },
+  {
+   "id": 74,
+   "role": "text",
+   "name": "studio.local:8084 · status.home",
+   "frame": [
+    393.5,
+    770,
+    217,
+    18
+   ],
+   "within": 71
+  },
+  {
+   "id": 75,
+   "role": "row",
+   "name": "",
+   "frame": [
+    336.5,
+    800,
+    343,
+    64.5
+   ]
+  },
+  {
+   "id": 76,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    352.5,
+    818,
+    29,
+    29
+   ],
+   "identifier": "globe",
+   "within": 75,
+   "optional": true
+  },
+  {
+   "id": 77,
+   "role": "text",
+   "name": "Wiki",
+   "frame": [
+    393.5,
+    812,
+    32.5,
+    20.5
+   ],
+   "within": 75
+  },
+  {
+   "id": 78,
+   "role": "text",
+   "name": "studio.local:8086 · wiki.home",
+   "frame": [
+    393.5,
+    834.5,
+    201,
+    18
+   ],
+   "within": 75
+  },
+  {
+   "id": 79,
+   "role": "img",
+   "name": "",
+   "frame": [
+    328.5,
+    70,
+    359,
+    56
+   ],
+   "optional": true
+  },
+  {
+   "id": 80,
+   "role": "searchbox",
+   "name": "Search",
+   "frame": [
+    336.5,
+    80,
+    343,
+    36
+   ],
+   "placeholder": "Search"
+  },
+  {
+   "id": 81,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    342.5,
+    88.5,
+    20.5,
+    18.5
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  },
+  {
+   "id": 82,
+   "role": "button",
+   "name": "Dictate",
+   "frame": [
+    654.5,
+    87,
+    17,
+    22
+   ]
+  },
+  {
+   "id": 83,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    695.5,
+    20,
+    114.5,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 84,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    763.5,
+    30.5,
+    30.5,
+    29.5
+   ],
+   "identifier": "plus",
+   "within": 83
+  },
+  {
+   "id": 85,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    729,
+    452,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 86,
+   "role": "text",
+   "name": "No Site Open",
+   "frame": [
+    725,
+    452,
+    55.5,
+    148.75
+   ]
+  },
+  {
+   "id": 87,
+   "role": "text",
+   "name": "Choose a site from the list.",
+   "frame": [
+    724.75,
+    603.75,
+    56,
+    78
+   ]
+  }
+ ]
+}

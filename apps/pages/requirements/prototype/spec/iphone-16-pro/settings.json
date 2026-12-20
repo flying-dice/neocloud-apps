@@ -1,0 +1,203 @@
+{
+ "screen": "settings",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797750555866,
+ "screenshot": "settings.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Settings"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    0,
+    56.33,
+    77,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Settings",
+   "frame": [
+    167.67,
+    68,
+    66.67,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Port for Hostnames",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ],
+   "value": "80",
+   "within": 3
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "80",
+   "frame": [
+    319.33,
+    147.17,
+    21,
+    20.33
+   ],
+   "within": 3
+  },
+  {
+   "id": 6,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    151.67,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 3,
+   "optional": true
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    49.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Every hostname is served on this port. At 80, addresses are plain names, like blog.home.",
+   "frame": [
+    20,
+    179.33,
+    362,
+    49.67
+   ],
+   "within": 7
+  },
+  {
+   "id": 9,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    246.67,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Docker",
+   "frame": [
+    20,
+    246.67,
+    362,
+    44
+   ],
+   "value": "This Machine",
+   "within": 9
+  },
+  {
+   "id": 11,
+   "role": "text",
+   "name": "This Machine",
+   "frame": [
+    239,
+    258.5,
+    101.33,
+    20.33
+   ],
+   "within": 9
+  },
+  {
+   "id": 12,
+   "role": "img",
+   "name": "Forward",
+   "frame": [
+    354.67,
+    263,
+    6.67,
+    11.67
+   ],
+   "identifier": "chevron.forward",
+   "within": 9,
+   "optional": true
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    290.67,
+    362,
+    65.67
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "The server is one container on this Docker. It’s removed when no site is on, and rebuilt whenever anything changes.",
+   "frame": [
+    20,
+    290.67,
+    362,
+    65.67
+   ],
+   "within": 13
+  }
+ ]
+}

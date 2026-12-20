@@ -1,0 +1,316 @@
+{
+ "screen": "new",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797750741251,
+ "screenshot": "new.png",
+ "problems": [],
+ "keyboard": [
+  0,
+  815,
+  810,
+  265
+ ],
+ "tokens": [
+  {
+   "id": 0,
+   "role": "img",
+   "name": "",
+   "frame": [
+    -35,
+    -90,
+    880,
+    940
+   ],
+   "optional": true
+  },
+  {
+   "id": 1,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    115,
+    60,
+    580,
+    56
+   ],
+   "identifier": "New Site"
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Cancel",
+   "frame": [
+    135,
+    74,
+    60.5,
+    28.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 3,
+   "role": "text",
+   "name": "New Site",
+   "frame": [
+    370,
+    78,
+    70.5,
+    20.5
+   ],
+   "within": 1
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "Add",
+   "frame": [
+    635,
+    74,
+    40,
+    28.5
+   ],
+   "disabled": true,
+   "within": 1
+  },
+  {
+   "id": 5,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    151,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "role": "text",
+   "name": "Name",
+   "frame": [
+    147,
+    162.75,
+    45,
+    20.5
+   ],
+   "within": 5
+  },
+  {
+   "id": 7,
+   "role": "textbox",
+   "name": "Name",
+   "frame": [
+    251,
+    162,
+    412,
+    22
+   ],
+   "placeholder": "Blog",
+   "within": 5
+  },
+  {
+   "id": 8,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    195,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "Folder",
+   "frame": [
+    147,
+    206.75,
+    48.5,
+    20.5
+   ],
+   "within": 8
+  },
+  {
+   "id": 10,
+   "role": "textbox",
+   "name": "Folder",
+   "frame": [
+    251,
+    206,
+    412,
+    22
+   ],
+   "placeholder": "/Users/me/Sites/blog",
+   "within": 8
+  },
+  {
+   "id": 11,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    239,
+    548,
+    34
+   ]
+  },
+  {
+   "id": 12,
+   "role": "text",
+   "name": "The folder on this machine whose files the site serves. Its files are never changed.",
+   "frame": [
+    131,
+    239,
+    548,
+    34
+   ],
+   "within": 11
+  },
+  {
+   "id": 13,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    290.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 14,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    147,
+    302.25,
+    32,
+    20.5
+   ],
+   "within": 13
+  },
+  {
+   "id": 15,
+   "role": "textbox",
+   "name": "Port",
+   "frame": [
+    251,
+    301.5,
+    412,
+    22
+   ],
+   "placeholder": "8081",
+   "within": 13
+  },
+  {
+   "id": 16,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    334.5,
+    548,
+    44
+   ]
+  },
+  {
+   "id": 17,
+   "role": "text",
+   "name": "Hostnames",
+   "frame": [
+    147,
+    346.25,
+    86.5,
+    20.5
+   ],
+   "within": 16
+  },
+  {
+   "id": 18,
+   "role": "textbox",
+   "name": "Hostnames",
+   "frame": [
+    251,
+    345.5,
+    412,
+    22
+   ],
+   "placeholder": "blog.home",
+   "within": 16
+  },
+  {
+   "id": 19,
+   "role": "row",
+   "name": "",
+   "frame": [
+    131,
+    378.5,
+    548,
+    50
+   ]
+  },
+  {
+   "id": 20,
+   "role": "text",
+   "name": "Give the site its own port on this machine, hostnames, or both. Hostnames share the port for hostnames, 80. Separate them with commas or spaces.",
+   "frame": [
+    131,
+    378.5,
+    548,
+    50
+   ],
+   "within": 19
+  },
+  {
+   "id": 21,
+   "role": "button",
+   "name": "Undo",
+   "frame": [
+    15,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantUndo",
+   "disabled": true
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Redo",
+   "frame": [
+    60,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantRedo",
+   "disabled": true
+  },
+  {
+   "id": 23,
+   "role": "button",
+   "name": "Paste",
+   "frame": [
+    105,
+    760,
+    40,
+    55
+   ],
+   "identifier": "assistantPaste:forEvent:",
+   "disabled": true
+  }
+ ]
+}

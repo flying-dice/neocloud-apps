@@ -1,0 +1,154 @@
+{
+ "screen": "unavailable",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPad (7th generation)",
+  "width": 810,
+  "height": 1080,
+  "scale": 2,
+  "safeArea": {
+   "top": 20,
+   "bottom": 0
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797750839153,
+ "screenshot": "unavailable.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    20,
+    375,
+    50
+   ],
+   "identifier": "All Sites"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Show Sidebar",
+   "frame": [
+    5,
+    23,
+    52.5,
+    44
+   ],
+   "identifier": "ToggleSidebar",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "All Sites",
+   "frame": [
+    155.5,
+    35,
+    64.5,
+    20.5
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    163.5,
+    500,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "text",
+   "name": "Hosting Unavailable",
+   "frame": [
+    85,
+    500,
+    205,
+    92.75
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "This node has no way to publish sites. Whoever runs it can turn hosting on.",
+   "frame": [
+    55.75,
+    595.75,
+    263.5,
+    38
+   ]
+  },
+  {
+   "id": 6,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    375,
+    20,
+    435,
+    50
+   ],
+   "identifier": "_TtGC7SwiftUI32NavigationStackHosting"
+  },
+  {
+   "id": 7,
+   "role": "button",
+   "name": "Add Site",
+   "frame": [
+    759.5,
+    30.5,
+    30.5,
+    29.5
+   ],
+   "identifier": "plus",
+   "disabled": true,
+   "within": 6
+  },
+  {
+   "id": 8,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    568.5,
+    510,
+    48,
+    48
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 9,
+   "role": "text",
+   "name": "No Site Open",
+   "frame": [
+    525.5,
+    510,
+    134,
+    92.75
+   ]
+  },
+  {
+   "id": 10,
+   "role": "text",
+   "name": "Sites you add appear here.",
+   "frame": [
+    500.75,
+    605.75,
+    183.5,
+    18
+   ]
+  }
+ ]
+}

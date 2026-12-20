@@ -1,0 +1,130 @@
+{
+ "screen": "settings-port",
+ "app": "PagesPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797750560266,
+ "screenshot": "settings-port.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "navigation",
+   "name": "",
+   "frame": [
+    0,
+    56.33,
+    402,
+    44
+   ],
+   "identifier": "Port for Hostnames"
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "Settings",
+   "frame": [
+    0,
+    56.33,
+    93.33,
+    44
+   ],
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "text",
+   "name": "Port for Hostnames",
+   "frame": [
+    123.67,
+    68,
+    155,
+    20.33
+   ],
+   "within": 0
+  },
+  {
+   "id": 3,
+   "role": "button",
+   "name": "Save",
+   "frame": [
+    339.67,
+    64.33,
+    46.33,
+    28.33
+   ],
+   "disabled": true,
+   "within": 0
+  },
+  {
+   "id": 4,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    135.33,
+    362,
+    44
+   ]
+  },
+  {
+   "id": 5,
+   "role": "text",
+   "name": "Port",
+   "frame": [
+    40,
+    147.17,
+    32,
+    20.33
+   ],
+   "within": 4
+  },
+  {
+   "id": 6,
+   "role": "textbox",
+   "name": "Port",
+   "frame": [
+    144,
+    146.33,
+    218,
+    22
+   ],
+   "value": "80",
+   "placeholder": "80",
+   "within": 4
+  },
+  {
+   "id": 7,
+   "role": "row",
+   "name": "",
+   "frame": [
+    20,
+    179.33,
+    362,
+    65.67
+   ]
+  },
+  {
+   "id": 8,
+   "role": "text",
+   "name": "Every hostname is served on this port. At 80, addresses are plain names, like blog.home. No site can take it as its own port.",
+   "frame": [
+    20,
+    179.33,
+    362,
+    65.67
+   ],
+   "within": 7
+  }
+ ]
+}

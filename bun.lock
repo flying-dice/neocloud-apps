@@ -140,6 +140,24 @@
         "vite": "catalog:",
       },
     },
+    "apps/pages": {
+      "name": "@neocloud/pages",
+      "dependencies": {
+        "@neocloud/kit": "workspace:*",
+        "@neocloud/shell": "workspace:*",
+        "svelte": "catalog:",
+      },
+      "devDependencies": {
+        "@neocloud/pwa": "workspace:*",
+        "@neocloud/tooling": "workspace:*",
+        "@playwright/test": "catalog:",
+        "@sveltejs/ts-content-mapper": "catalog:",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "svelte-check": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "apps/pwadebug": {
       "name": "@neocloud/pwadebug",
       "dependencies": {
@@ -219,21 +237,6 @@
     },
     "f7/notes": {
       "name": "@neocloud/notes",
-      "dependencies": {
-        "@neocloud/ui": "workspace:*",
-        "framework7": "catalog:",
-        "framework7-icons": "catalog:",
-        "framework7-svelte": "catalog:",
-        "svelte": "catalog:",
-      },
-      "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-      },
-    },
-    "f7/pages": {
-      "name": "@neocloud/pages",
       "dependencies": {
         "@neocloud/ui": "workspace:*",
         "framework7": "catalog:",
@@ -539,7 +542,7 @@
 
     "@neocloud/notes-vue": ["@neocloud/notes-vue@workspace:apps/notes-vue"],
 
-    "@neocloud/pages": ["@neocloud/pages@workspace:f7/pages"],
+    "@neocloud/pages": ["@neocloud/pages@workspace:apps/pages"],
 
     "@neocloud/processes": ["@neocloud/processes@workspace:f7/processes"],
 
