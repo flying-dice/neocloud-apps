@@ -98,6 +98,9 @@ When the web UI needs a control the prototype lacks, add it to the prototype and
 - `bun run build` and `bun run check` pass; `bun run test:spec` reports no failures.
 - Run it live in Claude's Simulator panel on the iPhone 17 Pro (iOS 27) and the iPad, light and dark, through the
   screens the stories touch.
+- Record the video demo for the merge request there (`xcrun simctl io <device> recordVideo --codec h264 <file>.mp4`):
+  the change working on each device, orientation and appearance it touches. Upload it to the merge request and embed
+  it under **Demo** in the description (AGENTS.md).
 - Measure what you claim: drive the page with Playwright (scripts in the scratchpad) and read boxes and computed styles
   in light and dark, then look at the screenshot. Count `pageerror`s strictly; expected 4xx replies show as
   `Failed to load resource` and aren't failures.

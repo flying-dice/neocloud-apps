@@ -38,6 +38,7 @@ Dependency versions the house stack shares (Svelte, Vite, the kit's and the shel
 - **Shared code goes in `packages/*`.** If two apps need the same style or config, move it there. Don't copy it between apps.
 - **Boy-scout.** Process fixes a change runs into (a flaky step, a missing pin, a stale instruction) stay in that change.
 - **Push once.** If CI fails, reproduce the failure locally before fixing it. Don't debug by pushing.
+- **A video demo for every visual change.** A merge request that changes what a person sees (an app's web UI, a shell or kit element, the launcher, a prototype) carries a video of it working, so it can be approved from the video. Record the built app running on the iOS simulators the change touches: the iPhone 17 Pro on iOS 27, and the iPad (7th generation) for iPad layouts, in each orientation and appearance the change affects (`xcrun simctl io <device> recordVideo --codec h264 <file>.mp4`). Show the before state where it helps, then the change doing what the issue asks. Upload the video to the merge request and put it in the description under **Demo**. Recordings go in the session scratchpad, never in the repo. A change nobody can see (CI, tooling, docs) says "No visual change" there instead.
 - **Commits** are made only when the user asks. End messages with the session's attribution lines.
 - **Secrets** never go into files or commits. Scratch output (screenshots, test scripts) goes in the session scratchpad, never in the repo.
 

@@ -4,7 +4,7 @@
 # merge request at its current commit or asks for changes; each new push is reviewed again.
 
 include:
-  - component: $CI_SERVER_FQDN/flying-dice/barricade/barricade@2.3.1
+  - component: $CI_SERVER_FQDN/flying-dice/barricade/barricade@2.4.0
 
 workflow:
   rules:

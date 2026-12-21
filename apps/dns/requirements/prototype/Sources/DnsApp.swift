@@ -244,9 +244,9 @@ struct PadRoot: View {
 }
 
 /// At rest the list sits beside the name (balanced: tiled). With the places out, the system's own layout: all three
-/// tiled in landscape; in portrait the places push the list and the name aside and dim the name, which keeps its width
-/// (UIKit's displace, as the kit's nc-split-view-controller does below 1000 points), instead of squeezing it to a
-/// sliver. Tapping the dimmed name puts the places away.
+/// tiled where they fit; otherwise (portrait, and landscape on the smaller iPads) the places push the list and the name
+/// aside and dim the name, which keeps its width (UIKit's displace), instead of squeezing it to a sliver. Tapping the
+/// dimmed name puts the places away.
 struct ColumnsStyle: ViewModifier {
     let placesShown: Bool
     func body(content: Content) -> some View {
