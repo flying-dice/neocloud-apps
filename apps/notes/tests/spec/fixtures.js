@@ -1,10 +1,10 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift, Sample) in the API's shapes (app/main.luau),
 // so the web UI shows what the prototype shows while it is checked against its spec. Times count back from when the
-// prototype started, as its own do. Writes succeed and change nothing; `mode` is the screen's `web.api`: "empty" (no
+// prototype started, as its own do. Writes survive board refreshes; `mode` is the screen's `web.api`: "empty" (no
 // notes), "fail-saves" (every save fails), or none. `query.text` is the search's words, when the path comes without them.
 const MINUTE = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
 
-const folders = [
+const sampleFolders = [
   { id: 1, name: 'Notes' },
   { id: 2, name: 'Work' },
   { id: 3, name: 'Recipes' },
@@ -51,30 +51,51 @@ const summary = ({ text, ...note }) => ({ ...note, title: (lines(text)[0] ?? '')
 
 /** Answers the app's requests (check.js openScreen's `api`). */
 export function notesApi(at = Date.now(), mode, query = { text: '' }) {
+  const folders = sampleFolders.slice();
+  let nextId = 101;
   const all = mode === 'empty' ? [] : notes(at);
   const find = id => all.find(note => note.id === id);
   return (method, path, body) => {
     const [route, search = ''] = path.split('?');
-    if (method === 'GET' && route === 'board') return { folders, notes: all.map(summary).sort((a, b) => b.edited - a.edited) };
+    if (method === 'GET' && route === 'board') return { folders, notes: all.filter(n => n.text.trim()).map(summary).sort((a, b) => b.edited - a.edited) };
     if (method === 'GET' && route === 'search') {
       const words = (new URLSearchParams(search).get('q') ?? query.text).toLowerCase().split(/\s+/).filter(Boolean);
       return { ids: words.length ? all.filter(n => n.deleted === null && words.every(w => n.text.toLowerCase().includes(w))).sort((a, b) => b.edited - a.edited).map(n => n.id) : [] };
     }
-    if (method === 'POST' && route === 'notes') return { id: 101, folder: body?.folder ?? 1, text: '', pinned: false, edited: at, deleted: null };
-    if (method === 'POST' && route === 'folders') return { id: 102, name: String(body?.name ?? '').trim() };
-    const one = route.match(/^notes\/(\d+)(?:\/(\w+))?$/);
-    if (one) {
-      const note = find(Number(one[1])) ?? (Number(one[1]) === 101 ? { id: 101, folder: 1, text: '', pinned: false, edited: at, deleted: null } : null);
-      if (!note) return { status: 404, body: { error: 'There is no such note.' } };
-      if (method === 'GET' && !one[2]) return note;
-      if (method === 'PUT') return mode === 'fail-saves' ? { status: 500, body: { error: 'The node didn’t answer.' } } : { ...note, text: body?.text ?? note.text, edited: at };
-      if (method === 'DELETE') return { ok: true };
-      if (one[2] === 'pin') return { ...note, pinned: !!body?.pinned };
-      if (one[2] === 'move') return { ...note, folder: body?.folder ?? note.folder };
-      if (one[2] === 'trash') return { ...note, deleted: at, pinned: false };
-      if (one[2] === 'recover') return { ...note, deleted: null };
+    if (method === 'POST' && route === 'notes') {
+      const note = { id: nextId++, folder: body.folder, text: '', pinned: false, edited: at, deleted: null };
+      all.push(note);
+      return note;
     }
-    if (method === 'DELETE' && /^folders\/\d+$/.test(route)) return { ok: true };
+    if (method === 'POST' && route === 'folders') {
+      const folder = { id: nextId++, name: body.name.trim() };
+      folders.push(folder);
+      return folder;
+    }
+    const one = route.match(/^notes\/(\d+)(?:\/(\w+))?$/);
+    if (!one) return undefined;
+    const note = find(Number(one[1]));
+    if (!note) return { status: 404, body: { error: 'There is no such note.' } };
+    const action = one[2];
+    if (method === 'GET' && !action) return note;
+    if (method === 'PUT' && !action) {
+      if (mode === 'fail-saves') return { status: 500, body: { error: 'The node didn’t answer.' } };
+      if (body.text !== note.text) Object.assign(note, { text: body.text, edited: at });
+      return note;
+    }
+    if (method === 'DELETE' && !action) {
+      all.splice(all.indexOf(note), 1);
+      return { ok: true };
+    }
+    if (method !== 'POST') return undefined;
+    if (action === 'pin') return Object.assign(note, { pinned: body.pinned });
+    if (action === 'move') return Object.assign(note, { folder: body.folder });
+    if (action === 'trash') {
+      if (note.text.trim()) return Object.assign(note, { deleted: at, pinned: false });
+      all.splice(all.indexOf(note), 1);
+      return null;
+    }
+    if (action === 'recover') return Object.assign(note, { deleted: null });
     return undefined;
   };
 }

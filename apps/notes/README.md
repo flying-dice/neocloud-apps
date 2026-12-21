@@ -17,6 +17,23 @@ add to them. App id `notes`. Rules and commands are in the [root AGENTS.md](../.
 `bun run dev` for the dev server (`NOTES_API_ORIGIN=https://<node>` proxies `/api` to a node), `bun run build`,
 `bun run check`, and `bun run deploy:dev` (from this folder) to deploy it to the dev namespace.
 
+## Checking the stories
+
+Run `bun run features:prototype` on a Mac with the iPhone 16 Pro simulator, then `bun run test:spec`.
+Commit [the generated results](tests/features/prototype-results.json) with the [features](tests/features/).
+Changing a filename, scenario name or step makes its proof stale. The web run refuses missing or failed
+proofs. Rerun after changing the prototype or a starting screen too, since those changes leave the words intact.
+
+Each browser test gets a fresh copy of the sample board at the captured time. Changes survive the next poll.
+[Playwright](tests/spec/notes.spec.js) covers keyboard undo, editor values, text limits, narrow and wide
+windows, retries and the second writer in story 010. The SwiftUI sample has no agent connection, so the
+browser test simulates an agent editing and creating notes during a connection drop.
+
+Stories 011–014 need integration tests against a node for the agent operations, including validation,
+folder lookup, append semantics and the 20,000-character limit. Database expiry after 30 days, recovery
+when the original folder is gone and delivery between live clients also need a node. Folder creation and
+deletion and permanent removal confirmation paths are tracked separately in !29.
+
 ## How it's built
 
 Folders › a place's notes › a note, in shell stacks: on a phone one stack opening on All Notes with Folders behind its
