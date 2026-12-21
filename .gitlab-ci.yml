@@ -56,13 +56,11 @@ check:
     - bun run check
 
 # The UI spec: each app built and checked screen by screen against its SwiftUI prototype
-# (packages/tooling/prototype-spec). This is the check that the product matches the design. It reports but doesn't
-# block until the Linux runner measures text the same as macOS (flying-dice/nc/neocloud-apps#9).
+# (packages/tooling/prototype-spec). This is the check that the product matches the design, and it blocks.
 spec:
   extends: .spec-apps
   stage: test
   needs: [build]
-  allow_failure: true
   script:
     - cd apps/$APP
     - bunx playwright install --with-deps --only-shell chromium
