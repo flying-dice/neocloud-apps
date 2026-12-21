@@ -60,9 +60,8 @@
     requestAnimationFrame(() => requestAnimationFrame(() => field.becomeFirstResponder?.()));
   };
 
-  /** Clears the alert when it is still the one that went (not one shown in its place since). */
-  // The kit dismisses an alert before it runs the answer (as UIKit does, so an answer can present another alert), so a
-  // dismissal clears the alert a task later, after the answer, and only if the answer hasn't put up another (#26).
+  /** Clears the alert a task later, and only if it is still the one that went: the kit dismisses an alert before it
+   *  runs the answer (as UIKit does, so an answer can present another alert), and the answer needs it until then (#26). */
   const dismissed = (alert: Alert) => () => setTimeout(() => { if (app.alert === alert) app.alert = null; });
   const forever = (id: number) => titleOf(app.note?.id === id ? app.note.text : summaryOf(id)?.title ?? '');
   const moving = (n: number) => n === 0 ? 'The folder is empty.' : n === 1 ? 'Its note will move to Recently Deleted.' : `Its ${n} notes will move to Recently Deleted.`;
