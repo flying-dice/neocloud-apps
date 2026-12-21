@@ -1,6 +1,6 @@
 // An app's features: what a person can do with it, as Gherkin scenarios in tests/features/*.feature, one file per
 // story. Each scenario runs on the SwiftUI prototype first (run.mjs, through FeatureRunner.swift), which proves the
-// design does what the story asks, and then on the web app (webSteps, in Playwright), which proves the build does the
+// design does what the story asks, and then on the web app (featureStep, in Playwright), which proves the build does the
 // same. The web refuses a scenario the prototype hasn't passed as written.
 //
 // Scenarios use one small set of steps, written as a person would say them and run the same way on both:
@@ -88,7 +88,7 @@ async function find(page, name) {
   return { x: x + width / 2, y: y + height / 2 };
 }
 
-/** The text of what is named, through shadow roots: the elements whose label is the name. */
+/** The text of what is named, through shadow roots: the elements whose label is the name; null when none is. */
 const textOf = (page, name) => page.evaluate(name => {
   const texts = [];
   const visit = root => {
@@ -98,7 +98,7 @@ const textOf = (page, name) => page.evaluate(name => {
     }
   };
   visit(document);
-  return texts.join('\n');
+  return texts.length ? texts.join('\n') : null;
 }, name);
 
 const WAIT = 5000;
@@ -112,7 +112,7 @@ async function until(check, timeout = WAIT) {
 }
 
 /** Runs one step on the web page, as a person would; throws when what it expects isn't so. */
-export async function webStep(page, { action: step, text }) {
+export async function featureStep(page, { action: step, text }) {
   const target = async name => {
     let point = null;
     await until(async () => (point = await find(page, name)));
@@ -135,12 +135,17 @@ export async function webStep(page, { action: step, text }) {
   } else if (step.notSee) {
     if (!(await until(async () => !(await find(page, step.notSee))))) throw new Error(`${text}: "${step.notSee}" is still on screen.`);
   } else if (step.shows) {
-    if (!(await until(async () => normalise(await textOf(page, step.shows)).includes(normalise(step.text)))))
-      throw new Error(`${text}: "${step.shows}" holds "${(await textOf(page, step.shows)).slice(-300)}".`);
+    if (!(await until(async () => normalise(await textOf(page, step.shows)).includes(normalise(step.text))))) {
+      const held = await textOf(page, step.shows);
+      throw new Error(held === null ? `${text}: nothing named "${step.shows}" on screen.` : `${text}: "${step.shows}" holds "${held.slice(-300)}".`);
+    }
   } else if (step.notShows) {
     // Given a moment to arrive, as it would be.
     await page.waitForTimeout(1000);
-    if (normalise(await textOf(page, step.notShows)).includes(normalise(step.text))) throw new Error(`${text}: "${step.notShows}" shows "${step.text}".`);
+    const held = await textOf(page, step.notShows);
+    // Only something on screen can be said not to show the text.
+    if (held === null) throw new Error(`${text}: nothing named "${step.notShows}" on screen.`);
+    if (normalise(held).includes(normalise(step.text))) throw new Error(`${text}: "${step.notShows}" shows "${step.text}".`);
   }
   // Let what the step started settle, as the prototype's runner does.
   await page.waitForTimeout(500);

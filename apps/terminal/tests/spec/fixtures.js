@@ -95,7 +95,8 @@ export function terminalFixtures(query = '', at = Date.now()) {
     if (method === 'POST' && path === 'session') {
       if (state === 'starting') return new Promise(() => {});
       // A start that fails fails once: Try Again then starts the shell (story 006).
-      const first = opened++ === 0;
+      opened += 1;
+      const first = opened === 1;
       if (state === 'failed' && first) return { status: 503, body: { error: 'The shell couldn’t be started.' } };
       if (state === 'refused' && first) return { status: 403, body: { error: 'Open Terminal directly to use a session.', code: 'wrong-origin' } };
       const id = 'fresh-' + opened;

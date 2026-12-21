@@ -101,9 +101,9 @@ scenarios in `tests/features/<nnn>-<story>.feature`, one file per story, run on 
 app, with the same words (`packages/tooling/prototype-features`, as `apps/terminal`).
 
 - Each scenario starts `Given the "<screen>" screen`, a screen of `screens.json`, and uses only the steps listed in
-  `prototype-features/features.js`: tap, touch and hold, swipe left, type, I see, I don't see, and `"<name>" shows
-  "<text>"`. Names are what a person reads on screen. A step an app needs and the list lacks is added there, for every
-  app, on both sides (`FeatureRunner.swift` and `webStep`).
+  `prototype-features/features.js`: tap, touch and hold, swipe left, type, I see, I don't see, `"<name>" shows "<text>"`
+  and `"<name>" doesn't show "<text>"`. Names are what a person reads on screen. A step an app needs and the list lacks is added there, for every
+  app, on both sides (`FeatureRunner.swift` and `featureStep`).
 - The features name controls, so they sit with the tests, not the stories: a story stays free of interface, and its
   feature says how the design does it.
 - `bun run features:prototype` plays every scenario on the prototype in the Simulator and writes

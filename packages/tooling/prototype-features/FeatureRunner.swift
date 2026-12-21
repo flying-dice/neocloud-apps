@@ -63,12 +63,15 @@ final class PrototypeFeatureRunner: XCTestCase {
         } else if let name = step["notSee"] {
             if !until({ self.shown(name, in: app, wait: 0) == nil }) { return "\"\(name)\" is still on screen" }
         } else if let name = step["shows"], let text = step["text"] {
-            if !until({ self.value(of: name, in: app).localizedCaseInsensitiveContains(text) }) {
-                return "\"\(name)\" holds \"\(value(of: name, in: app))\""
+            if !until({ self.value(of: name, in: app)?.localizedCaseInsensitiveContains(text) == true }) {
+                guard let held = value(of: name, in: app) else { return "nothing named \"\(name)\" on screen" }
+                return "\"\(name)\" holds \"\(held)\""
             }
         } else if let name = step["notShows"], let text = step["text"] {
             Thread.sleep(forTimeInterval: 1)
-            if value(of: name, in: app).localizedCaseInsensitiveContains(text) { return "\"\(name)\" shows \"\(text)\"" }
+            // Only something on screen can be said not to show the text.
+            guard let held = value(of: name, in: app) else { return "nothing named \"\(name)\" on screen" }
+            if held.localizedCaseInsensitiveContains(text) { return "\"\(name)\" shows \"\(text)\"" }
         } else {
             return "no such step"
         }
@@ -91,8 +94,9 @@ final class PrototypeFeatureRunner: XCTestCase {
         return found
     }
 
-    private func value(of name: String, in app: XCUIApplication) -> String {
-        guard let element = shown(name, in: app, wait: 0) else { return "" }
+    /// What the element with that name holds, or nil when nothing with that name is on screen.
+    private func value(of name: String, in app: XCUIApplication) -> String? {
+        guard let element = shown(name, in: app, wait: 0) else { return nil }
         return (element.value as? String) ?? element.label
     }
 

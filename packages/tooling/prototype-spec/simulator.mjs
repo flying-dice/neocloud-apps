@@ -27,7 +27,8 @@ export const projectName = prototypeDir => readFileSync(join(prototypeDir, 'proj
 
 /**
  * Builds the prototype and its UI-test target, then runs one test class of it with the environment given (each key
- * reaches the test without its TEST_RUNNER_ prefix). Returns the test's exit status.
+ * reaches the test without its TEST_RUNNER_ prefix). Returns the test's exit status; throws when the prototype
+ * doesn't build.
  */
 export function runPrototypeTest({ prototypeDir, device, testClass, env }) {
   const project = projectName(prototypeDir);
@@ -35,7 +36,7 @@ export function runPrototypeTest({ prototypeDir, device, testClass, env }) {
   // Build the app and the tests first: `test` alone may reuse a stale app.
   const xcode = ['-scheme', project, '-destination', `id=${device.udid}`, '-derivedDataPath', 'build', '-quiet'];
   const built = spawnSync('xcodebuild', ['build-for-testing', ...xcode], { cwd: prototypeDir, stdio: 'inherit' });
-  if (built.status !== 0) { console.error('The prototype did not build.'); process.exit(1); }
+  if (built.status !== 0) throw new Error('The prototype did not build.');
   const test = spawnSync('xcodebuild', ['test-without-building', ...xcode, `-only-testing:${project}Spec/${testClass}`], {
     cwd: prototypeDir, stdio: 'inherit',
     env: { ...process.env, ...Object.fromEntries(Object.entries(env).map(([key, value]) => ['TEST_RUNNER_' + key, value])) },

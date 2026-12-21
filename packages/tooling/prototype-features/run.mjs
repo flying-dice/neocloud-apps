@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Runs an app's features (tests/features/*.feature) on its SwiftUI prototype, and records which pass.
 //
-//   bun ../../packages/tooling/prototype-features/run.mjs [--device "iPhone 16 Pro"] [--udid <simulator>]
+//   bun ../../packages/tooling/prototype-features/run.mjs [--device "iPhone 16 Pro"] [--udid <simulator>] [--app <app folder>]
 //
 // Run from an app folder. It plays each scenario in the Simulator through FeatureRunner.swift, opening its screen as
 // the UI spec does (requirements/prototype/spec/screens.json), and writes tests/features/prototype-results.json: each
