@@ -51,6 +51,11 @@
     return () => { clearInterval(poll); document.removeEventListener('visibilitychange', back); window.removeEventListener('beforeunload', leaving); };
   });
 
+  // The kit dismisses before delivering the answer. Keep its target until the handler runs,
+  // and leave any newer question alone (as in Notes).
+  const dismissed = (question: typeof app.asking) => () => setTimeout(() => {
+    if (app.asking === question) app.asking = null;
+  });
   const deleting = $derived(app.asking?.kind === 'delete-note' ? noteById(app.asking.id) : undefined);
   const droppingNotebook = $derived(app.asking?.kind === 'delete-notebook' ? app.notebooks.find(n => n.id === (app.asking as { id: number }).id) : undefined);
 </script>
@@ -82,14 +87,14 @@
     <notebooks-alert presented title={`Delete “${deleting.title}”?`}
       message="Links to it in other notes stay, and lead to a new, empty note. You can’t undo this."
       onactionTriggered={(event: CustomEvent<{ title: string }>) => { const id = deleting.id; app.asking = null; if (event.detail?.title === 'Delete') void deleteNote(id); }}
-      ondidDismiss={() => (app.asking = null)}>
+      ondidDismiss={dismissed(app.asking)}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
     </notebooks-alert>
   {:else if droppingNotebook}
     <notebooks-alert presented title={`Delete “${droppingNotebook.name}”?`} message="Its notes are deleted with it. You can’t undo this."
       onactionTriggered={(event: CustomEvent<{ title: string }>) => { const id = droppingNotebook.id; app.asking = null; if (event.detail?.title === 'Delete') void deleteNotebook(id); }}
-      ondidDismiss={() => (app.asking = null)}>
+      ondidDismiss={dismissed(app.asking)}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
     </notebooks-alert>
