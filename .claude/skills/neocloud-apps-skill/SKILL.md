@@ -69,7 +69,8 @@ quick change to an app that is already built this way.
 
 ## Working rules
 
-- **Commits** only when the user asks. End messages with the session's attribution lines.
+- **Commits** only when the user asks, as Conventional Commits whose description says what a person gains
+  (AGENTS.md). End messages with the session's attribution lines.
 - **Secrets** never go in files or commits. A token the user pastes goes straight to where it's used.
 - **Scratch output** (screenshots, measuring scripts, extracted data) goes in the session's scratchpad, never the repo.
 - **Show running work live** in Claude's Simulator panel: the iPhone 17 Pro on iOS 27, and the iPad (7th generation).
