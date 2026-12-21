@@ -83,16 +83,23 @@ function chats() {
   ];
 }
 
-/** Answers the app's requests (check.js openScreen's `api`), its times counting back from `at` (the prototype's start). */
+/** Answers the app's requests (check.js openScreen's `api`), its times counting back from `at` (the prototype's start).
+ *  A change or a delete is kept and answered with the chat as it now is, as the backend does (the features). */
 export function chatsApi(at = Date.now()) {
   now = at;
-  const all = chats();
+  let all = chats();
   const summary = ({ items, ...rest }) => rest;
-  return (method, path) => {
+  return (method, path, body) => {
     if (method === 'GET' && path === 'agents') return { agents, chats: all.map(summary), providers };
     if (method === 'GET' && path === 'choices') return { images: ['sysadmin:latest', 'ghcr.io/example/coder:1.4'], secrets: [], skills: ['flying-dice-infra', 'release-notes'] };
     const one = path.match(/^chats\/(\d+)$/);
-    if (one) { const found = all.find(c => c.id === Number(one[1])); return found ?? { status: 404, body: { error: 'There is no such chat.' } }; }
+    if (one) {
+      const found = all.find(c => c.id === Number(one[1]));
+      if (!found) return { status: 404, body: { error: 'There is no such chat.' } };
+      if (method === 'PATCH') { Object.assign(found, body ?? {}); return found; }
+      if (method === 'DELETE') { all = all.filter(c => c !== found); return { ok: true }; }
+      return found;
+    }
     if (method !== 'GET') return { ok: true };
     return undefined;
   };
