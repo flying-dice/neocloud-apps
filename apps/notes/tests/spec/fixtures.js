@@ -49,32 +49,44 @@ function notes(now) {
 const lines = text => text.split(/\r\n|[\n\r\u2028\u2029]/).map(line => line.trim()).filter(Boolean);
 const summary = ({ text, ...note }) => ({ ...note, title: (lines(text)[0] ?? '').slice(0, 120) || 'New Note', preview: lines(text)[1] ?? 'No additional text' });
 
-/** Answers the app's requests (check.js openScreen's `api`). */
+/** Answers the app's requests (check.js openScreen's `api`). It keeps what the app adds and deletes, as the backend
+ *  does, so the board the app loads again afterwards shows the change (the features, tests/features). */
 export function notesApi(at = Date.now(), mode, query = { text: '' }) {
-  const all = mode === 'empty' ? [] : notes(at);
+  let all = mode === 'empty' ? [] : notes(at);
+  let shelf = [...folders];
   const find = id => all.find(note => note.id === id);
   return (method, path, body) => {
     const [route, search = ''] = path.split('?');
-    if (method === 'GET' && route === 'board') return { folders, notes: all.map(summary).sort((a, b) => b.edited - a.edited) };
+    if (method === 'GET' && route === 'board') return { folders: shelf, notes: all.map(summary).sort((a, b) => b.edited - a.edited) };
     if (method === 'GET' && route === 'search') {
       const words = (new URLSearchParams(search).get('q') ?? query.text).toLowerCase().split(/\s+/).filter(Boolean);
       return { ids: words.length ? all.filter(n => n.deleted === null && words.every(w => n.text.toLowerCase().includes(w))).sort((a, b) => b.edited - a.edited).map(n => n.id) : [] };
     }
     if (method === 'POST' && route === 'notes') return { id: 101, folder: body?.folder ?? 1, text: '', pinned: false, edited: at, deleted: null };
-    if (method === 'POST' && route === 'folders') return { id: 102, name: String(body?.name ?? '').trim() };
+    if (method === 'POST' && route === 'folders') {
+      const folder = { id: 102, name: String(body?.name ?? '').trim() };
+      shelf = [...shelf, folder];
+      return folder;
+    }
     const one = route.match(/^notes\/(\d+)(?:\/(\w+))?$/);
     if (one) {
       const note = find(Number(one[1])) ?? (Number(one[1]) === 101 ? { id: 101, folder: 1, text: '', pinned: false, edited: at, deleted: null } : null);
       if (!note) return { status: 404, body: { error: 'There is no such note.' } };
       if (method === 'GET' && !one[2]) return note;
       if (method === 'PUT') return mode === 'fail-saves' ? { status: 500, body: { error: 'The node didn’t answer.' } } : { ...note, text: body?.text ?? note.text, edited: at };
-      if (method === 'DELETE') return { ok: true };
+      if (method === 'DELETE') { all = all.filter(n => n !== note); return { ok: true }; }
       if (one[2] === 'pin') return { ...note, pinned: !!body?.pinned };
       if (one[2] === 'move') return { ...note, folder: body?.folder ?? note.folder };
       if (one[2] === 'trash') return { ...note, deleted: at, pinned: false };
       if (one[2] === 'recover') return { ...note, deleted: null };
     }
-    if (method === 'DELETE' && /^folders\/\d+$/.test(route)) return { ok: true };
+    if (method === 'DELETE' && /^folders\/\d+$/.test(route)) {
+      // Its notes wait among the deleted ones, and blank ones are gone (story 005).
+      const id = Number(route.split('/')[1]);
+      shelf = shelf.filter(f => f.id !== id);
+      all = all.filter(n => !(n.folder === id && !n.text.trim())).map(n => n.folder === id && n.deleted === null ? { ...n, deleted: at, pinned: false } : n);
+      return { ok: true };
+    }
     return undefined;
   };
 }

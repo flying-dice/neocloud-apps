@@ -1,0 +1,31 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "ece8bfa28db2": {
+   "feature": "005-organise-in-folders.feature",
+   "scenario": "Saving a new folder adds it",
+   "passed": true
+  },
+  "791b46e981b3": {
+   "feature": "005-organise-in-folders.feature",
+   "scenario": "Confirming the delete removes the folder",
+   "passed": true
+  },
+  "e2a551935115": {
+   "feature": "005-organise-in-folders.feature",
+   "scenario": "Cancelling keeps the folder",
+   "passed": true
+  },
+  "c1a9ddd666c4": {
+   "feature": "008-delete-forever.feature",
+   "scenario": "Confirming deletes the note for good",
+   "passed": true
+  },
+  "fa5042da16c2": {
+   "feature": "008-delete-forever.feature",
+   "scenario": "Cancelling keeps the note",
+   "passed": true
+  }
+ }
+}

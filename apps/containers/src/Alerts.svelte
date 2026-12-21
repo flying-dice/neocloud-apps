@@ -8,11 +8,14 @@
   // The questions and refusals (decisions 003 and 005): a refusal is an alert with Docker's words, Copy and OK; removing
   // asks, with the choices as its buttons, as an action sheet (each choice the whole width); a refusal the app can tell
   // before asking Docker is an alert with only OK.
-  const dismiss = () => (app.alert = null);
+  // The kit dismisses an alert before it runs the answer (as UIKit does, so an answer can present another alert), so a
+  // dismissal clears the alert a task later, after the answer, and only if the answer hasn't put up another (#26).
+  const dismiss = () => { const asked = app.alert; setTimeout(() => { if (app.alert === asked) app.alert = null; }); };
+  // The answer runs while the alert still holds what it asks about, then the alert goes, unless the answer put up another.
   const chose = (handlers: (() => void)[]) => (event: CustomEvent<{ index: number }>) => {
-    const handler = handlers[event.detail?.index ?? -1];
-    app.alert = null;
-    handler?.();
+    const asked = app.alert;
+    handlers[event.detail?.index ?? -1]?.();
+    if (app.alert === asked) app.alert = null;
   };
   /** The alert's card is what VoiceOver reads as the alert, named by its title (the kit's card has no role yet: a
    *  shared need). */

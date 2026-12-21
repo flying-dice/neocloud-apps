@@ -80,15 +80,20 @@ final class PrototypeFeatureRunner: XCTestCase {
 
     /// The front-most element with that label (or identifier) that is on screen, waiting up to `wait` seconds for it.
     private func shown(_ name: String, in app: XCUIApplication, wait: TimeInterval = 5) -> XCUIElement? {
-        let query = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR identifier == %@", name, name))
+        let named = NSPredicate(format: "label == %@ OR identifier == %@", name, name)
         let window = app.windows.firstMatch.frame
-        var found: XCUIElement?
-        _ = until(timeout: wait) {
-            // The last is the front-most: an alert or a menu comes after the screen it covers.
-            let onScreen = query.allElementsBoundByIndex.filter { element in
+        let onScreen = { (query: XCUIElementQuery) in
+            query.matching(named).allElementsBoundByIndex.filter { element in
                 element.exists && !element.frame.isEmpty && element.frame.intersects(window)
             }
-            found = onScreen.last
+        }
+        var found: XCUIElement?
+        _ = until(timeout: wait) {
+            // An alert or an action sheet is in front of the screen it asks about, and its buttons can share a name with
+            // the screen's (a page's Remove Volume and the question's), so it is looked in first. Otherwise the last is
+            // the front-most: a menu comes after the screen it covers.
+            let asking = onScreen(app.alerts.descendants(matching: .any)) + onScreen(app.sheets.descendants(matching: .any))
+            found = asking.last ?? onScreen(app.descendants(matching: .any)).last
             return found != nil
         }
         return found

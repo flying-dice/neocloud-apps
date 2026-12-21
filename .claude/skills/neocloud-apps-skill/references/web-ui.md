@@ -109,9 +109,10 @@ app, with the same words (`packages/tooling/prototype-features`, as `apps/termin
 - `bun run features:prototype` plays every scenario on the prototype in the Simulator and writes
   `tests/features/prototype-results.json`. Commit it with the features: a scenario's result is kept against its exact
   words, and the web run refuses a scenario the prototype hasn't passed as written. The design leads; the build follows.
-- `tests/spec/features.spec.js` runs them on the web build in the UI spec's Playwright run, with the same fixtures
-  (copy Terminal's). The fixtures answer as the backend would to what a scenario does: an echo for typed input, a new id
-  for each new session, a session gone once it's ended.
+- `tests/spec/features.spec.js` runs them on the web build in the UI spec's Playwright run, with the same fixtures:
+  one call to `featureTests` (`@neocloud/tooling/prototype-features/playwright`) saying how the fixtures answer a
+  screen. The fixtures answer as the backend would to what a scenario does, and keep it: an echo for typed input, a new
+  id for each new session, a session, folder or container gone once it's ended, deleted or removed.
 - A scenario proves itself only by failing when the behaviour is broken: when adding one, check it fails against the
   fault it guards (Terminal's End Session scenarios fail against `main` before !26's fix).
 

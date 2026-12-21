@@ -60,8 +60,9 @@
     requestAnimationFrame(() => requestAnimationFrame(() => field.becomeFirstResponder?.()));
   };
 
-  /** Clears the alert when it is still the one that went (not one shown in its place since). */
-  const dismissed = (alert: Alert) => () => { if (app.alert === alert) app.alert = null; };
+  /** Clears the alert a task later, and only if it is still the one that went: the kit dismisses an alert before it
+   *  runs the answer (as UIKit does, so an answer can present another alert), and the answer needs it until then (#26). */
+  const dismissed = (alert: Alert) => () => setTimeout(() => { if (app.alert === alert) app.alert = null; });
   const forever = (id: number) => titleOf(app.note?.id === id ? app.note.text : summaryOf(id)?.title ?? '');
   const moving = (n: number) => n === 0 ? 'The folder is empty.' : n === 1 ? 'Its note will move to Recently Deleted.' : `Its ${n} notes will move to Recently Deleted.`;
   function named(event: CustomEvent<{ text?: string }>, alert: Extract<Alert, { kind: 'new-folder' }>) {
@@ -107,7 +108,7 @@
   {#if app.alert?.kind === 'new-folder'}
     {@const alert = app.alert}
     <nc-alert-controller presented title="New Folder" message="Enter a name for this folder." data-testid="alert-new-folder"
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === 1) void addFolder(alert.name); }}
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const { name } = alert; app.alert = null; if (event.detail?.index === 1) void addFolder(name); }}
       ondidDismiss={dismissed(alert)}>
       <nc-text-field placeholder="Name" accessibility-label="Name" text={alert.name} autocapitalization-type="words" {@attach firstResponder}
         oneditingChanged={(event: CustomEvent<{ text?: string }>) => named(event, alert)}></nc-text-field>
@@ -118,13 +119,13 @@
     {@const alert = app.alert}
     <!-- Files' words on iOS 18.6: the sentence alone, with OK, which goes back to the name to change it (decision 004). -->
     <nc-alert-controller presented title={alert.problem}
-      onactionTriggered={() => { app.alert = { kind: 'new-folder', name: alert.name }; }} ondidDismiss={dismissed(alert)}>
+      onactionTriggered={() => { const { name } = alert; app.alert = { kind: 'new-folder', name }; }} ondidDismiss={dismissed(alert)}>
       <nc-alert-action title="OK" action-style="default"></nc-alert-action>
     </nc-alert-controller>
   {:else if app.alert?.kind === 'delete-folder'}
     {@const alert = app.alert}
     <nc-alert-controller presented title={`Delete “${folderName(alert.id, app.folders)}”?`} message={moving(notesWithText(alert.id))}
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === 1) void deleteFolder(alert.id); }}
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const { id } = alert; app.alert = null; if (event.detail?.index === 1) void deleteFolder(id); }}
       ondidDismiss={dismissed(alert)}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
@@ -134,7 +135,7 @@
     <!-- Files' Delete Now on iOS 18.6 asks this way (decision 003). -->
     <nc-alert-controller presented title={`Are you sure you want to delete “${forever(alert.id)}”?`}
       message="This note will be deleted immediately. You can’t undo this action."
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === 1) void deleteForever(alert.id); }}
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const { id } = alert; app.alert = null; if (event.detail?.index === 1) void deleteForever(id); }}
       ondidDismiss={dismissed(alert)}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
@@ -142,7 +143,7 @@
   {:else if app.alert?.kind === 'leave-unsaved'}
     {@const alert = app.alert}
     <nc-alert-controller presented title="This Note Isn’t Saved" message="Your text is still in the note. Try saving it again before you leave it."
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === 1) void retryAndLeave(alert.then); else app.held = false; }}
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const { then } = alert; app.alert = null; if (event.detail?.index === 1) void retryAndLeave(then); else app.held = false; }}
       ondidDismiss={dismissed(alert)}>
       <nc-alert-action title="Stay" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Try Again"></nc-alert-action>
