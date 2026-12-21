@@ -1,6 +1,6 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift, sampleStore) in the API's shapes
 // (app/main.luau's GET workspace), so the web UI shows what the prototype shows while it is checked against its spec.
-// Times count back from when the prototype started. Writes succeed and change nothing.
+// Times count back from when the prototype started. Writes persist through polling.
 //
 // `fixtures` (a screen's web.fixtures): empty (no projects), slow (the workspace never arrives), move-fails (changing an
 // issue answers 500), agent-writes-page-4 and page-4-deleted (once the person has typed, `afterSteps()` makes the next
@@ -72,22 +72,51 @@ export function sampleWorkspace(at = Date.now()) {
  *  screen's web.fixtures. `afterSteps()` delivers what an agent did meanwhile. */
 export function projectsApi(at = Date.now(), fixtures) {
   let workspace = fixtures === 'empty' ? { projects: [], issues: [], pages: [] } : sampleWorkspace(at);
+  const next = Object.fromEntries(Object.entries(workspace).map(([kind, rows]) => [kind, 1 + Math.max(0, ...rows.map(row => row.id))]));
+  const numbers = new Map(workspace.projects.map(project => [project.id, workspace.issues.filter(i => i.project_id === project.id).length]));
+  const updated = new Date(at).toISOString();
+  const add = (kind, fields) => {
+    const row = { id: next[kind]++, ...fields };
+    workspace[kind].push(row);
+    return structuredClone(row);
+  };
   const answer = (method, path, body) => {
-    if (method === 'GET' && path === 'workspace') return fixtures === 'slow' ? new Promise(() => {}) : workspace;
-    if (fixtures === 'move-fails' && method === 'PATCH' && path.startsWith('issues/')) return { status: 500, body: { error: 'The node didn’t answer.' } };
-    if (method === 'DELETE') return { status: 204, body: null };
-    if (method === 'POST' && path === 'projects') return { id: 99, name: body.name, key: body.key };
-    const issue = path.match(/^issues\/(\d+)$/);
-    if (method === 'PATCH' && issue) return { ...workspace.issues.find(i => i.id === Number(issue[1])), ...body, updated: new Date(at).toISOString() };
-    const created = path.match(/^projects\/(\d+)\/issues$/);
-    if (method === 'POST' && created) return { id: 99, project_id: Number(created[1]), key: 'NEW-1', title: body.title, description: '', type: 'task',
-      priority: 'medium', status: 'todo', updated: new Date(at).toISOString() };
-    const page = path.match(/^pages\/(\d+)$/);
-    if (method === 'PATCH' && page) return { ...workspace.pages.find(p => p.id === Number(page[1])), ...body, revision: 2 };
-    const newPage = path.match(/^projects\/(\d+)\/pages$/);
-    if (method === 'POST' && newPage) return { id: 99, project_id: Number(newPage[1]), parent_id: body.parent_id || null, title: body.title, body: body.body,
-      updated: new Date(at).toISOString(), revision: 1 };
-    return undefined;
+    if (method === 'GET' && path === 'workspace') return fixtures === 'slow' ? new Promise(() => {}) : structuredClone(workspace);
+    if (method === 'POST' && path === 'projects') return add('projects', body);
+    const create = path.match(/^projects\/(\d+)\/(issues|pages)$/);
+    if (method === 'POST' && create) {
+      const project = workspace.projects.find(p => p.id === Number(create[1]));
+      if (!project) return;
+      const project_id = project.id;
+      if (create[2] === 'pages') return add('pages', { ...body, project_id, parent_id: body.parent_id || null, updated, revision: 1 });
+      const number = (numbers.get(project_id) ?? 0) + 1;
+      numbers.set(project_id, number);
+      return add('issues', { project_id, key: project.key + '-' + number, title: body.title, description: '',
+        type: 'task', priority: 'medium', status: 'todo', updated });
+    }
+    const item = path.match(/^(issues|pages|projects)\/(\d+)$/);
+    if (!item) return;
+    const kind = item[1], id = Number(item[2]);
+    const row = workspace[kind].find(r => r.id === id);
+    if (!row) return;
+    if (method === 'DELETE') {
+      const removed = new Set([id]);
+      // A parent always precedes its children in creation order.
+      if (kind === 'pages') for (const p of workspace.pages) if (removed.has(p.parent_id)) removed.add(p.id);
+      workspace[kind] = workspace[kind].filter(r => !removed.has(r.id));
+      if (kind === 'projects') {
+        workspace.pages = workspace.pages.filter(p => p.project_id !== id);
+        workspace.issues = workspace.issues.filter(i => i.project_id !== id);
+      }
+      return { status: 204, body: null };
+    }
+    if (method !== 'PATCH' || kind === 'projects') return;
+    if (kind === 'issues' && fixtures === 'move-fails') return { status: 500, body: { error: 'The node didn’t answer.' } };
+    if (kind === 'pages') {
+      if (row.revision !== body.revision) return { status: 409, body: { error: 'The page changed.' } };
+      Object.assign(row, body, { revision: row.revision + 1, updated });
+    } else if (Object.keys(body).some(key => row[key] !== body[key])) Object.assign(row, body, { updated });
+    return structuredClone(row);
   };
   answer.afterSteps = () => {
     if (fixtures === 'agent-writes-page-4') workspace = { ...workspace, pages: workspace.pages.map(p => p.id === 4
