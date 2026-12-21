@@ -15,3 +15,9 @@ Feature: Add and delete folders
     Given the "delete-folder" screen
     When I tap "Cancel"
     Then I see "Work"
+
+  Scenario: Correct a name already in use
+    Given the "name-taken" screen
+    When I tap "OK"
+    Then I see "New Folder"
+    Then I see "Save"

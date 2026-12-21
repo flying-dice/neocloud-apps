@@ -2,6 +2,46 @@
  "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
  "device": "iPhone 16 Pro",
  "scenarios": {
+  "35b7667b4460": {
+   "feature": "001-browse-notes.feature",
+   "scenario": "See recent and pinned notes together",
+   "passed": true
+  },
+  "52b5879c0b4d": {
+   "feature": "001-browse-notes.feature",
+   "scenario": "Browse just Work",
+   "passed": true
+  },
+  "3cf8c0acbf84": {
+   "feature": "001-browse-notes.feature",
+   "scenario": "Learn how to start",
+   "passed": true
+  },
+  "f8faa70408a9": {
+   "feature": "002-write-a-note.feature",
+   "scenario": "Write and reopen a new note",
+   "passed": true
+  },
+  "b84e28f817e3": {
+   "feature": "002-write-a-note.feature",
+   "scenario": "See how much space remains",
+   "passed": true
+  },
+  "c08f373416f1": {
+   "feature": "003-find-a-note.feature",
+   "scenario": "Find words across folders",
+   "passed": true
+  },
+  "08c2f7219415": {
+   "feature": "003-find-a-note.feature",
+   "scenario": "Read the whole unmatched query",
+   "passed": true
+  },
+  "660aa28b455d": {
+   "feature": "004-pin-a-note.feature",
+   "scenario": "Pin and unpin an open note",
+   "passed": true
+  },
   "ece8bfa28db2": {
    "feature": "005-organise-in-folders.feature",
    "scenario": "Saving a new folder adds it",
@@ -17,6 +57,31 @@
    "scenario": "Cancelling keeps the folder",
    "passed": true
   },
+  "cce4e1b8d496": {
+   "feature": "005-organise-in-folders.feature",
+   "scenario": "Correct a name already in use",
+   "passed": true
+  },
+  "054985f0c02c": {
+   "feature": "006-move-a-note.feature",
+   "scenario": "Keep reading after moving",
+   "passed": true
+  },
+  "e0f990474ab9": {
+   "feature": "007-delete-and-recover.feature",
+   "scenario": "Delete without a question",
+   "passed": true
+  },
+  "1ad11b2ba0c3": {
+   "feature": "007-delete-and-recover.feature",
+   "scenario": "See how long a deleted note stays",
+   "passed": true
+  },
+  "6e50477f0f3b": {
+   "feature": "007-delete-and-recover.feature",
+   "scenario": "Recover to the original folder",
+   "passed": true
+  },
   "c1a9ddd666c4": {
    "feature": "008-delete-forever.feature",
    "scenario": "Confirming deletes the note for good",
@@ -25,6 +90,26 @@
   "fa5042da16c2": {
    "feature": "008-delete-forever.feature",
    "scenario": "Cancelling keeps the note",
+   "passed": true
+  },
+  "8a42ce05ad73": {
+   "feature": "008-delete-forever.feature",
+   "scenario": "Read the warning before removing a note forever",
+   "passed": true
+  },
+  "94be9e22ac03": {
+   "feature": "009-recover-from-a-failure.feature",
+   "scenario": "Stay in the note after a failed save",
+   "passed": true
+  },
+  "1c697b807c58": {
+   "feature": "009-recover-from-a-failure.feature",
+   "scenario": "See how to retry loading",
+   "passed": true
+  },
+  "d0208b7aadcf": {
+   "feature": "015-focus-on-one-note.feature",
+   "scenario": "Return through the list to folders",
    "passed": true
   }
  }

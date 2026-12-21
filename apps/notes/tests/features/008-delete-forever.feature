@@ -12,3 +12,9 @@ Feature: Delete a note forever
     When I tap "Cancel"
     And I tap "Recently Deleted"
     Then I see "Old standup notes"
+
+  Scenario: Read the warning before removing a note forever
+    Given the "delete-forever" screen
+    Then I see "This note will be deleted immediately. You can’t undo this action."
+    Then I see "Cancel"
+    Then I see "Delete"
