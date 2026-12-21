@@ -1,0 +1,106 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "11b8c387ac05": {
+   "feature": "001-browse-skills.feature",
+   "scenario": "Browse the library",
+   "passed": true
+  },
+  "4b60c1f6c520": {
+   "feature": "001-browse-skills.feature",
+   "scenario": "Start an empty library",
+   "passed": true
+  },
+  "d9ae62547c0c": {
+   "feature": "002-read-a-skill.feature",
+   "scenario": "Inspect the release files",
+   "passed": true
+  },
+  "e31759f5f331": {
+   "feature": "002-read-a-skill.feature",
+   "scenario": "Read a script as text",
+   "passed": true
+  },
+  "298987d1b733": {
+   "feature": "002-read-a-skill.feature",
+   "scenario": "Inspect Markdown source",
+   "passed": true
+  },
+  "64d0640de823": {
+   "feature": "003-find-a-skill.feature",
+   "scenario": "Match descriptions",
+   "passed": true
+  },
+  "5cc58d943d8c": {
+   "feature": "004-add-a-skill.feature",
+   "scenario": "Create a named skill",
+   "passed": true
+  },
+  "ba5b0f8ee9fe": {
+   "feature": "004-add-a-skill.feature",
+   "scenario": "Start writing a new file",
+   "passed": true
+  },
+  "1824e4471bab": {
+   "feature": "005-edit-a-skill.feature",
+   "scenario": "Cancel a rename",
+   "passed": true
+  },
+  "04f6a4ec61f4": {
+   "feature": "005-edit-a-skill.feature",
+   "scenario": "Remove a supporting file",
+   "passed": true
+  },
+  "291a573222da": {
+   "feature": "006-keep-or-discard-changes.feature",
+   "scenario": "Keep writing",
+   "passed": true
+  },
+  "9223ea07e8df": {
+   "feature": "006-keep-or-discard-changes.feature",
+   "scenario": "Discard the draft",
+   "passed": true
+  },
+  "e5dcc4995026": {
+   "feature": "007-delete-a-skill.feature",
+   "scenario": "Cancel deletion",
+   "passed": true
+  },
+  "c2f986122421": {
+   "feature": "007-delete-a-skill.feature",
+   "scenario": "Delete a skill",
+   "passed": true
+  },
+  "d0662cbb587f": {
+   "feature": "008-recover-from-a-failure.feature",
+   "scenario": "Retry loading the library",
+   "passed": true
+  },
+  "80fcc20a4603": {
+   "feature": "008-recover-from-a-failure.feature",
+   "scenario": "Keep editing after a refusal",
+   "passed": true
+  },
+  "9446d332310b": {
+   "feature": "011-edit-a-file.feature",
+   "scenario": "Preview the instructions",
+   "passed": true
+  },
+  "51df950881f9": {
+   "feature": "012-browse-by-tag.feature",
+   "scenario": "Browse release skills",
+   "passed": true
+  },
+  "59535bc0bba7": {
+   "feature": "013-copy-skill-text.feature",
+   "scenario": "Copy without leaving the file",
+   "passed": true
+  },
+  "d101d299fe2e": {
+   "feature": "014-give-a-skill-the-whole-window.feature",
+   "scenario": "Read in a narrow window",
+   "passed": true
+  }
+ }
+}

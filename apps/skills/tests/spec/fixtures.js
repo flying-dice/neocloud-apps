@@ -1,7 +1,5 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift, Fixtures) in the API's shapes
-// (app/main.luau), so the web UI shows what the prototype shows while it is checked against its spec. Writes succeed and
-// change nothing, except where a screen's `web.fixture` asks otherwise: `empty` (no skills) or `save-error` (the node
-// refuses a save).
+// (app/main.luau), so the web UI shows what the prototype shows while it is checked against its spec. Each screen gets its own library, including changes made before reconnecting.
 const longLine = 'Record https://releases.example.invalid/very/long/verification/path/that/never/breaks/naturally/and/must/wrap/inside/its/box/v1.2.0/evidence.json in the handover.';
 
 const releaseCheck = `---
@@ -64,7 +62,7 @@ function metadata(text) {
     if (!pair) continue;
     key = pair[1];
     if (key === 'tags') tags.push(...pair[2].replace(/^\[|\]$/g, '').split(',').map(tag => tag.trim()).filter(Boolean));
-    else fields[key] = pair[2];
+    else fields[key] = key === 'description' && /^".*"$/.test(pair[2]) ? JSON.parse(pair[2]) : pair[2];
   }
   const { description = '', version = '', ...rest } = fields;
   return { tags: [...new Set(tags.map(tag => tag.toLowerCase()))], description, version, is_front_matter: !!match,
@@ -79,19 +77,70 @@ const summary = skill => {
 
 /** Answers the app's requests (check.js openScreen's `api`). */
 export function skillsApi(fixture) {
-  const all = fixture === 'empty' ? [] : skills;
-  return (method, path) => {
-    if (method === 'GET' && path === 'skills') return { skills: all.map(summary).sort((a, b) => a.name.localeCompare(b.name)) };
-    const one = path.match(/^skills\/(\d+)$/);
-    if (method === 'GET' && one) {
-      const skill = all.find(entry => entry.id === Number(one[1]));
-      return skill ? { ...skill, metadata: metadata(main(skill).text) } : { status: 404, body: { error: 'There is no such skill.' } };
+  const all = fixture === 'empty' ? [] : structuredClone(skills);
+  let nextSkill = 7;
+  let nextFile = 602;
+  let failLoad = fixture === 'fail-once';
+  let failSave = fixture === 'save-error';
+  const removed = { status: 204, body: null };
+  const missing = { status: 404, body: { error: 'There is no such skill.' } };
+  const makeFile = (skill_id, path, text) => ({ id: nextFile++, skill_id, path, text, revision: 1 });
+
+  return (method, path, body) => {
+    if (method === 'GET' && path === 'skills') {
+      if (failLoad) {
+        failLoad = false;
+        return { status: 500, body: { error: 'The node didn’t answer.' } };
+      }
+      return { skills: all.map(summary).sort((a, b) => a.name.localeCompare(b.name)) };
     }
-    const file = path.match(/^skills\/(\d+)\/files\/(\d+)$/);
-    if (method === 'PATCH' && file && fixture === 'save-error')
+    if (method === 'POST' && path === 'skills') {
+      const id = nextSkill++;
+      const { name, description } = body;
+      const front = description ? `---\ndescription: ${JSON.stringify(description)}\n---\n\n` : '';
+      all.push({ id, name, files: [makeFile(id, 'SKILL.md', `${front}# ${name}\n`)] });
+      return { id, name };
+    }
+    const match = path.match(/^skills\/(\d+)(\/files(?:\/(\d+))?)?$/);
+    if (!match) return undefined;
+    const skill = all.find(entry => entry.id === Number(match[1]));
+    if (!skill) return missing;
+    if (!match[2]) {
+      if (method === 'GET') return { ...structuredClone(skill), metadata: metadata(main(skill).text) };
+      if (method === 'DELETE') {
+        all.splice(all.indexOf(skill), 1);
+        return removed;
+      }
+      if (method === 'PATCH') {
+        skill.name = body.name;
+        return summary(skill);
+      }
+    }
+    if (method === 'POST' && !match[3] && match[2]) {
+      const file = makeFile(skill.id, body.path, body.text);
+      skill.files.push(file);
+      return { ...file };
+    }
+    const file = skill.files.find(entry => entry.id === Number(match[3]));
+    if (!file) return undefined;
+    if (method === 'DELETE') {
+      skill.files.splice(skill.files.indexOf(file), 1);
+      return removed;
+    }
+    if (method !== 'PATCH') return undefined;
+    if (failSave) {
+      failSave = false;
       return { status: 503, body: { error: 'The node is busy and didn’t save the file. Your text is still here; try again.' } };
-    if (method === 'DELETE') return { status: 204, body: null };
-    if (method !== 'GET') return { ok: true };
-    return undefined;
+    }
+    if (body.path !== undefined) {
+      file.path = body.path;
+      file.revision++;
+    }
+    if (body.text !== undefined) {
+      if (body.revision !== file.revision) return { status: 409, body: { error: 'This file changed elsewhere. Your draft is still available.' } };
+      file.text = body.text;
+      file.revision++;
+    }
+    return { ...file };
   };
 }
