@@ -167,6 +167,7 @@ private struct DeleteProjectAlert: ViewModifier {
 
 /// New Project, as Reminders' New List: a name, a key, and the colour it will get; Cancel and Add in the bar.
 struct NewProjectView: View {
+    var openProject: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
@@ -220,7 +221,7 @@ struct NewProjectView: View {
                         }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Add") { model.addProject(name: name, key: key) }
+                    Button("Add") { if model.addProject(name: name, key: key) { openProject() } }
                         .fontWeight(.semibold)
                         .disabled(!model.store.canAddProject(name: name, key: key))
                 }

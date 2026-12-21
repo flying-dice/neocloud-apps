@@ -1,0 +1,116 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "0a6bf369e9df": {
+   "feature": "001-browse-projects.feature",
+   "scenario": "Open a project",
+   "passed": true
+  },
+  "5c1103a3a929": {
+   "feature": "001-browse-projects.feature",
+   "scenario": "Start from an empty workspace",
+   "passed": true
+  },
+  "55f182dff93d": {
+   "feature": "002-create-a-project.feature",
+   "scenario": "Create and open a project",
+   "passed": true
+  },
+  "d6826abd983b": {
+   "feature": "002-create-a-project.feature",
+   "scenario": "Explain a duplicate key",
+   "passed": true
+  },
+  "28825ac6c49f": {
+   "feature": "003-delete-a-project.feature",
+   "scenario": "Remove Website and return to projects",
+   "passed": true
+  },
+  "6cc4f2ee13d6": {
+   "feature": "003-delete-a-project.feature",
+   "scenario": "Keep Website",
+   "passed": true
+  },
+  "e0a7ed942ad1": {
+   "feature": "004-see-the-board.feature",
+   "scenario": "Switch to columns",
+   "passed": true
+  },
+  "4e8aef5586f8": {
+   "feature": "005-add-an-issue.feature",
+   "scenario": "Submit an issue title",
+   "passed": true
+  },
+  "5535212d292a": {
+   "feature": "006-move-an-issue.feature",
+   "scenario": "Move a card to Done",
+   "passed": true
+  },
+  "412677cbdd3f": {
+   "feature": "007-list-all-issues.feature",
+   "scenario": "Open a matching issue",
+   "passed": true
+  },
+  "9e7fbd9a7481": {
+   "feature": "008-edit-an-issue.feature",
+   "scenario": "Change the priority",
+   "passed": true
+  },
+  "fba010ac88b4": {
+   "feature": "009-delete-an-issue.feature",
+   "scenario": "Remove an issue",
+   "passed": true
+  },
+  "2784943a74cf": {
+   "feature": "010-browse-pages.feature",
+   "scenario": "Read the design principles",
+   "passed": true
+  },
+  "40472b4ae194": {
+   "feature": "011-write-a-page.feature",
+   "scenario": "Keep a new page",
+   "passed": true
+  },
+  "0f712c039e5d": {
+   "feature": "012-add-a-page-under-a-page.feature",
+   "scenario": "Open a child page",
+   "passed": true
+  },
+  "9f5abac07160": {
+   "feature": "012-add-a-page-under-a-page.feature",
+   "scenario": "Start a child page",
+   "passed": true
+  },
+  "e7507238cd76": {
+   "feature": "013-delete-a-page.feature",
+   "scenario": "Delete the design tree",
+   "passed": true
+  },
+  "7d173e1dd9a7": {
+   "feature": "014-keep-or-discard-changes.feature",
+   "scenario": "Discard a title change",
+   "passed": true
+  },
+  "d32135ad91ad": {
+   "feature": "015-recover-from-a-failure.feature",
+   "scenario": "Dismiss the failed move",
+   "passed": true
+  },
+  "50690588ae8a": {
+   "feature": "015-recover-from-a-failure.feature",
+   "scenario": "Offer a retry after load failure",
+   "passed": true
+  },
+  "b66ecfcdca6c": {
+   "feature": "021-keep-in-step-with-agents.feature",
+   "scenario": "Warn before overwriting an agent edit",
+   "passed": true
+  },
+  "120467d5662f": {
+   "feature": "022-use-the-fleet-workspace.feature",
+   "scenario": "Return from issue detail on a phone",
+   "passed": true
+  }
+ }
+}

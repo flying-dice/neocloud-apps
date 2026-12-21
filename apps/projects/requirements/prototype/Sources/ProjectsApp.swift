@@ -116,7 +116,7 @@ struct RootView: View {
         Group {
             if board { boardSplit } else { split }
         }
-        .sheet(isPresented: Bindable(model).newProject) { NewProjectView() }
+        .sheet(isPresented: Bindable(model).newProject) { NewProjectView(openProject: openProject) }
         // One alert for deleting a project, presented by the window, whichever column asked: a column the split view
         // hides can't present it (on iPad the hidden projects column swallowed it).
         .deleteProjectAlert()
