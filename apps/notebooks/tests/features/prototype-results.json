@@ -1,0 +1,121 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "267562d22e73": {
+   "feature": "001-browse-notes.feature",
+   "scenario": "Browse bookmarked notes",
+   "passed": true
+  },
+  "b5cfd7e83afa": {
+   "feature": "001-browse-notes.feature",
+   "scenario": "See how to get started",
+   "passed": true
+  },
+  "64f46240110b": {
+   "feature": "002-write-a-note.feature",
+   "scenario": "Read back a new note",
+   "passed": true
+  },
+  "cb25dc392b4f": {
+   "feature": "003-read-a-note.feature",
+   "scenario": "Open formatted Markdown",
+   "passed": true
+  },
+  "7824b1a45b5d": {
+   "feature": "004-link-notes.feature",
+   "scenario": "Follow a link to pricing",
+   "passed": true
+  },
+  "0f2596bffcf3": {
+   "feature": "005-see-what-links-here.feature",
+   "scenario": "Find the note that mentions Pricing",
+   "passed": true
+  },
+  "17d5e4d645f7": {
+   "feature": "006-tag-and-browse-by-tag.feature",
+   "scenario": "Browse a tag from a note",
+   "passed": true
+  },
+  "d04e43257a5b": {
+   "feature": "007-find-a-note.feature",
+   "scenario": "Find body matches",
+   "passed": true
+  },
+  "f2aa78f0c620": {
+   "feature": "007-find-a-note.feature",
+   "scenario": "Explain a miss",
+   "passed": true
+  },
+  "4bdc5199bda1": {
+   "feature": "008-go-to-a-note.feature",
+   "scenario": "Make an unmatched note",
+   "passed": true
+  },
+  "8afbb92a8a04": {
+   "feature": "008-go-to-a-note.feature",
+   "scenario": "Cancel without creating",
+   "passed": true
+  },
+  "be8d1a2b2440": {
+   "feature": "009-open-todays-note.feature",
+   "scenario": "Start today’s note",
+   "passed": true
+  },
+  "a5be446b8964": {
+   "feature": "010-rename-a-note.feature",
+   "scenario": "Explain a duplicate title",
+   "passed": true
+  },
+  "3662637a55d9": {
+   "feature": "010-rename-a-note.feature",
+   "scenario": "Read the renamed note",
+   "passed": true
+  },
+  "2466f0029b09": {
+   "feature": "011-bookmark-a-note.feature",
+   "scenario": "Remove a bookmark",
+   "passed": true
+  },
+  "402ea392ffb5": {
+   "feature": "012-delete-a-note.feature",
+   "scenario": "Cancel deleting the open note",
+   "passed": true
+  },
+  "619853deb87b": {
+   "feature": "012-delete-a-note.feature",
+   "scenario": "Remove the confirmed note",
+   "passed": true
+  },
+  "701106027434": {
+   "feature": "013-manage-notebooks.feature",
+   "scenario": "Reject a duplicate name",
+   "passed": true
+  },
+  "75b388804add": {
+   "feature": "014-see-the-graph.feature",
+   "scenario": "Open a point on the map",
+   "passed": true
+  },
+  "12322b43d3a3": {
+   "feature": "015-tick-tasks.feature",
+   "scenario": "Read the tasks under This week",
+   "passed": true
+  },
+  "1e36ed0c76d2": {
+   "feature": "016-recover-from-a-failure.feature",
+   "scenario": "Offer both versions",
+   "passed": true
+  },
+  "64ddc1cd359f": {
+   "feature": "016-recover-from-a-failure.feature",
+   "scenario": "Offer to recover a deleted note",
+   "passed": true
+  },
+  "7f6130208b1d": {
+   "feature": "016-recover-from-a-failure.feature",
+   "scenario": "Offer another load",
+   "passed": true
+  }
+ }
+}
