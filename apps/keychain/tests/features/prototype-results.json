@@ -1,0 +1,131 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "e12d0ebca1aa": {
+   "feature": "001-browse-items.feature",
+   "scenario": "Start an empty keychain",
+   "passed": true
+  },
+  "cb8515d7f590": {
+   "feature": "001-browse-items.feature",
+   "scenario": "Read both names before revealing anything",
+   "passed": true
+  },
+  "a4e4d538da2c": {
+   "feature": "002-browse-by-account.feature",
+   "scenario": "Browse one login",
+   "passed": true
+  },
+  "3d94ede6773f": {
+   "feature": "003-find-an-item.feature",
+   "scenario": "Find a service ignoring case",
+   "passed": true
+  },
+  "6f16f9ea6594": {
+   "feature": "003-find-an-item.feature",
+   "scenario": "Explain an unmatched search",
+   "passed": true
+  },
+  "73c5d2340401": {
+   "feature": "004-show-a-password.feature",
+   "scenario": "Reveal and hide again",
+   "passed": true
+  },
+  "f6500b4a23f8": {
+   "feature": "004-show-a-password.feature",
+   "scenario": "Explain a locked keychain",
+   "passed": true
+  },
+  "62e6117672a5": {
+   "feature": "005-copy-a-password.feature",
+   "scenario": "Copy without revealing",
+   "passed": true
+  },
+  "cc97eabd52c1": {
+   "feature": "005-copy-a-password.feature",
+   "scenario": "Copy a revealed password",
+   "passed": true
+  },
+  "f6098a67a85a": {
+   "feature": "006-add-an-item.feature",
+   "scenario": "Prevent duplicate entries",
+   "passed": true
+  },
+  "9081cd7afbfe": {
+   "feature": "006-add-an-item.feature",
+   "scenario": "Save a new login",
+   "passed": true
+  },
+  "4cd306e5aec8": {
+   "feature": "007-adopt-an-existing-item.feature",
+   "scenario": "Explain a missing password",
+   "passed": true
+  },
+  "7fc2a5e14755": {
+   "feature": "007-adopt-an-existing-item.feature",
+   "scenario": "List a password already held",
+   "passed": true
+  },
+  "497ecce5d27a": {
+   "feature": "008-keep-or-discard-an-unsaved-item.feature",
+   "scenario": "Abandon an empty form",
+   "passed": true
+  },
+  "053e1fb38f7b": {
+   "feature": "008-keep-or-discard-an-unsaved-item.feature",
+   "scenario": "Discard a draft",
+   "passed": true
+  },
+  "dc0449792319": {
+   "feature": "008-keep-or-discard-an-unsaved-item.feature",
+   "scenario": "Resume a draft",
+   "passed": true
+  },
+  "b305b0920af0": {
+   "feature": "009-delete-an-item.feature",
+   "scenario": "Cancel removal",
+   "passed": true
+  },
+  "36edf6508d86": {
+   "feature": "009-delete-an-item.feature",
+   "scenario": "Remove the chosen login",
+   "passed": true
+  },
+  "0b6a1242cd52": {
+   "feature": "009-delete-an-item.feature",
+   "scenario": "Explain a refused removal",
+   "passed": true
+  },
+  "058a0acf2eef": {
+   "feature": "010-recover-from-a-failure.feature",
+   "scenario": "Retry opening the keychain",
+   "passed": true
+  },
+  "772ff8df1d3c": {
+   "feature": "013-know-when-the-keychain-is-waiting.feature",
+   "scenario": "Wait to reveal",
+   "passed": true
+  },
+  "859be1265fc6": {
+   "feature": "013-know-when-the-keychain-is-waiting.feature",
+   "scenario": "Wait to save",
+   "passed": true
+  },
+  "96f6333eb3f0": {
+   "feature": "013-know-when-the-keychain-is-waiting.feature",
+   "scenario": "Wait to delete",
+   "passed": true
+  },
+  "f01c66f2d4b0": {
+   "feature": "014-check-keychain-availability.feature",
+   "scenario": "Wait for the node",
+   "passed": true
+  },
+  "38860d4addc4": {
+   "feature": "014-check-keychain-availability.feature",
+   "scenario": "Explain a missing store",
+   "passed": true
+  }
+ }
+}

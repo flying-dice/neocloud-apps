@@ -10,6 +10,11 @@ App id `keychain`. Rules and commands are in the [root AGENTS.md](../../AGENTS.m
   design; its spec (`requirements/prototype/spec/`) is what the web UI is checked against.
 - `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`).
 - `src/`: the web UI, Svelte on `@neocloud/shell` (laid out as `apps/notes-svelte`). `bun run dev` serves it.
+- `tests/features/`: run `bun run features:prototype` to record the iPhone scenarios before `bun run test:spec` replays
+  them on the web. Copy scenarios use the Swift model’s clipboard and a page-local mock in Chromium.
+- `tests/spec/boundaries.spec.js`: checks beyond shared steps, including late replies, character limits, persistence
+  across reloads and the open-list part of story 012. An external addition is simulated through the fixture. Agent
+  contracts (011 and 012), inter-app permissions (015), clipboard history and real keyring prompts need integration tests.
 - `tests/spec/`: the UI spec. `bun run test:spec` builds the app and checks every screen against the prototype, with the
   API answered by `tests/spec/fixtures.js` (the prototype's sample keychain); reports and the web's screenshots go to
   `build/spec/`.

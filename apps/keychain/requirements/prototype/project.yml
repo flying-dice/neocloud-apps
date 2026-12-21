@@ -29,6 +29,7 @@ targets:
     platform: iOS
     sources:
       - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+      - path: ../../../../packages/tooling/prototype-features/FeatureRunner.swift
     dependencies:
       - target: KeychainPrototype
     settings:
