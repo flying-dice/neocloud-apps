@@ -1,6 +1,8 @@
 // The prototype's sample data (requirements/prototype/Sources/Sample.swift) in the API's shapes (app/main.luau), so the
 // web UI shows what the prototype shows while it is checked against its spec. Times count back from the prototype's
-// start, as its own do. Writes succeed and change nothing, except where a screen shows what happens when they don't.
+// start, as its own do. Each page owns its workspace, including changes made between polls.
+export const FIRST_NOTE_ID = 100;
+export const FIRST_NOTEBOOK_ID = 100;
 const DAY = 86400_000;
 const pad = n => String(n).padStart(2, '0');
 const dayTitle = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -96,50 +98,93 @@ It changes the [[Launch plan]] and the [[Onboarding flow]].
 export function notebooksApi(at = Date.now(), screen = '') {
   const { notebooks, notes } = sample(at);
   let loads = 0;
+  let nextNote = FIRST_NOTE_ID;
+  let nextNotebook = FIRST_NOTEBOOK_ID;
+  const change = (note, fields, updated = note.updated) => {
+    Object.assign(note, fields, { revision: note.revision + 1, updated });
+    return { ...note };
+  };
   const newest = (a, b) => Number(b.bookmarked) - Number(a.bookmarked) || b.updated.localeCompare(a.updated) || b.id - a.id;
-  return (method, path, body) => {
+  const now = new Date(at).toISOString();
+  // Inspecting the workspace must never trigger the outside change scheduled for the second load.
+  function snapshot(asked = notebooks[0].id) {
+    const notebook = notebooks.some(n => n.id === asked) ? asked : notebooks[0].id;
+    const listed = notes.filter(n => n.notebook_id === notebook).map(n => ({ ...n }));
+    const books = notebooks.map(n => ({ ...n, count: notes.filter(x => x.notebook_id === n.id).length }));
+    return { notebook, notebooks: books, notes: listed.sort(newest) };
+  }
+  const api = (method, path, body) => {
     const route = path;
     const whole = route.match(/^workspace(?:\/(\d+))?$/);
     if (method === 'GET' && whole) {
       loads++;
-      const asked = Number(whole[1]);
-      const notebook = notebooks.some(n => n.id === asked) ? asked : 1;
-      let listed = notes.filter(n => n.notebook_id === notebook);
-      if (screen === 'deleted' && loads > 1) listed = listed.filter(n => n.id !== 3);
-      if (screen === 'conflict' && loads > 1) listed = listed.map(n => (n.id === 1 ? { ...n, revision: 2, body: n.body + '\nAn agent’s line.' } : n));
-      return { notebook, notebooks: notebooks.map(n => ({ ...n, count: notes.filter(x => x.notebook_id === n.id).length })), notes: listed.sort(newest) };
+      if (loads === 2) {
+        if (screen === 'deleted') {
+          const index = notes.findIndex(n => n.id === 3);
+          if (index >= 0) notes.splice(index, 1);
+        }
+        if (screen === 'conflict') change(notes[0], { body: notes[0].body + '\nAn agent’s line.' }, now);
+      }
+      return snapshot(Number(whole[1]));
     }
     const one = route.match(/^notes\/(\d+)(\/\w+)?$/);
     const found = one && notes.find(n => n.id === Number(one[1]));
     if (one && !found) return { status: 404, body: { error: 'That note no longer exists.' } };
     if (method === 'PATCH' && one && !one[2]) {
       if (screen === 'unsaved') return { status: 500, body: { error: 'The node didn’t answer.' } };
-      if (screen === 'conflict') return { status: 409, body: { error: 'This note changed somewhere else.' } };
-      return { ...found, body: body.body, revision: found.revision + 1 };
+      if ((screen === 'conflict' && loads === 1) || body.revision !== found.revision) return { status: 409, body: { error: 'This note changed somewhere else.' } };
+      return change(found, { body: body.body }, now);
     }
-    if (method === 'PATCH' && one?.[2] === '/bookmark') return { ...found, bookmarked: body.bookmarked, revision: found.revision + 1 };
+    if (method === 'PATCH' && one?.[2] === '/bookmark') return change(found, { bookmarked: body.bookmarked });
     if (method === 'PATCH' && one?.[2] === '/title') {
       // A rename is kept, as the backend keeps it: the note's title and leading heading, and every link to it.
       const old = found.title;
       const pattern = new RegExp('\\[\\[\\s*' + old.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*((#[^\\]|]*)?(\\|[^\\]]*)?)\\]\\]', 'gi');
+      // Preserve the prototype's displayed time during a rename. Bump each changed note once.
       for (const note of notes.filter(n => n.notebook_id === found.notebook_id)) {
-        const rewritten = note.body.replace(pattern, `[[${body.title}$1]]`);
-        if (rewritten !== note.body) Object.assign(note, { body: rewritten, revision: note.revision + 1 });
+        const rewritten = note.body.replace(pattern, (_, suffix) => `[[${body.title}${suffix}]]`);
+        if (note === found) {
+          const heading = '# ' + old;
+          const text = rewritten.replace(/^# [^\n]+/, line => line.toLowerCase() === heading.toLowerCase() ? '# ' + body.title : line);
+          change(note, { title: body.title, body: text });
+        } else if (rewritten !== note.body) change(note, { body: rewritten });
       }
-      Object.assign(found, { title: body.title, body: found.body.replace(new RegExp('^# ' + old.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'mi'), '# ' + body.title), revision: found.revision + 1 });
       return { ...found };
     }
-    if (method === 'DELETE') return { status: 204, body: null };
+    if (method === 'DELETE' && found) {
+      notes.splice(notes.indexOf(found), 1);
+      return { status: 204, body: null };
+    }
+    if (method === 'DELETE' && /^notebooks\/\d+$/.test(route)) {
+      const id = Number(route.split('/')[1]);
+      const index = notebooks.findIndex(book => book.id === id);
+      if (index < 0 || notebooks.length === 1) return { status: 400, body: { error: 'Cannot delete this notebook.' } };
+      notebooks.splice(index, 1);
+      for (let i = notes.length - 1; i >= 0; i--) {
+        if (notes[i].notebook_id === id) notes.splice(i, 1);
+      }
+      return { status: 204, body: null };
+    }
     if (method === 'POST' && route === 'notes') {
-      const title = body.title ?? 'Untitled';
+      let title = body.title ?? 'Untitled';
+      if (body.title == null) {
+        const taken = notes.filter(n => n.notebook_id === body.notebook_id).map(n => n.title.toLowerCase());
+        for (let i = 2; taken.includes(title.toLowerCase()); i++) title = 'Untitled ' + i;
+      }
       const existing = notes.find(n => n.notebook_id === body.notebook_id && n.title.toLowerCase() === title.toLowerCase());
-      if (existing && body.follow) return existing;
+      if (existing && body.follow) return { ...existing };
+      if (existing) return { status: 409, body: { error: 'That title is taken.' } };
       // Kept, as the backend keeps it, so the next refresh still lists it.
-      const made = { id: 100 + notes.length, notebook_id: body.notebook_id, title, body: '', bookmarked: false, revision: 1, updated: new Date(at).toISOString() };
+      const made = { id: nextNote++, notebook_id: body.notebook_id, title, body: '', bookmarked: false, revision: 1, updated: new Date(at).toISOString() };
       notes.push(made);
       return { status: 201, body: { ...made } };
     }
-    if (method === 'POST' && route === 'notebooks') return { status: 201, body: { id: 100, name: body.name } };
+    if (method === 'POST' && route === 'notebooks') {
+      const book = { id: nextNotebook++, name: body.name };
+      notebooks.push(book);
+      return { status: 201, body: { ...book, count: 0 } };
+    }
     return undefined;
   };
+  return Object.assign(api, { snapshot });
 }
