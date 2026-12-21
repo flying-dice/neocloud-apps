@@ -12,7 +12,7 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 | `packages/kit/` | `@neocloud/kit`: NeoCloud's component kit, Lit web components (`nc-*`) and their `NC*` classes, and the Svelte patterns Chats and Assistants use. |
 | `packages/shell/` | `@neocloud/shell`: the app shell as framework-neutral custom elements (`nc-app`, `nc-stack`, `nc-screen`, `nc-list`, …) on the kit, and the Notes blueprint its demos share. Its `STYLE-GUIDE.md` is the house look: read it before designing or reviewing any screen. |
 | `packages/pwa/` | `@neocloud/pwa`: what makes an app installable (manifest, icons, page head) as a Vite plugin, `neocloudApp()` (an app's whole Vite config), and the icon generator. |
-| `packages/tooling/` | `@neocloud/tooling`: the prototype spec tools (`prototype-spec/`) and their Playwright config. |
+| `packages/tooling/` | `@neocloud/tooling`: the prototype spec tools (`prototype-spec/`), the feature tools (`prototype-features/`) and their Playwright config. |
 | `packages/docs/` | `@neocloud/docs`: the developer docs, one Storybook: getting started, the guidelines, every shell element and NC kit component, and the patterns. Not used to align designs with the product: the UI spec does that. |
 | `.claude/skills/neocloud-apps-skill/` | How an app is built here, end to end. See [Skills](#skills). |
 
