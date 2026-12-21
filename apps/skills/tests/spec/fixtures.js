@@ -1,5 +1,6 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift, Fixtures) in the API's shapes
 // (app/main.luau), so the web UI shows what the prototype shows while it is checked against its spec. Each screen gets its own library, including changes made before reconnecting.
+// 'empty' starts without skills, 'fail-once' refuses the first load (500), 'save-error' the first save (503).
 const longLine = 'Record https://releases.example.invalid/very/long/verification/path/that/never/breaks/naturally/and/must/wrap/inside/its/box/v1.2.0/evidence.json in the handover.';
 
 const releaseCheck = `---
@@ -103,9 +104,10 @@ export function skillsApi(fixture) {
     }
     const match = path.match(/^skills\/(\d+)(\/files(?:\/(\d+))?)?$/);
     if (!match) return undefined;
-    const skill = all.find(entry => entry.id === Number(match[1]));
+    const [, skillId, filesRoute, fileId] = match;
+    const skill = all.find(entry => entry.id === Number(skillId));
     if (!skill) return missing;
-    if (!match[2]) {
+    if (!filesRoute) {
       if (method === 'GET') return { ...structuredClone(skill), metadata: metadata(main(skill).text) };
       if (method === 'DELETE') {
         all.splice(all.indexOf(skill), 1);
@@ -116,25 +118,28 @@ export function skillsApi(fixture) {
         return summary(skill);
       }
     }
-    if (method === 'POST' && !match[3] && match[2]) {
+    if (method === 'POST' && filesRoute && !fileId) {
       const file = makeFile(skill.id, body.path, body.text);
       skill.files.push(file);
       return { ...file };
     }
-    const file = skill.files.find(entry => entry.id === Number(match[3]));
+    const file = skill.files.find(entry => entry.id === Number(fileId));
     if (!file) return undefined;
     if (method === 'DELETE') {
       skill.files.splice(skill.files.indexOf(file), 1);
       return removed;
     }
     if (method !== 'PATCH') return undefined;
+    // As in main.luau a path makes this a rename. Only content saves use a base revision.
+    if (body.path !== undefined) {
+      if (file.path === 'SKILL.md') return { status: 409, body: { error: 'SKILL.md cannot be renamed.' } };
+      file.path = body.path;
+      file.revision++;
+      return { ...file };
+    }
     if (failSave) {
       failSave = false;
       return { status: 503, body: { error: 'The node is busy and didn’t save the file. Your text is still here; try again.' } };
-    }
-    if (body.path !== undefined) {
-      file.path = body.path;
-      file.revision++;
     }
     if (body.text !== undefined) {
       if (body.revision !== file.revision) return { status: 409, body: { error: 'This file changed elsewhere. Your draft is still available.' } };

@@ -115,7 +115,7 @@ test.describe('Recover from a failure', () => {
     await page.getByTestId('editor-save').click();
     await expect(page.getByText(/There is no such skill/)).toBeVisible();
     await expect(editor(page)).toHaveValue('Draft');
-    expect(api('GET', 'skills/1').status).toBe(404);
+    expect(api('GET', 'skills').skills.map(skill => skill.name)).not.toContain('release-check');
   });
 
   test('enable save at the file limit and refuse longer or blank instructions', async ({ page }) => {
