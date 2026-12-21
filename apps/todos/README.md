@@ -19,6 +19,20 @@ The stories, decisions and open questions are in [`requirements/index.md`](requi
 
 The backend's `PUT /api/lists/<id>` (a list's name and colour, story 015) was added for List Info.
 
+## Behaviour checks
+
+Run `bun run features:prototype` on a Mac with the iPhone 16 Pro simulator. Commit
+[`prototype-results.json`](tests/features/prototype-results.json) alongside the [story scenarios](tests/features/).
+Then run `bun run test:spec`. A changed scenario needs a fresh prototype pass before the web check can run.
+
+- Stories 001–009 and 014–015 have shared scenarios. Each web test starts with its own sample board. Changes persist
+  through subsequent reads in that test, so a poll can expose a lost edit.
+- [Board checks](tests/spec/board.spec.js) exercise things the shared steps cannot observe, including saved fields,
+  keyboard undo, retry requests and a second writer (010). They simulate the node. Agent tool contracts (011–013)
+  need separate checks against the running service.
+- [Issue #28](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/issues/28) tracks the missing draft
+  after a refused addition. The web test runs on every build. Remove its expected failure once the draft survives.
+
 ## Where the design overrides the style guide
 
 - **The first group sits 16 pt under the search field** on the overview, as Reminders' does, not 20 pt to a header: the
