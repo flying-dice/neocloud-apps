@@ -56,7 +56,7 @@ check:
     - bun run check
 
 # The UI spec: each app built and checked screen by screen against its SwiftUI prototype
-# (packages/tooling/prototype-spec). This is the check that the product matches the design, and it blocks.
+# (packages/tooling/prototype-spec), and its features played on it (packages/tooling/prototype-features). This is the check that the product matches the design, and it blocks.
 spec:
   extends: .spec-apps
   stage: test

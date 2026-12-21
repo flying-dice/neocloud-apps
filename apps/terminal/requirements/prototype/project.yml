@@ -21,12 +21,14 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         CODE_SIGNING_ALLOWED: NO
-  # The prototype as data for the web UI's checks: packages/tooling/prototype-spec (bun run spec:extract).
+  # The prototype as data for the web UI's checks: packages/tooling/prototype-spec (bun run spec:extract), and the
+  # features run on it: packages/tooling/prototype-features (bun run features:prototype).
   TerminalPrototypeSpec:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+      - path: ../../../../packages/tooling/prototype-features/FeatureRunner.swift
     dependencies:
       - target: TerminalPrototype
     settings:

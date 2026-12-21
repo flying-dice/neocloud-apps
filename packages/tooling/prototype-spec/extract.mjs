@@ -8,10 +8,10 @@
 // spec per screen to requirements/prototype/spec/<device>/<screen>.json beside its screenshot. A spec is a list of
 // tokens: each control or text the screen shows, as { role, name, frame: [x, y, width, height] } in points, with its
 // value, placeholder, state and the row, bar or dialog it sits in.
-import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { clearStatusBar, prepareSimulator, projectName, runPrototypeTest } from './simulator.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : fallback; };
@@ -22,7 +22,7 @@ const manifest = JSON.parse(readFileSync(join(specDir, 'screens.json'), 'utf8'))
 const deviceName = option('device', manifest.device ?? 'iPhone 16 Pro');
 const appearance = option('appearance', manifest.appearance ?? 'dark');
 const only = option('only');
-const project = readFileSync(join(prototypeDir, 'project.yml'), 'utf8').match(/^name:\s*(\S+)/m)[1];
+const project = projectName(prototypeDir);
 
 /** The safe area the web page is given to stand in for the device's (points). */
 const SAFE_AREAS = {
@@ -32,34 +32,16 @@ const SAFE_AREAS = {
   'iPad (7th generation)': { top: 20, bottom: 0 },
 };
 
-const run = (command, argv, options = {}) => execFileSync(command, argv, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], ...options });
-
-// The Simulator: the named device, booted, in the spec's appearance, with a fixed status bar.
-const devices = Object.values(JSON.parse(run('xcrun', ['simctl', 'list', 'devices', 'available', '-j'])).devices).flat();
-// --udid picks one simulator of that model when several share the name (one someone else is using stays untouched);
-// the spec is still filed under the model's name.
-const udid = option('udid', null);
-const device = udid ? devices.find(d => d.udid === udid)
-  : devices.find(d => d.name === deviceName && d.state === 'Booted') ?? devices.find(d => d.name === deviceName);
-if (!device) throw new Error(udid ? `No simulator with UDID ${udid}.` : `No simulator named ${deviceName}.`);
-if (device.state !== 'Booted') { run('xcrun', ['simctl', 'boot', device.udid]); run('xcrun', ['simctl', 'bootstatus', device.udid, '-b']); }
-run('xcrun', ['simctl', 'ui', device.udid, 'appearance', appearance]);
-spawnSync('xcrun', ['simctl', 'status_bar', device.udid, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100',
-  '--wifiBars', '3', '--cellularMode', 'notSupported']);
+// The Simulator: the named device, booted, in the spec's appearance, with a fixed status bar. The spec is filed under
+// the model's name, whichever simulator of it ran.
+const device = prepareSimulator({ deviceName, udid: option('udid', null), appearance });
 
 // Build and run the capture. The runner writes straight to the host folder (Simulator processes share its file system).
 const raw = mkdtempSync(join(tmpdir(), 'prototype-spec-'));
-run('xcodegen', [], { cwd: prototypeDir });
 console.log(`Capturing ${project} on ${deviceName} (${appearance}) into ${raw}`);
-// Build the app and the capture first: `test` alone may reuse a stale app.
-const xcode = ['-scheme', project, '-destination', `id=${device.udid}`, '-derivedDataPath', 'build', '-quiet'];
-const built = spawnSync('xcodebuild', ['build-for-testing', ...xcode], { cwd: prototypeDir, stdio: 'inherit' });
-if (built.status !== 0) { console.error('The prototype did not build.'); process.exit(1); }
-const test = spawnSync('xcodebuild', ['test-without-building', ...xcode, '-only-testing:' + project + 'Spec/PrototypeSpecCapture'], {
-  cwd: prototypeDir, stdio: 'inherit',
-  env: { ...process.env, TEST_RUNNER_SPEC_SCREENS: join(specDir, 'screens.json'), TEST_RUNNER_SPEC_OUT: raw, ...(only ? { TEST_RUNNER_SPEC_ONLY: only } : {}) },
-});
-spawnSync('xcrun', ['simctl', 'status_bar', device.udid, 'clear']);
+const status = runPrototypeTest({ prototypeDir, device, testClass: 'PrototypeSpecCapture',
+  env: { SPEC_SCREENS: join(specDir, 'screens.json'), SPEC_OUT: raw, ...(only ? { SPEC_ONLY: only } : {}) } });
+clearStatusBar(device);
 
 // Tokenise each screen.
 const ROLES = {
@@ -140,4 +122,4 @@ if (hiddenKeyboards.length) {
   process.exitCode = 1;
 }
 console.log(written.length ? `Wrote ${out}\n  ` + written.join('\n  ') : 'No screens were captured.');
-if (test.status !== 0) { console.error('The capture reported problems (see above).'); process.exit(1); }
+if (status !== 0) { console.error('The capture reported problems (see above).'); process.exit(1); }

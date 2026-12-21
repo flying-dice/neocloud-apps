@@ -25,6 +25,7 @@
     { "id": "exited", "tolerance": { "position": 6 }, "$tolerance": "the back button is the chevron alone: XCUITest gives its whole 44 pt button, the check the drawn chevron, 8 pt in on both", "launch": ["-session", "3"], "web": { "query": "?scenario=sample&session=3", "steps": [] } },
     { "id": "ended", "tolerance": { "position": 6 }, "$tolerance": "the back button is the chevron alone: XCUITest gives its whole 44 pt button, the check the drawn chevron, 8 pt in on both", "launch": ["-session", "2", "-state", "timedout"], "web": { "query": "?scenario=sample&session=2&state=timedout", "steps": [] } },
     { "id": "failed", "tolerance": { "position": 6 }, "$tolerance": "the back button is the chevron alone: XCUITest gives its whole 44 pt button, the check the drawn chevron, 8 pt in on both", "launch": ["-fresh", "-state", "failed"], "web": { "query": "?scenario=fresh&state=failed", "steps": [] } },
+    { "id": "refused", "tolerance": { "position": 6 }, "$tolerance": "the back button is the chevron alone: XCUITest gives its whole 44 pt button, the check the drawn chevron, 8 pt in on both", "launch": ["-fresh", "-state", "refused"], "web": { "query": "?scenario=fresh&state=refused", "steps": [] } },
     { "id": "swipe", "launch": ["-list"], "steps": [{ "swipeLeft": "session-1" }],
       "web": { "query": "?scenario=sample", "steps": [{ "click": { "role": "button", "name": "Sessions" } }, { "swipe": { "testid": "session-1" }, "dx": -100 }] } },
     { "id": "hold", "launch": ["-list"], "steps": [{ "longPress": "session-1" }],

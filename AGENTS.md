@@ -12,7 +12,7 @@ One Bun workspace holds the NeoCloud launcher and every app that runs in it. Kee
 | `packages/kit/` | `@neocloud/kit`: NeoCloud's component kit, Lit web components (`nc-*`) and their `NC*` classes, and the Svelte patterns Chats and Assistants use. |
 | `packages/shell/` | `@neocloud/shell`: the app shell as framework-neutral custom elements (`nc-app`, `nc-stack`, `nc-screen`, `nc-list`, …) on the kit, and the Notes blueprint its demos share. Its `STYLE-GUIDE.md` is the house look: read it before designing or reviewing any screen. |
 | `packages/pwa/` | `@neocloud/pwa`: what makes an app installable (manifest, icons, page head) as a Vite plugin, `neocloudApp()` (an app's whole Vite config), and the icon generator. |
-| `packages/tooling/` | `@neocloud/tooling`: the prototype spec tools (`prototype-spec/`) and their Playwright config. |
+| `packages/tooling/` | `@neocloud/tooling`: the prototype spec tools (`prototype-spec/`), the feature tools (`prototype-features/`) and their Playwright config. |
 | `packages/docs/` | `@neocloud/docs`: the developer docs, one Storybook: getting started, the guidelines, every shell element and NC kit component, and the patterns. Not used to align designs with the product: the UI spec does that. |
 | `.claude/skills/neocloud-apps-skill/` | How an app is built here, end to end. See [Skills](#skills). |
 
@@ -26,6 +26,7 @@ Run `bun install` once at the root. Then, from the root or an app folder:
 - `bun run dev` in an app folder for its dev server.
 - `bun run docs` at the root serves the developer docs (`packages/docs`) on port 6006; `bun run --filter @neocloud/docs check` there checks every story renders, in light and dark, against a served build.
 - `bun run spec:extract` in an app folder with a prototype spec (`requirements/prototype/spec/screens.json`) opens each listed screen of the SwiftUI prototype in the Simulator and writes its controls and texts, with their frames, to `requirements/prototype/spec/<device>/` (`packages/tooling/prototype-spec`). `bun run test:spec` builds the web app and checks each screen against that spec in Playwright, with the API answered by `tests/spec/fixtures.js` (the prototype's sample data); reports go to `build/spec/`. When the implementation needs a control the prototype lacks, add it to the prototype and extract again.
+- `bun run features:prototype` in an app folder with features (`tests/features/*.feature`, one per story) plays each scenario on the SwiftUI prototype in the Simulator and records which pass in `tests/features/prototype-results.json` (`packages/tooling/prototype-features`). `bun run test:spec` then plays the same scenarios on the web build, and refuses one the prototype hasn't passed as written.
 - `bun run deploy:dev` deploys the apps changed since `origin/main` to the dev namespace on vos-dev, as the pipeline does. `bun run deploy:dev -- agents dns` deploys named apps, `bun run deploy:dev:all` every app, `bun run deploy:main` the same to the main namespace (bare app ids, listener 8443; the CI job `deploy-main` is manual), and `--dry-run` or `--seal-only` stop before the upload. It reads `VOS_DEV_HOST` and `NEOCLOUD_API_TOKEN` from `.env` (copy `.env.example`; `.env` is gitignored).
 
 
@@ -52,7 +53,7 @@ Svelte 5 and Vite on `@neocloud/shell`, laid out as `apps/notes-svelte`, the ref
 
 ## CI and releases
 
-`.gitlab-ci.yml` installs once, builds every app, and type-checks and runs the UI spec of each app with a prototype spec (its build checked screen by screen against its SwiftUI prototype) on merge requests and on `main`. Both block. On Linux the spec runs Chromium with font hinting off, so text measures as it does on macOS. An app that gets a prototype spec is added to the `.spec-apps` matrix, which feeds both `check` and `spec`. Barricade (`flying-dice/barricade`) reviews every merge request with Claude and approves the merge request at its current commit or asks for changes; each new push is reviewed again. A defect (a required fix) fails the pipeline; suggestions are advisory.
+`.gitlab-ci.yml` installs once, builds every app, and type-checks and runs the UI spec of each app with a prototype spec (its build checked screen by screen against its SwiftUI prototype, and its features played on it) on merge requests and on `main`. Both block. On Linux the spec runs Chromium with font hinting off, so text measures as it does on macOS. An app that gets a prototype spec is added to the `.spec-apps` matrix, which feeds both `check` and `spec`. Barricade (`flying-dice/barricade`) reviews every merge request with Claude and approves the merge request at its current commit or asks for changes; each new push is reviewed again. A defect (a required fix) fails the pipeline; suggestions are advisory.
 
 On `main`, a `pages` job publishes the developer docs (`packages/docs`) as the GitLab Pages site: http://pages.beluga-sirius.net/flying-dice/nc/neocloud-apps.
 

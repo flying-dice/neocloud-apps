@@ -37,7 +37,7 @@ requirements/prototype/
 
 - `project.yml`: copy Assistants'. Rename the targets (`<Name>Prototype`, `<Name>PrototypeSpec`) and the bundle id
   (`dev.neocloud.<name>.prototype`). The spec target is a UI-testing bundle that compiles
-  `packages/tooling/prototype-spec/SpecCapture.swift`. `TARGETED_DEVICE_FAMILY: "1,2"`. Put the build line in the
+  `packages/tooling/prototype-spec/SpecCapture.swift` and `packages/tooling/prototype-features/FeatureRunner.swift`. `TARGETED_DEVICE_FAMILY: "1,2"`. Put the build line in the
   file's header comment.
 - Build: `xcodegen && xcodebuild -scheme <Name>Prototype -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' -derivedDataPath build build`.
   `build/` is ignored (`.gitignore`).
@@ -86,7 +86,8 @@ requirements/prototype/
    scope, open, accepted with a reason), and check a few yourself.
 6. **Capture.** Take the baselines into `screens/` (`xcrun simctl io <device> screenshot <png>`, named
    `<device>-<state>.png`, `-dark` for dark), and look at every one before using it. Then write `spec/screens.json` and
-   run `bun run spec:extract`.
+   run `bun run spec:extract`. Write the stories' features (`tests/features/`, [web UI → the features](web-ui.md#the-features))
+   and run `bun run features:prototype` until the prototype passes every scenario.
 7. **Hand over.** Write the design page, link its stories and decisions under `## Related`, run `check_links.py`, and
    copy unresolved product choices into the index's open questions.
 
