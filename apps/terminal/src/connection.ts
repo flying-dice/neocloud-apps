@@ -81,8 +81,8 @@ export class Connection {
       this.#follow(id, generation);
     } catch (error) {
       if (generation !== this.#generation) return;
-      // The host's own sentence whenever it answered with one, whatever the status (story 006); the connection advice
-      // only when no answer came.
+      // The host's own sentence whenever it gave one, whatever the status (story 006); the connection advice whenever
+      // it gave none, whether no answer came or one came without a sentence.
       const reason = error instanceof ReplyError && error.said ? error.said
         : 'The shell couldn’t be started. Check the NeoCloud connection and try again.';
       this.#set({ kind: 'failed', reason });

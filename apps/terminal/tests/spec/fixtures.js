@@ -12,8 +12,8 @@ const title = text => `${ESC}]0;${text}\x07`;
 const prompt = (folder = '~', command = '') => style('1;32', HOST) + ':' + style('1;34', folder) + '$ ' + command;
 const lines = list => list.join('\r\n');
 
-/** The build session's output, under the window title its shell set. */
-const buildIn = folderTitle => title(folderTitle) + lines([
+/** The build session's output, under the window title its shell set (`user@host: folder`). */
+const buildIn = windowTitle => title(windowTitle) + lines([
   prompt('~', 'cd notes'),
   prompt('~/notes', 'git status --short'),
   style('31', ' M') + ' src/App.svelte',
