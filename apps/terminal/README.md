@@ -19,9 +19,3 @@ commands are in the [root AGENTS.md](../../AGENTS.md).
   where the typing happens, with their one next step. Not a bottom toolbar of actions (rule 4).
 - **A Scroll to Latest button** over the output while scrolled back (story 003): iOS 18 has no control for it.
 - **Two columns on iPad**, not three: Terminal has no places (decisions/006, rule 19).
-
-## Not built yet
-
-- **8 sessions on the host** (story 013): the window refuses a ninth of its own; the host doesn't yet count sessions
-  across windows or replace the one silent longest (`app/main.luau`). It needs `portable_pty` to hold the limit
-  (flying-dice/nc/neoc-vnd-portable-pty#1).

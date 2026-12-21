@@ -9,7 +9,7 @@ On iPad, the sessions list sits beside the open session. Terminal has no places 
 
 ## Rationale
 
-The style guide's rules 19 and 20 decide the layout; a places column would be empty. Splitting sessions into Running and Ended places was weighed and dropped: there are at most 8 sessions, and the list already tells them apart (story 005).
+The style guide's rules 19 and 20 decide the layout; a places column would be empty. Splitting sessions into Running and Ended places was weighed and dropped: the list already tells them apart (story 005).
 
 ## Related
 

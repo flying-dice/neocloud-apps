@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797757903436,
+ "launchedAt": 1797852596973,
  "screenshot": "failed.png",
  "problems": [],
  "keyboard": null,
@@ -56,7 +56,7 @@
   {
    "id": 3,
    "role": "text",
-   "name": "Session 1, 09:11, Could not start",
+   "name": "Session 1, 11:29, Could not start",
    "frame": [
     -100,
     70,
@@ -96,11 +96,11 @@
   {
    "id": 6,
    "role": "text",
-   "name": "09:11",
+   "name": "11:29",
    "frame": [
-    267.5,
+    268,
     86.5,
-    36.5,
+    36,
     18
    ],
    "within": 2
@@ -204,11 +204,11 @@
   {
    "id": 15,
    "role": "text",
-   "name": "8 sessions are open already. End one first.",
+   "name": "The shell couldn’t be started.",
    "frame": [
-    420.75,
+    465,
     590.25,
-    288.5,
+    200,
     18
    ]
   },

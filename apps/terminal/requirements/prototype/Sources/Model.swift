@@ -30,8 +30,6 @@ enum SessionState: Equatable {
     case signalled(String)
     /// Ended by the host after 3 minutes without word (story 008).
     case timedOut
-    /// Ended to make room for a newer session (stories 008 and 013).
-    case replaced
     /// The shell couldn't be started; the host's sentence when it gave one (story 006).
     case failed(String?)
 
@@ -47,7 +45,7 @@ enum SessionState: Equatable {
         case .running: "Running"
         case .away: "Connection away"
         case .exited, .signalled: "Shell exited"
-        case .timedOut, .replaced: "Session ended"
+        case .timedOut: "Session ended"
         case .failed: "Could not start"
         }
     }
@@ -61,7 +59,6 @@ enum SessionState: Equatable {
         case .exited(let code): code == 0 ? "The shell exited." : "The shell exited with code \(code)."
         case .signalled(let signal): "The shell was ended (\(signal))."
         case .timedOut: "This session has ended: Terminal was away for too long."
-        case .replaced: "This session was ended to make room for a new one."
         case .failed(let reason): reason ?? "The shell couldn’t be started."
         }
     }
@@ -69,7 +66,7 @@ enum SessionState: Equatable {
     /// The one next step, when there is one: start a fresh shell in the session's place (stories 005, 006, 008).
     var action: String? {
         switch self {
-        case .exited, .signalled, .timedOut, .replaced: "Restart"
+        case .exited, .signalled, .timedOut: "Restart"
         case .failed: "Try Again"
         default: nil
         }
@@ -84,8 +81,6 @@ struct Session: Identifiable, Equatable {
     var state: SessionState
     /// When it last printed, for the list (story 013).
     var lastOutput: Date
-    /// When the host last heard from it, for the 8-session rule (story 013).
-    var lastHeard: Date
     var columns = 49
     var rows = 38
 
@@ -103,10 +98,6 @@ enum Rules {
     static let folder = "/var/lib/neocloud"
     static let terminalType = "xterm-256color"
     static let scrollback = 5_000
-    static let maxSessions = 8
-    /// Silent this long, a session may be replaced by a new one when 8 are open (story 013).
-    static let replaceAfter: TimeInterval = 90
-    static let full = "8 sessions are open already. End one first."
 
     /// The size the shell is told, from the room there is and the size of one character cell (story 004).
     static func size(width: Double, height: Double, cell: (width: Double, height: Double)) -> (columns: Int, rows: Int) {
@@ -126,18 +117,6 @@ enum Rules {
         if parts.count > 1, parts.last == "" { parts.removeLast() }
         return parts.count
     }
-
-    /// Room for a new session among those open on the host (story 013): nil when there is room, the session to replace
-    /// when one has been silent long enough, or the sentence the new one fails with.
-    enum Admission: Equatable { case room, replace(Int), refuse(String) }
-    static func admit(_ open: [Session], now: Date) -> Admission {
-        let live = open.filter(\.state.isLive)
-        guard live.count >= maxSessions else { return .room }
-        if let quietest = live.min(by: { $0.lastHeard < $1.lastHeard }), now.timeIntervalSince(quietest.lastHeard) >= replaceAfter {
-            return .replace(quietest.id)
-        }
-        return .refuse(full)
-    }
 }
 
 /// The window's sessions and which is open.
@@ -155,16 +134,11 @@ enum Rules {
         if let index = sessions.firstIndex(where: { $0.id == id }) { change(&sessions[index]) }
     }
 
-    /// A new session, opened ready to type into (story 013), or the host's refusal (story 006).
+    /// A new session, opened ready to type into (story 013).
     @discardableResult func newSession() -> Int {
         let id = nextID
         nextID += 1
-        var session = Session(id: id, lines: [], state: .starting, lastOutput: .now, lastHeard: .now)
-        switch Rules.admit(sessions, now: .now) {
-        case .room: break
-        case .replace(let old): update(old) { $0.state = .replaced }
-        case .refuse(let reason): session.state = .failed(reason)
-        }
+        let session = Session(id: id, lines: [], state: .starting, lastOutput: .now)
         sessions.append(session)
         selection = id
         if session.state == .starting { start(id) }
@@ -264,11 +238,11 @@ enum Sample {
         ]
         return [
             Session(id: 1, shellTitle: "\(host): ~/notes", lines: build, state: .running,
-                    lastOutput: now.addingTimeInterval(-40), lastHeard: now),
+                    lastOutput: now.addingTimeInterval(-40)),
             Session(id: 2, shellTitle: "\(host): /var/log", lines: logs, state: .running,
-                    lastOutput: now.addingTimeInterval(-3 * 60), lastHeard: now),
+                    lastOutput: now.addingTimeInterval(-3 * 60)),
             Session(id: 3, shellTitle: nil, lines: ping, state: .exited(code: 0),
-                    lastOutput: now.addingTimeInterval(-26 * 60), lastHeard: now),
+                    lastOutput: now.addingTimeInterval(-26 * 60)),
         ]
     }
 
@@ -290,11 +264,10 @@ enum SelfTest {
         check("005", "an exited shell restarts in one step", SessionState.exited(code: 0).action == "Restart")
         check("005", "typing into an ended shell does nothing", !SessionState.exited(code: 0).isLive)
         check("006", "no host sentence reads the default", SessionState.failed(nil).sentence == "The shell couldn’t be started.")
-        check("006", "the host's sentence is shown", SessionState.failed(Rules.full).sentence == Rules.full)
+        check("006", "the host's sentence is shown", SessionState.failed("The shell could not be started: no such file").sentence == "The shell could not be started: no such file")
         check("006", "a failed start offers Try Again", SessionState.failed(nil).action == "Try Again")
         check("007", "connection away has nothing to do", SessionState.away.action == nil && SessionState.away.isLive)
         check("008", "away too long", SessionState.timedOut.sentence == "This session has ended: Terminal was away for too long.")
-        check("008", "replaced", SessionState.replaced.sentence == "This session was ended to make room for a new one.")
         check("004", "never below 2 × 2", Rules.size(width: 3, height: 3, cell: (8, 18)) == (2, 2))
         check("004", "never above 500 × 200", Rules.size(width: 10_000, height: 10_000, cell: (8, 18)) == (500, 200))
         check("004", "iPhone 16 Pro portrait", Rules.size(width: 386, height: 690, cell: (7.83, 18)) == (49, 38))
@@ -302,22 +275,15 @@ enum SelfTest {
         check("014", "status words", [SessionState.starting, .running, .away, .exited(code: 0), .timedOut, .failed(nil)].map(\.word)
               == ["Starting", "Running", "Connection away", "Shell exited", "Session ended", "Could not start"])
         check("016", "ending a running shell asks", SessionState.running.isLive && SessionState.away.isLive)
-        check("016", "ending an exited shell doesn't ask", !SessionState.exited(code: 1).isLive && !SessionState.replaced.isLive)
+        check("016", "ending an exited shell doesn't ask", !SessionState.exited(code: 1).isLive && !SessionState.timedOut.isLive)
         check("017", "one line", Rules.lineCount("ls -la") == 1)
         check("017", "a trailing break adds no line", Rules.lineCount("ls\n") == 1)
         check("017", "CRLF and CR are one break each", Rules.lineCount("a\r\nb\rc") == 3)
         check("017", "the sample paste is 3 lines", Rules.lineCount(Sample.paste) == 3)
         let now = Date()
-        func open(_ count: Int, heard: TimeInterval) -> [Session] {
-            (1...count).map { Session(id: $0, lines: [], state: .running, lastOutput: now, lastHeard: now.addingTimeInterval($0 == 3 ? -heard : 0)) }
-        }
         let built = Sample.sessions(now: now)
         check("013", "the list shows what was printed, not the prompt", built[0].lastLine == "✓ built in 3.21s")
         check("013", "an ended session's last line is its own", built[2].lastLine == "logout")
-        check("013", "room under 8", Rules.admit(open(7, heard: 0), now: now) == .room)
-        check("013", "8 open, one silent 90 s: it is replaced", Rules.admit(open(8, heard: 90), now: now) == .replace(3))
-        check("013", "8 open, none silent long enough: refused", Rules.admit(open(8, heard: 89), now: now) == .refuse(Rules.full))
-        check("013", "ended sessions don't count", Rules.admit(open(8, heard: 0).map { var s = $0; if s.id == 1 { s.state = .exited(code: 0) }; return s }, now: now) == .room)
         return ok
     }
 }

@@ -3,7 +3,7 @@
 // clears or scrolls one (story 013). Screens read `app` and call these functions; nothing else changes it.
 import { Terminal } from '@xterm/xterm';
 import { Connection } from './connection.ts';
-import { FULL, MAX_SESSIONS, SCROLLBACK, isLive, keySequence, palette, pasted, sizeFor, withControl, type Key, type SessionState } from './session.ts';
+import { SCROLLBACK, isLive, keySequence, palette, pasted, sizeFor, withControl, type Key, type SessionState } from './session.ts';
 
 export interface Session {
   /** The window's own number for it, for its default title ("Session 2") and its test id. */
@@ -159,13 +159,10 @@ function follow(n: number) {
   session.atLatest = viewportY >= baseY;
 }
 
-/** A new session, opened and ready to type into (story 013); with 8 open, it fails and says so (story 006). */
+/** A new session, opened and ready to type into (story 013). */
 export function newSession() {
-  const live = app.sessions.filter(session => isLive(session.state)).length;
-  const full = live >= MAX_SESSIONS;
-  const session = create(full ? { kind: 'failed', reason: FULL } : { kind: 'starting' });
+  const session = create({ kind: 'starting' });
   app.selection = session.n;
-  if (full) return;
   // Ready to type into: focused as soon as it is drawn (xterm also draws its cursor only once it has had focus).
   runtime(session.n)!.focusOnShow = true;
   void runtime(session.n)!.connection.start();

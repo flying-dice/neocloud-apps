@@ -78,8 +78,7 @@ export class Connection {
       this.#follow(id, generation);
     } catch (error) {
       if (generation !== this.#generation) return;
-      const reason = statusOf(error) === 429 ? 'All terminal sessions are in use. End one first.'
-        : statusOf(error) >= 500 ? (error as Error).message : 'The shell couldn’t be started. Check the NeoCloud connection and try again.';
+      const reason = statusOf(error) >= 500 ? (error as Error).message : 'The shell couldn’t be started. Check the NeoCloud connection and try again.';
       this.#set({ kind: 'failed', reason });
     }
   }

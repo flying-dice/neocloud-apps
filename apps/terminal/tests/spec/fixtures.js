@@ -91,7 +91,7 @@ export function terminalFixtures(query = '', at = Date.now()) {
     if (method === 'GET' && path === 'session') return { available: true };
     if (method === 'POST' && path === 'session') {
       if (state === 'starting') return new Promise(() => {});
-      if (state === 'failed') return { status: 503, body: { error: '8 sessions are open already. End one first.' } };
+      if (state === 'failed') return { status: 503, body: { error: 'The shell couldn’t be started.' } };
       return { id: 'fresh-1' };
     }
     const [, id, op] = path.match(/^session\/([\w-]+)(?:\/(\w+))?/) ?? [];
