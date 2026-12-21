@@ -6,11 +6,14 @@ const context = document.createElement('canvas').getContext('2d');
 export function middleCut(text: string) {
   return (element: HTMLElement) => {
     const fit = () => {
-      const width = element.clientWidth;
+      // The box's own width: clientWidth rounds down, and a title as wide as its box would read as too wide.
+      const width = element.getBoundingClientRect().width;
       const style = getComputedStyle(element);
       if (!context || !width) { element.textContent = text; return; }
       context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      const fits = (value: string) => context.measureText(value).width <= width;
+      // The element's tracking too: measured without it, a title that fits looks a hair too wide and is cut.
+      context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+      const fits = (value: string) => context.measureText(value).width <= width + 0.5;
       if (fits(text)) { element.textContent = text; return; }
       // The most characters kept, half from each end.
       let low = 0, high = text.length;

@@ -205,6 +205,8 @@ enum Rules {
 /// the same output, in the API's shapes.
 enum Sample {
     static let host = "neocloud@vos-dev"
+    /// A title too long for any bar or row: only a cut in the middle keeps the folder (decisions/008).
+    static let deepTitle = "\(host): ~/projects/neocloud-apps-mono/apps/terminal"
 
     /// The shell's prompt, coloured as bash's default on Debian: user@host in bold green, the folder in bold blue.
     static func prompt(_ id: Int, folder: String = "~", command: String = "") -> Line {

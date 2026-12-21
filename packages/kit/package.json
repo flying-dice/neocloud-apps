@@ -25,7 +25,8 @@
     "kiwi.js": "catalog:",
     "lit": "catalog:",
     "markdown-it": "catalog:",
-    "framework7-icons": "catalog:"
+    "framework7-icons": "catalog:",
+    "@phosphor-icons/core": "catalog:"
   },
   "peerDependencies": {
     "svelte": "*"

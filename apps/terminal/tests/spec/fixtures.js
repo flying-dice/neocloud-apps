@@ -1,7 +1,8 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift) in the API's shapes (app/main.luau), so the
 // web UI shows what the prototype shows while it is checked against its spec. A screen's web query (screens.json) names
 // the prototype's launch arguments: `scenario` sample (the window's three sessions, the first open), fresh (a newly
-// opened Terminal) or none; `session` (the one open), `state` (the open one's), `paste` (a paste waiting).
+// opened Terminal) or none; `session` (the one open), `state` (the open one's), `paste` (a paste waiting), `deep` (session
+// 1's shell in a deep folder, its title too long to fit).
 // Writes succeed and change nothing. Times count back from when the prototype started, as its own do.
 const HOST = 'neocloud@vos-dev';
 const ESC = '\x1b';
@@ -27,6 +28,9 @@ const build = title(`${HOST}: ~/notes`) + lines([
   style('32', '✓ built in 3.21s'),
   prompt('~/notes'),
 ]);
+
+/** -deep: the same session, its shell in a folder deep enough that only a cut in the middle keeps it (decisions/008). */
+const deep = build.replace(title(`${HOST}: ~/notes`), title(`${HOST}: ~/projects/neocloud-apps-mono/apps/terminal`));
 
 const LEVELS = [['INFO ', '32'], ['INFO ', '32'], ['WARN ', '33'], ['INFO ', '32'], ['ERROR', '31'], ['INFO ', '32']];
 const MESSAGES = ['listener 8443 ready', 'notes: revision 41 served', 'dns: slow answer (812 ms)', 'pages: 3 sites synced',
@@ -74,7 +78,7 @@ export function terminalFixtures(query = '', at = Date.now()) {
   const state = params.get('state');
   const open = Number(params.get('session') ?? 1);
   const shells = scenario === 'sample' ? {
-    'sample-1': { output: build, lastOutput: at - 40 * 1000 },
+    'sample-1': { output: params.has('deep') ? deep : build, lastOutput: at - 40 * 1000 },
     'sample-2': { output: logs, lastOutput: at - 3 * 60 * 1000 },
     'sample-3': { output: ping, lastOutput: at - 26 * 60 * 1000, exited: true },
   } : { 'fresh-1': { output: prompt() } };
