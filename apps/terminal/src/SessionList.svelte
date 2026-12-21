@@ -1,9 +1,22 @@
 <script lang="ts">
+  import { NCContextMenuConfiguration, action, menu } from '@neocloud/kit';
   import SessionRow from './SessionRow.svelte';
   import { isLive, timeText, word } from './session.ts';
   import { app, askToEnd, newSession, titleOf } from './terminal.svelte.ts';
 
   // The sessions a window holds, as iOS 18 Messages lists conversations (decisions/001): a plain list, edge to edge.
+
+  /** Touch and hold on a session: End Session, as the swipe and the session's ⋯ menu offer it (story 019). */
+  function rowMenus(list: HTMLElement & { contextMenuProvider?: unknown }) {
+    list.contextMenuProvider = (cell: HTMLElement) => {
+      const n = Number(cell.dataset.session);
+      if (!app.sessions.some(session => session.n === n)) return null;
+      return new NCContextMenuConfiguration({ actionProvider: () => menu({ children: [
+        action({ title: 'End Session', image: 'xmark.circle', attributes: ['destructive'], handler: () => askToEnd(n) }),
+      ] }) });
+    };
+    return () => { list.contextMenuProvider = null; };
+  }
 </script>
 
 <nc-screen title="Sessions" ground="plain" data-screen="sessions">
@@ -12,12 +25,12 @@
     <nc-bar-item system-item="add" aria-label="New Session" data-testid="new-session" onclick={newSession}></nc-bar-item>
   {/if}
   {#if app.sessions.length}
-    <nc-list appearance="plain">
+    <nc-list appearance="plain" {@attach rowMenus}>
       <nc-section>
         {#each app.sessions as session (session.n)}
           {@const running = session.state.kind === 'running' && !!session.lastLine}
           {@const time = timeText(session.lastOutput)}
-          <nc-row current={(!app.compact && app.selection === session.n) || undefined} data-testid={'session-' + session.n}
+          <nc-row current={(!app.compact && app.selection === session.n) || undefined} data-testid={'session-' + session.n} data-session={session.n}
             aria-label={[titleOf(session), time, running ? session.lastLine : word(session.state)].join(', ')}
             onselect={() => (app.selection = session.n)}>
             <SessionRow title={titleOf(session)} {time} line={running ? session.lastLine : word(session.state)} mono={running}

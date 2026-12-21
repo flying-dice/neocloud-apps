@@ -13,9 +13,12 @@ const WINDOW = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => by
 
 class ReplyError extends Error {
   status: number;
+  /** The host's own sentence for why, when it gave one (story 006). */
+  said: string | null;
   constructor(status: number, body: { error?: string }) {
     super(body.error ?? 'The request failed.');
     this.status = status;
+    this.said = body.error ?? null;
   }
 }
 
@@ -78,8 +81,10 @@ export class Connection {
       this.#follow(id, generation);
     } catch (error) {
       if (generation !== this.#generation) return;
-      const reason = statusOf(error) === 429 ? 'All terminal sessions are in use. End one first.'
-        : statusOf(error) >= 500 ? (error as Error).message : 'The shell couldn’t be started. Check the NeoCloud connection and try again.';
+      // The host's own sentence whenever it gave one, whatever the status (story 006); the connection advice whenever
+      // it gave none, whether no answer came or one came without a sentence.
+      const reason = error instanceof ReplyError && error.said ? error.said
+        : 'The shell couldn’t be started. Check the NeoCloud connection and try again.';
       this.#set({ kind: 'failed', reason });
     }
   }

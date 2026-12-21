@@ -35,7 +35,7 @@ Principles:
 | Targets | 44 pt | Bar items 44 high; swipe action 74 × 70; Scroll to Latest 44 × 44; keyboard keys 38–70 wide × 28–32 high inside the 44-point keyboard bar (**Measured**, spec frames) |
 | Missing keys fit at 320 pt | 7 keys, no scrolling | 7 keys across 386 pt on iPhone with room between each; at 320 pt each key keeps at least its 38-point width (**Judgement**, not run at 320) |
 | Size the shell is told | columns × rows that fit | 49 × 38 iPhone portrait (**Measured**, selftest), 60 × 55 iPad portrait list beside (**Measured**, Session Info) |
-| Story rules | all pass | 28 of 28 `-selftest` checks pass (**Measured**) |
+| Story rules | all pass | 23 of 23 `-selftest` checks pass (**Measured**) |
 
 ## Develop
 

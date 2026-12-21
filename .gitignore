@@ -4,3 +4,5 @@ build/
 test-results/
 .env
 .neoc-cache/
+# CI's bun cache (BUN_INSTALL_CACHE_DIR in .gitlab-ci.yml) sits in the checkout: not a change to deploy.
+.bun-cache/

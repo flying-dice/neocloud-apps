@@ -9,7 +9,7 @@ As a person whose shell could not be started, I want to be told why and to try a
 
 ## Acceptance criteria
 
-- The person reads the host's own sentence for why, for example "8 sessions are open already. End one first.", or "The shell couldn't be started." when the host gives none.
+- The person reads the host's own sentence for why, or "The shell couldn't be started." when the host gives none.
 - The sentence is one a person can act on, never a code.
 - Trying again takes one step.
 

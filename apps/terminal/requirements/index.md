@@ -9,7 +9,7 @@ Terminal gives the person who owns a VOS host shells on that host, from any devi
 
 ## Objective
 
-A working shell on the host within two seconds of opening Terminal, as many as the person needs (up to 8), without leaving shells behind.
+A working shell on the host within two seconds of opening Terminal, as many as the person needs, without leaving shells behind.
 
 ## Stories
 
@@ -61,7 +61,7 @@ A working shell on the host within two seconds of opening Terminal, as many as t
 ## Assumptions
 
 - The host runs the `portable_pty` provider; the shell and its folder are fixed by the host, not chosen in Terminal.
-- One person uses a host; the 8-session limit is per host.
+- One person uses a host.
 
 ## Out of scope
 

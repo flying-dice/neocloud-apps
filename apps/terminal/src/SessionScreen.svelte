@@ -1,5 +1,6 @@
 <script lang="ts">
   import { attrs } from './attrs.ts';
+  import { middleCut } from './middle.ts';
   import KeyBar from './KeyBar.svelte';
   import StatusStrip from './StatusStrip.svelte';
   import { isLive, nextStep, sentence } from './session.ts';
@@ -17,6 +18,12 @@
 <!-- The title small and centred (rule 1). A phone's back button is the chevron alone, as Messages', so the title has
      the room. -->
 <nc-screen title={title} ground="plain" back-button-display-mode="minimal" data-screen="session" data-testid="session-screen">
+  <!-- Cut in the middle, as the list cuts it, so the folder stays (decisions/008); the bar only cuts the end. The hidden
+       copy gives the bar the whole title's width, so it centres or fits the title as it would its own. -->
+  <span slot="title-view" class="title">
+    <span class="whole" aria-hidden="true">{title}</span>
+    {#key title}<span class="shown" {@attach middleCut(title)}></span>{/key}
+  </span>
   {#if !app.compact}
     <!-- As iPadOS Notes: give the session the whole window, and bring the list back (story 020). -->
     <nc-bar-item placement="leading" image={app.expanded ? 'arrow.down.right.and.arrow.up.left' : 'arrow.up.left.and.arrow.down.right'}
@@ -62,6 +69,10 @@
 </nc-screen>
 
 <style>
+  .title { display: grid; min-width: 0; overflow: hidden; white-space: nowrap; font: var(--nc-font-headline);
+    letter-spacing: var(--nc-tracking-headline); }
+  .title > span { grid-area: 1 / 1; min-width: 0; overflow: hidden; }
+  .whole { visibility: hidden; }
   /* The space between the bar and the window's foot, all of it the session's (the strip runs on under the home indicator). */
   .page { display: flex; flex-direction: column; height: calc(var(--nc-window-height, 100dvh) - var(--_parent-content-top, 0px)); }
   .output { position: relative; flex: 1; min-height: 0; }

@@ -1,0 +1,59 @@
+{
+ "screen": "hold",
+ "app": "TerminalPrototype",
+ "device": {
+  "name": "iPhone 16 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797845670860,
+ "screenshot": "hold.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "row",
+   "name": "",
+   "frame": [
+    16,
+    184,
+    250,
+    43.67
+   ]
+  },
+  {
+   "id": 1,
+   "role": "button",
+   "name": "End Session",
+   "frame": [
+    16,
+    184,
+    250,
+    43.67
+   ],
+   "identifier": "xmark.circle",
+   "within": 0
+  },
+  {
+   "id": 2,
+   "role": "img",
+   "name": "close",
+   "frame": [
+    228.33,
+    196.33,
+    19.67,
+    19
+   ],
+   "identifier": "xmark.circle",
+   "within": 0,
+   "optional": true
+  }
+ ]
+}

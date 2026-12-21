@@ -12,8 +12,6 @@ export type SessionState =
   | { kind: 'signalled'; signal: string }
   /** Ended by the host after 3 minutes without word (story 008). */
   | { kind: 'timedOut' }
-  /** Ended to make room for a newer session (stories 008 and 013). */
-  | { kind: 'replaced' }
   /** The shell couldn't be started; the host's sentence when it gave one (story 006). */
   | { kind: 'failed'; reason: string | null };
 
@@ -21,8 +19,6 @@ export const SHELL = '/bin/bash';
 export const FOLDER = '/var/lib/neocloud';
 export const TERMINAL_TYPE = 'xterm-256color';
 export const SCROLLBACK = 5000;
-export const MAX_SESSIONS = 8;
-export const FULL = '8 sessions are open already. End one first.';
 
 /** A shell is there (or coming): typing reaches it, and ending it asks first (story 016). */
 export const isLive = (state: SessionState): boolean => ['starting', 'running', 'away'].includes(state.kind);
@@ -34,7 +30,7 @@ export function word(state: SessionState): string {
     case 'running': return 'Running';
     case 'away': return 'Connection away';
     case 'exited': case 'signalled': return 'Shell exited';
-    case 'timedOut': case 'replaced': return 'Session ended';
+    case 'timedOut': return 'Session ended';
     case 'failed': return 'Could not start';
   }
 }
@@ -48,7 +44,6 @@ export function sentence(state: SessionState): string | null {
     case 'exited': return state.code === 0 ? 'The shell exited.' : `The shell exited with code ${state.code}.`;
     case 'signalled': return `The shell was ended (${state.signal}).`;
     case 'timedOut': return 'This session has ended: Terminal was away for too long.';
-    case 'replaced': return 'This session was ended to make room for a new one.';
     case 'failed': return state.reason ?? 'The shell couldn’t be started.';
   }
 }
@@ -56,7 +51,7 @@ export function sentence(state: SessionState): string | null {
 /** The one next step, when there is one: a fresh shell in the session's place (stories 005, 006, 008). */
 export function nextStep(state: SessionState): string | null {
   switch (state.kind) {
-    case 'exited': case 'signalled': case 'timedOut': case 'replaced': return 'Restart';
+    case 'exited': case 'signalled': case 'timedOut': return 'Restart';
     case 'failed': return 'Try Again';
     default: return null;
   }

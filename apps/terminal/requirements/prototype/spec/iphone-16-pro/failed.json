@@ -12,7 +12,7 @@
   }
  },
  "appearance": "dark",
- "launchedAt": 1797757606122,
+ "launchedAt": 1797852576368,
  "screenshot": "failed.png",
  "problems": [],
  "keyboard": null,
@@ -92,11 +92,11 @@
   {
    "id": 6,
    "role": "text",
-   "name": "8 sessions are open already. End one first.",
+   "name": "The shell couldn’t be started.",
    "frame": [
-    56.67,
+    101,
     485,
-    288.67,
+    200,
     18
    ]
   },

@@ -19,12 +19,3 @@ commands are in the [root AGENTS.md](../../AGENTS.md).
   where the typing happens, with their one next step. Not a bottom toolbar of actions (rule 4).
 - **A Scroll to Latest button** over the output while scrolled back (story 003): iOS 18 has no control for it.
 - **Two columns on iPad**, not three: Terminal has no places (decisions/006, rule 19).
-
-## Not built yet
-
-- **Titles cut in the middle in the bar** (decisions/008): the list cuts them in the middle; the session's bar shows
-  the shell's title through the shell's `nc-screen` title, which cuts its end. The kit's bar has no middle cut.
-- **8 sessions on the host** (story 013): the window refuses a ninth of its own; the host doesn't yet count sessions
-  across windows or replace the one silent longest (`app/main.luau`).
-- **End Session on touch and hold** in the list: the swipe and the session's ⋯ menu end a session; the row has no
-  context menu yet.

@@ -6,9 +6,10 @@
 //   (none)        the window's three sample sessions, the first open      -session <id>   open that session
 //   -none         no sessions at all (every one ended)
 //   -list         the sessions list, none open        -fresh   a newly opened Terminal: one new session, nothing else
-//   -state <s>    the open session's state: starting, away, exited, signal, timedout, replaced, failed
+//   -state <s>    the open session's state: starting, away, exited, signal, timedout, failed
 //   -typing       the open session has the keyboard   -info    Session Info   -paste   a 3-line paste waits to be confirmed
 //   -scrolled     the open session is scrolled back   -expanded   (iPad) the session fills the window
+//   -deep         session 1's shell is in a deep folder, so its title is cut in the middle (decisions/008)
 //   -selftest     run the model's rules (Model.swift), print PASS/FAIL per story criterion, and exit
 import SwiftUI
 
@@ -56,6 +57,7 @@ struct TerminalApp: App {
             store.newSession()
         } else {
             store.loadSamples()
+            if args.contains("-deep") { store.update(1) { $0.shellTitle = Sample.deepTitle } }
             store.selection = 1
         }
         // After the window is up: a collapsed split view (iPhone) pushes a selection only once it is on screen.
@@ -69,8 +71,7 @@ struct TerminalApp: App {
                 case "exited": .exited(code: 0)
                 case "signal": .signalled("SIGHUP")
                 case "timedout": .timedOut
-                case "replaced": .replaced
-                case "failed": .failed(Rules.full)
+                case "failed": .failed(nil)
                 default: nil
                 }
                 if let sample {
