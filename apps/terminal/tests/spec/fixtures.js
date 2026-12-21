@@ -12,7 +12,8 @@ const title = text => `${ESC}]0;${text}\x07`;
 const prompt = (folder = '~', command = '') => style('1;32', HOST) + ':' + style('1;34', folder) + '$ ' + command;
 const lines = list => list.join('\r\n');
 
-const build = title(`${HOST}: ~/notes`) + lines([
+/** The build session's output, under the window title its shell set. */
+const buildIn = folderTitle => title(folderTitle) + lines([
   prompt('~', 'cd notes'),
   prompt('~/notes', 'git status --short'),
   style('31', ' M') + ' src/App.svelte',
@@ -29,8 +30,9 @@ const build = title(`${HOST}: ~/notes`) + lines([
   prompt('~/notes'),
 ]);
 
+const build = buildIn(`${HOST}: ~/notes`);
 /** -deep: the same session, its shell in a folder deep enough that only a cut in the middle keeps it (decisions/008). */
-const deep = build.replace(title(`${HOST}: ~/notes`), title(`${HOST}: ~/projects/neocloud-apps-mono/apps/terminal`));
+const deep = buildIn(`${HOST}: ~/projects/neocloud-apps-mono/apps/terminal`);
 
 const LEVELS = [['INFO ', '32'], ['INFO ', '32'], ['WARN ', '33'], ['INFO ', '32'], ['ERROR', '31'], ['INFO ', '32']];
 const MESSAGES = ['listener 8443 ready', 'notes: revision 41 served', 'dns: slow answer (812 ms)', 'pages: 3 sites synced',

@@ -21,10 +21,12 @@ const MAP = {
   'arrow.up.left.and.arrow.down.right': 'arrow_up_left_arrow_down_right', 'arrow.down.right.and.arrow.up.left': 'arrow_down_right_arrow_up_left',
 };
 const out = {};
+/** An icon file's drawing without its <svg> wrapper, its paths filled with the text colour. */
+const innerSvg = source => source.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<path /g, '<path fill="currentColor" ');
 for (const [sf, f7] of Object.entries(MAP)) {
   let source;
   try { source = readFileSync(join(dir, f7 + '.svg'), 'utf8'); } catch { console.warn('missing', f7); continue; }
-  const inner = source.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<path /g, '<path fill="currentColor" ');
+  const inner = innerSvg(source);
   // The drawing's bounds from its absolute coordinates (Framework7's paths are absolute M/L/C).
   const nums = [...inner.matchAll(/d="([^"]+)"/g)].flatMap(m => m[1].match(/-?\d*\.?\d+/g).map(Number));
   const xs = nums.filter((_, i) => i % 2 === 0), ys = nums.filter((_, i) => i % 2 === 1);
@@ -38,7 +40,7 @@ const phosphor = join(dirname(require.resolve('@phosphor-icons/core/package.json
 const PHOSPHOR = { 'apple.terminal.fill': ['fill/terminal-window-fill', '24 40 208 176'] };
 for (const [sf, [file, viewBox]] of Object.entries(PHOSPHOR)) {
   const source = readFileSync(join(phosphor, file + '.svg'), 'utf8');
-  out[sf] = { svg: source.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<path /g, '<path fill="currentColor" '), viewBox };
+  out[sf] = { svg: innerSvg(source), viewBox };
 }
 // message.badge: the bubble with a dot at its top-right corner, a gap cut around the dot (as SF Symbols draws badges).
 {

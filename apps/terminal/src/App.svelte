@@ -79,10 +79,11 @@
 
   <InfoSheet />
 
-  <!-- "End this session?" (story 016, decisions/007): an alert, so Cancel is the default answer. The kit says the alert
-       is gone (didDismiss) before which button closed it (actionTriggered, a microtask later), as UIKit dismisses before
-       running the action: dismissing clears what it asks about a task later, so the answer still finds it, and the
-       answer reads it before clearing it ({@const} follows app.ending, and reads null once it is cleared). -->
+  <!-- "End this session?" (story 016, decisions/007): an alert, so Cancel is the default answer. Two things keep the
+       answer acting on the right session:
+       - The kit sends didDismiss before actionTriggered (a microtask later), as UIKit dismisses before running the
+         action, so didDismiss clears app.ending a task later, after the answer has run.
+       - {@const} follows app.ending and reads null once it is cleared, so the answer copies it before clearing it. -->
   {#if app.ending != null}
     {@const n = app.ending}
     <nc-alert-controller presented preferred-style="alert" title="End this session?" message="The shell and whatever it is running will stop."
@@ -97,7 +98,7 @@
     <!-- Story 017: several lines ask first. -->
     <nc-alert-controller presented preferred-style="alert" title={`Paste ${lines} lines?`} message="The shell runs each line as soon as it arrives."
       data-testid="paste-alert"
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const [into, pasted] = [n, text]; app.pasting = null; if (event.detail?.index === 1) send(into, pasted); }}
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const into = n, pasted = text; app.pasting = null; if (event.detail?.index === 1) send(into, pasted); }}
       ondidDismiss={() => setTimeout(() => (app.pasting = null))}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Paste" action-style="default"></nc-alert-action>

@@ -141,7 +141,7 @@ enum Rules {
         let session = Session(id: id, lines: [], state: .starting, lastOutput: .now)
         sessions.append(session)
         selection = id
-        if session.state == .starting { start(id) }
+        start(id)
         return id
     }
 
@@ -264,7 +264,8 @@ enum SelfTest {
         check("005", "an exited shell restarts in one step", SessionState.exited(code: 0).action == "Restart")
         check("005", "typing into an ended shell does nothing", !SessionState.exited(code: 0).isLive)
         check("006", "no host sentence reads the default", SessionState.failed(nil).sentence == "The shell couldn’t be started.")
-        check("006", "the host's sentence is shown", SessionState.failed("The shell could not be started: no such file").sentence == "The shell could not be started: no such file")
+        let said = "The shell could not be started: no such file"
+        check("006", "the host's sentence is shown", SessionState.failed(said).sentence == said)
         check("006", "a failed start offers Try Again", SessionState.failed(nil).action == "Try Again")
         check("007", "connection away has nothing to do", SessionState.away.action == nil && SessionState.away.isLive)
         check("008", "away too long", SessionState.timedOut.sentence == "This session has ended: Terminal was away for too long.")
