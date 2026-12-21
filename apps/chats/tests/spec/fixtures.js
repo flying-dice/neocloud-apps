@@ -84,7 +84,8 @@ function chats() {
 }
 
 /** Answers the app's requests (check.js openScreen's `api`), its times counting back from `at` (the prototype's start).
- *  A change or a delete is kept and answered with the chat as it now is, as the backend does (the features). */
+ *  A chat's PATCH is merged into it and answered with the chat as it now is, and its DELETE removes it, as the backend
+ *  does (the features); other writes succeed without changing anything. */
 export function chatsApi(at = Date.now()) {
   now = at;
   let all = chats();
