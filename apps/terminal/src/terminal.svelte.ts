@@ -225,6 +225,8 @@ export function show(n: number, container: HTMLElement): () => void {
     run.terminal.open(run.element);
     run.opened = true;
     run.terminal.textarea?.setAttribute('aria-label', 'Terminal input');
+    // What the shell printed, as one named thing for assistive technology, as the prototype names it.
+    run.element.querySelector('.xterm-accessibility-tree')?.setAttribute('aria-label', 'Terminal output');
     run.element.addEventListener('paste', event => {
       event.preventDefault();
       event.stopImmediatePropagation();

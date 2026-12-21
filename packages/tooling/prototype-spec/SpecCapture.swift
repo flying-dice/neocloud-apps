@@ -34,7 +34,7 @@ final class PrototypeSpecCapture: XCTestCase {
             Thread.sleep(forTimeInterval: settle)
             var problems: [String] = []
             for step in screen["steps"] as? [[String: Any]] ?? [] {
-                if let problem = perform(step, in: app) { problems.append(problem) }
+                if let problem = Self.perform(step, in: app) { problems.append(problem) }
                 Thread.sleep(forTimeInterval: step["wait"] as? Double ?? 0.8)
             }
             let snapshot = try app.snapshot()
@@ -57,8 +57,9 @@ final class PrototypeSpecCapture: XCTestCase {
 
     /// One step: { tap | longPress | swipeLeft | swipeRight: label, type?, index? }, { swipe: up|down|left|right },
     /// A tap may name alternatives, [label, …]: it taps the first that's there (iPhone's back button, iPad's sidebar).
-    /// { typeText: text, into?: label }, { wait: seconds } alone. Returns a problem, or nil.
-    private func perform(_ step: [String: Any], in app: XCUIApplication) -> String? {
+    /// { typeText: text, into?: label }, { wait: seconds } alone. Returns a problem, or nil. The feature runner
+    /// (prototype-features/FeatureRunner.swift) opens its screens with these steps too.
+    static func perform(_ step: [String: Any], in app: XCUIApplication) -> String? {
         func find(_ label: String) -> XCUIElement? {
             let name = step["type"] as? String
             let type = Self.types.first(where: { $0.value == name })?.key ?? .any
@@ -124,7 +125,7 @@ final class PrototypeSpecCapture: XCTestCase {
         return out
     }
 
-    private static let types: [XCUIElement.ElementType: String] = [
+    static let types: [XCUIElement.ElementType: String] = [
         .application: "application", .window: "window", .other: "other", .group: "group", .button: "button",
         .staticText: "staticText", .textField: "textField", .secureTextField: "secureTextField", .searchField: "searchField",
         .textView: "textView", .image: "image", .icon: "icon", .cell: "cell", .table: "table", .collectionView: "collectionView",

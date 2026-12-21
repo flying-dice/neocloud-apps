@@ -390,6 +390,10 @@
     },
     "packages/tooling": {
       "name": "@neocloud/tooling",
+      "dependencies": {
+        "@cucumber/gherkin": "catalog:",
+        "@cucumber/messages": "catalog:",
+      },
       "devDependencies": {
         "@playwright/test": "catalog:",
         "svelte": "catalog:",
@@ -400,6 +404,8 @@
     },
   },
   "catalog": {
+    "@cucumber/gherkin": "43.1.2",
+    "@cucumber/messages": "35.0.0",
     "@lit/context": "1.1.6",
     "@phosphor-icons/core": "2.1.1",
     "@playwright/test": "1.65.2",
@@ -433,6 +439,10 @@
     "@babel/runtime": ["@babel/runtime@7.29.20", "", {}, "sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ=="],
 
     "@babel/types": ["@babel/types@7.29.20", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.20", "@babel/helper-validator-identifier": "^7.29.20" } }, "sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg=="],
+
+    "@cucumber/gherkin": ["@cucumber/gherkin@43.1.2", "", { "dependencies": { "@cucumber/messages": ">=34.0.0 <36" } }, "sha512-f7sx8NUuRZJDwvTEbwyDp8DWpZxFl1STiA/skPIrf3SfkFRhNUDat5CjtiUoyzFaFsfywZxJE2N94mG5g7LmZQ=="],
+
+    "@cucumber/messages": ["@cucumber/messages@35.0.0", "", {}, "sha512-lubB5srgXxXwz9uVIJXdk4dm+CdKj7qfrGNHqFvlBtt4wrUb9413KBOJUpdUWTasJmQe9pYAa2rYNIl3yfW4Ag=="],
 
     "@emnapi/core": ["@emnapi/core@1.9.2", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.1", "tslib": "^2.4.0" } }, "sha512-UC+ZhH3XtczQYfOlu3lNEkdW/p4dsJ1r/bP7H8+rhao3TTTMO1ATq/4DdIi23XuGoFY+Cz0JmCbdVl0hz9jZcA=="],
 

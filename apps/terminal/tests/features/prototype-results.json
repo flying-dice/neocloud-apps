@@ -1,0 +1,81 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "3372f5d822ef": {
+   "feature": "002-type-and-run-commands.feature",
+   "scenario": "A command typed into a new session runs",
+   "passed": true
+  },
+  "3a4b97300aaf": {
+   "feature": "005-know-when-the-shell-ended.feature",
+   "scenario": "An exited shell says so and offers Restart",
+   "passed": true
+  },
+  "0fe56bb624e0": {
+   "feature": "005-know-when-the-shell-ended.feature",
+   "scenario": "Restart starts a fresh shell in the session's place",
+   "passed": true
+  },
+  "efd02932386e": {
+   "feature": "006-recover-from-a-failed-start.feature",
+   "scenario": "A failed start says why and offers Try Again",
+   "passed": true
+  },
+  "c99bc6e0b490": {
+   "feature": "006-recover-from-a-failed-start.feature",
+   "scenario": "The host's own reason is shown",
+   "passed": true
+  },
+  "09f688c8ce95": {
+   "feature": "006-recover-from-a-failed-start.feature",
+   "scenario": "Try Again starts the shell",
+   "passed": true
+  },
+  "c7557a550d49": {
+   "feature": "013-run-several-sessions.feature",
+   "scenario": "A new session leaves the others as they were",
+   "passed": true
+  },
+  "428ce82ad9b3": {
+   "feature": "013-run-several-sessions.feature",
+   "scenario": "Switching to a session shows its own output",
+   "passed": true
+  },
+  "6d0bcf9bfb85": {
+   "feature": "017-confirm-a-multi-line-paste.feature",
+   "scenario": "Confirming sends every line",
+   "passed": true
+  },
+  "bc8dc29f4d96": {
+   "feature": "017-confirm-a-multi-line-paste.feature",
+   "scenario": "Cancelling sends nothing",
+   "passed": true
+  },
+  "86659a302db4": {
+   "feature": "019-end-a-session.feature",
+   "scenario": "Touch and hold a session to end it",
+   "passed": true
+  },
+  "9f686f06bc12": {
+   "feature": "019-end-a-session.feature",
+   "scenario": "Swipe a session to end it",
+   "passed": true
+  },
+  "14f9d4c03c01": {
+   "feature": "019-end-a-session.feature",
+   "scenario": "End the open session from its menu",
+   "passed": true
+  },
+  "42dbb6c1f97f": {
+   "feature": "019-end-a-session.feature",
+   "scenario": "Cancel keeps the session",
+   "passed": true
+  },
+  "755761a5d14d": {
+   "feature": "019-end-a-session.feature",
+   "scenario": "A session whose shell has ended goes without asking",
+   "passed": true
+  }
+ }
+}

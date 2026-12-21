@@ -16,6 +16,7 @@ from its stories.
 | Prototype | `requirements/prototype/` | The design: a SwiftUI app for iPhone and iPad that shows how, and the only source of its images. [prototypes](references/prototypes.md) |
 | Web UI | `src/` | Svelte on `@neocloud/shell`, built from the prototype. [web UI](references/web-ui.md) |
 | UI spec | `requirements/prototype/spec/`, `tests/spec/` | The web UI checked against the prototype, screen by screen. [web UI → the spec](references/web-ui.md#the-ui-spec) |
+| Features | `tests/features/` | What a person does, as Gherkin scenarios per story, passed on the prototype and then the web UI. [web UI → the features](references/web-ui.md#the-features) |
 | Backend | `app/` | The manifest and the Luau handler, deployed to NeoCloud. [NeoCloud](references/neocloud.md) |
 
 ## The path
@@ -26,7 +27,7 @@ from its stories.
    light and dark. Verify it, get an independent review, capture the images and the spec, and write the design page.
 3. **Build.** Implement the prototype in the web UI on the shell, and the routes it needs in the backend. The build
    implements the design; it doesn't redesign it.
-4. **Check.** `bun run check`, `bun run test:spec`, and the app running live on the simulators, beside the prototype
+4. **Check.** `bun run check`, `bun run features:prototype`, `bun run test:spec`, and the app running live on the simulators, beside the prototype
    and the iOS 18 app it is nearest to. Deploy with `bun run deploy:dev`.
 
 Steps 1 and 2 are product design and stay separate from the implementation. Skip them only when the user asks for a

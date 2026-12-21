@@ -9,6 +9,8 @@
       "packages/*"
     ],
     "catalog": {
+      "@cucumber/gherkin": "43.1.2",
+      "@cucumber/messages": "35.0.0",
       "@lit/context": "1.1.6",
       "@phosphor-icons/core": "2.1.1",
       "@playwright/test": "1.65.2",

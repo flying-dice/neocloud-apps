@@ -164,6 +164,9 @@ async function webStep(page, step, origin = 0) {
   }, step.scrollTo.top - origin);
 }
 
+/** What the page shows that a person could read or use, as collect() finds it, for the feature steps (prototype-features). */
+export const pageNodes = page => page.evaluate(collect);
+
 /** Everything the page shows that a person could read or use, through shadow roots, with its frame in points. */
 function collect() {
   const ROLES = { BUTTON: 'button', 'NC-BUTTON': 'button', 'NC-BAR-BUTTON-ITEM': 'button', A: 'link', INPUT: 'textbox', TEXTAREA: 'textbox',

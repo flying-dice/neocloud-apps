@@ -88,13 +88,19 @@ export function terminalFixtures(query = '', at = Date.now()) {
     sessions: scenario === 'none' ? [] : Object.entries(shells).map(([id, { lastOutput }]) => ({ id, lastOutput })),
     open: scenario === 'none' ? null : open,
   };
-  const reads = {};
-  const api = (method, path) => {
+  const reads = {}, sent = {};
+  let opened = 0;
+  const api = (method, path, body) => {
     if (method === 'GET' && path === 'session') return { available: true };
     if (method === 'POST' && path === 'session') {
       if (state === 'starting') return new Promise(() => {});
-      if (state === 'failed') return { status: 503, body: { error: 'The shell couldn’t be started.' } };
-      return { id: 'fresh-1' };
+      // A start that fails fails once: Try Again then starts the shell (story 006).
+      const first = opened++ === 0;
+      if (state === 'failed' && first) return { status: 503, body: { error: 'The shell couldn’t be started.' } };
+      if (state === 'refused' && first) return { status: 403, body: { error: 'Open Terminal directly to use a session.', code: 'wrong-origin' } };
+      const id = 'fresh-' + opened;
+      shells[id] ??= { output: prompt() };
+      return { id };
     }
     const [, id, op] = path.match(/^session\/([\w-]+)(?:\/(\w+))?/) ?? [];
     const shell = shells[id];
@@ -104,13 +110,20 @@ export function terminalFixtures(query = '', at = Date.now()) {
       // The open session's state: its output arrives, then the host stops answering or no longer has it.
       if (read > 1 && id.endsWith('-' + open) && state === 'away') return { status: 500, body: { error: 'The node didn’t answer.' } };
       if (read > 1 && id.endsWith('-' + open) && state === 'timedout') return { status: 404, body: { error: 'No such session.' } };
-      const data = read === 1 ? base64(shell.output) : '';
-      const next = Buffer.byteLength(shell.output);
+      // What the shell printed since the last read: all of it at first, then what typing echoed.
+      const output = Buffer.from(shell.output, 'utf8');
+      const data = output.subarray(sent[id] ?? 0).toString('base64');
+      const next = sent[id] = output.length;
       return { data, next, truncated: false, state: shell.exited ? 'exited' : 'running', exit: shell.exited ? 0 : null };
     }
-    if (method === 'POST' && op === 'input') return { accepted: 0 };
+    // The shell echoes what is typed, and gives a new prompt for each line, as bash does.
+    if (method === 'POST' && op === 'input') {
+      const typed = Buffer.from(body?.data ?? '', 'base64').toString('utf8');
+      shell.output += typed.replace(/\r\n|\r|\n/g, '\r\n' + prompt());
+      return { accepted: Buffer.byteLength(typed) };
+    }
     if (method === 'POST' && op === 'resize') return { ok: true };
-    if (method === 'DELETE') return { closed: true };
+    if (method === 'DELETE') { delete shells[id]; return { closed: true }; }
     return undefined;
   };
   return { api, sample, paste: params.has('paste') ? PASTE : null };

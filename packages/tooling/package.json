@@ -2,10 +2,15 @@
   "name": "@neocloud/tooling",
   "private": true,
   "type": "module",
-  "description": "The prototype spec tools (prototype-spec/: extract a SwiftUI prototype's screens, check the web app against them) and their Playwright config. The install configuration is @neocloud/pwa; the developer docs are packages/docs.",
+  "description": "The prototype spec tools (prototype-spec/: extract a SwiftUI prototype's screens, check the web app against them), the feature tools (prototype-features/: run an app's .feature files on its prototype, then on its web app) and their Playwright config. The install configuration is @neocloud/pwa; the developer docs are packages/docs.",
   "exports": {
     "./playwright": "./playwright.js",
-    "./prototype-spec": "./prototype-spec/check.js"
+    "./prototype-spec": "./prototype-spec/check.js",
+    "./prototype-features": "./prototype-features/features.js"
+  },
+  "dependencies": {
+    "@cucumber/gherkin": "catalog:",
+    "@cucumber/messages": "catalog:"
   },
   "peerDependencies": {
     "@playwright/test": "*"

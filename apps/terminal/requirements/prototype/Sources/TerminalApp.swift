@@ -6,7 +6,7 @@
 //   (none)        the window's three sample sessions, the first open      -session <id>   open that session
 //   -none         no sessions at all (every one ended)
 //   -list         the sessions list, none open        -fresh   a newly opened Terminal: one new session, nothing else
-//   -state <s>    the open session's state: starting, away, exited, signal, timedout, failed
+//   -state <s>    the open session's state: starting, away, exited, signal, timedout, failed, refused
 //   -typing       the open session has the keyboard   -info    Session Info   -paste   a 3-line paste waits to be confirmed
 //   -scrolled     the open session is scrolled back   -expanded   (iPad) the session fills the window
 //   -deep         session 1's shell is in a deep folder, so its title is cut in the middle (decisions/008)
@@ -72,6 +72,8 @@ struct TerminalApp: App {
                 case "signal": .signalled("SIGHUP")
                 case "timedout": .timedOut
                 case "failed": .failed(nil)
+                // The host refused, and said why in its own words (story 006).
+                case "refused": .failed("Open Terminal directly to use a session.")
                 default: nil
                 }
                 if let sample {
