@@ -1,0 +1,111 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "80342f3d27ba": {
+   "feature": "001-browse-todos.feature",
+   "scenario": "Today includes overdue tasks but leaves out future ones",
+   "passed": true
+  },
+  "e6f83d89f6d6": {
+   "feature": "001-browse-todos.feature",
+   "scenario": "An empty list offers a way to start",
+   "passed": true
+  },
+  "b3fe748cc76b": {
+   "feature": "001-browse-todos.feature",
+   "scenario": "The first list can be created from an empty board",
+   "passed": true
+  },
+  "60d71b3f267f": {
+   "feature": "001-browse-todos.feature",
+   "scenario": "Scheduled includes future tasks and excludes undated ones",
+   "passed": true
+  },
+  "0165d4e6a92f": {
+   "feature": "001-browse-todos.feature",
+   "scenario": "Completed shows the original lists and has no add button",
+   "passed": true
+  },
+  "d1ec9008de64": {
+   "feature": "002-add-a-todo.feature",
+   "scenario": "A new task stays in Work after entry ends",
+   "passed": true
+  },
+  "ce909c68cb48": {
+   "feature": "002-add-a-todo.feature",
+   "scenario": "An overlong draft explains why it cannot be saved",
+   "passed": true
+  },
+  "39d6a7d8d798": {
+   "feature": "002-add-a-todo.feature",
+   "scenario": "Return keeps entry open for the next task",
+   "passed": true
+  },
+  "f33077bda674": {
+   "feature": "003-complete-and-restore-a-todo.feature",
+   "scenario": "Completing a task takes it out of Today",
+   "passed": true
+  },
+  "05240ac50638": {
+   "feature": "003-complete-and-restore-a-todo.feature",
+   "scenario": "Restoring a task takes it out of Completed",
+   "passed": true
+  },
+  "2fecc5a75348": {
+   "feature": "004-rename-a-todo.feature",
+   "scenario": "A blank title explains what went wrong",
+   "passed": true
+  },
+  "86ce045d492a": {
+   "feature": "005-set-notes-due-and-flag.feature",
+   "scenario": "Details show the current day and list alongside the flag",
+   "passed": true
+  },
+  "e8773c2d9bc5": {
+   "feature": "006-delete-a-todo.feature",
+   "scenario": "Deleting from Details returns to the remaining tasks",
+   "passed": true
+  },
+  "5af83f6c8969": {
+   "feature": "007-add-a-list.feature",
+   "scenario": "A new list opens ready for its first task",
+   "passed": true
+  },
+  "fada4b2d3489": {
+   "feature": "007-add-a-list.feature",
+   "scenario": "A duplicate name is refused regardless of case",
+   "passed": true
+  },
+  "c4cdedfa657d": {
+   "feature": "008-delete-a-list.feature",
+   "scenario": "Cancelling keeps the list and its tasks",
+   "passed": true
+  },
+  "a995eb9a40ba": {
+   "feature": "008-delete-a-list.feature",
+   "scenario": "Deleting Work takes its tasks out of All",
+   "passed": true
+  },
+  "ea3e7ef3d57b": {
+   "feature": "009-recover-from-a-failure.feature",
+   "scenario": "Dismissing a refusal leaves the task open",
+   "passed": true
+  },
+  "a41d76dc5398": {
+   "feature": "009-recover-from-a-failure.feature",
+   "scenario": "A failed load offers another attempt",
+   "passed": true
+  },
+  "294825c2a34d": {
+   "feature": "014-find-a-todo.feature",
+   "scenario": "Search excludes completed matches across lists",
+   "passed": true
+  },
+  "e318a6e301cf": {
+   "feature": "015-change-a-list.feature",
+   "scenario": "Cancelling a colour change returns to the same list",
+   "passed": true
+  }
+ }
+}
