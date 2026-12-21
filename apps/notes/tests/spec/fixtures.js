@@ -4,6 +4,8 @@
 // notes), "fail-saves" (every save fails), or none. `query.text` is the search's words, when the path comes without them.
 const MINUTE = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
 
+export const FIRST_CREATED_ID = 101;
+
 const sampleFolders = [
   { id: 1, name: 'Notes' },
   { id: 2, name: 'Work' },
@@ -51,9 +53,9 @@ const summary = ({ text, ...note }) => ({ ...note, title: (lines(text)[0] ?? '')
 
 /** Answers the app's requests (check.js openScreen's `api`). */
 export function notesApi(at = Date.now(), mode, query = { text: '' }) {
-  const folders = sampleFolders.slice();
-  let nextId = 101;
-  const all = mode === 'empty' ? [] : notes(at);
+  let folders = sampleFolders.slice();
+  let nextId = FIRST_CREATED_ID;
+  let all = mode === 'empty' ? [] : notes(at);
   const find = id => all.find(note => note.id === id);
   return (method, path, body) => {
     const [route, search = ''] = path.split('?');
@@ -72,6 +74,15 @@ export function notesApi(at = Date.now(), mode, query = { text: '' }) {
       folders.push(folder);
       return folder;
     }
+    if (method === 'DELETE' && /^folders\/\d+$/.test(route)) {
+      const id = Number(route.split('/')[1]);
+      if (id === folders[0].id) return { status: 409, body: { error: "The first folder can't be deleted." } };
+      folders = folders.filter(f => f.id !== id);
+      // Blank notes disappear. Other notes wait in Recently Deleted with Notes as their fallback folder.
+      all = all.filter(n => n.folder !== id || n.text.trim()).map(n => n.folder !== id ? n :
+        { ...n, folder: folders[0].id, deleted: n.deleted ?? at, pinned: false });
+      return { ok: true };
+    }
     const one = route.match(/^notes\/(\d+)(?:\/(\w+))?$/);
     if (!one) return undefined;
     const note = find(Number(one[1]));
@@ -80,10 +91,12 @@ export function notesApi(at = Date.now(), mode, query = { text: '' }) {
     if (method === 'GET' && !action) return note;
     if (method === 'PUT' && !action) {
       if (mode === 'fail-saves') return { status: 500, body: { error: 'The node didn’t answer.' } };
-      if (body.text !== note.text) Object.assign(note, { text: body.text, edited: at });
+      // The capture clock is fixed. Each real edit still needs a fresh timestamp for the next poll.
+      if (body.text !== note.text) Object.assign(note, { text: body.text, edited: Math.max(at, note.edited + 1) });
       return note;
     }
     if (method === 'DELETE' && !action) {
+      if (!note.deleted && note.text.trim()) return { status: 409, body: { error: 'Only a deleted note can be deleted forever.' } };
       all.splice(all.indexOf(note), 1);
       return { ok: true };
     }

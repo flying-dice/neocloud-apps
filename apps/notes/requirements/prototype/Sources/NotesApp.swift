@@ -99,10 +99,12 @@ struct RootView: View {
             store.query = ""
             if place != nil { compactColumn = store.selection == nil ? .content : compactColumn }
         }
-        .alert(alertTitle, isPresented: Binding(get: { question != nil }, set: { if !$0 { question = nil } }), presenting: question) { q in
-            alertActions(q)
-        } message: { q in
-            alertMessage(q)
+        // The question is read from state, not handed in with `presenting:`, whose actions are made once per question:
+        // New Folder's Save then follows the name as it is typed (#26).
+        .alert(alertTitle, isPresented: Binding(get: { question != nil }, set: { if !$0 { question = nil } })) {
+            if let q = question { alertActions(q) }
+        } message: {
+            if let q = question { alertMessage(q) }
         }
         .onAppear(perform: applyLaunchArguments)
     }

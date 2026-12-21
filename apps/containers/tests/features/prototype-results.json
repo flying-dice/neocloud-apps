@@ -1,0 +1,26 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "c6f429d91b6f": {
+   "feature": "006-manage-a-stack.feature",
+   "scenario": "Confirming removes the stack",
+   "passed": true
+  },
+  "82de7cce08fa": {
+   "feature": "010-remove-a-container.feature",
+   "scenario": "Confirming removes the container",
+   "passed": true
+  },
+  "3950b958f9c2": {
+   "feature": "010-remove-a-container.feature",
+   "scenario": "Cancelling keeps the container",
+   "passed": true
+  },
+  "445101907e6d": {
+   "feature": "015-manage-volumes.feature",
+   "scenario": "Confirming removes the volume",
+   "passed": true
+  }
+ }
+}

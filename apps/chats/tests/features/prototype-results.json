@@ -1,0 +1,21 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "eeefda068104": {
+   "feature": "002-delete-a-conversation.feature",
+   "scenario": "Confirming deletes the conversation",
+   "passed": true
+  },
+  "21da3a4f056c": {
+   "feature": "002-delete-a-conversation.feature",
+   "scenario": "Cancelling keeps the conversation",
+   "passed": true
+  },
+  "d69fc2dac2c7": {
+   "feature": "002-delete-a-conversation.feature",
+   "scenario": "Confirming deletes a deleted chat for good",
+   "passed": true
+  }
+ }
+}

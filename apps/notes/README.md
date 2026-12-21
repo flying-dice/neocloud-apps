@@ -31,8 +31,7 @@ browser test simulates an agent editing and creating notes during a connection d
 
 Stories 011–014 need integration tests against a node for the agent operations, including validation,
 folder lookup, append semantics and the 20,000-character limit. Database expiry after 30 days, recovery
-when the original folder is gone and delivery between live clients also need a node. Folder creation and
-deletion and permanent removal confirmation paths are tracked separately in !29.
+when the original folder is gone and delivery between live clients also need a node.
 
 ## How it's built
 

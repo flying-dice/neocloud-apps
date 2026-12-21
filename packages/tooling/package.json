@@ -6,7 +6,8 @@
   "exports": {
     "./playwright": "./playwright.js",
     "./prototype-spec": "./prototype-spec/check.js",
-    "./prototype-features": "./prototype-features/features.js"
+    "./prototype-features": "./prototype-features/features.js",
+    "./prototype-features/playwright": "./prototype-features/playwright.js"
   },
   "dependencies": {
     "@cucumber/gherkin": "catalog:",
