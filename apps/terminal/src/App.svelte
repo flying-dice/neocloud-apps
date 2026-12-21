@@ -28,11 +28,14 @@
   // keyboard is up, and focus says whether it is a shell's.
   function keyboard(window: HTMLElement) {
     const update = () => { app.typing = window.hasAttribute('keyboard-visible') && !!document.activeElement?.closest('.xterm'); };
+    // Focus leaves synchronously when Svelte takes a focused session's terminal out of the page (ending it, story 019),
+    // where state may not change: read it once that is done.
+    const later = () => queueMicrotask(update);
     const observer = new MutationObserver(update);
     observer.observe(window, { attributes: true, attributeFilter: ['keyboard-visible'] });
-    document.addEventListener('focusin', update);
-    document.addEventListener('focusout', update);
-    return () => { observer.disconnect(); document.removeEventListener('focusin', update); document.removeEventListener('focusout', update); };
+    document.addEventListener('focusin', later);
+    document.addEventListener('focusout', later);
+    return () => { observer.disconnect(); document.removeEventListener('focusin', later); document.removeEventListener('focusout', later); };
   }
 
   // A hardware keyboard's shortcuts (story 002): New Session, Session Info, End Session and Copy.
@@ -76,13 +79,16 @@
 
   <InfoSheet />
 
-  <!-- "End this session?" (story 016, decisions/007): an alert, so Cancel is the default answer. -->
+  <!-- "End this session?" (story 016, decisions/007): an alert, so Cancel is the default answer. The kit says the alert
+       is gone (didDismiss) before which button closed it (actionTriggered, a microtask later), as UIKit dismisses before
+       running the action: dismissing clears what it asks about a task later, so the answer still finds it, and the
+       answer reads it before clearing it ({@const} follows app.ending, and reads null once it is cleared). -->
   {#if app.ending != null}
     {@const n = app.ending}
     <nc-alert-controller presented preferred-style="alert" title="End this session?" message="The shell and whatever it is running will stop."
       data-testid="end-alert"
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.ending = null; if (event.detail?.index === 1) end(n); }}
-      ondidDismiss={() => (app.ending = null)}>
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const ending = n; app.ending = null; if (event.detail?.index === 1) end(ending); }}
+      ondidDismiss={() => setTimeout(() => (app.ending = null))}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="End Session" action-style="destructive"></nc-alert-action>
     </nc-alert-controller>
@@ -91,8 +97,8 @@
     <!-- Story 017: several lines ask first. -->
     <nc-alert-controller presented preferred-style="alert" title={`Paste ${lines} lines?`} message="The shell runs each line as soon as it arrives."
       data-testid="paste-alert"
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.pasting = null; if (event.detail?.index === 1) send(n, text); }}
-      ondidDismiss={() => (app.pasting = null)}>
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const [into, pasted] = [n, text]; app.pasting = null; if (event.detail?.index === 1) send(into, pasted); }}
+      ondidDismiss={() => setTimeout(() => (app.pasting = null))}>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
       <nc-alert-action title="Paste" action-style="default"></nc-alert-action>
     </nc-alert-controller>
