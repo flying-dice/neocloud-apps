@@ -162,7 +162,8 @@ export function containersApi(scenario = '') {
         return { container: row(container) };
       }
       if (!action && method === 'PUT') return { container: row(container) };
-      if (!action && method === 'DELETE') return { ok: true };
+      // Removing is kept, as Docker does, so the list the app loads again afterwards shows it (the features).
+      if (!action && method === 'DELETE') { state.containers = state.containers.filter(c => c !== container); return { ok: true }; }
     }
     match = path.match(/^workspace\/stacks\/([^/]+)(?:\/(\w+))?$/);
     if (match) {
@@ -173,6 +174,7 @@ export function containersApi(scenario = '') {
         Object.assign(cache, { state: 'running', status: 'Up less than a second' });
         return refuse(500, PORT_80_IN_USE, { container: 'app-gateway', started: ['cache'] });
       }
+      if (!action && method === 'DELETE') state.containers = state.containers.filter(c => c.labels['com.docker.compose.project'] !== stack);
       return { ok: true };
     }
     if (path === 'workspace/images' && method === 'GET') {
@@ -184,7 +186,7 @@ export function containersApi(scenario = '') {
     if (path === 'workspace/volumes' && method === 'GET') return { volumes: state.volumes };
     if (path === 'workspace/volumes' && method === 'POST') return { volume: volume(body?.name || '4b1e9d07a2c35f68', 'now', [], !body?.name) };
     if (path === 'workspace/volumes/prune') return { removed: state.volumes.filter(v => !v.containers.length).map(v => v.name) };
-    if (path.startsWith('workspace/volumes/') && method === 'DELETE') return { ok: true };
+    if (path.startsWith('workspace/volumes/') && method === 'DELETE') { state.volumes = state.volumes.filter(v => v.name !== decodeURIComponent(path.split('/')[2])); return { ok: true }; }
     if (path === 'workspace/networks' && method === 'GET') return { networks: state.networks };
     if (path === 'workspace/networks' && method === 'POST') return { network: network(body?.name, body) };
     if (path.startsWith('workspace/networks/') && method === 'DELETE') return { ok: true };

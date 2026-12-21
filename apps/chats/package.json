@@ -9,6 +9,7 @@
     "deploy:dev": "cd ../.. && bun scripts/deploy.mjs chats",
     "icons": "bun ../../packages/pwa/app-icon.mjs chat_bubble_2_fill",
     "spec:extract": "bun ../../packages/tooling/prototype-spec/extract.mjs",
+    "features:prototype": "bun ../../packages/tooling/prototype-features/run.mjs",
     "test:spec": "bun run build && playwright test -c playwright.spec.config.js",
     "test:spec:built": "playwright test -c playwright.spec.config.js"
   },

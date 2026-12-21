@@ -5,6 +5,7 @@
   import ChatsScreen from './ChatsScreen.svelte';
   import ConversationScreen from './ConversationScreen.svelte';
   import Sheets from './Sheets.svelte';
+  import type { Alert } from './types.ts';
 
   // iPad, as iPadOS Notes (STYLE-GUIDE rule 19): Filters, the Chats list and the conversation, a shell stack in each of
   // the kit's split view's columns. At rest Filters is hidden; the list's sidebar button shows it, and the
@@ -16,6 +17,9 @@
     if (shown === 'chats') app.selected = null;
   };
   const selected = $derived(chatById(app.selected));
+  // The kit dismisses an alert before it runs the answer (as UIKit does, so an answer can present another alert), so a
+  // dismissal clears the alert a task later, after the answer, and only if the answer hasn't put up another (#26).
+  const dismissed = (alert: Alert | null) => () => setTimeout(() => { if (app.alert === alert) app.alert = null; });
 
   // Which arrangement the split view shows: one column (a phone, a narrow window) or the columns side by side. Only the
   // one showing is rendered, so each screen is on the page once. Expanded, the conversation has the whole window.
@@ -74,8 +78,8 @@
   {#if app.alert?.kind === 'delete-chat'}
     {@const { chat } = app.alert}
     <nc-alert-controller presented preferred-style="actionSheet" title="Delete this conversation?"
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === 0) { deleteChats([chat]); closeAllSheets(); } }}
-      ondidDismiss={() => (app.alert = null)}>
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const deleting = chat; app.alert = null; if (event.detail?.index === 0) { deleteChats([deleting]); closeAllSheets(); } }}
+      ondidDismiss={dismissed(app.alert)}>
       <nc-alert-action title="Delete Conversation" action-style="destructive"></nc-alert-action>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
     </nc-alert-controller>
@@ -84,14 +88,14 @@
     <nc-alert-controller presented preferred-style="actionSheet"
       title={chats.length === 1 ? 'Delete this chat for good?' : `Delete ${chats.length} chats for good?`}
       message="You can’t undo this."
-      onactionTriggered={(event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === 0) deleteForever(chats); }}
-      ondidDismiss={() => (app.alert = null)}>
+      onactionTriggered={(event: CustomEvent<{ index: number }>) => { const deleting = chats; app.alert = null; if (event.detail?.index === 0) deleteForever(deleting); }}
+      ondidDismiss={dismissed(app.alert)}>
       <nc-alert-action title="Delete" action-style="destructive"></nc-alert-action>
       <nc-alert-action title="Cancel" action-style="cancel"></nc-alert-action>
     </nc-alert-controller>
   {:else if app.alert?.kind === 'notice'}
     <nc-alert-controller presented preferred-style="alert" title={app.alert.title} message={app.alert.message}
-      onactionTriggered={() => (app.alert = null)} ondidDismiss={() => (app.alert = null)}>
+      onactionTriggered={() => (app.alert = null)} ondidDismiss={dismissed(app.alert)}>
       <nc-alert-action title="OK" action-style="default"></nc-alert-action>
     </nc-alert-controller>
   {/if}
