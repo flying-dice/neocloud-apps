@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { FIRST_NOTE_ID, FIRST_NOTEBOOK_ID } from './fixtures.js';
 import { openNotebooks } from './setup.js';
 
-const notes = api => api('GET', 'workspace/1').notes;
+const notes = api => api.snapshot().notes;
 const getNote = (api, id = 1) => notes(api).find(note => note.id === id);
 const markdown = page => page.getByLabel('Markdown', { exact: true });
 const title = page => page.getByLabel('Title', { exact: true });
@@ -20,7 +21,7 @@ test.describe('Write a note', () => {
   test('autosave without leaving the editor', async ({ page }) => {
     const api = await openNotebooks(page, 'new');
     await markdown(page).fill('A first draft');
-    await expect.poll(() => getNote(api, 100).body).toBe('A first draft');
+    await expect.poll(() => getNote(api, FIRST_NOTE_ID).body).toBe('A first draft');
     await expect(page.getByRole('status')).toHaveText('Saved');
   });
 
@@ -28,16 +29,18 @@ test.describe('Write a note', () => {
     const api = await openNotebooks(page, 'new');
     const field = markdown(page);
     const status = page.getByRole('status');
-    await field.fill('a'.repeat(190000));
+    const valid = 'a'.repeat(190000);
+    await field.fill(valid);
     await expect(status).toContainText('190,000 of 200,000');
+    await expect(status).toHaveText('Saved · 190,000 of 200,000 characters');
+    expect(getNote(api, FIRST_NOTE_ID).body === valid).toBe(true);
     await field.fill('b'.repeat(200001));
     await expect(status).toContainText('Not Saved');
-    // Give the 800 ms autosave time to run before checking the negative case.
-    await page.waitForTimeout(1200);
-    expect(getNote(api, 100).body.length).toBe(0);
+    // Not Saved appears only once the debounced save has finished checking the limit.
+    expect(getNote(api, FIRST_NOTE_ID).body === valid).toBe(true);
     await field.fill('c'.repeat(200000));
-    await expect.poll(() => getNote(api, 100).body.length).toBe(200000);
-    await expect(status).toContainText('Saved');
+    await expect.poll(() => getNote(api, FIRST_NOTE_ID).body.length).toBe(200000);
+    await expect(status).toHaveText('Saved · 200,000 of 200,000 characters');
   });
 });
 
@@ -66,7 +69,7 @@ test.describe('Links and backlinks', () => {
     const api = await openNotebooks(page, 'note');
     await page.getByRole('link', { name: 'Support playbook' }).click();
     await expect(markdown(page)).toHaveValue('');
-    expect(getNote(api, 100).title).toBe('Support playbook');
+    expect(getNote(api, FIRST_NOTE_ID).title).toBe('Support playbook');
     await page.getByTestId('done').click();
     await expect(page.getByRole('button', { name: /^Launch plan,/ })).toBeVisible();
   });
@@ -97,11 +100,11 @@ test.describe('Find and go to notes', () => {
 
 test('Today opens the same dated note twice', async ({ page }) => {
   const api = await openNotebooks(page, 'today');
-  const dated = getNote(api, 100);
+  const dated = getNote(api, FIRST_NOTE_ID);
   expect(dated.title).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   await markdown(page).fill('Morning log');
   await page.getByTestId('done').click();
-  await expect.poll(() => getNote(api, 100).body).toBe('Morning log');
+  await expect.poll(() => getNote(api, FIRST_NOTE_ID).body).toBe('Morning log');
   await page.getByRole('button', { name: 'All Notes' }).click();
   await page.getByTestId('list-more').click();
   await page.getByText('Today’s Note').click();
@@ -151,7 +154,7 @@ test('Open a new notebook only with a valid name', async ({ page }) => {
   await expect(page.getByTestId('new-notebook-done')).toHaveAttribute('disabled', '');
   await field.fill('x'.repeat(60));
   await page.getByTestId('new-notebook-done').click();
-  await expect.poll(() => api('GET', 'workspace/100').notebook).toBe(100);
+  await expect.poll(() => api.snapshot(FIRST_NOTEBOOK_ID).notebook).toBe(FIRST_NOTEBOOK_ID);
   await page.getByTestId('place-all').click();
   await expect(page.getByText('No Notes', { exact: true })).toBeVisible();
 });
@@ -199,7 +202,7 @@ test.describe('Recover from a failure or an outside change', () => {
   test('rescue deleted text under a new id', async ({ page }) => {
     const api = await openNotebooks(page, 'deleted');
     await page.getByText('Save as New Note', { exact: true }).click();
-    await expect.poll(() => getNote(api, 100)?.body).toContain('Two tiers');
+    await expect.poll(() => getNote(api, FIRST_NOTE_ID)?.body).toContain('Two tiers');
     expect(getNote(api, 3)).toBeUndefined();
   });
 
@@ -213,7 +216,7 @@ test.describe('Recover from a failure or an outside change', () => {
     await expect(page.getByTestId('note-compose')).toHaveAttribute('disabled', '');
     offline = false;
     await markdown(page).fill('Online again');
-    await expect.poll(() => getNote(api, 100).body).toBe('Online again');
+    await expect.poll(() => getNote(api, FIRST_NOTE_ID).body).toBe('Online again');
     await expect(page.getByRole('status')).toHaveText('Saved');
   });
 });
@@ -232,12 +235,12 @@ test('Delete a notebook and its notes only after confirmation', async ({ page })
     await page.getByRole('button', { name: 'Delete', exact: true }).click();
     const alert = page.getByRole('alertdialog', { name: 'Delete “Research”?' });
     await expect(alert).toContainText('Its notes are deleted with it.');
-    expect(api('GET', 'workspace/2').notes).toHaveLength(3);
+    expect(api.snapshot(2).notes).toHaveLength(3);
     await alert.getByRole('button', { name: action }).click();
     await expect(alert).toHaveCount(0);
   }
   await expect(row).toHaveCount(0);
-  expect(api('GET', 'workspace/2').notebook).toBe(1);
+  expect(api.snapshot(2).notebook).toBe(1);
   expect(api('PATCH', 'notes/11', { revision: 1, body: 'Gone' }).status).toBe(404);
 });
 
@@ -250,7 +253,7 @@ test('Tag a note without collecting code, headings, links or numbers', async ({ 
   await expect(tags).toHaveAccessibleName('Tag design/tool_2-x');
   await tags.click();
   await page.getByRole('button', { name: 'All Notes' }).click();
-  await expect(page.getByTestId('note-100')).toBeVisible();
+  await expect(page.getByTestId(`note-${FIRST_NOTE_ID}`)).toBeVisible();
   await expect(page.getByTestId('note-1')).toHaveCount(0);
 });
 
