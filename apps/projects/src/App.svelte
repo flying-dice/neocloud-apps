@@ -37,9 +37,15 @@
   const deletingIssue = $derived(app.alert?.kind === 'delete-issue' ? issueById(app.alert.id) : undefined);
   const deletingPage = $derived(app.alert?.kind === 'delete-page' ? pageById(app.alert.id) : undefined);
   const under = $derived(deletingPage ? descendants(app.workspace, deletingPage.id).length : 0);
-  const close = () => (app.alert = null);
-  /** An alert's answer: `run` when the action at `at` was chosen. */
-  const chose = (run: () => void, at = 0) => (event: CustomEvent<{ index: number }>) => { app.alert = null; if (event.detail?.index === at) run(); };
+  /** Clears the alert a task later, and only if it is still the one that went: the kit dismisses an alert before it
+   *  runs the answer (as UIKit does, so an answer can present another alert), and the answer needs it until then (#27). */
+  const close = () => { const asked = app.alert; setTimeout(() => { if (app.alert === asked) app.alert = null; }); };
+  /** An alert's answer: `run` when the action at `at` was chosen, while the alert still says what it asks about. */
+  const chose = (run: () => void, at = 0) => (event: CustomEvent<{ index: number }>) => {
+    const asked = app.alert;
+    if (event.detail?.index === at) run();
+    if (app.alert === asked) app.alert = null;
+  };
 </script>
 
 {#snippet itemScreens()}

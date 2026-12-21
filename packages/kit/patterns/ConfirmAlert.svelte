@@ -10,10 +10,13 @@
     answered = true;
     (confirmed ? onconfirm : oncancel)?.();
   };
+  // The alert dismisses before it runs the action chosen, as UIKit's does, so a dismissal counts as "no" only once an
+  // action has had its turn (#27).
+  const dismissed = () => setTimeout(() => answer(false));
 </script>
 
 <nc-alert-controller presented preferred-style="alert" {title} {message} {...rest}
-  onactionTriggered={event => answer(event.detail?.index === 1)} ondidDismiss={() => answer(false)}>
+  onactionTriggered={event => answer(event.detail?.index === 1)} ondidDismiss={dismissed}>
   <nc-alert-action title={cancelTitle} action-style="cancel"></nc-alert-action>
   <nc-alert-action title={confirmTitle} action-style="destructive" preferred></nc-alert-action>
 </nc-alert-controller>
