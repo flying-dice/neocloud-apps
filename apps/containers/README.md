@@ -19,6 +19,25 @@ App id `containers`. Rules and commands are in the [root AGENTS.md](../../AGENTS
 `bun run dev` for the dev server (`CONTAINERS_API_ORIGIN=https://<node>` answers the API from a node), `bun run build`
 for the release build, `bun run check` to type-check, `bun run deploy:dev -- containers` (from the root) to deploy.
 
+## Running the stories
+
+Run `bun run features:prototype` in this folder to record the scenarios in `tests/features/` on the iPhone
+simulator. Then run `bun run test:spec` to replay them on the web build and check the captured screens.
+`tests/spec/boundaries.spec.js` also checks form values, requests, refusal paths and changes between reads.
+Each browser test gets a fresh sample Docker. The tests never contact a daemon.
+
+Stories 001–020, 023 and 025 have interface scenarios. The agent operations in 021, 022 and 024 have no exports
+in the app manifest. They need separate integration tests, as do dependency ordering, rollback, storage and
+permissions, launcher and installed URLs, and delivery of external Docker changes. The simulator and browser
+tests check examples of each flow, not full acceptance of every criterion.
+
+Known gaps under #28 include the following.
+
+- Open logs show the last 200 lines once. The browser test for new output within two seconds runs as an expected failure.
+- The app polls the container list every five seconds. Resources refresh during pulls. This doesn't cover
+  subsecond bursts, all external resource changes or automatic recovery from disconnection.
+- The form splits commands on whitespace. Shell quoting, host address, mount and variable validation still need work.
+
 ## How it's built
 
 Places › a place's list › an item's card › its logs (or a recipe's build output), in shell stacks; on iPad the kit's
@@ -50,8 +69,9 @@ workspace/networks[/<name>]`, `PUT workspace/docker` (`address`), `POST|DELETE r
 shapes than the backend gives today: an inspection's `command`, `entrypoint`, `restart_retries`, `health`, `mounts` (a
 list), `networks`, `env`; a row's `pending` (Docker starting or stopping it); images with `name`, `digest`, `size`
 (bytes), `created` (Docker's words) and `containers` (names); volumes and networks with `created`, `containers`,
-`builtin`; recipes with `last`, `building`, `cancelled` and `output`. Until the backend grows them, its `operations` keep
-the unserved actions out of sight.
+`builtin`; recipes with `last`, `building`, `cancelled` and `output`. The backend advertises list, inspect, create, start, stop, restart, logs,
+images, volumes and networks. Resource capabilities also expose actions that the backend does not yet serve.
+Recipe builds return 501. The fixture uses short sample IDs for navigation where the backend requires 12–64 hex digits.
 
 ## Where the design departs from the style guide
 

@@ -2,9 +2,69 @@
  "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
  "device": "iPhone 16 Pro",
  "scenarios": {
+  "491ade96e50a": {
+   "feature": "001-browse-containers.feature",
+   "scenario": "Open the notes stack alone",
+   "passed": true
+  },
+  "4f1034465a32": {
+   "feature": "001-browse-containers.feature",
+   "scenario": "Begin creating on an empty Docker",
+   "passed": true
+  },
+  "82ac21a1fc2a": {
+   "feature": "002-find-a-container.feature",
+   "scenario": "Find by image regardless of case",
+   "passed": true
+  },
+  "a7556f5db250": {
+   "feature": "002-find-a-container.feature",
+   "scenario": "Name a search with no match",
+   "passed": true
+  },
+  "26c0807430ee": {
+   "feature": "003-read-logs.feature",
+   "scenario": "Open logs before the first output",
+   "passed": true
+  },
+  "8a5959da60f6": {
+   "feature": "004-inspect-a-container.feature",
+   "scenario": "Read the database configuration",
+   "passed": true
+  },
+  "7be651ebd1f7": {
+   "feature": "005-start-stop-restart.feature",
+   "scenario": "Start a stopped service",
+   "passed": true
+  },
+  "c40a8e16f6e5": {
+   "feature": "005-start-stop-restart.feature",
+   "scenario": "Stop a running database",
+   "passed": true
+  },
   "c6f429d91b6f": {
    "feature": "006-manage-a-stack.feature",
    "scenario": "Confirming removes the stack",
+   "passed": true
+  },
+  "4555b90f45b7": {
+   "feature": "006-manage-a-stack.feature",
+   "scenario": "Cancel removal and retain both services",
+   "passed": true
+  },
+  "f87743a582e7": {
+   "feature": "007-create-a-container.feature",
+   "scenario": "Return to the form after a name conflict",
+   "passed": true
+  },
+  "c5d571012bd0": {
+   "feature": "008-edit-a-container.feature",
+   "scenario": "Keep editing instead of recreating",
+   "passed": true
+  },
+  "e101ba0790f4": {
+   "feature": "009-duplicate-a-container.feature",
+   "scenario": "Create a stopped copy",
    "passed": true
   },
   "82de7cce08fa": {
@@ -17,9 +77,99 @@
    "scenario": "Cancelling keeps the container",
    "passed": true
   },
+  "96265a39b9d4": {
+   "feature": "011-validate-the-container-form.feature",
+   "scenario": "Identify an invalid name",
+   "passed": true
+  },
+  "691be2a8f9ac": {
+   "feature": "012-browse-and-pull-images.feature",
+   "scenario": "Check who uses an image before pulling",
+   "passed": true
+  },
+  "a64df5549e95": {
+   "feature": "012-browse-and-pull-images.feature",
+   "scenario": "Open the pull form",
+   "passed": true
+  },
+  "5e705b92faf4": {
+   "feature": "013-remove-and-prune-images.feature",
+   "scenario": "Reclaim dangling images",
+   "passed": true
+  },
+  "acef74c36cbe": {
+   "feature": "013-remove-and-prune-images.feature",
+   "scenario": "Protect the running database",
+   "passed": true
+  },
+  "70ab1c885025": {
+   "feature": "014-build-from-recipes.feature",
+   "scenario": "Check the previous failure",
+   "passed": true
+  },
+  "c92a208e5516": {
+   "feature": "014-build-from-recipes.feature",
+   "scenario": "Confirm recipe removal",
+   "passed": true
+  },
   "445101907e6d": {
    "feature": "015-manage-volumes.feature",
    "scenario": "Confirming removes the volume",
+   "passed": true
+  },
+  "0a4c93e782a9": {
+   "feature": "015-manage-volumes.feature",
+   "scenario": "Prune unused volumes only",
+   "passed": true
+  },
+  "7fb3319562be": {
+   "feature": "016-manage-networks.feature",
+   "scenario": "Identify an out of range gateway",
+   "passed": true
+  },
+  "01c5899f49bf": {
+   "feature": "016-manage-networks.feature",
+   "scenario": "Inspect a Docker network",
+   "passed": true
+  },
+  "6a83b3a42a22": {
+   "feature": "017-docker-unreachable.feature",
+   "scenario": "Choose another daemon while disconnected",
+   "passed": true
+  },
+  "3084f7c1b0fc": {
+   "feature": "018-choose-another-docker.feature",
+   "scenario": "Reject a bare host and port",
+   "passed": true
+  },
+  "094694d1073e": {
+   "feature": "019-see-failures.feature",
+   "scenario": "Dismiss a refused start and stay stopped",
+   "passed": true
+  },
+  "b4fba39641f3": {
+   "feature": "020-stay-current.feature",
+   "scenario": "Return to the list after external removal",
+   "passed": true
+  },
+  "80544de899dd": {
+   "feature": "023-cancel-a-pull-or-a-build.feature",
+   "scenario": "Cancel the running pull",
+   "passed": true
+  },
+  "a61024d12d22": {
+   "feature": "023-cancel-a-pull-or-a-build.feature",
+   "scenario": "Cancel a recipe build",
+   "passed": true
+  },
+  "fdd95e36e4bf": {
+   "feature": "025-use-containers-on-neocloud.feature",
+   "scenario": "Explain unavailable images",
+   "passed": true
+  },
+  "482fa72c33b7": {
+   "feature": "025-use-containers-on-neocloud.feature",
+   "scenario": "Explain missing controls on the database",
    "passed": true
   }
  }
