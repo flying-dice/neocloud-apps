@@ -23,7 +23,9 @@ the SwiftUI proposal and [its model checks](requirements/prototype/Tests/ModelCh
 
 Run `bun run spec:extract` for the Home capture and `bun run features:prototype` for the shared scenarios
 on an iPhone 17 Pro simulator with iOS 27 or newer. When multiple runtimes are installed, pass
-`--udid <simulator>` to each command. Commit fresh results after changing scenarios. Run `bun run check`
+`--udid <simulator>` to each command. After changing scenarios, commit the refreshed
+`tests/features/prototype-results.json` so the web suite can verify the prototype passed each scenario.
+Run `bun run check`
 and `bun run test:spec` for the web checks. The Home capture supplies the shared viewport and clock.
 The web gate checks behaviour only. The custom launcher and the glass proposal have different layouts.
 

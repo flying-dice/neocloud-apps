@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { frames, registry } from './fixtures.js';
+import { stubFrames, registry } from './fixtures.js';
 
 const phone = { width: 402, height: 812 };
 const tablet = { width: 1080, height: 810 };
+const windowInset = 10;
 const refreshMs = 20_000;
 const tile = (page, id) => page.getByTestId('home-' + id);
 const menu = (page, title = 'Notes') => page.getByRole('button', { name: title + ': window menu' });
@@ -10,7 +11,7 @@ const draft = (page, title = 'Notes') => page.getByTestId('window-' + title.toLo
 
 async function launch(page, { size = phone, entries = registry(), status = 200 } = {}) {
   await page.setViewportSize(size);
-  await frames(page);
+  await stubFrames(page);
   const server = { entries, status };
   await page.route('**/api/apps', route => route.fulfill({ status: server.status, json: server.entries }));
   await page.goto('/');
@@ -132,7 +133,7 @@ test.describe('Manage windows', () => {
     await expect(page.locator('iframe')).toHaveCount(0);
   });
 
-  test('rotation dismisses the layout menu and removes tablet choices', async ({ page }) => {
+  test('switching to phone width dismisses the layout menu and removes tablet choices', async ({ page }) => {
     await launch(page, { size: tablet });
     await tile(page, 'notes').click();
     await menu(page).click();
@@ -204,7 +205,7 @@ test.describe('Window controls', () => {
     await page.mouse.up();
     await expect.poll(width).toBeLessThan(before);
     const resized = await width();
-    for (const [name, expected] of [['Full Screen', tablet.width - 20], ['Window', resized]]) {
+    for (const [name, expected] of [['Full Screen', tablet.width - 2 * windowInset], ['Window', resized]]) {
       await menu(page).click();
       await page.getByRole('menuitemradio', { name, exact: true }).click();
       await expect.poll(width).toBe(expected);

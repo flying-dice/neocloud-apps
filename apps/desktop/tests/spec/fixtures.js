@@ -1,4 +1,4 @@
-// The shipping registry from the prototype's Model.swift. All frames stay inside the preview.
+// The shipping registry from the prototype's Model.swift.
 export function registry() {
   return [
     ['Agents', 'Register remote agents. Chat requires an approved ACP provider.'],
@@ -20,7 +20,8 @@ export function registry() {
   });
 }
 
-export async function frames(page) {
+// Keep embedded apps inside the preview with a local draft field.
+export async function stubFrames(page) {
   await page.route('**/frames/*', route => route.fulfill({
     contentType: 'text/html',
     body: '<input aria-label="Draft">',
