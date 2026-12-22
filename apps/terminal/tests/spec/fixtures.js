@@ -1,9 +1,11 @@
+import { prototypeNow } from '@neocloud/tooling/prototype-spec';
+
 // The prototype's sample data (requirements/prototype/Sources/Model.swift) in the API's shapes (app/main.luau), so the
 // web UI shows what the prototype shows while it is checked against its spec. A screen's web query (screens.json) names
 // the prototype's launch arguments: `scenario` sample (the window's three sessions, the first open), fresh (a newly
 // opened Terminal) or none; `session` (the one open), `state` (the open one's), `paste` (a paste waiting), `deep` (session
 // 1's shell in a deep folder, its title too long to fit).
-// Writes succeed and change nothing. Times count back from when the prototype started, as its own do.
+// Input echoes and deletes remove shells. Times count back from when the prototype started, as its own do.
 const HOST = 'neocloud@vos-dev';
 const ESC = '\x1b';
 const style = (codes, text) => `${ESC}[${codes}m${text}${ESC}[0m`;
@@ -68,7 +70,18 @@ const ping = lines([
 /** What the person pastes on the paste screen (story 017): three lines, the last with a trailing break. */
 export const PASTE = 'cd ~/notes\r\ngit pull\nbun run build\n';
 
-const base64 = text => Buffer.from(text, 'utf8').toString('base64');
+/** Install the same isolated clipboard and captured window for every kind of browser test. */
+export async function prepareTerminal(page, screen, { clipboard } = {}) {
+  const { api, sample, paste } = terminalFixtures(screen.web?.query, prototypeNow(screen));
+  await page.addInitScript(({ sample, clipboard }) => {
+    if (sample) window.terminalSample = sample;
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      readText: async () => clipboard,
+      writeText: async text => { window.copied = text; },
+    } });
+  }, { sample, clipboard: clipboard ?? paste ?? '' });
+  return api;
+}
 
 /**
  * The screen's API and the shells its window already holds (main.ts's `terminalSample`), from the screen's web query.
