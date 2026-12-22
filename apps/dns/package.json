@@ -8,6 +8,7 @@
     "dev": "vite --host 127.0.0.1",
     "deploy:dev": "cd ../.. && bun scripts/deploy.mjs dns",
     "icons": "bun ../../packages/pwa/app-icon.mjs globe",
+    "features:prototype": "bun ../../packages/tooling/prototype-features/run.mjs",
     "spec:extract": "bun ../../packages/tooling/prototype-spec/extract.mjs",
     "test:spec": "bun run build && playwright test -c playwright.spec.config.js",
     "test:spec:built": "playwright test -c playwright.spec.config.js"
