@@ -5,7 +5,7 @@ import { prepareTerminal } from './fixtures.js';
 const screens = prototypeScreens(new URL('../../', import.meta.url));
 const output = page => page.getByLabel('Terminal output', { exact: true });
 const terminal = page => page.getByTestId('terminal');
-const key = (page, name) => page.getByRole('button', { name, exact: true });
+const button = (page, name) => page.getByRole('button', { name, exact: true });
 
 // Observe the actual bytes and grid sent by the web app. Every request stays inside this test.
 async function open(page, id, { clipboard, intercept } = {}) {
@@ -14,6 +14,8 @@ async function open(page, id, { clipboard, intercept } = {}) {
   const api = await prepareTerminal(page, screen, { clipboard });
   const host = { starts: 0, closed: [], inputPaths: new Set(), sizes: [], input: '' };
   await openScreen(page, screen, { api: async (method, path, body) => {
+    const answer = (await intercept?.(method, path, body)) ?? api(method, path, body);
+    if (answer?.status >= 400) return answer;
     if (method === 'POST' && path === 'session') host.starts++;
     if (method === 'DELETE') host.closed.push(path);
     if (path.endsWith('/resize')) host.sizes.push(body);
@@ -21,7 +23,7 @@ async function open(page, id, { clipboard, intercept } = {}) {
       host.inputPaths.add(path);
       host.input += Buffer.from(body.data, 'base64').toString();
     }
-    return (await intercept?.(path, method)) ?? api(method, path, body);
+    return answer;
   } });
   return host;
 }
@@ -37,7 +39,7 @@ test('004 › rotating changes the reported grid in both directions', async ({ p
 test('007 › keys during startup reach the first shell in order', async ({ page }) => {
   let release;
   const starting = new Promise(resolve => { release = resolve; });
-  const host = await open(page, 'fresh', { intercept: (path, method) =>
+  const host = await open(page, 'fresh', { intercept: (method, path) =>
     path === 'session' && method === 'POST' ? starting : undefined });
   await page.keyboard.type('early');
   expect(host.input).toBe('');
@@ -49,8 +51,8 @@ test('007 › keys during startup reach the first shell in order', async ({ page
 
 test('007 › reconnect sends held keys and a wider grid without starting over', async ({ page }) => {
   let offline = false;
-  const host = await open(page, 'session', { intercept: path =>
-    offline && path === 'session/sample-1/output' ? { status: 503, body: { error: 'Offline' } } : undefined });
+  const host = await open(page, 'session', { intercept: (_method, path) =>
+    offline && path.startsWith('session/sample-1/') ? { status: 503, body: { error: 'Offline' } } : undefined });
   const first = host.sizes.at(-1);
   await terminal(page).click();
   offline = true;
@@ -61,10 +63,12 @@ test('007 › reconnect sends held keys and a wider grid without starting over',
   await page.setViewportSize({ width: 520, height: 700 });
   await page.keyboard.type('back');
   expect(host.input).toBe('');
+  expect(host.sizes.every(size => size.cols <= first.cols)).toBe(true);
+  const acceptedBeforeRecovery = host.sizes.length;
   offline = false;
   await expect.poll(() => host.input).toBe('ab\x7f\x03back');
   expect([...host.inputPaths]).toEqual(['session/sample-1/input']);
-  await expect.poll(() => host.sizes.at(-1).cols).toBeGreaterThan(first.cols);
+  await expect.poll(() => host.sizes.slice(acceptedBeforeRecovery).some(size => size.cols > first.cols)).toBe(true);
   await expect(output(page)).toContainText('back');
   expect(host.starts).toBe(0);
 });
@@ -72,13 +76,13 @@ test('007 › reconnect sends held keys and a wider grid without starting over',
 test('007 › the connection warning remains readable above the touch keyboard', async ({ page }) => {
   let offline = false;
   let refused = 0;
-  await open(page, 'fresh', { intercept: path => {
+  await open(page, 'fresh', { intercept: (_method, path) => {
     if (offline && path.endsWith('/output')) {
       refused++;
       return { status: 503, body: { error: 'Offline' } };
     }
   } });
-  await expect(key(page, 'Control')).toBeVisible();
+  await expect(button(page, 'Control')).toBeVisible();
   offline = true;
   await expect.poll(() => refused).toBeGreaterThan(1);
   test.fail(true, '#28 Terminal hides the outage message while the touch key bar is visible.');
@@ -127,13 +131,13 @@ test('011 › all seven keys fit at 320 points and Control applies once', async 
   const host = await open(page, 'fresh');
   await page.setViewportSize({ width: 320, height: 680 });
   for (const name of ['Escape', 'Tab', 'Up Arrow', 'Down Arrow', 'Left Arrow', 'Right Arrow', 'Control']) {
-    await expect(key(page, name)).toBeInViewport({ ratio: 1 });
-    await key(page, name).click();
+    await expect(button(page, name)).toBeInViewport({ ratio: 1 });
+    await button(page, name).click();
   }
-  await expect(key(page, 'Control')).toHaveAttribute('aria-pressed', 'true');
+  await expect(button(page, 'Control')).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.type('cc');
   await expect.poll(() => host.input).toBe('\x1b\t\x1b[A\x1b[B\x1b[D\x1b[C\x03c');
-  await expect(key(page, 'Control')).toHaveAttribute('aria-pressed', 'false');
+  await expect(button(page, 'Control')).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('012 › larger browser text leaves fewer rows and columns after fitting', async ({ page }) => {
@@ -163,7 +167,7 @@ test('014 › Session Info reports the running environment and actual grid', asy
 test('015 › interrupt and switch sessions during continuous output', async ({ page }) => {
   let next = 0;
   const chunk = Buffer.from('streaming output\r\n'.repeat(500));
-  const host = await open(page, 'session', { intercept: path => {
+  const host = await open(page, 'session', { intercept: (_method, path) => {
     if (path !== 'session/sample-1/output') return;
     next += chunk.length;
     return { data: chunk.toString('base64'), next, truncated: false, state: 'running', exit: null };
@@ -174,7 +178,7 @@ test('015 › interrupt and switch sessions during continuous output', async ({ 
   await page.keyboard.press('Control+c');
   await expect.poll(() => host.input).toBe('\x03');
   await expect.poll(() => next).toBeGreaterThan(before);
-  await key(page, 'Sessions').click();
+  await button(page, 'Sessions').click();
   await page.getByTestId('session-2').click();
   await expect(output(page)).toContainText('keychain: token renewed');
 });
@@ -199,7 +203,7 @@ test('017 › mixed line endings ask once and deliver every line after confirmat
   await expect(page.getByText('Paste 3 lines?', { exact: true })).toBeVisible();
   await expect(page.getByText('The shell runs each line as soon as it arrives.')).toBeVisible();
   expect(host.input).toBe('');
-  await key(page, 'Paste').click();
+  await button(page, 'Paste').click();
   await expect.poll(() => host.input).toBe('one\rtwo\rthree\r');
 });
 

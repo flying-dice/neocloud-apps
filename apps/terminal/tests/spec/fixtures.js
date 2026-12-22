@@ -5,7 +5,7 @@ import { prototypeNow } from '@neocloud/tooling/prototype-spec';
 // the prototype's launch arguments: `scenario` sample (the window's three sessions, the first open), fresh (a newly
 // opened Terminal) or none; `session` (the one open), `state` (the open one's), `paste` (a paste waiting), `deep` (session
 // 1's shell in a deep folder, its title too long to fit).
-// Input echoes and deletes remove shells. Times count back from when the prototype started, as its own do.
+// Typed input is echoed into the shell's output, and DELETE removes the shell. Times count back from when the prototype started, as its own do.
 const HOST = 'neocloud@vos-dev';
 const ESC = '\x1b';
 const style = (codes, text) => `${ESC}[${codes}m${text}${ESC}[0m`;
