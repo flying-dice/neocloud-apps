@@ -204,6 +204,7 @@ struct SearchField: View {
                     .textInputAutocapitalization(.never)
                     .onSubmit(submit)
                     .onKeyPress(.escape) { clear(); return .handled }
+                    .accessibilityLabel("Search apps")
                     .accessibilityIdentifier("home.search")
             }
             .padding(.leading, 14)

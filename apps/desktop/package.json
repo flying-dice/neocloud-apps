@@ -4,15 +4,25 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite --host 127.0.0.1"
+    "dev": "vite --host 127.0.0.1",
+    "spec:extract": "bun ../../packages/tooling/prototype-spec/extract.mjs",
+    "features:prototype": "bun ../../packages/tooling/prototype-features/run.mjs",
+    "test:spec": "bun run build && playwright test -c playwright.spec.config.js",
+    "test:spec:built": "playwright test -c playwright.spec.config.js",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
     "framework7-icons": "catalog:",
     "svelte": "catalog:"
   },
   "devDependencies": {
+    "@neocloud/tooling": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@sveltejs/ts-content-mapper": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "postcss": "catalog:",
+    "svelte-check": "catalog:",
+    "typescript": "catalog:",
     "vite": "catalog:"
   }
 }

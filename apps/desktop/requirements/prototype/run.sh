@@ -15,7 +15,7 @@ destination="platform=iOS Simulator,name=$device,OS=latest"
 
 xcodegen generate --quiet
 if (( checks )); then
-  exec xcodebuild test -project AppsGlass.xcodeproj -scheme AppsGlass -destination "$destination" -derivedDataPath build -quiet
+  exec xcodebuild test -only-testing:AppsGlassChecks -project AppsGlass.xcodeproj -scheme AppsGlass -destination "$destination" -derivedDataPath build -quiet
 fi
 
 xcodebuild build -project AppsGlass.xcodeproj -scheme AppsGlass -destination "$destination" -derivedDataPath build -quiet

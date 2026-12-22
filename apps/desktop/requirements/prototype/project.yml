@@ -14,9 +14,7 @@ targets:
   AppsGlass:
     type: application
     platform: iOS
-    sources:
-      - path: .
-        excludes: ["Tests/**", "build/**", "*.xcodeproj/**", "project.yml", "run.sh", ".gitignore"]
+    sources: [GlassApp.swift, Model.swift, FrameView.swift, HomeScreen.swift, Windows.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.flyingdice.apps.glass4
@@ -40,12 +38,26 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AppsGlass.app/AppsGlass"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  AppsGlassSpec:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
+      - path: ../../../../packages/tooling/prototype-features/FeatureRunner.swift
+    dependencies:
+      - target: AppsGlass
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: AppsGlass
 schemes:
   AppsGlass:
     build:
       targets: { AppsGlass: all, AppsGlassChecks: [test] }
     test:
-      targets: [AppsGlassChecks]
+      targets: [AppsGlassChecks, AppsGlassSpec]
     run:
       commandLineArguments:
         "-reset": true
