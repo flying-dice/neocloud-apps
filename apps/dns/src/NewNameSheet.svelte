@@ -9,7 +9,15 @@
   // pressed Return, never while typing (story 004).
   const draft = $derived(app.draft!);
   let address: HTMLElement | undefined = $state();
+
+  function handleEscape(event: KeyboardEvent) {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.repeat || app.alert || app.closing || draft.adding) return;
+    event.preventDefault();
+    cancelDraft();
+  }
 </script>
+
+<svelte:window onkeydown={handleEscape} />
 
 <nc-sheet presented={!app.closing || undefined} detents="large" data-testid="new-name-sheet"
   is-modal-in-presentation={!draftIsEmpty(draft) || undefined} ondidAttemptToDismiss={cancelDraft} ondidDismiss={sheetGone}>

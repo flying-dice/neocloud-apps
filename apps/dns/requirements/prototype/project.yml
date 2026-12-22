@@ -27,6 +27,7 @@ targets:
     type: bundle.ui-testing
     platform: iOS
     sources:
+      - path: ../../../../packages/tooling/prototype-features/FeatureRunner.swift
       - path: ../../../../packages/tooling/prototype-spec/SpecCapture.swift
     dependencies:
       - target: DnsPrototype

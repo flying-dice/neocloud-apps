@@ -1,7 +1,6 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift) in the API's shapes (app/main.luau and
 // src/types.ts), so the web UI shows what the prototype shows while it is checked against its spec. `scenario` (a
 // screen's `web.scenario` in screens.json) sets the server's state as the prototype's `-state` does, or the names.
-// Writes succeed and change nothing.
 const records = [
   { name: 'host2.home', address: '192.168.1.52', subdomains: false },
   { name: 'host10.home', address: '192.168.1.60', subdomains: false },
@@ -40,22 +39,48 @@ const log = port => [
   'linux/arm64, go1.22.7, a6338e9',
 ];
 
-/** Answers the app's requests (check.js openScreen's `api`). */
+// The prototype also models Docker, server controls and log reads. The embedded resolver in app/main.luau
+// advertises no such capabilities. Never contact a real engine or resolver in these tests.
 export function dnsApi(scenario) {
   let reads = 0;
-  const server = { ...answering, ...SERVERS[scenario] };
+  const server = structuredClone({ ...answering, ...SERVERS[scenario] });
   const settings = { port: 53, upstream: '1.1.1.1, 9.9.9.9', log_every: false };
-  return (method, path) => {
+  const held = scenario === 'empty' ? [] : structuredClone(records);
+  const board = () => structuredClone({
+    server, settings, records: held, upstream: settings.upstream ? settings.upstream.split(', ') : [],
+  });
+  const find = ({ name, address }) => held.findIndex(item => item.name === name && item.address === address);
+  const refuse = error => ({ status: 409, body: { error } });
+
+  function api(method, path, body) {
     if (method === 'GET' && path === 'board') {
-      reads += 1;
-      let shown = scenario === 'empty' ? [] : records;
-      // Name 7 (plex.home at 192.168.1.20) is removed elsewhere after the first read (story 015).
-      if (scenario === 'removedElsewhere' && reads > 1) shown = records.filter((_, index) => index !== 6);
-      return { server, upstream: settings.upstream.split(', '), records: shown, settings };
+      if (scenario === 'removedElsewhere' && ++reads === 2) held.splice(6, 1);
+      return board();
     }
-    if (method === 'GET' && path === 'log') return { lines: scenario === 'off' ? null : log(settings.port) };
-    if (method === 'POST' && path === 'records') return { status: 201, body: records[0] };
-    if (method !== 'GET') return { server, upstream: settings.upstream.split(', '), records, settings, removed: 1 };
-    return undefined;
-  };
+    if (method === 'GET' && path === 'log') return { lines: server.enabled ? log(settings.port) : null };
+    if (method === 'POST' && path === 'records') {
+      if (find(body) >= 0) return refuse('That name and address are already held.');
+      if (held.length >= 500) return refuse('Remove a record before adding more than 500.');
+      held.push(structuredClone(body));
+      return { status: 201, body };
+    }
+    if (method === 'DELETE' && path === 'records') {
+      const index = find(body);
+      if (index < 0) return { status: 404, body: { error: 'There is no such record.' } };
+      held.splice(index, 1);
+      return { removed: 1 };
+    }
+    if (method === 'PUT' && path === 'settings/port') settings.port = server.port = Number(body.value);
+    else if (method === 'PUT' && path === 'settings/upstream') settings.upstream = body.value;
+    else if (method === 'PUT' && path === 'settings/log_every') settings.log_every = body.value;
+    else if (method === 'PUT' && path === 'docker') {
+      server.docker = { ...answering.docker, address: body.address || null };
+      server.docker_reachable = true;
+    } else if (method === 'PUT' && path === 'server' || method === 'POST' && path === 'server/retry') {
+      const enabled = path === 'server/retry' || body.enabled;
+      Object.assign(server, { enabled, state: enabled ? 'running' : 'absent', problem: null, current: true });
+    } else return undefined;
+    return board();
+  }
+  return Object.assign(api, { board });
 }

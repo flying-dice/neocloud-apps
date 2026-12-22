@@ -1,0 +1,141 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "52ef405024a5": {
+   "feature": "001-see-whether-the-server-is-answering.feature",
+   "scenario": "Read the active port",
+   "passed": true
+  },
+  "4bb07be7c271": {
+   "feature": "001-see-whether-the-server-is-answering.feature",
+   "scenario": "Recognise a pending start",
+   "passed": true
+  },
+  "24569933d044": {
+   "feature": "001-see-whether-the-server-is-answering.feature",
+   "scenario": "Recognise a pending stop",
+   "passed": true
+  },
+  "34541608b598": {
+   "feature": "001-see-whether-the-server-is-answering.feature",
+   "scenario": "Recognise settings being applied",
+   "passed": true
+  },
+  "242c5922825e": {
+   "feature": "002-turn-the-server-on-and-off.feature",
+   "scenario": "Inspect the stopped server",
+   "passed": true
+  },
+  "a4957724f966": {
+   "feature": "002-turn-the-server-on-and-off.feature",
+   "scenario": "Choose a connection before starting",
+   "passed": true
+  },
+  "6a1c302f33e9": {
+   "feature": "003-browse-names.feature",
+   "scenario": "Open a wildcard answer",
+   "passed": true
+  },
+  "e79e7f58e28f": {
+   "feature": "003-browse-names.feature",
+   "scenario": "Start an empty list",
+   "passed": true
+  },
+  "ad79e5fc9535": {
+   "feature": "003-browse-names.feature",
+   "scenario": "Offer recovery after a failed read",
+   "passed": true
+  },
+  "66f2d3f2db43": {
+   "feature": "003-browse-names.feature",
+   "scenario": "Read other addresses",
+   "passed": true
+  },
+  "d462f125890a": {
+   "feature": "004-add-a-name.feature",
+   "scenario": "Correct an address in the name field",
+   "passed": true
+  },
+  "6e8558ebd785": {
+   "feature": "004-add-a-name.feature",
+   "scenario": "Open the newly added answer",
+   "passed": true
+  },
+  "4e921f2866d2": {
+   "feature": "005-delete-a-name.feature",
+   "scenario": "Keep an address after cancelling",
+   "passed": true
+  },
+  "7f78e8bb1b15": {
+   "feature": "006-recover-when-the-server-is-not-answering.feature",
+   "scenario": "Recover after a port conflict",
+   "passed": true
+  },
+  "4e23968a5e9a": {
+   "feature": "006-recover-when-the-server-is-not-answering.feature",
+   "scenario": "Explain stale settings",
+   "passed": true
+  },
+  "1bd93efb1fef": {
+   "feature": "006-recover-when-the-server-is-not-answering.feature",
+   "scenario": "Explain a restart loop",
+   "passed": true
+  },
+  "d4cbb48e1269": {
+   "feature": "007-change-the-port-upstream-servers-and-logging.feature",
+   "scenario": "Explain the port range",
+   "passed": true
+  },
+  "73349694741a": {
+   "feature": "007-change-the-port-upstream-servers-and-logging.feature",
+   "scenario": "Explain how upstream servers are tried",
+   "passed": true
+  },
+  "ebaa7468f65f": {
+   "feature": "008-keep-or-discard-unsaved-typing.feature",
+   "scenario": "Return to the draft",
+   "passed": true
+  },
+  "ae1b026c3980": {
+   "feature": "008-keep-or-discard-unsaved-typing.feature",
+   "scenario": "Abandon the draft",
+   "passed": true
+  },
+  "afbd5209f248": {
+   "feature": "009-read-the-servers-log.feature",
+   "scenario": "Explain the empty log",
+   "passed": true
+  },
+  "29cfda109cae": {
+   "feature": "010-choose-which-docker-runs-the-server.feature",
+   "scenario": "Explain how to return to this machine",
+   "passed": true
+  },
+  "ca92c7a29629": {
+   "feature": "014-find-a-name.feature",
+   "scenario": "Explain a failed search",
+   "passed": true
+  },
+  "1be8dd6dc0cf": {
+   "feature": "014-find-a-name.feature",
+   "scenario": "Match a name regardless of case",
+   "passed": true
+  },
+  "6053cb8de84f": {
+   "feature": "015-see-changes-made-elsewhere.feature",
+   "scenario": "Explain a missing answer",
+   "passed": true
+  },
+  "7cfd1b79f3af": {
+   "feature": "016-fleet-dns.feature",
+   "scenario": "Keep settings available without a server",
+   "passed": true
+  },
+  "449a5831983c": {
+   "feature": "016-fleet-dns.feature",
+   "scenario": "Explain why logs are unavailable",
+   "passed": true
+  }
+ }
+}
