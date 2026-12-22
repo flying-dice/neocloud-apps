@@ -70,7 +70,8 @@ shapes than the backend gives today: an inspection's `command`, `entrypoint`, `r
 list), `networks`, `env`; a row's `pending` (Docker starting or stopping it); images with `name`, `digest`, `size`
 (bytes), `created` (Docker's words) and `containers` (names); volumes and networks with `created`, `containers`,
 `builtin`; recipes with `last`, `building`, `cancelled` and `output`. The backend advertises list, inspect, create, start, stop, restart, logs,
-images, volumes and networks. Resource capabilities also expose actions that the backend does not yet serve.
+images, volumes and networks. These capabilities also expose unsupported actions including
+pulling, pruning and removing images, creating, pruning and removing volumes, and creating and removing networks.
 Recipe builds return 501. The fixture uses short sample IDs for navigation where the backend requires 12–64 hex digits.
 
 ## Where the design departs from the style guide

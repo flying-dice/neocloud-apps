@@ -1,6 +1,7 @@
 Feature: Recover when Docker is unreachable
+  People can choose another Docker when this one is unavailable.
 
-  Scenario: Choose another daemon while disconnected
+  Scenario: An unreachable daemon offers another connection
     Given the "unreachable" screen
     Then I see "Can’t Reach Docker"
     When I tap "Connect to Another Docker…"

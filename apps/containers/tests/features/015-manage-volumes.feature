@@ -6,7 +6,7 @@ Feature: Manage volumes
     When I tap "Remove Volume"
     Then I don't see "build-cache"
 
-  Scenario: Prune unused volumes only
+  Scenario: Pruning removes only unused volumes
     Given the "prune-volumes" screen
     When I tap "Remove Unused Volumes"
     Then I see "Removed 2 volumes"

@@ -6,7 +6,7 @@ Feature: Manage a stack
     When I tap "Remove Stack"
     Then I don't see "notes-web"
 
-  Scenario: Cancel removal and retain both services
+  Scenario: Cancelling keeps both services
     Given the "stack-remove" screen
     When I tap "Cancel"
     Then I see "notes-db"

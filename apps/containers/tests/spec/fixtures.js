@@ -119,7 +119,9 @@ const refuse = (status, error, more = {}) => ({ status, body: { error, code: 'do
 /** The API, answering from the samples in the given scenario (`?scenario=…`). */
 export function containersApi(scenario = '') {
   const state = { containers: containers(), images: images(), volumes: volumes(), networks: networks(), recipes: recipes(), opened: new Set() };
-  let nextContainer = 12, nextRecipe = 4, nextVolume = 1;
+  let nextContainer = 1 + Math.max(...state.containers.map(c => Number(c.id)));
+  let nextRecipe = 1 + Math.max(...state.recipes.map(r => r.id));
+  let nextVolume = 1;
   let address = '';
   let pulls = scenario === 'pulling' ? [{ reference: 'postgres:17.2', progress: 0.42 }] : [];
   function transition(container, action) {
@@ -133,7 +135,8 @@ export function containersApi(scenario = '') {
       resource.containers = resource.containers.filter(name => name !== container.name);
     }
   }
-  function save(body, original) {
+  // Recreating replaces the old container with a new ID.
+  function createContainer(body, replacing) {
     const id = String(nextContainer++);
     const container = {
       ...body, id, name: body.name || 'generated-' + id, logs: [],
@@ -141,7 +144,7 @@ export function containersApi(scenario = '') {
       networks: [body.network], restart_policy: body.restart_policy.name, restart_retries: body.restart_policy.maximum_retry_count,
       ports: body.ports.map(p => ({ private_port: p.container_port, public_port: p.host_port, ip: p.host_ip, type: p.protocol })),
     };
-    if (original) remove(original);
+    if (replacing) remove(replacing);
     const used = [
       state.images.find(i => i.name === container.image),
       state.networks.find(n => n.name === body.network),
@@ -175,7 +178,7 @@ export function containersApi(scenario = '') {
     if (path === 'workspace/containers' && method === 'POST') {
       // Docker refuses a name in use, as the prototype's "web" (story 007).
       if (body?.name === 'web') return refuse(409, 'Error response from daemon: Conflict. The container name "/web" is already in use.');
-      return save(body);
+      return createContainer(body);
     }
     let match = path.match(/^workspace\/containers\/([^/?]+)(?:\/(\w+))?/);
     if (match) {
@@ -193,8 +196,7 @@ export function containersApi(scenario = '') {
         transition(container, action);
         return { container: row(container) };
       }
-      if (!action && method === 'PUT') return save(body, container);
-      // Removing is kept, as Docker does, so the list the app loads again afterwards shows it (the features).
+      if (!action && method === 'PUT') return createContainer(body, container);
       if (!action && method === 'DELETE') { remove(container); return { ok: true }; }
     }
     match = path.match(/^workspace\/stacks\/([^/]+)(?:\/(\w+))?$/);

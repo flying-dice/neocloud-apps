@@ -128,8 +128,9 @@ test('Duplicate a container › clear published ports and leave the original run
   await expect(page.getByTestId('port-0-host')).toHaveValue('');
   await expect(page.getByTestId('port-0-container')).toHaveValue('80');
   await confirm(page).click();
-  await expect.poll(() => api('GET', 'workspace/containers').containers.find(c => c.name === 'notes-web-copy'))
-    .toMatchObject({ state: 'created', labels: {}, ports: [{ private_port: 80, public_port: undefined }] });
+  const copy = () => api('GET', 'workspace/containers').containers.find(c => c.name === 'notes-web-copy');
+  await expect.poll(copy).toMatchObject({ state: 'created', ports: [{ private_port: 80, public_port: undefined }] });
+  expect(copy().labels).toEqual({});
   await expect(button(page, 'Restart')).toBeDisabled();
   expect(api('GET', 'workspace/containers/6').container).toMatchObject({ state: 'running', ports: [{ public_port: 8080 }] });
 });

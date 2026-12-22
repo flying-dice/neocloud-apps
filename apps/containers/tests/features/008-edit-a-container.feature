@@ -1,6 +1,7 @@
 Feature: Edit a container
+  Saving asks before replacing a container.
 
-  Scenario: Keep editing instead of recreating
+  Scenario: Cancelling recreation keeps the editor open
     Given the "edit-recreate" screen
     Then I see "Recreate “notes-db”?"
     When I tap "Cancel"

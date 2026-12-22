@@ -1,6 +1,7 @@
 Feature: Read logs
+  The logs explain when a container has written nothing.
 
-  Scenario: Open logs before the first output
+  Scenario: A new container reports no output
     Given the "list" screen
     When I tap "web-10"
     And I tap "Logs"

@@ -2,44 +2,44 @@
  "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
  "device": "iPhone 16 Pro",
  "scenarios": {
-  "491ade96e50a": {
+  "58ef526c9da3": {
    "feature": "001-browse-containers.feature",
-   "scenario": "Open the notes stack alone",
+   "scenario": "Opening notes shows only its containers",
    "passed": true
   },
-  "4f1034465a32": {
+  "c29c8f71c32b": {
    "feature": "001-browse-containers.feature",
-   "scenario": "Begin creating on an empty Docker",
+   "scenario": "An empty Docker opens the creation form",
    "passed": true
   },
-  "82ac21a1fc2a": {
+  "ff3619209131": {
    "feature": "002-find-a-container.feature",
-   "scenario": "Find by image regardless of case",
+   "scenario": "An uppercase image search finds the database",
    "passed": true
   },
-  "a7556f5db250": {
+  "f57e23aec93b": {
    "feature": "002-find-a-container.feature",
-   "scenario": "Name a search with no match",
+   "scenario": "An empty result names the query",
    "passed": true
   },
-  "26c0807430ee": {
+  "13dfa70942fe": {
    "feature": "003-read-logs.feature",
-   "scenario": "Open logs before the first output",
+   "scenario": "A new container reports no output",
    "passed": true
   },
-  "8a5959da60f6": {
+  "aba636be4a30": {
    "feature": "004-inspect-a-container.feature",
-   "scenario": "Read the database configuration",
+   "scenario": "The card shows the image, health and port",
    "passed": true
   },
-  "7be651ebd1f7": {
+  "52b9507f54bd": {
    "feature": "005-start-stop-restart.feature",
-   "scenario": "Start a stopped service",
+   "scenario": "Starting a stopped service makes Stop available",
    "passed": true
   },
-  "c40a8e16f6e5": {
+  "ea189c88e81c": {
    "feature": "005-start-stop-restart.feature",
-   "scenario": "Stop a running database",
+   "scenario": "Stopping the database makes Start available",
    "passed": true
   },
   "c6f429d91b6f": {
@@ -47,24 +47,24 @@
    "scenario": "Confirming removes the stack",
    "passed": true
   },
-  "4555b90f45b7": {
+  "e6bca144d880": {
    "feature": "006-manage-a-stack.feature",
-   "scenario": "Cancel removal and retain both services",
+   "scenario": "Cancelling keeps both services",
    "passed": true
   },
-  "f87743a582e7": {
+  "3460c4d1499c": {
    "feature": "007-create-a-container.feature",
-   "scenario": "Return to the form after a name conflict",
+   "scenario": "Dismissing the name conflict returns to the form",
    "passed": true
   },
-  "c5d571012bd0": {
+  "a4e45992ffa5": {
    "feature": "008-edit-a-container.feature",
-   "scenario": "Keep editing instead of recreating",
+   "scenario": "Cancelling recreation keeps the editor open",
    "passed": true
   },
-  "e101ba0790f4": {
+  "1361d0f885cb": {
    "feature": "009-duplicate-a-container.feature",
-   "scenario": "Create a stopped copy",
+   "scenario": "Creating a copy gives it a new name and leaves it stopped",
    "passed": true
   },
   "82de7cce08fa": {
@@ -77,39 +77,39 @@
    "scenario": "Cancelling keeps the container",
    "passed": true
   },
-  "96265a39b9d4": {
+  "8fd6034b1cd7": {
    "feature": "011-validate-the-container-form.feature",
-   "scenario": "Identify an invalid name",
+   "scenario": "An invalid name shows the naming rules",
    "passed": true
   },
-  "691be2a8f9ac": {
+  "cb0f2ea29e05": {
    "feature": "012-browse-and-pull-images.feature",
-   "scenario": "Check who uses an image before pulling",
+   "scenario": "The image shows its size and the database using it",
    "passed": true
   },
-  "a64df5549e95": {
+  "083675602d3b": {
    "feature": "012-browse-and-pull-images.feature",
-   "scenario": "Open the pull form",
+   "scenario": "Pull Image opens the pull form",
    "passed": true
   },
-  "5e705b92faf4": {
+  "d175004d2711": {
    "feature": "013-remove-and-prune-images.feature",
-   "scenario": "Reclaim dangling images",
+   "scenario": "Pruning reports the space freed",
    "passed": true
   },
-  "acef74c36cbe": {
+  "24145268c85f": {
    "feature": "013-remove-and-prune-images.feature",
-   "scenario": "Protect the running database",
+   "scenario": "A running database prevents image removal",
    "passed": true
   },
-  "70ab1c885025": {
+  "e3c9d72cae22": {
    "feature": "014-build-from-recipes.feature",
-   "scenario": "Check the previous failure",
+   "scenario": "A failed build remains visible on the recipe",
    "passed": true
   },
-  "c92a208e5516": {
+  "2effbecc8fff": {
    "feature": "014-build-from-recipes.feature",
-   "scenario": "Confirm recipe removal",
+   "scenario": "Confirming removes only the chosen recipe",
    "passed": true
   },
   "445101907e6d": {
@@ -117,59 +117,59 @@
    "scenario": "Confirming removes the volume",
    "passed": true
   },
-  "0a4c93e782a9": {
+  "750e9c2f708e": {
    "feature": "015-manage-volumes.feature",
-   "scenario": "Prune unused volumes only",
+   "scenario": "Pruning removes only unused volumes",
    "passed": true
   },
-  "7fb3319562be": {
+  "71bf7ed70d96": {
    "feature": "016-manage-networks.feature",
-   "scenario": "Identify an out of range gateway",
+   "scenario": "An out-of-range gateway names the required subnet",
    "passed": true
   },
-  "01c5899f49bf": {
+  "0249384ae74e": {
    "feature": "016-manage-networks.feature",
-   "scenario": "Inspect a Docker network",
+   "scenario": "The bridge shows its gateway without offering removal",
    "passed": true
   },
-  "6a83b3a42a22": {
+  "3e8e4f3bf825": {
    "feature": "017-docker-unreachable.feature",
-   "scenario": "Choose another daemon while disconnected",
+   "scenario": "An unreachable daemon offers another connection",
    "passed": true
   },
-  "3084f7c1b0fc": {
+  "e9c27729aac4": {
    "feature": "018-choose-another-docker.feature",
-   "scenario": "Reject a bare host and port",
+   "scenario": "A bare host and port show the address rule",
    "passed": true
   },
-  "094694d1073e": {
+  "f262e47718fe": {
    "feature": "019-see-failures.feature",
-   "scenario": "Dismiss a refused start and stay stopped",
+   "scenario": "Dismissing a refused start leaves the container stopped",
    "passed": true
   },
-  "b4fba39641f3": {
+  "068af23a09e7": {
    "feature": "020-stay-current.feature",
-   "scenario": "Return to the list after external removal",
+   "scenario": "Returning from a missing container shows the remaining services",
    "passed": true
   },
-  "80544de899dd": {
+  "7559bd6870c4": {
    "feature": "023-cancel-a-pull-or-a-build.feature",
-   "scenario": "Cancel the running pull",
+   "scenario": "Cancelling a pull reports cancellation",
    "passed": true
   },
-  "a61024d12d22": {
+  "6378ac947c8f": {
    "feature": "023-cancel-a-pull-or-a-build.feature",
-   "scenario": "Cancel a recipe build",
+   "scenario": "Cancelling a recipe build reports cancellation",
    "passed": true
   },
-  "fdd95e36e4bf": {
+  "59c257e8d6df": {
    "feature": "025-use-containers-on-neocloud.feature",
-   "scenario": "Explain unavailable images",
+   "scenario": "Unshared images are distinguished from an empty list",
    "passed": true
   },
-  "482fa72c33b7": {
+  "f8e087129274": {
    "feature": "025-use-containers-on-neocloud.feature",
-   "scenario": "Explain missing controls on the database",
+   "scenario": "The database card explains missing permissions",
    "passed": true
   }
  }
