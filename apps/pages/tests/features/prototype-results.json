@@ -1,0 +1,156 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "4f69d8f005a7": {
+   "feature": "001-see-what-the-server-is-doing.feature",
+   "scenario": "Count only served sites",
+   "passed": true
+  },
+  "e458d5412b14": {
+   "feature": "001-see-what-the-server-is-doing.feature",
+   "scenario": "Explain a rebuild",
+   "passed": true
+  },
+  "442d587a010e": {
+   "feature": "001-see-what-the-server-is-doing.feature",
+   "scenario": "Distinguish disabled sites from an empty list",
+   "passed": true
+  },
+  "40b289c3629e": {
+   "feature": "002-browse-sites.feature",
+   "scenario": "Browse only disabled sites",
+   "passed": true
+  },
+  "65d1812e9118": {
+   "feature": "002-browse-sites.feature",
+   "scenario": "Start publishing from an empty list",
+   "passed": true
+  },
+  "bfa04cd94b74": {
+   "feature": "003-open-a-sites-address.feature",
+   "scenario": "Read both ways to reach Blog",
+   "passed": true
+  },
+  "6ae4644e2768": {
+   "feature": "003-open-a-sites-address.feature",
+   "scenario": "Explain when disabled addresses work",
+   "passed": true
+  },
+  "365659b8b47a": {
+   "feature": "004-add-a-site.feature",
+   "scenario": "Start adding a folder",
+   "passed": true
+  },
+  "81786556a6ff": {
+   "feature": "004-add-a-site.feature",
+   "scenario": "Explain an invalid port",
+   "passed": true
+  },
+  "dee78fc025b3": {
+   "feature": "004-add-a-site.feature",
+   "scenario": "Keep a refused folder open for correction",
+   "passed": true
+  },
+  "39f3a28baa0b": {
+   "feature": "005-edit-a-site.feature",
+   "scenario": "Edit the open site",
+   "passed": true
+  },
+  "52097fa4f03f": {
+   "feature": "005-edit-a-site.feature",
+   "scenario": "Cancel without changing the site",
+   "passed": true
+  },
+  "199cd955408d": {
+   "feature": "006-turn-a-site-on-or-off.feature",
+   "scenario": "Identify the site being switched off",
+   "passed": true
+  },
+  "57e363b487e5": {
+   "feature": "007-remove-a-site.feature",
+   "scenario": "Explain what removing a site leaves behind",
+   "passed": true
+  },
+  "6fc86828c999": {
+   "feature": "007-remove-a-site.feature",
+   "scenario": "Cancel removal",
+   "passed": true
+  },
+  "e840bd494795": {
+   "feature": "008-keep-or-discard-unsaved-changes.feature",
+   "scenario": "Continue an unfinished edit",
+   "passed": true
+  },
+  "5ca28ecd3be0": {
+   "feature": "008-keep-or-discard-unsaved-changes.feature",
+   "scenario": "Discard an unfinished edit",
+   "passed": true
+  },
+  "abdf2b2700f8": {
+   "feature": "009-fix-a-server-that-is-not-serving.feature",
+   "scenario": "Offer recovery for a stopped server",
+   "passed": true
+  },
+  "c8c40bcac519": {
+   "feature": "009-fix-a-server-that-is-not-serving.feature",
+   "scenario": "Explain a Docker outage",
+   "passed": true
+  },
+  "fcf22845cbb3": {
+   "feature": "010-know-when-a-folder-is-missing.feature",
+   "scenario": "Isolate missing folders",
+   "passed": true
+  },
+  "d8883ea61b46": {
+   "feature": "010-know-when-a-folder-is-missing.feature",
+   "scenario": "Explain why Portfolio is unavailable",
+   "passed": true
+  },
+  "b96ed469f451": {
+   "feature": "011-set-the-port-for-hostnames.feature",
+   "scenario": "Identify the owner of a reserved port",
+   "passed": true
+  },
+  "227c0b8156d4": {
+   "feature": "012-choose-which-docker.feature",
+   "scenario": "Offer local and remote hosts",
+   "passed": true
+  },
+  "ebaf59b8ede3": {
+   "feature": "013-read-the-servers-log.feature",
+   "scenario": "Explain an empty log",
+   "passed": true
+  },
+  "56583d45d7f0": {
+   "feature": "013-read-the-servers-log.feature",
+   "scenario": "Offer retry when the log stops updating",
+   "passed": true
+  },
+  "d94f504c6dd2": {
+   "feature": "014-find-a-site.feature",
+   "scenario": "Match a hostname without matching the site name",
+   "passed": true
+  },
+  "3b9b27da149b": {
+   "feature": "014-find-a-site.feature",
+   "scenario": "Explain an empty search",
+   "passed": true
+  },
+  "62eb6e223535": {
+   "feature": "015-recover-from-a-failed-load.feature",
+   "scenario": "Offer another load",
+   "passed": true
+  },
+  "ae8d2262abf5": {
+   "feature": "015-recover-from-a-failed-load.feature",
+   "scenario": "Keep the last sites after a failed refresh",
+   "passed": true
+  },
+  "d8c172c4a6b1": {
+   "feature": "019-open-the-pages-workspace-on-neocloud.feature",
+   "scenario": "Explain a node without hosting",
+   "passed": true
+  }
+ }
+}

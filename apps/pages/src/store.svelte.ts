@@ -46,8 +46,11 @@ export const app: AppState = $state({
 const messageOf = (error: unknown): string => (error as Error).message;
 export const siteById = (id: number | null): Site | undefined => app.sites.find(site => site.id === id);
 
+// A rebuild reported by the node blocks new writes, but polling must continue to see it finish.
+const localChange = (): boolean => app.changing !== null || app.writing;
+
 /** A change is being made: nothing else can start (story 006). */
-export const inFlight = (): boolean => app.changing !== null || app.writing || !!app.server?.rebuilding;
+export const inFlight = (): boolean => localChange() || !!app.server?.rebuilding;
 /** Add Site: unavailable while a change is made, with 100 sites, or when the node can't host sites. */
 export const canAdd = (): boolean => app.load === 'ready' && !inFlight() && app.sites.length < 100;
 
@@ -57,7 +60,7 @@ export const canAdd = (): boolean => app.load === 'ready' && !inFlight() && app.
 export async function load(): Promise<void> {
   try {
     const board = await api.board();
-    if (app.changing !== null || app.writing) return;
+    if (localChange()) return;
     app.server = board.server;
     app.sites = board.sites;
     app.load = board.hosting === false ? 'unavailable' : 'ready';
@@ -73,7 +76,7 @@ export async function load(): Promise<void> {
 /** The list keeps up with the server by itself, within about five seconds (requirements NFR). */
 export function keepUp(): () => void {
   const timer = setInterval(() => {
-    if (document.visibilityState === 'visible' && app.load === 'ready' && !inFlight()) void load();
+    if (document.visibilityState === 'visible' && app.load === 'ready' && !localChange()) void load();
   }, 5000);
   return () => clearInterval(timer);
 }
