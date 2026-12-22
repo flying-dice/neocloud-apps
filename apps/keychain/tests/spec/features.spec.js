@@ -5,7 +5,7 @@ featureTests(new URL('../../', import.meta.url), async (page, screen) => {
   await mockClipboard(page);
   const api = keychainApi(screen.web?.fixture);
   if (screen.id !== 'failed') return api;
-  // Let Try Again reach a working node.
+  // Replace the screen’s permanent api: "fail" with a single refusal so Try Again reaches a working node.
   screen.web = { ...screen.web, api: undefined };
   let failed = false;
   return (...args) => {

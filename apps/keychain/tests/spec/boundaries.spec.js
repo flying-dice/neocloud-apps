@@ -42,6 +42,17 @@ for (const [id, reason] of [[7, 'This password isn’t text'], [11, 'Delete the 
 
 test('Ignore a reveal that finishes after leaving the app', async ({ page }) => {
   const api = keychainApi();
+  // A completed network request can precede the store's JSON read and Svelte's render.
+  await page.addInitScript(() => {
+    const read = Response.prototype.json;
+    Response.prototype.json = async function () {
+      const data = await read.call(this);
+      if (this.url.endsWith('/items/reveal')) {
+        requestAnimationFrame(() => { window.revealProcessed = true; });
+      }
+      return data;
+    };
+  });
   const gate = Promise.withResolvers();
   await start(page, 'item', async (...args) => {
     if (args[1] === 'items/reveal') await gate.promise;
@@ -50,18 +61,22 @@ test('Ignore a reveal that finishes after leaving the app', async ({ page }) => 
   await page.getByTestId('show').click();
   await expect(page.getByText('It may ask you to allow this.')).toBeVisible();
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
-  const done = page.waitForEvent('requestfinished', req => req.url().endsWith('/items/reveal'));
   gate.resolve();
-  await done;
+  await page.waitForFunction(() => window.revealProcessed);
   await expect(page.getByTestId('show')).toBeVisible();
   await expect(page.getByText(sample)).toHaveCount(0);
 });
 
-test('Hide clears the copied password', async ({ page }) => {
+async function startCopied(page) {
   await mockClipboard(page);
   await start(page, 'copied');
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   await expect.poll(clipboard).toBe(sample);
+  return clipboard;
+}
+
+test('Hide clears the copied password', async ({ page }) => {
+  const clipboard = await startCopied(page);
   await page.getByTestId('hide').click();
   await expect.poll(clipboard).toBe('');
 });
@@ -104,17 +119,17 @@ test.describe('Add an item', () => {
 test('Reject unreadable health data and allow retry', async ({ page }) => {
   const api = keychainApi();
   let checks = 0;
-  await start(page, 'list', (...args) => args[1] === 'health' && ++checks === 1 ? {} : api(...args));
+  await start(page, 'list', (method, path, body) => {
+    if (path === 'health' && ++checks === 1) return {};
+    return api(method, path, body);
+  });
   await page.getByRole('button', { name: 'Try Again' }).click();
   await expect(page.getByTestId('item-1')).toBeVisible();
   expect(checks).toBe(2);
 });
 
 test('Hiding leaves newer clipboard text alone', async ({ page }) => {
-  await mockClipboard(page);
-  await start(page, 'copied');
-  const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
-  await expect.poll(clipboard).toBe(sample);
+  const clipboard = await startCopied(page);
   await page.evaluate(() => navigator.clipboard.writeText('newer text'));
   expect(await clipboard()).toBe('newer text');
   await page.getByTestId('hide').click();
