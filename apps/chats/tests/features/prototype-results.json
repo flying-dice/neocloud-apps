@@ -2,6 +2,16 @@
  "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
  "device": "iPhone 16 Pro",
  "scenarios": {
+  "decb3d2ea004": {
+   "feature": "001-hide-the-chat-list.feature",
+   "scenario": "Narrow windows keep filters behind the list",
+   "passed": true
+  },
+  "ba16b900274f": {
+   "feature": "001-hide-the-chat-list.feature",
+   "scenario": "Narrow conversations return to the list",
+   "passed": true
+  },
   "eeefda068104": {
    "feature": "002-delete-a-conversation.feature",
    "scenario": "Confirming deletes the conversation",
@@ -15,6 +25,61 @@
   "d69fc2dac2c7": {
    "feature": "002-delete-a-conversation.feature",
    "scenario": "Confirming deletes a deleted chat for good",
+   "passed": true
+  },
+  "6a39dcf52225": {
+   "feature": "002-delete-a-conversation.feature",
+   "scenario": "Restoring returns a deleted conversation to Chats",
+   "passed": true
+  },
+  "b92240d2a546": {
+   "feature": "002-delete-a-conversation.feature",
+   "scenario": "Cancelling permanent deletion keeps the deleted chat",
+   "passed": true
+  },
+  "2d36ef7c4a84": {
+   "feature": "003-organise.feature",
+   "scenario": "Archive removes a selected chat from the list",
+   "passed": true
+  },
+  "6c0f6cca12d3": {
+   "feature": "003-organise.feature",
+   "scenario": "Restore removes a chat from the archive",
+   "passed": true
+  },
+  "658d542cc0f5": {
+   "feature": "003-organise.feature",
+   "scenario": "Open a group transcript",
+   "passed": true
+  },
+  "9e276e84ca64": {
+   "feature": "003-organise.feature",
+   "scenario": "Retry a failed load",
+   "passed": true
+  },
+  "da8e4c6dc647": {
+   "feature": "004-compose.feature",
+   "scenario": "Cancel a new chat",
+   "passed": true
+  },
+  "dd83cedf34e9": {
+   "feature": "004-compose.feature",
+   "scenario": "Add and remove a file",
+   "passed": true
+  },
+  "96930a38b840": {
+   "feature": "004-compose.feature",
+   "scenario": "Open slash commands",
+   "passed": true
+  },
+  "d3accf1f5e9e": {
+   "feature": "005-details.feature",
+   "scenario": "Return to the group from its details",
+   "passed": true
+  },
+  "89a6eae61c79": {
+   "feature": "005-details.feature",
+   "scenario": "Inspect an assistant",
    "passed": true
   }
  }

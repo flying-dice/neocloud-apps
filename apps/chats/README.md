@@ -31,3 +31,18 @@ Chats lays out as iPadOS Notes: Filters, the Chats list and the conversation. Fi
 sidebar button shows it), and the conversation's expand button hides the list so the conversation fills the window.
 New Chat sits top right of the rightmost panel, the conversation or "No Chat
 Open" (`requirements/stories/001-hide-the-chat-list.md`; style guide rules 19 and 20).
+
+## Behaviour checks
+
+Run `bun run features:prototype` in this app before `bun run test:spec`.
+Features 001 and 002 follow the two stories in `requirements/stories`.
+The shared simulator uses the phone layout. Playwright also exercises the wide layout in light and dark.
+The other groups describe behaviour inferred from the SwiftUI prototype in `requirements/prototype/Sources`.
+
+- 003 covers browsing and selection in SidebarView and FiltersView.
+- 004 covers the composer and commands in DetailView and new chats in SheetViews.
+- 005 covers ChatDetailsView and the assistant card.
+
+The browser checks use a fresh in-memory board for each test. They cover browser file selection,
+failed writes and polling without contacting an assistant. Real agent execution, provider permissions,
+durable storage, speech recognition and remote delivery still require integration checks.

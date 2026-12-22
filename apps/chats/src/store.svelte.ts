@@ -226,7 +226,12 @@ export function deleteChats(ids: number[]): Promise<void> {
 }
 export async function deleteForever(ids: number[]): Promise<void> {
   for (const id of ids) {
-    await api('chats/' + id, { method: 'DELETE' }).catch(() => {});
+    try {
+      await api('chats/' + id, { method: 'DELETE' });
+    } catch (error) {
+      app.alert = { kind: 'notice', title: 'Couldn’t Change the Chat', message: messageOf(error) };
+      continue;
+    }
     app.chats = app.chats.filter(chat => chat.id !== id);
     if (app.selected === id) app.selected = null;
   }
