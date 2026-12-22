@@ -67,10 +67,10 @@
       </nc-section>
     {/each}
     <nc-section header="Command">
-      <nc-row selectable="false"><Path text={proc.cmdline} /></nc-row>
+      <nc-row selectable="false" aria-label={proc.cmdline ?? undefined}><Path text={proc.cmdline} /></nc-row>
     </nc-section>
     <nc-section header="Executable">
-      <nc-row selectable="false"><Path text={proc.exe} /></nc-row>
+      <nc-row selectable="false" aria-label={proc.exe ?? undefined}><Path text={proc.exe} /></nc-row>
     </nc-section>
     <!-- Where it came from and what it started (story 006). -->
     <nc-section header="Parent">

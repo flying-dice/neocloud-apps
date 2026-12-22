@@ -139,5 +139,13 @@ export async function answer(choice: Question | null, confirmed: boolean) {
 
 export function start() {
   refresh();
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else refresh(); });
+  const visibilityChanged = () => { if (document.hidden) clearTimeout(timer); else refresh(); };
+  const reconnected = () => { if (!document.hidden) refresh(); };
+  document.addEventListener('visibilitychange', visibilityChanged);
+  window.addEventListener('online', reconnected);
+  return () => {
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange', visibilityChanged);
+    window.removeEventListener('online', reconnected);
+  };
 }
