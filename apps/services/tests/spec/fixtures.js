@@ -1,6 +1,6 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift) in the API's shapes (app/main.luau, and the
 // change routes in src/api.ts), so the web UI shows what the prototype shows while it is checked against its spec.
-// Writes succeed and change nothing kept; each answers with the service as the change would leave it.
+// Each scenario owns its inventory. Changes survive detail reads and polling.
 //
 // Fixtures (a screen's `web.fixture`): ready (the default), loading (no answer yet), nomanager (no usable service
 // manager), empty (a manager with no services), stale (the first reading answers at 09:38, later ones fail), readonly
@@ -52,7 +52,7 @@ export function servicesApi(now, fixture = 'ready') {
   let lists = 0;
   const find = unit => services.find(s => s.unit === unit);
 
-  return async (method, path, body) => {
+  const api = async (method, path, body) => {
     if (fixture === 'loading') return new Promise(() => {});
     if (fixture === 'nomanager') return { status: 503, body: { status: 'unavailable', code: 'service-provider-unavailable',
       error: 'This machine has no service manager running (systemd isn’t booted), so there are no services to show.' } };
@@ -69,22 +69,29 @@ export function servicesApi(now, fixture = 'ready') {
     // The changes: refused where the machine doesn't allow them.
     if (fixture === 'refused' || fixture === 'readonly') return { status: 403, body: { error: 'Permission denied.', code: 'permission_denied' } };
     if (method === 'POST' && !unit) {
-      return { unit: body.label + '.service', ok: true, description: body.description, active: 'inactive', detail: 'Registered just now',
-        enabled: body.enabled, restart_policy: body.restart_policy, program: body.program, arguments: body.arguments,
+      const added = { unit: body.label + '.service', ok: true, description: body.description, active: 'inactive', detail: 'Registered just now',
+        enabled: body.enabled, restart_delay: body.restart_delay, restart_policy: body.restart_policy, program: body.program, arguments: body.arguments,
         working_directory: body.working_directory, environment: body.environment.map(line => line.split('=')[0]), user: 'root',
         defined_in: `/etc/systemd/system/${body.label}.service` };
+      services.push(added);
+      return added;
     }
     const record = find(name);
     if (!record) return { status: 404, body: { error: `${name} is not there any more.`, code: 'not_found' } };
-    if (method === 'DELETE') return {};
-    if (method === 'PATCH') return { ...record, ...body };
+    if (method === 'DELETE') {
+      services = services.filter(s => s !== record);
+      return {};
+    }
+    if (method === 'PATCH') return Object.assign(record, body);
     if (method === 'POST' && verb) {
       // The operating system takes its time: the page says what is happening meanwhile.
       await wait(3);
-      if (verb === 'stop') return { ...record, active: 'inactive', sub: undefined, detail: 'Stopped just now' };
-      if (record.unit === 'backup-sync.service') return { ...record, active: 'failed', detail: 'Exited with code 1 just now' };
-      return { ...record, active: 'active', sub: undefined, detail: verb === 'start' ? 'Up a few seconds' : 'Restarted just now' };
+      if (verb === 'stop') return Object.assign(record, { active: 'inactive', sub: undefined, detail: 'Stopped just now' });
+      if (record.unit === 'backup-sync.service') return Object.assign(record, { active: 'failed', detail: 'Exited with code 1 just now' });
+      return Object.assign(record, { active: 'active', sub: undefined, detail: verb === 'start' ? 'Up a few seconds' : 'Restarted just now' });
     }
     return undefined;
   };
+  api.snapshot = () => structuredClone(services);
+  return api;
 }

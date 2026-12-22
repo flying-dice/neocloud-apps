@@ -47,6 +47,16 @@ New Service greyed, one footer saying why).
 - Optional on the list: `read_at` (when the machine was read, for the stale note) and `manager.keeps_delay`;
   `enabled` and `restart_policy` may be `unsupported`.
 
+## Checking the stories
+
+Run `bun run features:prototype` here after changing a scenario in `tests/features/`. Commit the resulting
+`prototype-results.json`, then run `bun run test:spec` for the same scenarios, the screen comparisons and the
+additional Playwright checks in `tests/spec/boundaries.spec.js`.
+
+Each test has its own in-memory service manager. Changes persist across reads within the test. No test starts a
+real service or changes a machine’s settings. Story 013 needs an agent interface. Live manager reads, permission
+handling, environment redaction at the source and host change notifications still need integration coverage.
+
 ## Where the design overrides the style guide
 
 - **The list starts right under the search field** (`--nc-search-after: 0px` on the list's screen): it is a plain

@@ -1,0 +1,151 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "74d68d98597c": {
+   "feature": "001-browse-services.feature",
+   "scenario": "Read a failure in the list",
+   "passed": true
+  },
+  "71027eb950ea": {
+   "feature": "001-browse-services.feature",
+   "scenario": "Read the running count in a smaller list",
+   "passed": true
+  },
+  "3907ab913b6b": {
+   "feature": "002-filter-by-state.feature",
+   "scenario": "Include a starting service",
+   "passed": true
+  },
+  "8ad87c907d48": {
+   "feature": "002-filter-by-state.feature",
+   "scenario": "Explain an empty Failed list",
+   "passed": true
+  },
+  "dbf685c1b059": {
+   "feature": "003-find-a-service.feature",
+   "scenario": "Find both queue workers",
+   "passed": true
+  },
+  "a53dfc8451c1": {
+   "feature": "003-find-a-service.feature",
+   "scenario": "Repeat an unmatched query",
+   "passed": true
+  },
+  "c017d32413b5": {
+   "feature": "004-read-a-service.feature",
+   "scenario": "Read the program and arguments",
+   "passed": true
+  },
+  "89730ae83355": {
+   "feature": "004-read-a-service.feature",
+   "scenario": "Distinguish missing and unsupported settings",
+   "passed": true
+  },
+  "7b83dc284d2d": {
+   "feature": "004-read-a-service.feature",
+   "scenario": "Explain why variable values are hidden",
+   "passed": true
+  },
+  "659ef480c857": {
+   "feature": "005-start-stop-restart.feature",
+   "scenario": "Stop a running service",
+   "passed": true
+  },
+  "ac942b888d89": {
+   "feature": "005-start-stop-restart.feature",
+   "scenario": "Offer a new start after failure",
+   "passed": true
+  },
+  "47b6fa24dce4": {
+   "feature": "006-change-settings.feature",
+   "scenario": "Choose a restart policy",
+   "passed": true
+  },
+  "b474f6ed11b0": {
+   "feature": "006-change-settings.feature",
+   "scenario": "Explain an unsupported policy",
+   "passed": true
+  },
+  "92a059de4d2f": {
+   "feature": "007-register-a-service.feature",
+   "scenario": "Offer a new definition",
+   "passed": true
+  },
+  "1d5539541221": {
+   "feature": "007-register-a-service.feature",
+   "scenario": "Explain an invalid name",
+   "passed": true
+  },
+  "1293e2ef1a23": {
+   "feature": "008-keep-or-discard-a-registration.feature",
+   "scenario": "Close an untouched registration",
+   "passed": true
+  },
+  "a7abb690f62c": {
+   "feature": "008-keep-or-discard-a-registration.feature",
+   "scenario": "Return to the draft",
+   "passed": true
+  },
+  "783319d0d524": {
+   "feature": "008-keep-or-discard-a-registration.feature",
+   "scenario": "Discard a draft",
+   "passed": true
+  },
+  "2f2eea96dfd3": {
+   "feature": "009-unregister-a-service.feature",
+   "scenario": "Explain what will be kept",
+   "passed": true
+  },
+  "f6ef9749fdd2": {
+   "feature": "009-unregister-a-service.feature",
+   "scenario": "Cancel removal",
+   "passed": true
+  },
+  "764e80e89dfd": {
+   "feature": "010-understand-a-refusal.feature",
+   "scenario": "Acknowledge a refused stop",
+   "passed": true
+  },
+  "6fa89f3434a7": {
+   "feature": "011-see-changes-made-elsewhere.feature",
+   "scenario": "Explain a missing service",
+   "passed": true
+  },
+  "aaef2d3f8f13": {
+   "feature": "011-see-changes-made-elsewhere.feature",
+   "scenario": "Keep readings during retries",
+   "passed": true
+  },
+  "0dc29733a7bb": {
+   "feature": "012-recover-when-nothing-loads.feature",
+   "scenario": "Wait for the manager",
+   "passed": true
+  },
+  "065f955931ab": {
+   "feature": "012-recover-when-nothing-loads.feature",
+   "scenario": "Offer a retry",
+   "passed": true
+  },
+  "7b423f0902da": {
+   "feature": "012-recover-when-nothing-loads.feature",
+   "scenario": "Begin the first registration",
+   "passed": true
+  },
+  "ccd82ab4f296": {
+   "feature": "012-recover-when-nothing-loads.feature",
+   "scenario": "Explain why services are unavailable",
+   "passed": true
+  },
+  "11a8b5750405": {
+   "feature": "014-use-in-a-narrow-window.feature",
+   "scenario": "Open a service on a phone",
+   "passed": true
+  },
+  "d913c6c081b6": {
+   "feature": "015-inspect-approved-services-in-neocloud.feature",
+   "scenario": "Explain inspection without changes",
+   "passed": true
+  }
+ }
+}
