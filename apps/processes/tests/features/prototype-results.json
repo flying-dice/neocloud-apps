@@ -1,0 +1,171 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "b7e3b08b92e9": {
+   "feature": "001-see-whats-running.feature",
+   "scenario": "Read usage above one core",
+   "passed": true
+  },
+  "708d98c84ece": {
+   "feature": "001-see-whats-running.feature",
+   "scenario": "Wait for CPU sampling",
+   "passed": true
+  },
+  "9b2d2be410e1": {
+   "feature": "001-see-whats-running.feature",
+   "scenario": "Wait for the first reading",
+   "passed": true
+  },
+  "c71e7da175cc": {
+   "feature": "001-see-whats-running.feature",
+   "scenario": "Distinguish an empty machine",
+   "passed": true
+  },
+  "9206f8f0688d": {
+   "feature": "002-find-a-process.feature",
+   "scenario": "Find related workers",
+   "passed": true
+  },
+  "4b20789661a6": {
+   "feature": "002-find-a-process.feature",
+   "scenario": "Repeat the unmatched term",
+   "passed": true
+  },
+  "b464a9ed34d0": {
+   "feature": "003-sort-the-list.feature",
+   "scenario": "Bring the largest program into view",
+   "passed": true
+  },
+  "06f3efcbf10f": {
+   "feature": "003-sort-the-list.feature",
+   "scenario": "Find the lowest PID",
+   "passed": true
+  },
+  "a81cfbdc1297": {
+   "feature": "004-choose-how-often-to-refresh.feature",
+   "scenario": "Choose manual readings",
+   "passed": true
+  },
+  "393578870a4d": {
+   "feature": "004-choose-how-often-to-refresh.feature",
+   "scenario": "Compare timed intervals",
+   "passed": true
+  },
+  "e8acd365a481": {
+   "feature": "005-inspect-a-process.feature",
+   "scenario": "Inspect status and thread count",
+   "passed": true
+  },
+  "8ab980e304a4": {
+   "feature": "006-follow-parent-and-children.feature",
+   "scenario": "Follow the parent",
+   "passed": true
+  },
+  "cc7989db7fa1": {
+   "feature": "006-follow-parent-and-children.feature",
+   "scenario": "Follow a child",
+   "passed": true
+  },
+  "eac4013a3bcc": {
+   "feature": "007-ask-a-program-to-quit.feature",
+   "scenario": "Review a polite request",
+   "passed": true
+  },
+  "47756993c3ed": {
+   "feature": "007-ask-a-program-to-quit.feature",
+   "scenario": "Cancel a polite request",
+   "passed": true
+  },
+  "65bee50c52fa": {
+   "feature": "007-ask-a-program-to-quit.feature",
+   "scenario": "Read the outcome",
+   "passed": true
+  },
+  "894421283654": {
+   "feature": "008-force-a-program-to-stop.feature",
+   "scenario": "Check irreversible consequences",
+   "passed": true
+  },
+  "c25b86c80bd0": {
+   "feature": "008-force-a-program-to-stop.feature",
+   "scenario": "Cancel a forced stop",
+   "passed": true
+  },
+  "9ddeb5124413": {
+   "feature": "008-force-a-program-to-stop.feature",
+   "scenario": "Understand a force-only machine",
+   "passed": true
+  },
+  "a574a6202ac5": {
+   "feature": "009-end-only-the-program-you-chose.feature",
+   "scenario": "Choose again after release",
+   "passed": true
+  },
+  "9d06e83ad202": {
+   "feature": "009-end-only-the-program-you-chose.feature",
+   "scenario": "Keep the stopped program open",
+   "passed": true
+  },
+  "1bcd4652b867": {
+   "feature": "010-understand-why-a-program-cannot-be-ended.feature",
+   "scenario": "Ask an administrator",
+   "passed": true
+  },
+  "3d43374911ad": {
+   "feature": "010-understand-why-a-program-cannot-be-ended.feature",
+   "scenario": "Wait for a new program",
+   "passed": true
+  },
+  "a707db30e60f": {
+   "feature": "010-understand-why-a-program-cannot-be-ended.feature",
+   "scenario": "Identify an exited child",
+   "passed": true
+  },
+  "b2c3d785d45c": {
+   "feature": "010-understand-why-a-program-cannot-be-ended.feature",
+   "scenario": "Protect the host",
+   "passed": true
+  },
+  "f5909b9efd2b": {
+   "feature": "011-see-how-busy-the-machine-is.feature",
+   "scenario": "Compare processor and memory",
+   "passed": true
+  },
+  "629cb2ffad6a": {
+   "feature": "011-see-how-busy-the-machine-is.feature",
+   "scenario": "Wait for a second sample",
+   "passed": true
+  },
+  "c4b0424dfabf": {
+   "feature": "012-see-each-part-of-the-machine.feature",
+   "scenario": "Inspect individual cores",
+   "passed": true
+  },
+  "4d46807612fd": {
+   "feature": "012-see-each-part-of-the-machine.feature",
+   "scenario": "Break down memory",
+   "passed": true
+  },
+  "b34f27db85e3": {
+   "feature": "013-keep-working-when-a-reading-fails.feature",
+   "scenario": "Keep the last reading",
+   "passed": true
+  },
+  "c405279f6b3d": {
+   "feature": "013-keep-working-when-a-reading-fails.feature",
+   "scenario": "Offer recovery before any reading",
+   "passed": true
+  },
+  "886be488ca50": {
+   "feature": "014-use-a-narrow-window.feature",
+   "scenario": "Reach the machine from the phone sidebar",
+   "passed": true
+  },
+  "3c7a72cf91b7": {
+   "feature": "017-inspect-a-scoped-neocloud-node.feature",
+   "scenario": "Check identity before stopping",
+   "passed": true
+  }
+ }
+}

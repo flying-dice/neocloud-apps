@@ -41,8 +41,16 @@
   // Choosing a place hides the places again, as the prototype's columns do.
   $effect(() => { void app.chosen; if (split) split.displayMode = app.expanded ? 'secondaryOnly' : 'oneBesideSecondary'; });
 
+  function cancelQuestion(event: KeyboardEvent) {
+    if (!confirming || event.key !== 'Escape' || event.defaultPrevented || event.repeat) return;
+    event.preventDefault();
+    app.confirming = null;
+  }
+
   onMount(start);
 </script>
+
+<svelte:window onkeydown={cancelQuestion} />
 
 <nc-app data-testid="processes">
   <nc-split-view-controller split-style="tripleColumn" preferred-display-mode="oneBesideSecondary" preferred-split-behavior="tile"

@@ -1,6 +1,6 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift) in the API's shapes (app/main.luau), so the
 // web UI shows what the prototype shows while it is checked against its spec. Each screen's `?scenario=` (screens.json)
-// picks the prototype's launch state. Endings succeed and change nothing; a terminated program keeps running, a forced
+// picks the prototype's launch state. A terminated program keeps running, a forced
 // one has ended.
 const BOOT = '6764b2a1';
 const DAY = 86400;
@@ -54,25 +54,37 @@ const machine = () => ({
  */
 export function processesApi(query = '') {
   const scenario = new URLSearchParams(query).get('scenario');
-  let reads = 0;
-  return async (method, path) => {
+  const state = { list: processes(), machine: machine(), posts: [], reads: 0, unavailable: false };
+  if (scenario === 'empty') state.list = [];
+  if (scenario === 'first-reading') {
+    for (const proc of state.list) proc.cpu_percent = null;
+    Object.assign(state.machine, { cpu_percent: null, cores: null, rx_bytes_s: null, tx_bytes_s: null });
+  }
+  if (scenario === 'force-only') state.machine.endings = ['force-terminate'];
+  if (scenario === 'released') state.list.find(proc => proc.pid === 18442).refusal = 'released';
+
+  const api = async (method, path, body) => {
     if (scenario === 'loading') return new Promise(() => {});
     if (method === 'GET' && (path === 'processes' || path === 'machine')) {
-      if (scenario === 'failed' && ++reads > 2) return { status: 500, body: { error: 'The node didn’t answer.' } };
-      if (path === 'machine') {
-        const reading = machine();
-        if (scenario === 'first-reading') Object.assign(reading, { cpu_percent: null, cores: null, rx_bytes_s: null, tx_bytes_s: null });
-        if (scenario === 'force-only') reading.endings = ['force-terminate'];
-        return reading;
+      if (path === 'processes') state.reads++;
+      if (state.unavailable || (scenario === 'failed' && state.reads > 1)) {
+        return { status: 500, body: { error: 'The node didn’t answer.' } };
       }
-      let list = processes();
-      if (scenario === 'empty') list = [];
-      if (scenario === 'first-reading') list = list.map(proc => ({ ...proc, cpu_percent: null }));
-      if (scenario === 'released') list = list.map(proc => proc.pid === 18442 ? { ...proc, refusal: 'released' } : proc);
-      return { boot_id: BOOT, scope: { all: true }, processes: list };
+      if (path === 'machine') return structuredClone(state.machine);
+      return { boot_id: BOOT, scope: { all: true }, processes: structuredClone(state.list) };
     }
-    const ending = path.match(/^processes\/[^/]+\/(terminate|force-terminate)$/);
-    if (method === 'POST' && ending) return { ended: ending[1] === 'force-terminate' };
+    const ending = path.match(/^processes\/([^/]+)\/(terminate|force-terminate)$/);
+    if (method === 'POST') {
+      state.posts.push({ path, body });
+      if (!ending || body?.confirm !== true) return { status: 400, body: { error: 'Missing confirmation' } };
+      const proc = state.list.find(row => row.id === ending[1]);
+      const code = state.refusal || (proc ? proc.refusal : 'process_gone');
+      if (code) return { status: 409, body: { code } };
+      const ended = ending[2] === 'force-terminate';
+      if (ended) state.list = state.list.filter(row => row !== proc);
+      return { ended };
+    }
     return undefined;
   };
+  return Object.assign(api, { state });
 }
