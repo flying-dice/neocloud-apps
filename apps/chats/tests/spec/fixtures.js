@@ -1,8 +1,7 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift) in the API's shapes (app/main.luau), so
 // the web UI shows what the prototype shows while it is checked against its spec. Times are relative to now, as the
-// prototype's are. Writes succeed and change nothing.
-let now = Date.now();
-const ago = seconds => new Date(now - seconds * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
+// prototype's are.
+
 const MIN = 60, HOUR = 3600, DAY = 86400;
 
 const agents = [
@@ -28,7 +27,8 @@ const tool = (id, title, at, from) => ({ id: 'tool-' + id, kind: 'tool', title, 
 const chat = (fields, items) => ({ working: false, pinned: false, archived: false, deleted: false, unread: false, muted: false,
   members: [], mode: 'Auto', effort: 'Medium', ...fields, items });
 
-function chats() {
+function chats(now) {
+  const ago = seconds => new Date(now - seconds * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
   return [
     chat({ id: 11, agent: 1, title: 'Fix the failing login test', updated: ago(4 * MIN), pinned: true }, [
       user(1, 'The login test fails on CI but passes locally. Can you find out why?', ago(26 * HOUR)),
@@ -83,25 +83,42 @@ function chats() {
   ];
 }
 
-/** Answers the app's requests (check.js openScreen's `api`), its times counting back from `at` (the prototype's start).
- *  A chat's PATCH is merged into it and answered with the chat as it now is, and its DELETE removes it, as the backend
- *  does (the features); other writes succeed without changing anything. */
+// Each page owns its board. Only a subsequent read can deliver a simulated assistant reply.
 export function chatsApi(at = Date.now()) {
-  now = at;
-  let all = chats();
+  let all = chats(at);
+  let nextId = Math.max(...all.map(c => c.id)) + 1;
+  const date = new Date(at).toISOString();
   const summary = ({ items, ...rest }) => rest;
-  return (method, path, body) => {
+  function respond(method, path, body) {
     if (method === 'GET' && path === 'agents') return { agents, chats: all.map(summary), providers };
     if (method === 'GET' && path === 'choices') return { images: ['sysadmin:latest', 'ghcr.io/example/coder:1.4'], secrets: [], skills: ['flying-dice-infra', 'release-notes'] };
-    const one = path.match(/^chats\/(\d+)$/);
-    if (one) {
-      const found = all.find(c => c.id === Number(one[1]));
-      if (!found) return { status: 404, body: { error: 'There is no such chat.' } };
-      if (method === 'PATCH') { Object.assign(found, body ?? {}); return found; }
-      if (method === 'DELETE') { all = all.filter(c => c !== found); return { ok: true }; }
-      return found;
+    if (method === 'POST' && path === 'chats') {
+      const created = chat({ id: nextId++, agent: body.agent, title: body.text, updated: date, working: true },
+        [user(1, body.text, date)]);
+      all.push(created);
+      return created;
     }
-    if (method !== 'GET') return { ok: true };
-    return undefined;
-  };
+    const match = path.match(/^chats\/(\d+)(?:\/(messages|run|cancel))?$/);
+    if (!match) return;
+    const found = all.find(c => c.id === Number(match[1]));
+    if (!found) return { status: 404, body: { error: 'There is no such chat.' } };
+    if (method === 'POST') {
+      if (match[2] === 'messages') {
+        found.items.push(user(found.items.length + 1, body.text, date));
+        found.working = true;
+        found.updated = date;
+        return found;
+      }
+      if (match[2] === 'run') return found;
+      if (match[2] === 'cancel') {
+        found.working = false;
+        return { chat: found };
+      }
+    }
+    if (match[2]) return;
+    if (method === 'GET') return found;
+    if (method === 'PATCH') { Object.assign(found, body); return found; }
+    if (method === 'DELETE') { all = all.filter(c => c !== found); return { ok: true }; }
+  }
+  return (method, path, body) => structuredClone(respond(method, path, body));
 }

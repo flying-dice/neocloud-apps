@@ -23,3 +23,27 @@ Feature: Delete a conversation
     And I tap "Delete"
     And I tap "Delete"
     Then I don't see "Old migration notes"
+
+  Scenario: Restoring returns a deleted conversation to Chats
+    Given the "filters" screen
+    When I tap "Recently Deleted"
+    And I tap "More"
+    And I tap "Select Chats"
+    And I tap "Old migration notes"
+    And I tap "Restore"
+    Then I don't see "Old migration notes"
+    When I tap "Done"
+    And I tap "Filters"
+    And I tap "All Chats"
+    Then I see "Old migration notes"
+
+  Scenario: Cancelling permanent deletion keeps the deleted chat
+    Given the "filters" screen
+    When I tap "Recently Deleted"
+    And I tap "More"
+    And I tap "Select Chats"
+    And I tap "Old migration notes"
+    And I tap "Delete"
+    Then I see "You can’t undo this."
+    When I tap "Cancel"
+    Then I see "Old migration notes"
