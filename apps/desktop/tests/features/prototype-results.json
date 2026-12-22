@@ -1,0 +1,46 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 17 Pro",
+ "scenarios": {
+  "56a6fd0990b4": {
+   "feature": "001-find-apps.feature",
+   "scenario": "Browse installed apps",
+   "passed": true
+  },
+  "ee14a7ba6427": {
+   "feature": "001-find-apps.feature",
+   "scenario": "Narrow the grid by name regardless of case",
+   "passed": true
+  },
+  "1dcd0759e048": {
+   "feature": "001-find-apps.feature",
+   "scenario": "Find an app by description",
+   "passed": true
+  },
+  "9d4ec205b495": {
+   "feature": "001-find-apps.feature",
+   "scenario": "Launch the first match from the keyboard",
+   "passed": true
+  },
+  "e3e66cb5e150": {
+   "feature": "002-manage-windows.feature",
+   "scenario": "Open a window from the grid",
+   "passed": true
+  },
+  "b84827a0e6be": {
+   "feature": "002-manage-windows.feature",
+   "scenario": "Return to the launcher",
+   "passed": true
+  },
+  "f943e14b4341": {
+   "feature": "002-manage-windows.feature",
+   "scenario": "Switch to another app through Home",
+   "passed": true
+  },
+  "13f2f50d3abc": {
+   "feature": "002-manage-windows.feature",
+   "scenario": "Reload and access the same window again",
+   "passed": true
+  }
+ }
+}

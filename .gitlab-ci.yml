@@ -41,7 +41,7 @@ build:
 .spec-apps:
   parallel:
     matrix:
-      - APP: [assistants, chats, containers, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
+      - APP: [assistants, chats, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
   rules:
     - if: '$DEV_APPS'
       when: never

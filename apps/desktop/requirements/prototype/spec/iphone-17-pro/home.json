@@ -1,0 +1,398 @@
+{
+ "screen": "home",
+ "app": "AppsGlass",
+ "device": {
+  "name": "iPhone 17 Pro",
+  "width": 402,
+  "height": 874,
+  "scale": 3,
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  }
+ },
+ "appearance": "dark",
+ "launchedAt": 1797933926210,
+ "screenshot": "home.png",
+ "problems": [],
+ "keyboard": null,
+ "tokens": [
+  {
+   "id": 0,
+   "role": "button",
+   "name": "Agents",
+   "frame": [
+    24,
+    86,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.agents"
+  },
+  {
+   "id": 1,
+   "role": "img",
+   "name": "Three-Dimensional Cube As A Box",
+   "frame": [
+    66.33,
+    106.67,
+    28.33,
+    30.67
+   ],
+   "identifier": "cube.box",
+   "optional": true
+  },
+  {
+   "id": 2,
+   "role": "button",
+   "name": "Containers",
+   "frame": [
+    144.67,
+    86,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.containers"
+  },
+  {
+   "id": 3,
+   "role": "img",
+   "name": "Three-Dimensional Cube As A Box",
+   "frame": [
+    187,
+    106.67,
+    28.33,
+    30.67
+   ],
+   "identifier": "cube.box",
+   "optional": true
+  },
+  {
+   "id": 4,
+   "role": "button",
+   "name": "DNS",
+   "frame": [
+    265.33,
+    86,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.dns"
+  },
+  {
+   "id": 5,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    307.33,
+    107.67,
+    28.67,
+    28.67
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 6,
+   "role": "button",
+   "name": "Keychain",
+   "frame": [
+    24,
+    207.67,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.keychain"
+  },
+  {
+   "id": 7,
+   "role": "img",
+   "name": "Padlock In A Shield",
+   "frame": [
+    68.67,
+    229.67,
+    23.33,
+    28
+   ],
+   "identifier": "lock.shield",
+   "optional": true
+  },
+  {
+   "id": 8,
+   "role": "button",
+   "name": "Notebooks",
+   "frame": [
+    144.67,
+    207.67,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.notebooks"
+  },
+  {
+   "id": 9,
+   "role": "img",
+   "name": "Closed Book",
+   "frame": [
+    189,
+    228.67,
+    23.67,
+    30
+   ],
+   "identifier": "book.closed",
+   "optional": true
+  },
+  {
+   "id": 10,
+   "role": "button",
+   "name": "Notes",
+   "frame": [
+    265.33,
+    207.67,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.notes"
+  },
+  {
+   "id": 11,
+   "role": "img",
+   "name": "Compose",
+   "frame": [
+    309.33,
+    228.67,
+    30,
+    30
+   ],
+   "identifier": "square.and.pencil",
+   "optional": true
+  },
+  {
+   "id": 12,
+   "role": "button",
+   "name": "Pages",
+   "frame": [
+    24,
+    329.33,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.pages"
+  },
+  {
+   "id": 13,
+   "role": "img",
+   "name": "Globe",
+   "frame": [
+    66,
+    351,
+    28.67,
+    28.67
+   ],
+   "identifier": "globe",
+   "optional": true
+  },
+  {
+   "id": 14,
+   "role": "button",
+   "name": "Processes",
+   "frame": [
+    144.67,
+    329.33,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.processes"
+  },
+  {
+   "id": 15,
+   "role": "img",
+   "name": "Gauge With Dots And Needle At 67 Percent",
+   "frame": [
+    186.67,
+    351,
+    28.67,
+    28.67
+   ],
+   "identifier": "gauge.with.dots.needle.67percent",
+   "optional": true
+  },
+  {
+   "id": 16,
+   "role": "button",
+   "name": "Projects",
+   "frame": [
+    265.33,
+    329.33,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.projects"
+  },
+  {
+   "id": 17,
+   "role": "img",
+   "name": "Grid View",
+   "frame": [
+    308.67,
+    352.33,
+    25.67,
+    26
+   ],
+   "identifier": "square.grid.2x2",
+   "optional": true
+  },
+  {
+   "id": 18,
+   "role": "button",
+   "name": "Services",
+   "frame": [
+    24,
+    451,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.services"
+  },
+  {
+   "id": 19,
+   "role": "img",
+   "name": "Gear Shape",
+   "frame": [
+    65.33,
+    472,
+    30,
+    30
+   ],
+   "identifier": "gearshape",
+   "optional": true
+  },
+  {
+   "id": 20,
+   "role": "button",
+   "name": "Skills",
+   "frame": [
+    144.67,
+    451,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.skills",
+   "selected": true
+  },
+  {
+   "id": 21,
+   "role": "img",
+   "name": "Verified",
+   "frame": [
+    184.67,
+    470.67,
+    32.33,
+    32.67
+   ],
+   "identifier": "checkmark.seal",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 22,
+   "role": "button",
+   "name": "Terminal",
+   "frame": [
+    265.33,
+    451,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.terminal"
+  },
+  {
+   "id": 23,
+   "role": "img",
+   "name": "Embed Code",
+   "frame": [
+    301.67,
+    473.33,
+    40,
+    27
+   ],
+   "identifier": "chevron.left.forwardslash.chevron.right",
+   "optional": true
+  },
+  {
+   "id": 24,
+   "role": "button",
+   "name": "Todos",
+   "frame": [
+    24,
+    572.67,
+    112.67,
+    103.67
+   ],
+   "identifier": "tile.todos",
+   "selected": true
+  },
+  {
+   "id": 25,
+   "role": "img",
+   "name": "Selected",
+   "frame": [
+    66,
+    594.33,
+    28.67,
+    28.67
+   ],
+   "identifier": "checkmark.circle",
+   "selected": true,
+   "optional": true
+  },
+  {
+   "id": 26,
+   "role": "button",
+   "name": "Search apps",
+   "frame": [
+    153.67,
+    441,
+    95,
+    20.33
+   ]
+  },
+  {
+   "id": 27,
+   "role": "button",
+   "name": "Search apps",
+   "frame": [
+    153.67,
+    441,
+    95,
+    20.33
+   ]
+  },
+  {
+   "id": 28,
+   "role": "textbox",
+   "name": "Search apps",
+   "frame": [
+    24,
+    780,
+    354,
+    48
+   ],
+   "placeholder": "Search apps",
+   "identifier": "home.search"
+  },
+  {
+   "id": 29,
+   "role": "img",
+   "name": "Search",
+   "frame": [
+    40,
+    795.67,
+    16.67,
+    16.67
+   ],
+   "identifier": "magnifyingglass",
+   "optional": true
+  }
+ ]
+}

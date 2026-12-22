@@ -1,0 +1,9 @@
+{
+  "bundle": "com.flyingdice.apps.glass4",
+  "device": "iPhone 17 Pro",
+  "appearance": "dark",
+  "settle": 1,
+  "screens": [
+    { "id": "home", "launch": ["-reset", "-uitest"], "web": { "steps": [] } }
+  ]
+}

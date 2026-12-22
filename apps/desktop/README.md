@@ -9,7 +9,28 @@ opens in, not an app screen, so the house app style guide doesn't govern it. Its
 
 App id `apps`. Rules and commands are in the [root AGENTS.md](../../AGENTS.md).
 
-- `requirements/stories/`: what the app must do.
 - `requirements/prototype/`: the SwiftUI prototype of the design.
 - `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`).
 - `src/`: the Svelte UI. `bun run dev` serves it.
+
+## Launcher checks
+
+Desktop has no story files. The two feature groups in [tests/features](tests/features) are inferred from
+the SwiftUI proposal and [its model checks](requirements/prototype/Tests/ModelChecks.swift).
+
+- **Find apps** follows the registry, filtering and submission rules in Model.swift and HomeScreen.swift.
+- **Manage windows** follows the phone stage and window menu in Windows.swift and the model's window lifecycle.
+
+Run `bun run spec:extract` for the Home capture and `bun run features:prototype` for the shared scenarios
+on an iPhone 17 Pro simulator with iOS 27 or newer. When multiple runtimes are installed, pass
+`--udid <simulator>` to each command. Commit fresh results after changing scenarios. Run `bun run check`
+and `bun run test:spec` for the web checks. The Home capture supplies the shared viewport and clock.
+The web gate checks behaviour only. The custom launcher and the glass proposal have different layouts.
+
+[Extra Playwright checks](tests/spec/launcher.spec.js) exercise keyboard focus, no matches, empty and
+unavailable registries, refresh, closing, frame retention, reload, restoration and wide split layouts.
+The web launcher polls for recovery and labels its action Close. The prototype offers Try Again and
+names the app in its close action. Those differences prevent using identical steps for these checks.
+
+The registry and frame documents are local fixtures. These checks cannot establish live registration,
+embedded app behaviour, native draft confirmation, device keyboard handling or installed PWA behaviour.
