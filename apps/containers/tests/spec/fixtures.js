@@ -1,6 +1,6 @@
 // The prototype's sample Docker (requirements/prototype/Sources/Samples.swift) in the API's shapes (app/main.luau, and
 // the routes the web UI uses that the backend doesn't serve yet: README), so the web UI shows what the prototype shows
-// while it is checked against its spec. Writes succeed and change nothing, except where a scenario says otherwise.
+// while it is checked against its spec. Each test owns its state across reads and writes.
 //
 // `?scenario=` (requirements/prototype/spec/screens.json) gives a state the prototype gets from a launch argument:
 // pulling, unreachable, empty, busy-<id>, gone-<id>, building, limited, stack-failure.
@@ -119,6 +119,41 @@ const refuse = (status, error, more = {}) => ({ status, body: { error, code: 'do
 /** The API, answering from the samples in the given scenario (`?scenario=…`). */
 export function containersApi(scenario = '') {
   const state = { containers: containers(), images: images(), volumes: volumes(), networks: networks(), recipes: recipes(), opened: new Set() };
+  let nextContainer = 1 + Math.max(...state.containers.map(c => Number(c.id)));
+  let nextRecipe = 1 + Math.max(...state.recipes.map(r => r.id));
+  let nextVolume = 1;
+  let address = '';
+  let pulls = scenario === 'pulling' ? [{ reference: 'postgres:17.2', progress: 0.42 }] : [];
+  function transition(container, action) {
+    const stopped = action === 'stop';
+    container.state = stopped ? 'exited' : 'running';
+    container.status = stopped ? 'Exited (0) just now' : 'Up less than a second';
+  }
+  function remove(container) {
+    state.containers = state.containers.filter(c => c !== container);
+    for (const resource of [...state.images, ...state.networks, ...state.volumes]) {
+      resource.containers = resource.containers.filter(name => name !== container.name);
+    }
+  }
+  // Recreating replaces the old container with a new ID.
+  function createContainer(body, replacing) {
+    const id = String(nextContainer++);
+    const container = {
+      ...body, id, name: body.name || 'generated-' + id, logs: [],
+      state: body.start ? 'running' : 'created', status: body.start ? 'Up less than a second' : 'Created',
+      networks: [body.network], restart_policy: body.restart_policy.name, restart_retries: body.restart_policy.maximum_retry_count,
+      ports: body.ports.map(p => ({ private_port: p.container_port, public_port: p.host_port, ip: p.host_ip, type: p.protocol })),
+    };
+    if (replacing) remove(replacing);
+    const used = [
+      state.images.find(i => i.name === container.image),
+      state.networks.find(n => n.name === body.network),
+      ...state.volumes.filter(v => body.mounts.some(m => m.type === 'volume' && m.source === v.name)),
+    ];
+    for (const resource of used) resource?.containers.push(container.name);
+    state.containers.push(container);
+    return { container: row(container) };
+  }
   const operations = scenario === 'limited' ? ['list', 'inspect'] : OPERATIONS;
   if (scenario === 'empty') state.containers = [];
   if (scenario.startsWith('busy-')) {
@@ -135,16 +170,15 @@ export function containersApi(scenario = '') {
   return (method, path, body) => {
     if (scenario === 'unreachable' && path.startsWith('workspace/')) return refuse(503, UNREACHABLE);
     if (path === 'workspace/docker' && method === 'GET') {
-      return { operations, docker: { endpoint: 'unix:///var/run/docker.sock', version: '27.4.1' },
+      return { operations, docker: { address, endpoint: 'unix:///var/run/docker.sock', version: '27.4.1' },
         inventory: { images: state.images.length, volumes: state.volumes.length, networks: state.networks.length } };
     }
-    if (path === 'workspace/docker' && method === 'PUT') return { ok: true };
+    if (path === 'workspace/docker' && method === 'PUT') { address = body.address; return { ok: true }; }
     if (path === 'workspace/containers' && method === 'GET') return { containers: state.containers.map(row) };
     if (path === 'workspace/containers' && method === 'POST') {
       // Docker refuses a name in use, as the prototype's "web" (story 007).
       if (body?.name === 'web') return refuse(409, 'Error response from daemon: Conflict. The container name "/web" is already in use.');
-      return { container: { id: '99', name: body?.name || 'eager_hopper', image: body?.image, state: body?.start === false ? 'created' : 'running',
-        status: body?.start === false ? 'Created' : 'Up less than a second', ports: [], labels: {} } };
+      return createContainer(body);
     }
     let match = path.match(/^workspace\/containers\/([^/?]+)(?:\/(\w+))?/);
     if (match) {
@@ -153,17 +187,17 @@ export function containersApi(scenario = '') {
       if (!container || (gone === id && state.opened.has(id))) return { status: 404, body: { error: 'No such container.', code: 'not-found' } };
       if (!action && method === 'GET') {
         // Gone once opened (story 020): Docker removes it while its card is open.
-        if (gone === id) { state.opened.add(id); state.containers = state.containers.filter(c => c.id !== id); return { status: 404, body: { error: 'No such container.', code: 'not-found' } }; }
+        if (gone === id) { state.opened.add(id); remove(container); return { status: 404, body: { error: 'No such container.', code: 'not-found' } }; }
         return { container: detail(container) };
       }
-      if (action === 'logs') return { lines: container.logs };
-      if (['start', 'stop', 'restart'].includes(action)) {
+      if (action === 'logs' && method === 'GET') return { lines: container.logs };
+      if (method === 'POST' && ['start', 'stop', 'restart'].includes(action)) {
         if (action === 'start' && container.name === 'object-store') return refuse(500, PORT_IN_USE);
+        transition(container, action);
         return { container: row(container) };
       }
-      if (!action && method === 'PUT') return { container: row(container) };
-      // Removing is kept, as Docker does, so the list the app loads again afterwards shows it (the features).
-      if (!action && method === 'DELETE') { state.containers = state.containers.filter(c => c !== container); return { ok: true }; }
+      if (!action && method === 'PUT') return createContainer(body, container);
+      if (!action && method === 'DELETE') { remove(container); return { ok: true }; }
     }
     match = path.match(/^workspace\/stacks\/([^/]+)(?:\/(\w+))?$/);
     if (match) {
@@ -174,31 +208,70 @@ export function containersApi(scenario = '') {
         Object.assign(cache, { state: 'running', status: 'Up less than a second' });
         return refuse(500, PORT_80_IN_USE, { container: 'app-gateway', started: ['cache'] });
       }
-      if (!action && method === 'DELETE') state.containers = state.containers.filter(c => c.labels['com.docker.compose.project'] !== stack);
+      if (action && method === 'POST') {
+        for (const c of state.containers) if (c.labels['com.docker.compose.project'] === stack) transition(c, action);
+      }
+      if (!action && method === 'DELETE') {
+        for (const c of state.containers) if (c.labels['com.docker.compose.project'] === stack) remove(c);
+        state.networks = state.networks.filter(n => n.name !== stack + '_default');
+      }
       return { ok: true };
     }
     if (path === 'workspace/images' && method === 'GET') {
-      return { images: state.images, pulls: scenario === 'pulling' ? [{ reference: 'postgres:17.2', progress: 0.42 }] : [] };
+      return { images: state.images, pulls };
     }
-    if (path === 'workspace/images/pull' || path === 'workspace/images/pull/cancel') return { ok: true };
-    if (path === 'workspace/images/prune') return { freed: state.images.filter(i => !i.name && !i.containers.length).reduce((sum, i) => sum + i.size, 0) };
-    if (path.startsWith('workspace/images/') && method === 'DELETE') return { ok: true };
+    if (path === 'workspace/images/pull' && method === 'POST') {
+      pulls.push({ reference: body.reference, progress: 0.42 });
+      return { ok: true };
+    }
+    if (path === 'workspace/images/pull/cancel' && method === 'POST') {
+      pulls = pulls.filter(p => p.reference !== body.reference);
+      return { ok: true };
+    }
+    if (path === 'workspace/images/prune' && method === 'POST') {
+      const unused = state.images.filter(i => !i.name && !i.containers.length);
+      state.images = state.images.filter(i => !unused.includes(i));
+      return { freed: unused.reduce((sum, i) => sum + i.size, 0) };
+    }
     if (path === 'workspace/volumes' && method === 'GET') return { volumes: state.volumes };
-    if (path === 'workspace/volumes' && method === 'POST') return { volume: volume(body?.name || '4b1e9d07a2c35f68', 'now', [], !body?.name) };
-    if (path === 'workspace/volumes/prune') return { removed: state.volumes.filter(v => !v.containers.length).map(v => v.name) };
-    if (path.startsWith('workspace/volumes/') && method === 'DELETE') { state.volumes = state.volumes.filter(v => v.name !== decodeURIComponent(path.split('/')[2])); return { ok: true }; }
+    if (path === 'workspace/volumes' && method === 'POST') {
+      const created = { ...volume(body.name || 'generated-' + nextVolume++, 'now', [], !body.name), driver: body.driver, labels: body.labels };
+      state.volumes.push(created);
+      return { volume: created };
+    }
+    if (path === 'workspace/volumes/prune' && method === 'POST') {
+      const removed = state.volumes.filter(v => !v.containers.length).map(v => v.name);
+      state.volumes = state.volumes.filter(v => v.containers.length);
+      return { removed };
+    }
     if (path === 'workspace/networks' && method === 'GET') return { networks: state.networks };
-    if (path === 'workspace/networks' && method === 'POST') return { network: network(body?.name, body) };
-    if (path.startsWith('workspace/networks/') && method === 'DELETE') return { ok: true };
+    if (path === 'workspace/networks' && method === 'POST') {
+      const created = network(body.name, body);
+      state.networks.push(created);
+      return { network: created };
+    }
+    const resource = path.match(/^workspace\/(images|networks|volumes)\/([^/]+)$/);
+    if (resource && method === 'DELETE') {
+      const [, kind, key] = resource;
+      state[kind] = state[kind].filter(item => (item.id ?? item.name) !== decodeURIComponent(key));
+      return { ok: true };
+    }
     if (path === 'recipes' && method === 'GET') return { recipes: state.recipes };
-    if (path === 'recipes' && method === 'POST') return { id: 4, name: body?.name, dockerfile: body?.dockerfile, last: null, output: [] };
+    if (path === 'recipes' && method === 'POST') {
+      const created = { ...body, id: nextRecipe++, last: null, output: [] };
+      state.recipes.push(created);
+      return created;
+    }
     match = path.match(/^recipes\/(\d+)(\/build)?$/);
     if (match) {
       const found = recipe(match[1]);
       if (!found) return { status: 404, body: { error: 'This recipe no longer exists.' } };
       if (!match[2] && method === 'GET') return found;
-      if (!match[2] && method === 'PUT') return { ...found, ...body };
-      if (!match[2] && method === 'DELETE') return { ok: true };
+      if (!match[2] && method === 'PUT') return Object.assign(found, body);
+      if (!match[2] && method === 'DELETE') {
+        state.recipes = state.recipes.filter(r => r !== found);
+        return { ok: true };
+      }
       // A build that runs until cancelled (story 023), as the prototype's -building.
       if (match[2] && method === 'POST') {
         if (!operations.includes('build')) return { status: 501, body: { error: 'Building an image from a recipe is not supported yet.', code: 'not-supported' } };

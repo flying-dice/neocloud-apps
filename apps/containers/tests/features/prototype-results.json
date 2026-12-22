@@ -2,9 +2,69 @@
  "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
  "device": "iPhone 16 Pro",
  "scenarios": {
+  "58ef526c9da3": {
+   "feature": "001-browse-containers.feature",
+   "scenario": "Opening notes shows only its containers",
+   "passed": true
+  },
+  "c29c8f71c32b": {
+   "feature": "001-browse-containers.feature",
+   "scenario": "An empty Docker opens the creation form",
+   "passed": true
+  },
+  "ff3619209131": {
+   "feature": "002-find-a-container.feature",
+   "scenario": "An uppercase image search finds the database",
+   "passed": true
+  },
+  "f57e23aec93b": {
+   "feature": "002-find-a-container.feature",
+   "scenario": "An empty result names the query",
+   "passed": true
+  },
+  "13dfa70942fe": {
+   "feature": "003-read-logs.feature",
+   "scenario": "A new container reports no output",
+   "passed": true
+  },
+  "aba636be4a30": {
+   "feature": "004-inspect-a-container.feature",
+   "scenario": "The card shows the image, health and port",
+   "passed": true
+  },
+  "52b9507f54bd": {
+   "feature": "005-start-stop-restart.feature",
+   "scenario": "Starting a stopped service makes Stop available",
+   "passed": true
+  },
+  "ea189c88e81c": {
+   "feature": "005-start-stop-restart.feature",
+   "scenario": "Stopping the database makes Start available",
+   "passed": true
+  },
   "c6f429d91b6f": {
    "feature": "006-manage-a-stack.feature",
    "scenario": "Confirming removes the stack",
+   "passed": true
+  },
+  "e6bca144d880": {
+   "feature": "006-manage-a-stack.feature",
+   "scenario": "Cancelling keeps both services",
+   "passed": true
+  },
+  "3460c4d1499c": {
+   "feature": "007-create-a-container.feature",
+   "scenario": "Dismissing the name conflict returns to the form",
+   "passed": true
+  },
+  "a4e45992ffa5": {
+   "feature": "008-edit-a-container.feature",
+   "scenario": "Cancelling recreation keeps the editor open",
+   "passed": true
+  },
+  "1361d0f885cb": {
+   "feature": "009-duplicate-a-container.feature",
+   "scenario": "Creating a copy gives it a new name and leaves it stopped",
    "passed": true
   },
   "82de7cce08fa": {
@@ -17,9 +77,99 @@
    "scenario": "Cancelling keeps the container",
    "passed": true
   },
+  "8fd6034b1cd7": {
+   "feature": "011-validate-the-container-form.feature",
+   "scenario": "An invalid name shows the naming rules",
+   "passed": true
+  },
+  "cb0f2ea29e05": {
+   "feature": "012-browse-and-pull-images.feature",
+   "scenario": "The image shows its size and the database using it",
+   "passed": true
+  },
+  "083675602d3b": {
+   "feature": "012-browse-and-pull-images.feature",
+   "scenario": "Pull Image opens the pull form",
+   "passed": true
+  },
+  "d175004d2711": {
+   "feature": "013-remove-and-prune-images.feature",
+   "scenario": "Pruning reports the space freed",
+   "passed": true
+  },
+  "24145268c85f": {
+   "feature": "013-remove-and-prune-images.feature",
+   "scenario": "A running database prevents image removal",
+   "passed": true
+  },
+  "e3c9d72cae22": {
+   "feature": "014-build-from-recipes.feature",
+   "scenario": "A failed build remains visible on the recipe",
+   "passed": true
+  },
+  "2effbecc8fff": {
+   "feature": "014-build-from-recipes.feature",
+   "scenario": "Confirming removes only the chosen recipe",
+   "passed": true
+  },
   "445101907e6d": {
    "feature": "015-manage-volumes.feature",
    "scenario": "Confirming removes the volume",
+   "passed": true
+  },
+  "750e9c2f708e": {
+   "feature": "015-manage-volumes.feature",
+   "scenario": "Pruning removes only unused volumes",
+   "passed": true
+  },
+  "71bf7ed70d96": {
+   "feature": "016-manage-networks.feature",
+   "scenario": "An out-of-range gateway names the required subnet",
+   "passed": true
+  },
+  "0249384ae74e": {
+   "feature": "016-manage-networks.feature",
+   "scenario": "The bridge shows its gateway without offering removal",
+   "passed": true
+  },
+  "3e8e4f3bf825": {
+   "feature": "017-docker-unreachable.feature",
+   "scenario": "An unreachable daemon offers another connection",
+   "passed": true
+  },
+  "e9c27729aac4": {
+   "feature": "018-choose-another-docker.feature",
+   "scenario": "A bare host and port show the address rule",
+   "passed": true
+  },
+  "f262e47718fe": {
+   "feature": "019-see-failures.feature",
+   "scenario": "Dismissing a refused start leaves the container stopped",
+   "passed": true
+  },
+  "068af23a09e7": {
+   "feature": "020-stay-current.feature",
+   "scenario": "Returning from a missing container shows the remaining services",
+   "passed": true
+  },
+  "7559bd6870c4": {
+   "feature": "023-cancel-a-pull-or-a-build.feature",
+   "scenario": "Cancelling a pull reports cancellation",
+   "passed": true
+  },
+  "6378ac947c8f": {
+   "feature": "023-cancel-a-pull-or-a-build.feature",
+   "scenario": "Cancelling a recipe build reports cancellation",
+   "passed": true
+  },
+  "59c257e8d6df": {
+   "feature": "025-use-containers-on-neocloud.feature",
+   "scenario": "Unshared images are distinguished from an empty list",
+   "passed": true
+  },
+  "f8e087129274": {
+   "feature": "025-use-containers-on-neocloud.feature",
+   "scenario": "The database card explains missing permissions",
    "passed": true
   }
  }
