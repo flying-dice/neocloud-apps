@@ -1,21 +1,17 @@
 import { test, expect } from '@playwright/test';
-import { compareWithPrototype, describeReport, openScreen, prototypeNow, prototypeScreens, saveReport } from '@neocloud/tooling/prototype-spec';
-import { terminalFixtures } from './fixtures.js';
+import { compareWithPrototype, describeReport, openScreen, prototypeScreens, saveReport } from '@neocloud/tooling/prototype-spec';
+import { prepareTerminal } from './fixtures.js';
 
 // Every screen of the SwiftUI prototype (requirements/prototype/spec), checked on the web build: each control and text
 // the prototype shows, in the same place and size. `bun run spec:extract` refreshes the specs from the prototype.
 //
-// The page is handed the shells its sample window holds (fixtures.js) and, on the paste screen, the clipboard's text.
+// The page is handed the shells its sample window holds (fixtures.js) and an isolated clipboard, empty except on the paste screen.
 // A screen whose web steps swipe a row (`{ swipe: { testid }, dx }`: a drag of dx points across it, as a finger opens
 // its swipe actions) is opened with no steps and its steps run here: the shared checker has no swipe step yet.
 for (const screen of prototypeScreens(new URL('../../', import.meta.url))) {
   test(screen.id, async ({ page }, info) => {
     test.skip(!screen.spec, 'No spec captured for this screen yet (bun run spec:extract).');
-    const { api, sample, paste } = terminalFixtures(screen.web?.query, prototypeNow(screen));
-    await page.addInitScript(({ sample, paste }) => {
-      if (sample) window.terminalSample = sample;
-      if (paste) Object.defineProperty(navigator, 'clipboard', { value: { readText: async () => paste, writeText: async () => {} } });
-    }, { sample, paste });
+    const api = await prepareTerminal(page, screen);
     const steps = screen.web?.steps ?? [];
     const swipes = steps.some(step => step.swipe);
     await openScreen(page, swipes ? { ...screen, web: { ...screen.web, steps: [] } } : screen, { api });

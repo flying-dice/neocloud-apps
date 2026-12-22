@@ -2,9 +2,34 @@
  "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
  "device": "iPhone 16 Pro",
  "scenarios": {
+  "cf7a4bdac0e0": {
+   "feature": "001-open-a-shell.feature",
+   "scenario": "Open the first session",
+   "passed": true
+  },
+  "34fd32129fb4": {
+   "feature": "001-open-a-shell.feature",
+   "scenario": "A pending start explains the wait",
+   "passed": true
+  },
   "3372f5d822ef": {
    "feature": "002-type-and-run-commands.feature",
    "scenario": "A command typed into a new session runs",
+   "passed": true
+  },
+  "654607bf3c57": {
+   "feature": "003-read-the-output.feature",
+   "scenario": "Resume following the log",
+   "passed": true
+  },
+  "237a59cb8387": {
+   "feature": "003-read-the-output.feature",
+   "scenario": "Read the last command after exit",
+   "passed": true
+  },
+  "b04577aedf24": {
+   "feature": "004-follow-the-window-size.feature",
+   "scenario": "Read the current dimensions",
    "passed": true
   },
   "3a4b97300aaf": {
@@ -32,6 +57,26 @@
    "scenario": "Try Again starts the shell",
    "passed": true
   },
+  "d4cd9a30d87e": {
+   "feature": "007-keep-going-through-a-dropped-connection.feature",
+   "scenario": "The host stops answering",
+   "passed": true
+  },
+  "f7e044aa3328": {
+   "feature": "008-leave-no-shells-behind.feature",
+   "scenario": "Restart after a timeout",
+   "passed": true
+  },
+  "5f563209cdc5": {
+   "feature": "010-copy-and-paste.feature",
+   "scenario": "Open clipboard actions",
+   "passed": true
+  },
+  "e9a6119fd0c7": {
+   "feature": "011-reach-keys-a-touch-screen-lacks.feature",
+   "scenario": "Reach the extra keys",
+   "passed": true
+  },
   "c7557a550d49": {
    "feature": "013-run-several-sessions.feature",
    "scenario": "A new session leaves the others as they were",
@@ -40,6 +85,16 @@
   "428ce82ad9b3": {
    "feature": "013-run-several-sessions.feature",
    "scenario": "Switching to a session shows its own output",
+   "passed": true
+  },
+  "3502d6579ab1": {
+   "feature": "014-check-what-i-am-running-in.feature",
+   "scenario": "Check the environment and return",
+   "passed": true
+  },
+  "f75ff3467b07": {
+   "feature": "016-confirm-before-replacing-a-running-shell.feature",
+   "scenario": "Keep working in the original session",
    "passed": true
   },
   "6d0bcf9bfb85": {
