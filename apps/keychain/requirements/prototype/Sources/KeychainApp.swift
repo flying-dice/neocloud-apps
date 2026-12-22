@@ -12,6 +12,7 @@
 //   -submit          New Item submitted       -adding           New Item held while the keychain answers
 //   -discard         New Item's Cancel with something typed
 //   -opening  -unavailable  -failed  -empty   the keychain's states (story 014, 010, 001)
+//   -mock-clipboard  use only the model’s in-memory clipboard for automated copies
 //   -selftest        check the stories' rules and exit
 import SwiftUI
 
@@ -87,6 +88,7 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in if phase != .active { store.forget() } }
         // The model's clipboard, mirrored to the system's; a password is marked concealed (story 005).
         .onChange(of: store.clipboard?.text) { _, text in
+            guard !Launch.has("-mock-clipboard") else { return }
             if let clip = store.clipboard {
                 UIPasteboard.general.setItems([[UIPasteboard.typeAutomatic: clip.text]],
                                               options: clip.concealed ? [.localOnly: true, .expirationDate: Date().addingTimeInterval(90)] : [:])

@@ -1,7 +1,7 @@
 // The prototype's sample keychain (requirements/prototype/Sources/Model.swift) in the API's shapes (app/main.luau), so
 // the web UI shows what the prototype shows while it is checked against its spec. The list comes in the prototype's
 // order, so each row gets the prototype's number (item-1 … item-11). Every password is an obviously fake sample.
-// Writes answer as the backend would and change nothing.
+// Each test owns its list and simulated store, including across reloads.
 //
 // `fixture` (screens.json's web.fixture): hold (the keychain never answers a reveal, add or delete), refuse-delete,
 // empty (no items), opening (health never answers), unavailable (no credential store on the node).
@@ -35,9 +35,9 @@ const words = {
 
 /** Answers the app's requests (check.js openScreen's `api`) in the state the screen's fixture names. */
 export function keychainApi(fixture) {
-  const listed = fixture === 'empty' ? [] : [...sample.map(([service, account]) => ({ service, account })), { service: gone[0], account: gone[1] }];
+  let listed = fixture === 'empty' ? [] : [...sample.map(([service, account]) => ({ service, account })), { service: gone[0], account: gone[1] }];
   const held = new Map(fixture === 'empty' ? [] : [...sample, ...unlisted].map(([service, account, kind, password]) => [key(service, account), { kind, password }]));
-  const list = items => ({ items });
+  const list = () => ({ items: listed.slice() });
   return (method, path, body) => {
     if (method === 'GET' && path === 'health') {
       if (fixture === 'opening') return never();
@@ -45,7 +45,7 @@ export function keychainApi(fixture) {
         reason: 'This node has no Secret Service running, so there is nowhere to keep passwords.' };
       return { status: 'ok', readiness: 'ready', credential_access: true, capabilities: ['list', 'add', 'delete', 'reveal'] };
     }
-    if (method === 'GET' && path === 'items') return list(listed);
+    if (method === 'GET' && path === 'items') return list();
     if (method !== 'POST') return undefined;
     if (fixture === 'hold') return never();
     const secret = held.get(key(body?.service ?? '', body?.account ?? ''));
@@ -58,12 +58,31 @@ export function keychainApi(fixture) {
     if (path === 'items') {
       if (!body?.password && !secret) return { status: 404, body: { error: words.missing } };
       if (body?.password && secret) return { status: 409, body: { error: words.held } };
-      return list([...listed, { service: body.service, account: body.account }]);
+      const { service, account, password } = body;
+      if (password) held.set(key(service, account), { kind: TEXT, password });
+      listed.push({ service, account });
+      return list();
     }
     if (path === 'items/remove') {
       if (fixture === 'refuse-delete') return { status: 423, body: { error: words.deleteRefused } };
-      return list(listed.filter(item => key(item.service, item.account) !== key(body.service, body.account)));
+      const id = key(body.service, body.account);
+      held.delete(id);
+      listed = listed.filter(item => key(item.service, item.account) !== id);
+      return list();
     }
     return undefined;
   };
+}
+
+// Keep sample values inside this page, including on the copied screen.
+export function mockClipboard(page) {
+  return page.addInitScript(() => {
+    let text = '';
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async readText() { return text; },
+        async writeText(value) { text = value; },
+      },
+    });
+  });
 }
