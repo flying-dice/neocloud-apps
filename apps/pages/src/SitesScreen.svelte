@@ -61,7 +61,7 @@
     <nc-bar-item system-item="add" aria-label="Add Site" data-testid="add-site" disabled={!canAdd() || undefined} onclick={openAdd}></nc-bar-item>
   {/if}
   {#if searching}
-    <nc-search placeholder="Search" {@attach slotted} onsearch={(event: CustomEvent<{ text: string }>) => (app.query = event.detail.text)}></nc-search>
+    <nc-search placeholder="Search" text={app.query} {@attach slotted} onsearch={(event: CustomEvent<{ text: string }>) => (app.query = event.detail.text)}></nc-search>
   {/if}
 
   {#if app.load === 'failed'}

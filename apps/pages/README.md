@@ -50,6 +50,16 @@ Pieces the shell doesn't have, Pages' own from kit atoms:
 - **The list sits 10 pt further under the search field** than the shell puts it (`--nc-search-after: 0px` on the
   sites' screen, against the shell's −10), as the prototype has it (the open question the style guide lists).
 
+## Checking the stories
+
+Run `bun run features:prototype` here to play stories 001–015 and 019 on the SwiftUI simulator. Commit the
+result with any changed scenarios. Then run `bun run test:spec` to replay them against the built web app,
+check the captured screens and exercise web boundaries, including refreshes and refused writes.
+
+Each test uses an isolated in-memory API. Opening a site checks the browser call without visiting the site.
+The fixtures model the intended contracts below. They cannot verify Docker, folder access, HTTP serving,
+the live node’s health or request checks, or agent list, add and removal (016–018). Those need integration tests.
+
 ## Not built yet
 
 - **The backend has only the routes the Framework7 build had**: the list, add and remove. The web UI also asks for

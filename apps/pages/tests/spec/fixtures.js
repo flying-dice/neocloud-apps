@@ -1,6 +1,6 @@
 // The prototype's sample data (requirements/prototype/Sources/Model.swift) in the API's shapes (src/types.ts), so the
 // web UI shows what the prototype shows while it is checked against its spec. Each screen's `web.api` names a
-// scenario, as the prototype's launch arguments set its state. Writes succeed and change nothing.
+// scenario, as the prototype's launch arguments set its state. Writes survive subsequent reads in this screen.
 const FOLDER_GONE = 'The folder is not there.';
 
 const sampleSites = () => [
@@ -44,13 +44,20 @@ function board(scenario) {
 /** A fixture API for one screen: `api(method, path, body)` as openScreen (packages/tooling/prototype-spec) calls it. */
 export function pagesApi(scenario) {
   const state = board(scenario);
+  let nextId = Math.max(0, ...state.sites.map(site => site.id)) + 1;
+  function rebuild() {
+    for (const site of state.sites) site.problem = state.server.docker ? null : withProblem(site).problem;
+    const serving = state.sites.some(site => site.enabled && !site.problem);
+    Object.assign(state.server, { state: serving ? 'running' : 'absent', current: true, problem: null, dockerAnswering: true });
+    return state.server;
+  }
   let boardReads = 0, logReads = 0;
   const never = () => new Promise(() => {});
   return async (method, path, body) => {
     if (path === 'workspace/sites' && method === 'GET') {
       // A refresh after the first fails: the list says its sites may be out of date.
       if (scenario === 'stale' && boardReads++ > 0) return { status: 500, body: { error: 'The node didn’t answer.' } };
-      return state;
+      return structuredClone(state);
     }
     if (path === 'workspace/log' && method === 'GET') {
       // A read after the first fails: the log keeps what it said last.
@@ -58,19 +65,28 @@ export function pagesApi(scenario) {
       return { lines: state.server.state === 'absent' ? [] : SAMPLE_LOG };
     }
     if (path === 'workspace/sites' && method === 'POST') {
-      if (scenario === 'missing-folder') return { status: 422, body: { error: FOLDER_GONE, field: 'folder' } };
-      return { site: withProblem({ id: 10, enabled: true, ...body }), server: state.server };
+      if (scenario === 'missing-folder' && !DISK.has(body.folder)) return { status: 422, body: { error: FOLDER_GONE, field: 'folder' } };
+      const site = { id: nextId++, enabled: true, ...body };
+      state.sites.push(site);
+      return { site, server: rebuild() };
     }
     const id = Number(path.match(/^workspace\/sites\/(\d+)$/)?.[1]);
     const site = state.sites.find(entry => entry.id === id);
     if (site && method === 'PATCH') {
       // `hold`: the server is still being rebuilt, so the change is never answered (the site stays turning on or off).
       if (scenario === 'hold') return never();
-      return { site: withProblem({ ...site, ...body }), server: state.server };
+      Object.assign(site, body);
+      return { site, server: rebuild() };
     }
-    if (site && method === 'DELETE') return { removed: 1, server: state.server };
-    if (path === 'workspace/settings' && method === 'PUT') return { server: { ...state.server, ...body } };
-    if (path === 'workspace/server' && method === 'POST') return { server: state.server };
+    if (site && method === 'DELETE') {
+      state.sites.splice(state.sites.indexOf(site), 1);
+      return { removed: 1, server: rebuild() };
+    }
+    if (path === 'workspace/settings' && method === 'PUT') {
+      Object.assign(state.server, body);
+      return { server: rebuild() };
+    }
+    if (path === 'workspace/server' && method === 'POST') return { server: rebuild() };
     return undefined;
   };
 }
