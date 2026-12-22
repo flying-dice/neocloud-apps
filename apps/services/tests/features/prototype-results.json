@@ -62,9 +62,9 @@
    "scenario": "Choose a restart policy",
    "passed": true
   },
-  "ffb377c8e523": {
+  "b474f6ed11b0": {
    "feature": "006-change-settings.feature",
-   "scenario": "Explain a missing policy",
+   "scenario": "Explain an unsupported policy",
    "passed": true
   },
   "92a059de4d2f": {

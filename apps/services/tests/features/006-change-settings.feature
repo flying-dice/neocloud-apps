@@ -5,6 +5,6 @@ Feature: Change a service's settings
     When I tap "Always"
     Then I see "Restart, Always"
 
-  Scenario: Explain a missing policy
+  Scenario: Explain an unsupported policy
     Given the "service-unreported" screen
     Then I see "Restart, Not Supported"
