@@ -22,10 +22,6 @@ the SwiftUI proposal and [its model checks](requirements/prototype/Tests/ModelCh
 - **Manage windows** follows the phone stage and window menu in Windows.swift and the model's window lifecycle.
 
 From the repository root, run `bun install --frozen-lockfile --ignore-scripts` as CI does.
-The [workspace lockfile](../../bun.lock#L62-L78) records the Desktop test dependencies under
-`apps/desktop.devDependencies`, including `@neocloud/tooling`, `@playwright/test`,
-`@sveltejs/ts-content-mapper`, `svelte-check` and `typescript`. Some review tools omit lockfiles
-from diffs. Use `git diff main...HEAD -- bun.lock` to inspect dependency changes directly.
 
 From `apps/desktop`, run `bun run spec:extract` for the Home capture and `bun run features:prototype` for the shared scenarios
 on an iPhone 17 Pro simulator with iOS 27 or newer. When multiple runtimes are installed, pass

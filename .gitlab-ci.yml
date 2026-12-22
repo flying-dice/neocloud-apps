@@ -16,6 +16,8 @@ default:
   image: node:22-bookworm
   before_script:
     - npm install --global bun@1.4.5
+    # Barricade 2.4.0 excludes bun.lock from both full and resumed review inputs (its src/files.ts).
+    # This frozen install verifies the committed workspace lockfile against every manifest, including Desktop.
     - bun install --frozen-lockfile --ignore-scripts
   cache:
     key:
