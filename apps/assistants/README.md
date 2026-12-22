@@ -22,3 +22,21 @@ fields, pop-up choices, and repeating fields with ⊖ and ⊕).
 
 - **The search field sits close under the bar**, as the prototype and Contacts have it, not where the shell puts it
   (`--nc-search-after: -1px` on the list's screen, against the shell's −10).
+
+## Behaviour checks
+
+There is no Assistants story folder. The groups in `tests/features/` describe behaviour inferred from the existing
+SwiftUI design in `requirements/prototype/Sources/`. They are not newly approved product stories.
+
+| Feature | Prototype evidence |
+| --- | --- |
+| Browse assistants | ListsView and AgentListView scope, search and unavailable states |
+| Inspect a registration | AgentCardView details, checks and logs |
+| Register an assistant | AgentListView starting kind and AgentFormView draft cancellation |
+| Maintain registrations | AgentCardView editor, AgentFormView cancellation and AgentListView confirmed removal |
+
+Run `bun run features:prototype` first, then `bun run test:spec`. The web suite also checks browser interactions and
+registry responses in `tests/spec/registry.spec.js`. Each test gets a fresh in-memory copy of the sample registry.
+The fixture models successful writes and selected failures from Chats. It never connects to an assistant, starts a
+container, reads Keychain values or hands data to a real share target. Persistence, access control, validation limits,
+chat cleanup on deletion, live readiness and log delivery require integration coverage with Chats.

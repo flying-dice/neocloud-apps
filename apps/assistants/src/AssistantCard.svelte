@@ -21,7 +21,8 @@
     [field('kind', 'kind', kind.title, { detail: kind.how })],
     [
       ...(assistant.kind === 'remote' ? [field('address', 'address', assistant.endpoint, { tinted: true })] : []),
-      ...(assistant.kind === 'container' ? [field('image', 'image', assistant.image), field('command', 'command', assistant.command, { mono: true })] : []),
+      ...(assistant.kind === 'container' ? [field('image', 'image', assistant.image)] : []),
+      ...(assistant.kind === 'container' || assistant.kind === 'program' ? [field('command', 'command', assistant.command, { mono: true })] : []),
       field('folder', 'work folder', assistant.folder, { mono: true }),
     ],
     // Its environment: each Keychain item it is given, then its plain variables, then its skills.

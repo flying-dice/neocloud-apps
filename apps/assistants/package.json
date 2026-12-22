@@ -9,6 +9,7 @@
     "deploy:dev": "cd ../.. && bun scripts/deploy.mjs assistants",
     "icons": "bun ../../packages/pwa/app-icon.mjs person_crop_circle_fill",
     "spec:extract": "bun ../../packages/tooling/prototype-spec/extract.mjs",
+    "features:prototype": "bun ../../packages/tooling/prototype-features/run.mjs",
     "test:spec": "bun run build && playwright test -c playwright.spec.config.js",
     "test:spec:built": "playwright test -c playwright.spec.config.js"
   },

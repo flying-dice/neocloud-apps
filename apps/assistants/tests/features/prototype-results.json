@@ -1,0 +1,106 @@
+{
+ "$comment": "Written by bun run features:prototype (packages/tooling/prototype-features). The web app runs a scenario only once the prototype has passed it as written.",
+ "device": "iPhone 16 Pro",
+ "scenarios": {
+  "17f24d6f87a2": {
+   "feature": "001-browse.feature",
+   "scenario": "Find a name without matching its case",
+   "passed": true
+  },
+  "9caf9ae949c0": {
+   "feature": "001-browse.feature",
+   "scenario": "Search by kind",
+   "passed": true
+  },
+  "e9cbffb4e410": {
+   "feature": "001-browse.feature",
+   "scenario": "Open the kind lists",
+   "passed": true
+  },
+  "2617c36b32f6": {
+   "feature": "001-browse.feature",
+   "scenario": "Browse containers",
+   "passed": true
+  },
+  "23b72682ab2c": {
+   "feature": "001-browse.feature",
+   "scenario": "Browse remote assistants",
+   "passed": true
+  },
+  "5a53d563ecc3": {
+   "feature": "001-browse.feature",
+   "scenario": "Find local programs",
+   "passed": true
+  },
+  "d4936e9cd487": {
+   "feature": "001-browse.feature",
+   "scenario": "Recognise an unavailable registry",
+   "passed": true
+  },
+  "afe0788f67de": {
+   "feature": "002-inspect.feature",
+   "scenario": "Read a remote address",
+   "passed": true
+  },
+  "a8cbdf53d302": {
+   "feature": "002-inspect.feature",
+   "scenario": "Inspect a container",
+   "passed": true
+  },
+  "bd671f253fad": {
+   "feature": "002-inspect.feature",
+   "scenario": "Read a program command",
+   "passed": true
+  },
+  "552a8fa84aef": {
+   "feature": "002-inspect.feature",
+   "scenario": "Check an assistant and return",
+   "passed": true
+  },
+  "3b8226c05a36": {
+   "feature": "002-inspect.feature",
+   "scenario": "Open container logs",
+   "passed": true
+  },
+  "6f218c3d4973": {
+   "feature": "002-inspect.feature",
+   "scenario": "Close the logs",
+   "passed": true
+  },
+  "3a1add58c7fc": {
+   "feature": "003-register.feature",
+   "scenario": "Start a registration",
+   "passed": true
+  },
+  "bcb8feba9465": {
+   "feature": "003-register.feature",
+   "scenario": "Start from a remote list",
+   "passed": true
+  },
+  "9877e25ea772": {
+   "feature": "003-register.feature",
+   "scenario": "Close a blank registration",
+   "passed": true
+  },
+  "726955b3a955": {
+   "feature": "004-maintain.feature",
+   "scenario": "Edit a container",
+   "passed": true
+  },
+  "fb0978b7480c": {
+   "feature": "004-maintain.feature",
+   "scenario": "Edit a remote assistant",
+   "passed": true
+  },
+  "805807c96240": {
+   "feature": "004-maintain.feature",
+   "scenario": "Cancel an unchanged edit",
+   "passed": true
+  },
+  "be499cfb994c": {
+   "feature": "004-maintain.feature",
+   "scenario": "Remove a registration after confirming",
+   "passed": true
+  }
+ }
+}
