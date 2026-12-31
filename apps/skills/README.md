@@ -39,6 +39,7 @@ Saving a SKILL.md with any other front matter is refused before anything is writ
 to write instead: 501 for YAML that isn't supported here (anchors, tags, `{ }`, lists of fields, lists or quotes over
 several lines), 400 for what is no YAML (such as a plain value with `: ` in it, or a field that is there twice). The editor
 shows the message and keeps the draft. A text without two `---` lines at its top has no front matter, and can be saved.
+The second has to start at the first column: an indented `---` is part of the text over several lines that it is in.
 
 A SKILL.md that was stored with such front matter before can still be opened and corrected: `metadata.problem` says what
 is wrong, and the skill's page shows it under Files.
