@@ -19,7 +19,7 @@
           data-testid={'place-' + place.id} onselect={() => openPlace(place.id)}></nc-row>
       {/each}
     </nc-section>
-    <nc-section header="Server" footer={`The server runs on ${runsOn}.`}>
+    <nc-section header="Server" footer={app.load === 'unavailable' ? app.unavailable : `The server runs on ${runsOn}.`}>
       {#each pages as place (place.id)}
         <nc-row text={place.title} symbol={place.symbol} accessory="chevron" current={current(place.id)}
           data-testid={'place-' + place.id} onselect={() => openPlace(place.id)}></nc-row>

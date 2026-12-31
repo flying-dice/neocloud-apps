@@ -1,7 +1,8 @@
 # Containers
 
-The containers on this node's Docker (through the native `bollard` module), its Compose stacks, images, volumes and
-networks, and the person's own image recipes. Modelled on iOS 18 Files, in the house style.
+The containers on a node's Docker, its Compose stacks, images, volumes and networks, and the person's own image recipes.
+Modelled on iOS 18 Files, in the house style. On NeoC2's NeoCloud host only the recipes work
+([below](#what-works-on-neoc2s-neocloud-host)).
 
 App id `containers`. Rules and commands are in the [root AGENTS.md](../../AGENTS.md).
 
@@ -17,7 +18,8 @@ App id `containers`. Rules and commands are in the [root AGENTS.md](../../AGENTS
   build, with the API answered by `fixtures.js` (the prototype's sample data); reports go to `build/spec/`.
 
 `bun run dev` for the dev server (`CONTAINERS_API_ORIGIN=https://<node>` answers the API from a node), `bun run build`
-for the release build, `bun run check` to type-check, `bun run deploy:dev -- containers` (from the root) to deploy.
+for the release build, `bun run check` to type-check, `bun run neoc2:deploy -- --target dev containers` (from the root, by a person)
+to deploy.
 
 ## Running the stories
 
@@ -55,24 +57,34 @@ rows.
 
 What the node's Docker shares (story 025) comes from `operations` in `GET workspace/docker`: `start`, `stop` and
 `restart` make starting and stopping, `logs` logs, `create` changes, `images`, `volumes` and `networks` their places,
-`build` building. Until the node answers, everything is taken as shared.
+`build` building. Until the node answers, everything is taken as shared. With `supported: false` there is no Docker at
+all: every place but Recipes says that it isn't available, with the node's `reason`.
 
-## Routes the web UI uses that the backend doesn't serve yet
+## What works on NeoC2's NeoCloud host
 
-The backend (`app/main.luau`) lists, inspects, creates, starts, stops and restarts containers, reads logs, lists images,
-volumes and networks and keeps recipes. The web UI also uses, and the fixtures answer, the routes the stories need:
-`DELETE workspace/containers/<id>[?volumes=1]`, `PUT workspace/containers/<id>` (recreate), `POST
+The host gives apps no Docker, so there is nothing to show or change but recipes.
+
+- **Kept:** listing, adding, changing and removing recipes, in the app's own database. A request holds 256 KB at most.
+- `GET workspace/docker` answers `supported: false`, no `operations` and the `reason`.
+- **Answers 501 with `code: "not-supported"`, and changes nothing:** `PUT workspace/docker`, everything under
+  `workspace/containers`, `stacks`, `images`, `volumes` and `networks`, also the lists, because an empty list would say
+  that Docker has none, and `POST|DELETE recipes/<id>/build`.
+- **Not carried over:** recipes from the legacy host. Add them again.
+
+## The routes of a node with Docker
+
+The web UI is built for these, and the fixtures answer them. No backend serves them now. `GET workspace/containers[/<id>]`,
+`POST workspace/containers`, `POST workspace/containers/<id>/start|stop|restart`, `GET workspace/containers/<id>/logs`,
+`GET workspace/images|volumes|networks`, `DELETE workspace/containers/<id>[?volumes=1]`, `PUT workspace/containers/<id>` (recreate), `POST
 workspace/stacks/<name>/start|stop|restart` (a refusal names `container` and `started`), `DELETE workspace/stacks/<name>`,
 `POST workspace/images/pull`, `POST workspace/images/pull/cancel`, `POST workspace/images/prune` (`freed` bytes), `DELETE
 workspace/images/<id>`, `POST|DELETE workspace/volumes[/<name>]`, `POST workspace/volumes/prune` (`removed` names), `POST|DELETE
-workspace/networks[/<name>]`, `PUT workspace/docker` (`address`), `POST|DELETE recipes/<id>/build`. It reads richer
-shapes than the backend gives today: an inspection's `command`, `entrypoint`, `restart_retries`, `health`, `mounts` (a
+workspace/networks[/<name>]`, `PUT workspace/docker` (`address`), `POST|DELETE recipes/<id>/build`. It reads
+an inspection's `command`, `entrypoint`, `restart_retries`, `health`, `mounts` (a
 list), `networks`, `env`; a row's `pending` (Docker starting or stopping it); images with `name`, `digest`, `size`
 (bytes), `created` (Docker's words) and `containers` (names); volumes and networks with `created`, `containers`,
-`builtin`; recipes with `last`, `building`, `cancelled` and `output`. The backend advertises list, inspect, create, start, stop, restart, logs,
-images, volumes and networks. These capabilities also expose unsupported actions including
-pulling, pruning and removing images, creating, pruning and removing volumes, and creating and removing networks.
-Recipe builds return 501. The fixture uses short sample IDs for navigation where the backend requires 12–64 hex digits.
+`builtin`; recipes with `last`, `building`, `cancelled` and `output`. The `images`, `volumes` and `networks` operations
+also offer pulling, creating, pruning and removing. The fixture uses short sample IDs for navigation.
 
 ## Where the design departs from the style guide
 

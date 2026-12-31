@@ -1,37 +1,43 @@
-local http = require("neocloud:http")
-local sql = require("neocloud:sql")
-local dns = require("@dns")
-local Request = require("request")
+-- DNS: the names of a home network and the settings of its DNS server, kept in the app's own database.
+--
+-- This host gives apps no DNS server to run and no Docker to run one in. So what is kept here is what the person wants
+-- (story 016): every answer says that no server runs (`supported = false`), and turning one on, its log and its Docker
+-- answer 501 and change nothing.
+local http = require("@neocloud/http")
+local json = require("@neocloud/json")
+local sql = require("@neocloud/sql")
+local Request = require("./request")
 
--- The resolver is the dns module's: it answers A and AAAA from the records below, on these addresses. An app cannot
--- read its own namespace, so the deploy sets the NAMESPACE variable: main answers on 18831, dev on 18841. The tailnet
--- address is vos-dev's.
-local PORT = require("neocloud:env").get("NAMESPACE") == "main" and 18831 or 18841
-local ADDRESSES = { "127.0.0.1", "100.112.107.70" }
-local served, problem = false, nil
-
--- Up on every address (a no-op for one that is up: the process is shared by every VM of the app). A refused bind is
--- reported in `problem`, not worked around.
-local function serve()
-    local failure
-    for _, address in ADDRESSES do
-        local _, err = dns.serve({ address = address, port = PORT })
-        if err then failure = failure or err.message end
-    end
-    problem, served = failure, failure == nil
+-- Show up on the desktop: the launcher owns the `registry` KV namespace and shares it with every app.
+do
+    local ok, problem = pcall(function()
+        require("kv://apps/registry"):put("dns", {
+            title = "DNS", url = "/apps/dns/", icon = "globe", color = "#007d80",
+            description = "Manage names and settings.",
+        })
+    end)
+    if not ok then print("not on the desktop: " .. tostring(problem)) end
 end
 
-local function server()
-    return { supported = true, enabled = true, state = served and "running" or "failed", port = PORT,
-        current = true, capabilities = {}, problem = problem }
-end
+local NO_SERVER = "This NeoCloud host gives apps no DNS server to run. Names and settings are kept, but nothing answers for them."
 
-pcall(function()
-    require("kv://apps/registry"):put("dns", {
-        title = "DNS", url = "/apps/dns/", icon = "globe", color = "#007d80",
-        description = "Manage names and settings.",
-    })
-end)
+-- The operations that need a DNS server or Docker, each with its only method.
+local UNSUPPORTED = {
+    ["/api/server"] = { method = "PUT",
+        error = "The DNS server can’t be turned on or off: this NeoCloud host gives apps no DNS server to run. Your names and settings are kept." },
+    ["/api/server/retry"] = { method = "POST",
+        error = "The DNS server can’t be started: this NeoCloud host gives apps no DNS server to run. Your names and settings are kept." },
+    ["/api/log"] = { method = "GET",
+        error = "There is no log: this NeoCloud host gives apps no DNS server to run." },
+    ["/api/docker"] = { method = "PUT",
+        error = "Docker can’t be chosen: this NeoCloud host gives apps no access to Docker. The address was not kept." },
+}
+
+-- The server as the window and agents read it. `port` is the one saved in the settings, on which nothing listens.
+local function server(port)
+    return { supported = false, enabled = false, state = "absent", port = port, current = true,
+        capabilities = json.array():to_table(), problem = NO_SERVER }
+end
 
 local schema = [[
 CREATE TABLE IF NOT EXISTS records (
@@ -97,6 +103,10 @@ local function first(statement, params)
     return sql.query(statement, params):get(1)
 end
 
+local function saved_port()
+    return first("SELECT port FROM settings WHERE singleton"):get("port")
+end
+
 local function canonical_address(input)
     local addr = trim(input)
     if #addr == 0 or #addr > 45 then return nil end
@@ -106,8 +116,8 @@ local function canonical_address(input)
     elseif not valid_v4(addr) then
         return nil
     end
-    return first([[SELECT CASE WHEN pg_input_is_valid($1, 'inet')
-        THEN host($1::inet) ELSE null END AS address]], { addr }):get("address")
+    return first([[SELECT CASE WHEN pg_input_is_valid($1::text, 'inet')
+        THEN host($1::text::inet) ELSE null END AS address]], { addr }):get("address")
 end
 
 local name_error = "Only letters, digits, hyphens and dots, like nas.example.test."
@@ -129,33 +139,18 @@ local function canonical_name(input)
     return name
 end
 
--- The answer table is replaced as a whole from the records, after a write and on every read of the board.
-local function publish()
-    serve()
-    local rows = sql.query("SELECT name, host(address) AS address, subdomains FROM records")
-    local lines = {}
-    for i = 1, rows:len() do
-        local row = rows:get(i)
-        lines[i] = row:get("name") .. " " .. row:get("address") .. (row:get("subdomains") and " subdomains" or "")
-    end
-    local _, err = dns.set_zone(table.concat(lines, "\n"))
-    if err then problem, served = err.message, false end
-end
-
 local function board(agent)
-    publish()
-    local current = server()
-    local row = first([[SELECT jsonb_build_object(
-        'server', json_build_object('supported', $3::boolean, 'enabled', $3::boolean, 'state', $4::text,
-            'port', $5::integer, 'current', true, 'capabilities', '[]'::json, 'problem', NULLIF($1::text, '')),
+    local row = first([[SELECT port, jsonb_build_object(
         'upstream', CASE WHEN upstream = '' THEN '[]'::json ELSE to_json(string_to_array(upstream, ', ')) END,
         'records', (SELECT coalesce(json_agg(json_build_object(
             'name', name, 'address', host(address), 'subdomains', subdomains)
             ORDER BY natural_name(name), name, address), '[]'::json) FROM records)
-    ) || CASE WHEN $2::boolean THEN '{}'::jsonb ELSE jsonb_build_object(
-        'settings', jsonb_build_object('port', $5::integer, 'upstream', upstream, 'log_every', log_every)
-    ) END AS doc FROM settings WHERE singleton]], { problem or "", agent == true, current.supported, current.state, PORT })
-    return Request.json(200, row:get("doc"))
+    ) || CASE WHEN $1::boolean THEN '{}'::jsonb ELSE jsonb_build_object(
+        'settings', jsonb_build_object('port', port, 'upstream', upstream, 'log_every', log_every)
+    ) END AS doc FROM settings WHERE singleton]], { agent == true })
+    local doc = row:get("doc")
+    doc:set("server", server(row:get("port")))
+    return Request.json(200, doc)
 end
 
 local function add(req)
@@ -177,8 +172,7 @@ local function add(req)
     if result ~= "added" then
         return Request.failure(409, "Remove a record before adding more than 500.")
     end
-    publish()
-    return Request.json(201, { name = name, address = address, subdomains = subdomains == true, server = server() })
+    return Request.json(201, { name = name, address = address, subdomains = subdomains == true, server = server(saved_port()) })
 end
 
 local function remove(req, whole_name_allowed)
@@ -194,8 +188,7 @@ local function remove(req, whole_name_allowed)
         count = sql.exec("DELETE FROM records WHERE name = $1", { name })
     end
     if count == 0 then return Request.failure(404, "There is no such record.") end
-    publish()
-    return Request.json(200, { removed = count, server = server() })
+    return Request.json(200, { removed = count, server = server(saved_port()) })
 end
 
 local function save_settings(req, field)
@@ -236,8 +229,16 @@ local function save_settings(req, field)
 end
 
 http.on_request(function(req)
-    if req.method == "GET" and req.path == "/api/health" then
-        return Request.json(200, { status = "ok", readiness = served and "ready" or "partial", capability = server() })
+    if req.path == "/api/health" then
+        if req.method ~= "GET" then return Request.failure(405, "There is no such operation for this method.") end
+        return Request.json(200, { status = "ok" })
+    end
+    local unsupported = UNSUPPORTED[req.path]
+    if unsupported then
+        if req.method ~= unsupported.method then
+            return Request.failure(405, "There is no such operation for this method.")
+        end
+        return Request.failure(501, unsupported.error)
     end
     local agent = req.path == "/api/agent/records"
     local setting = req.path:match("^/api/settings/([a-z_]+)$")

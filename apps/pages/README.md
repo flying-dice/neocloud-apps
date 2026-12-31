@@ -12,7 +12,7 @@ decisions and the designs.
   the release build, `bun run check` to type-check.
 - `bun run spec:extract -- --udid <simulator>` writes the prototype's spec and baselines to `requirements/prototype/spec/`;
   `bun run test:spec` builds and checks every screen (reports and `*.web.png` in `build/spec/`).
-- `bun run deploy:dev -- pages` (from the root) deploys it to the dev namespace.
+- `bun run neoc2:deploy -- --target dev pages` (from the root, by a person) deploys it to the dev server.
 - `app/`: the manifest (`neocloud.json`) and the Luau backend (`main.luau`).
 
 ## How it's built
@@ -60,13 +60,20 @@ Each test uses an isolated in-memory API. Opening a site checks the browser call
 The fixtures model the intended contracts below. They cannot verify Docker, folder access, HTTP serving,
 the live node’s health or request checks, or agent list, add and removal (016–018). Those need integration tests.
 
+## What works on NeoC2's NeoCloud host
+
+**Pages can't publish sites there.** The host gives apps no Docker for the web server and no folders of the machine, so
+Pages keeps no sites either: story 019 asks for none, and nothing that offers to add one, on such a node.
+
+- `GET|POST workspace/sites`, `PATCH|DELETE workspace/sites/<id>`, `PUT workspace/settings`, `POST workspace/server` and
+  `GET workspace/log` answer 501 with a sentence in `error` and `code: "unsupported"`, and change nothing. A request that
+  isn't from Pages itself still gets 403 first.
+- For the 501 of the list, the window shows "Hosting Unavailable" with that sentence, also in Log and Settings, and Add
+  Site is disabled. It takes a 200 with `hosting: false` (and maybe a `reason`) the same way, as the fixtures answer.
+- Sites on a legacy host are containers of its Docker. They stay there, and are not listed here.
+
 ## Not built yet
 
-- **The backend has only the routes the Framework7 build had**: the list, add and remove. The web UI also asks for
-  `PATCH workspace/sites/<id>` (turn on or off, edit), `PUT workspace/settings` (the port for hostnames, which Docker),
-  `POST workspace/server` (Try Again) and `GET workspace/log`; until they exist the node refuses them, shown in an
-  alert. The list answers in the web UI's shape (`src/types.ts`), each site on its own port on this machine's Docker.
-  The one shared server rebuilt on every change (decision 002), hostnames, another machine's Docker and the log need
-  the backend rebuilt.
-- Story 019's question (who turns hosting on for a node that can't host) is open: `hosting: false` shows Hosting
-  Unavailable, but nothing sends it yet.
+- Publishing: the one shared server rebuilt on every change (decision 002), hostnames, another machine's Docker and the
+  log. All need a host that can serve folders. The web UI and `tests/spec/fixtures.js` have their contract.
+- Story 019's question (who turns hosting on for a node that can't host) is open.

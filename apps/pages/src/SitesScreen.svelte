@@ -68,7 +68,7 @@
     {@render empty({ image: 'exclamationmark.triangle', text: 'Pages Didn’t Load', 'secondary-text': 'The node didn’t answer. Check your connection, then try again.',
       'button-title': 'Try Again', 'button-style': 'gray', onbuttonTapped: tryAgain })}
   {:else if app.load === 'unavailable'}
-    {@render empty({ image: 'globe', text: 'Hosting Unavailable', 'secondary-text': 'This node has no way to publish sites. Whoever runs it can turn hosting on.' })}
+    {@render empty({ image: 'globe', text: 'Hosting Unavailable', 'secondary-text': app.unavailable })}
   {:else if app.load === 'loading'}
     {@render empty({ configuration: 'loading', text: 'Loading Sites' })}
   {:else if !shown.length}

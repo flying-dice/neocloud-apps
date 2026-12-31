@@ -1,4 +1,4 @@
-local http = require("neocloud:http")
+local http = require("@neocloud/http")
 
 local Request = {}
 local headers = { ["cache-control"] = "no-store" }
@@ -30,8 +30,12 @@ function Request.body(req)
     if req:length() > 16384 then
         return nil, Request.failure(413, "The request is too large.")
     end
-    local ok, payload = pcall(req.json, req)
-    if not ok or type(payload) ~= "userdata" then
+    local ok, payload = pcall(function()
+        local body = req:json()
+        body:get("name") -- an error for anything but an object: an array takes only places
+        return body
+    end)
+    if not ok then
         return nil, Request.failure(400, "Use a JSON object.")
     end
     return payload

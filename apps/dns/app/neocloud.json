@@ -2,8 +2,8 @@
   "app": "dns",
   "name": "DNS",
   "version": "0.1.0-fleet.1",
-  "description": "DNS names and settings, answered by the dns native module.",
+  "description": "DNS names and settings, kept for a host that can run the DNS server.",
   "entry": "main.luau",
-  "apis": ["neocloud:http", "neocloud:sql", "neocloud:env"],
+  "apis": ["@neocloud/http", "@neocloud/json", "@neocloud/sql"],
   "resource_allowlist": ["kv://apps/registry"]
 }

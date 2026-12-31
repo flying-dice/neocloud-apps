@@ -1,5 +1,0 @@
-{
-	"aliases": {
-		"bollard": "./native/bollard"
-	}
-}

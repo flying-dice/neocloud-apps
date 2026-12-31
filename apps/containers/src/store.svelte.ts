@@ -15,6 +15,8 @@ interface AppState {
   failed: string;
   /** Docker couldn't be reached: its reason. */
   unreachable: string | null;
+  /** The host gives apps no Docker at all: why (story 025). Only recipes can be used then. */
+  unsupported: string | null;
   docker: DockerInfo;
   containers: ContainerRow[];
   details: Record<string, ContainerDetail | 'gone'>;
@@ -42,7 +44,7 @@ interface AppState {
 }
 
 export const app: AppState = $state({
-  loaded: false, failed: '', unreachable: null,
+  loaded: false, failed: '', unreachable: null, unsupported: null,
   // Everything is taken as shared until the node says otherwise (story 025).
   docker: { version: '', operations: ['list', 'inspect', 'create', 'start', 'stop', 'restart', 'logs', 'images', 'volumes', 'networks', 'build'] },
   containers: [], details: {}, logs: {}, images: [], pulls: [], cancelledPull: null, volumes: [], networks: [], recipes: [],
@@ -59,8 +61,10 @@ export const containersIn = (place: PlaceId): ContainerRow[] => {
   const all = [...app.containers].sort((a, b) => byName(a.name, b.name));
   return isStack(place) ? all.filter(c => stackOf(c) === place.slice(6)) : all;
 };
-/** Whether a place is shared by this node's Docker (story 025): images, volumes and networks may not be. */
-export const shares = (place: PlaceId): boolean => (place === 'images' || place === 'volumes' || place === 'networks') ? can(place) : true;
+/** Whether a place is shared by this node's Docker (story 025): images, volumes and networks may not be, and without a
+ *  Docker only recipes are there. */
+export const shares = (place: PlaceId): boolean => app.unsupported !== null ? place === 'recipes'
+  : (place === 'images' || place === 'volumes' || place === 'networks') ? can(place) : true;
 /** Whether the place's + is offered (rules 4 and 20): never in a stack (decision 002); recipes are the app's own. */
 export const canAdd = (place: PlaceId): boolean => place === 'all' ? can('change') : isStack(place) ? false : place === 'recipes' ? true : shares(place);
 export const countIn = (place: PlaceId): number => holdsContainers(place) ? containersIn(place).length
@@ -78,11 +82,15 @@ const sortRecipes = (recipes: Recipe[]) => [...recipes].sort((a, b) => byName(a.
 
 export async function load(): Promise<void> {
   try {
-    const info = await api<{ operations?: string[]; docker?: { version?: string; endpoint?: string; address?: string } }>('workspace/docker');
+    const info = await api<{ supported?: boolean; reason?: string; operations?: string[];
+      docker?: { version?: string; endpoint?: string; address?: string } | null }>('workspace/docker');
+    const unsupported = info.supported === false ? info.reason ?? 'This node has no Docker.' : null;
+    app.unsupported = unsupported;
     app.docker = { version: info.docker?.version ?? '', endpoint: info.docker?.endpoint, address: info.docker?.address ?? '', operations: info.operations ?? app.docker.operations };
     const [containers, recipes] = await Promise.all([
-      api<{ containers: ContainerRow[] }>('workspace/containers'),
-      api<{ recipes: Recipe[] }>('recipes').catch(() => ({ recipes: app.recipes })),
+      unsupported === null ? api<{ containers: ContainerRow[] }>('workspace/containers') : { containers: [] },
+      // Without a Docker the recipes are all there is, so a failure to read them is told, not shown as none.
+      api<{ recipes: Recipe[] }>('recipes').catch(error => { if (unsupported !== null) throw error; return { recipes: app.recipes }; }),
       loadResources(),
     ]);
     app.containers = containers.containers;
@@ -115,7 +123,7 @@ export async function retry(): Promise<void> {
 /** Stay current with Docker (story 020): what others change shows without a refresh. */
 export function watch(): () => void {
   const timer = setInterval(async () => {
-    if (!app.loaded || app.failed || app.unreachable || document.hidden) return;
+    if (!app.loaded || app.failed || app.unreachable || app.unsupported !== null || document.hidden) return;
     try {
       const rows = await api<{ containers: ContainerRow[] }>('workspace/containers');
       app.containers = rows.containers;

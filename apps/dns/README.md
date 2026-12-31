@@ -9,7 +9,7 @@ Contacts' list and Notes' list and item), and the web UI is built from it on `@n
 
 - `bun run dev` for the dev server (`DNS_API_ORIGIN` proxies `/api` to a running node), `bun run build` for the release
   build, `bun run check` to type-check.
-- `bun run deploy:dev` deploys it to the dev namespace.
+- `bun run neoc2:deploy -- --target dev dns` (from the root, by a person) deploys it to the dev server.
 - `requirements/stories/`: what the app must do. `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`).
 
 ## How it's built
@@ -45,8 +45,20 @@ Pieces the shell lacks are the app's own, from kit atoms:
 `app/main.luau`. The window also uses `PUT server` `{ enabled }`, `POST server/retry`, `GET log` (`{ lines }`, null
 before the server has first run) and `PUT docker` `{ address }`, and reads the server's `busy`, `docker_reachable`,
 `docker` (`{ address, version, image }`) and `capabilities` (`control`, `log`, `docker`), as `tests/spec/fixtures.js`
-answers them. **The backend doesn't have these yet**: it reports no capabilities, so the switch and Retry are disabled
-against it, the log page says the node doesn't give the log, and Connect on the Docker page asks a route that answers 404.
+answers them. `GET|POST|DELETE agent/records` are the agents' operations (stories 011 to 013).
+
+## What works on NeoC2's NeoCloud host
+
+The host gives apps no DNS server, no ports and no Docker, so **nothing answers for these names**. What is saved is the
+wanted configuration for a host that can run the server (story 016), in the app's own database.
+
+- **Kept:** adding, listing and deleting names (500 at most), and the port, upstream servers and logging settings, for the
+  person and, for names, for agents.
+- **Said in each answer:** the server is `supported: false`, `enabled: false`, `state: "absent"`, with no capabilities and
+  the reason in `problem`. Its `port` is the saved one, on which nothing listens. The window shows "Not available on this
+  host" with the switch disabled, and hides the Docker setting.
+- **Answers 501, and changes nothing:** `PUT server`, `POST server/retry`, `GET log` and `PUT docker`.
+- **Not carried over:** names and settings from the legacy host. Add them again.
 
 ## Not built or not verified
 

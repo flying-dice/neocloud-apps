@@ -10,6 +10,8 @@
   const record = $derived(recordByKey(key));
   const rest = $derived(record ? others(records(), record) : []);
   const gone = $derived(app.removed[key]);
+  /** Where no server can run, nothing answers for the name (story 016). */
+  const kept = $derived(app.board?.server.supported === false ? 'This name is kept but not served: this host can’t run the server. ' : '');
 </script>
 
 <nc-screen title={record?.name ?? ''} data-screen="name" data-testid="name">
@@ -20,7 +22,7 @@
   {/if}
   {#if record}
     <nc-list>
-      <nc-section header="Answers" footer="To change the address, delete this name and add it again.">
+      <nc-section header="Answers" footer={kept + 'To change the address, delete this name and add it again.'}>
         {#each answers(record) as name (name)}
           <nc-row text={name} value={record.address}></nc-row>
         {/each}
