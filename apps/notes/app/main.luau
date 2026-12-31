@@ -180,6 +180,10 @@ end
 
 local routes = {}
 
+routes["GET /api/health"] = function()
+	return { status = "ok" }
+end
+
 routes["GET /api/board"] = function()
 	local results = sql.batch({
 		{ sql = "DELETE FROM notes WHERE deleted IS NOT NULL AND deleted < now_ms() - 30 * 86400000::bigint" },
