@@ -702,10 +702,12 @@ test('CI checks every app and deploys none', () => {
   }
 });
 
-/** The first rule that holds, for an `if` made only of `&&`, `==` and variables. */
+/** The first rule that holds, for an `if` made only of `&&`, `==`, `!=`, texts and variables. */
 const ruleFor = (rules, variables) => rules.find(rule => (rule.if ?? '').split(' && ').filter(Boolean).every(part => {
-  const [left, ...right] = part.split(' == ').map(term => (term.startsWith('$') ? variables[term.slice(1)] : term.slice(1, -1)));
-  return right.length ? left === right[0] : Boolean(left);
+  const [, left, operator, right] = /^(\$\w+)(?: (==|!=) (\$\w+|"[^"]*"))?$/.exec(part);
+  const valueOf = term => (term.startsWith('$') ? variables[term.slice(1)] : term.slice(1, -1));
+  if (!operator) return Boolean(valueOf(left));
+  return (valueOf(left) === valueOf(right)) === (operator === '==');
 }));
 
 test('the apps are checked on GitHub or on GitLab, and one of them blocks', () => {
@@ -716,26 +718,51 @@ test('the apps are checked on GitHub or on GitLab, and one of them blocks', () =
     expect([ci[job].extends, ci[job].rules, ci[job].allow_failure, ci[job].when]).toEqual(['.spec-apps', undefined, undefined, undefined]);
   }
 
-  const mirrored = {
-    GH_ACTIONS_READ_TOKEN: 'read', CI_PIPELINE_SOURCE: 'merge_request_event', CI_MERGE_REQUEST_EVENT_TYPE: 'detached',
-    CI_PROJECT_ID: '89', CI_MERGE_REQUEST_PROJECT_ID: '89', CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '89',
-  };
-  const { if: condition, ...waits } = ruleFor(wait.rules, mirrored);
-  expect(waits).toEqual({});
-  expect(ruleFor(ci['.spec-apps'].rules, mirrored)).toEqual({ if: condition, when: 'manual', allow_failure: true });
+  // The rule for branches leaves it to these which other pipelines there are.
+  expect(ci.workflow.rules).toEqual([
+    { if: '$CI_PIPELINE_SOURCE == "merge_request_event"' },
+    { if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"' },
+    { if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"' },
+  ]);
 
-  for (const variables of [
-    { GH_ACTIONS_READ_TOKEN: 'read', CI_PROJECT_ID: '89', CI_PIPELINE_SOURCE: 'push' },
-    { GH_ACTIONS_READ_TOKEN: 'read', CI_PROJECT_ID: '89', CI_PIPELINE_SOURCE: 'web' },
-    { GH_ACTIONS_READ_TOKEN: 'read', CI_PROJECT_ID: '89', CI_PIPELINE_SOURCE: 'api' },
-    { ...mirrored, GH_ACTIONS_READ_TOKEN: undefined },
-    { ...mirrored, GH_ACTIONS_READ_TOKEN: '' },
-    { ...mirrored, CI_MERGE_REQUEST_EVENT_TYPE: 'merged_result' },
-    { ...mirrored, CI_MERGE_REQUEST_EVENT_TYPE: 'merge_train' },
-    // A merge request from a fork, with its pipeline here and in the fork.
-    { ...mirrored, CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '90' },
-    { ...mirrored, CI_PROJECT_ID: '90', CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '90' },
-  ]) {
+  const project = { GH_ACTIONS_READ_TOKEN: 'read', CI_PROJECT_ID: '89', CI_PROJECT_PATH: 'flying-dice/nc/neocloud-apps' };
+  const fork = { CI_PROJECT_ID: '90', CI_PROJECT_PATH: 'someone/neocloud-apps' };
+  const mergeRequest = {
+    ...project, CI_PIPELINE_SOURCE: 'merge_request_event', CI_MERGE_REQUEST_EVENT_TYPE: 'detached',
+    CI_MERGE_REQUEST_PROJECT_ID: '89', CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '89', CI_MERGE_REQUEST_SOURCE_BRANCH_NAME: 'fix/notes',
+  };
+  const branches = [
+    { ...project, CI_PIPELINE_SOURCE: 'push', CI_COMMIT_BRANCH: 'main' },
+    ...['web', 'api'].flatMap(source => ['main', 'fix/notes'].map(branch => ({ ...project, CI_PIPELINE_SOURCE: source, CI_COMMIT_BRANCH: branch }))),
+  ];
+
+  for (const variables of [mergeRequest, ...branches]) {
+    const { if: condition, ...waits } = ruleFor(wait.rules, variables);
+    expect(waits).toEqual({});
+    expect(ruleFor(ci['.spec-apps'].rules, variables)).toEqual({ if: condition, when: 'manual', allow_failure: true });
+  }
+
+  const unsupported = [
+    ...[mergeRequest, ...branches].flatMap(variables => [
+      { ...variables, GH_ACTIONS_READ_TOKEN: undefined },
+      { ...variables, GH_ACTIONS_READ_TOKEN: '' },
+      { ...variables, ...fork },
+    ]),
+    // A tag, for which GitLab sets no branch.
+    ...['web', 'api'].map(source => ({ ...project, CI_PIPELINE_SOURCE: source, CI_COMMIT_TAG: 'v1' })),
+    ...[
+      { CI_MERGE_REQUEST_EVENT_TYPE: 'merged_result' },
+      { CI_MERGE_REQUEST_EVENT_TYPE: 'merge_train' },
+      { CI_MERGE_REQUEST_SOURCE_BRANCH_NAME: undefined },
+      { CI_MERGE_REQUEST_SOURCE_BRANCH_NAME: '' },
+      // From a fork, with its pipeline here and in the fork, and within the fork.
+      { CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '90' },
+      { ...fork, CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '90' },
+      { ...fork, CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '90', CI_MERGE_REQUEST_PROJECT_ID: '90' },
+      // The rule for branches doesn't take what the one for merge requests refused.
+    ].flatMap(change => [{}, { CI_COMMIT_BRANCH: 'fix/notes' }].map(branch => ({ ...mergeRequest, ...change, ...branch }))),
+  ];
+  for (const variables of unsupported) {
     expect(ruleFor(wait.rules, variables)).toBeUndefined();
     expect(ruleFor(ci['.spec-apps'].rules, variables)).toEqual({ when: 'on_success' });
   }
