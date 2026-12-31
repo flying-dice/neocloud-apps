@@ -1,12 +1,11 @@
 {
   "app": "processes",
   "name": "Processes",
-  "description": "Inspect the processes and resource use of the attached machine.",
+  "description": "A machine's processes and resource use. NeoCloud offers apps neither, so this host shows none.",
   "version": "0.1.0-fleet.1",
   "entry": "main.luau",
   "apis": [
-    "neocloud:http",
-    "@neoc/task"
+    "@neocloud/http"
   ],
   "resource_allowlist": [
     "kv://apps/registry"

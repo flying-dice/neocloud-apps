@@ -16,6 +16,8 @@ interface AppState {
   phase: Phase;
   /** The last reading failed: the one before it is still shown (story 013). */
   stale: boolean;
+  /** The node's own sentence when it can't give readings at all (story 017); null when it just didn't answer. */
+  problem: string | null;
   place: Place | null;
   /** The open program's identity: one per window (story 009). */
   selection: string | null;
@@ -39,7 +41,7 @@ interface AppState {
 }
 
 export const app: AppState = $state({
-  processes: [], machine: null, phase: 'loading', stale: false,
+  processes: [], machine: null, phase: 'loading', stale: false, problem: null,
   place: 'processes', selection: null, part: null,
   query: '', sort: 'cpu', interval: 2,
   outcomes: {}, quit: {}, confirming: null, chosen: 0, ending: false,
@@ -94,8 +96,11 @@ async function read() {
     app.machine = machine;
     app.phase = 'ready';
     app.stale = false;
+    app.problem = null;
   } catch (error) {
     console.warn('The reading failed:', error);
+    const { code, message } = error as ApiError;
+    app.problem = code === 'unsupported' ? message : null;
     // The last good reading stays (story 013); with none, the readings are unavailable.
     if (app.phase === 'ready') app.stale = true; else app.phase = 'unreachable';
   }

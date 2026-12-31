@@ -1,117 +1,62 @@
--- Services: the machine's services, read through the service_manager module. Every service the manager has is
--- listed. Read-only here: nothing starts, stops, registers or edits a service, and no agent surface exists.
-local http = require("neocloud:http")
-local service_manager = require("@service_manager")
+-- Services: the page, and an API that says why there are no services to show. NeoCloud gives apps no service manager, so
+-- every service route answers 501 before it reads the request or changes anything. The code is the one the window knows
+-- as "No Service Manager" (story 012): an answer with its reason, and nothing offered that can't be done.
+local http = require("@neocloud/http")
 
--- Show up on the NeoCloud desktop (flying-dice/neocloud-apps owns the shared `registry` namespace and this app
--- allowlists its URI in neocloud.json). The entry updates whenever the app loads.
-pcall(function()
-	require("kv://apps/registry"):put("services", {
-		title = "Services", url = "/apps/services/", icon = "gear_alt", color = "#5b5fc7",
-		description = "Status of this machine's background services.",
-	})
-end)
+-- Show up on the desktop (flying-dice/neocloud-apps): it owns the `registry` KV namespace and shares it with every app,
+-- and this app allowlists its URI in neocloud.json. The entry updates whenever the app loads.
+do
+	local ok, problem = pcall(function()
+		require("kv://apps/registry"):put("services", {
+			title = "Services",
+			url = "/apps/services/",
+			icon = "gear_alt",
+			color = "#5b5fc7",
+			description = "Background services. This NeoCloud host can't read them.",
+		})
+	end)
+	if not ok then
+		print("not on the desktop: " .. tostring(problem))
+	end
+end
 
-local headers = { ["cache-control"] = "no-store" }
+local HEADERS = { ["cache-control"] = "no-store" }
 
 local function reply(status, payload)
-	return http.response(status, payload, headers)
+	return http.response(status, payload, HEADERS)
 end
 
-local statuses = { not_found = 404, permission_denied = 403, invalid_input = 422, unsupported = 501 }
-local function module_failure(err)
-	if err.kind == "unavailable" then
-		return reply(503, { status = "unavailable", code = "service-provider-unavailable", error = err.message })
-	end
-	return reply(statuses[err.kind] or 502, { error = err.message, code = err.kind })
+local function unsupported()
+	return reply(501, {
+		status = "unavailable",
+		code = "service-provider-unavailable",
+		error = "This NeoCloud host doesn’t let apps read or change the machine’s services. "
+			.. "Use the machine’s own service manager instead, such as systemctl.",
+	})
 end
 
-local manager, kind
-local function open()
-	if not manager then
-		local opened, err = service_manager.manager()
-		if not opened then
-			return nil, err
-		end
-		manager, kind = opened, opened:capabilities().kind
-	end
-	return manager
-end
-
--- The window's words for a state (systemd's ActiveState and SubState).
-local active = { running = "active", paused = "active", stopped = "inactive", failed = "failed", starting = "activating", stopping = "deactivating" }
-local restart = { never = "never", always = "always", on_failure = "on-failure" }
-
--- systemd's labels are units without `.service`; the window names the unit.
-local function unit_of(label)
-	return if kind == "systemd" then label .. ".service" else label
-end
-
-local function summary(service)
-	return {
-		unit = unit_of(service.label), ok = true, description = service.description,
-		active = active[service.state], sub = if service.state == "paused" then "paused" else nil,
-		detail = service.state_detail,
-		enabled = if service.autostart == nil then nil elseif service.autostart then "enabled" else "disabled",
-	}
-end
-
--- The definition too. Environment values can be credentials: only the variable names are shown.
-local function record(service)
-	local row = summary(service)
-	row.program, row.arguments, row.working_directory = service.program, service.args, service.working_directory
-	row.user, row.defined_in, row.restart_policy = service.user, service.path, restart[service.restart or ""]
-	if service.environment then
-		local names = {}
-		for name in service.environment do
-			table.insert(names, name)
-		end
-		table.sort(names)
-		row.environment = names
-	end
-	return row
-end
+local routes = {
+	{ pattern = "^/api/health$", methods = {
+		GET = function()
+			return { status = "ok" }
+		end,
+	} },
+	{ pattern = "^/api/services$", methods = { GET = unsupported, POST = unsupported } },
+	{ pattern = "^/api/services/[^/]+$", methods = { GET = unsupported, PATCH = unsupported, DELETE = unsupported } },
+	{ pattern = "^/api/services/[^/]+/start$", methods = { POST = unsupported } },
+	{ pattern = "^/api/services/[^/]+/stop$", methods = { POST = unsupported } },
+	{ pattern = "^/api/services/[^/]+/restart$", methods = { POST = unsupported } },
+}
 
 http.on_request(function(req)
-	if req.method == "GET" and req.path == "/api/health" then
-		return { status = "ok" }
+	for _, route in routes do
+		if req.path:match(route.pattern) then
+			local handler = route.methods[req.method]
+			if handler then
+				return handler()
+			end
+			return reply(405, { error = "That method isn't allowed here.", code = "method-not-allowed" })
+		end
 	end
-	if req.path:sub(1, 5) ~= "/api/" then
-		return http.response(404, { error = "Not found." })
-	end
-	if req.method == "GET" and req.path == "/api/services" then
-		local m, err = open()
-		if not m then
-			return module_failure(err)
-		end
-		local list, problem = m:list()
-		if not list then
-			return module_failure(problem)
-		end
-		local services = {}
-		for _, service in list do
-			table.insert(services, summary(service))
-		end
-		return reply(200, { manager = { available = true, kind = kind }, services = services })
-	end
-	local unit = req.path:match("^/api/services/([^/]+)$")
-	if req.method == "GET" and unit then
-		if #unit > 140 or not unit:match("^[%w:_.@%-]+$") then
-			return reply(422, { error = "That is not a service name.", code = "bad-service" })
-		end
-		local m, err = open()
-		if not m then
-			return module_failure(err)
-		end
-		local label = if kind == "systemd" then unit:gsub("%.service$", "") else unit
-		local service, problem = m:get(label)
-		if problem then
-			return module_failure(problem)
-		end
-		if not service then
-			return reply(404, { error = unit .. " is not there any more.", code = "not_found" })
-		end
-		return reply(200, record(service))
-	end
-	return http.response(404, { error = "Not found." })
+	return reply(404, { error = "Not found." })
 end)

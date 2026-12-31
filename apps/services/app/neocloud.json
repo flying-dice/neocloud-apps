@@ -1,11 +1,11 @@
 {
   "app": "services",
   "name": "Services",
-  "description": "Inspect the background services of the attached machine.",
+  "description": "A machine's background services. NeoCloud offers apps no service manager, so this host shows none.",
   "version": "0.1.0-fleet.1",
   "entry": "main.luau",
   "apis": [
-    "neocloud:http"
+    "@neocloud/http"
   ],
   "resource_allowlist": [
     "kv://apps/registry"

@@ -12,9 +12,22 @@ laid out as `apps/notes-svelte`; `bun run test:spec` checks it against the proto
 - `requirements/prototype/`: the SwiftUI prototype for iPhone and iPad, the design. `bun run spec:extract` captures its
   screens into `requirements/prototype/spec/` (iPhone 16 Pro and iPad (7th generation), dark); the light baselines are
   in `requirements/prototype/screens/`.
-- `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`). It only reads services today (story 015).
+- `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`). It can't reach any services on NeoCloud
+  ([below](#what-works-on-neocloud)).
 - `src/`: the web UI. `tests/spec/`: the UI spec, with the prototype's sample data as the API's answers (`fixtures.js`).
 - `bun run dev` for the dev server, `bun run build` for the release build, `bun run check` to type-check.
+
+## What works on NeoCloud
+
+**No service can be read or changed.** NeoCloud's host gives apps no service manager, and the native `service_manager`
+module that Services used doesn't load there. What is left is the page, its entry on the desktop and an API that says
+so. The list shows "No Service Manager" with the host's sentence, and New Service is greyed.
+
+`GET api/health` answers 200 `{ "status": "ok" }`. Every route under [The API](#the-api), reads and changes, answers 501
+`{ "status": "unavailable", "code": "service-provider-unavailable", "error" }` before the request is read, so nothing is
+ever started, stopped, changed, registered or unregistered. Browsing and reading services (stories 001 to 004, 011 and
+015) and changing them (005 to 009) are therefore not available. The web UI for them is kept, and the UI spec plays it
+against sample data, which doesn't mean that it works on this host.
 
 ## How it's built
 
@@ -35,11 +48,11 @@ busy service's description is made inert inside a disabled row (`src/fields.ts`,
 
 ### The API
 
-The reads are served today: `GET api/services` (`{ manager, services }`, a 503 with code
-`service-provider-unavailable` when there is no manager) and `GET api/services/<unit>` (the definition). The web UI
-also speaks the change routes the change stories (005 to 009) need, and offers them only when the manager says
-`changes: true`. The backend doesn't send it yet, so the deployed app reads as decision 005 says (no action rows,
-New Service greyed, one footer saying why).
+This is what the web UI speaks, for a host with a service manager. On NeoCloud each route answers 501, as
+[above](#what-works-on-neocloud). The reads are `GET api/services` (`{ manager, services }`, or an error with code
+`service-provider-unavailable` when there is no manager) and `GET api/services/<unit>` (the definition). The changes are
+the routes that stories 005 to 009 need, and the web UI offers them only when the manager says `changes: true`.
+Without it, the app reads as decision 005 says (no action rows, New Service greyed, one footer saying why).
 
 - `POST api/services/<unit>/start|stop|restart`, `PATCH api/services/<unit>` (`enabled`, `restart_policy`,
   `description`), `POST api/services` (a registration), `DELETE api/services/<unit>`: each answers the service's record
