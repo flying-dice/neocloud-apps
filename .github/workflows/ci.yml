@@ -6,9 +6,10 @@ on:
     branches: ['**']
 permissions:
   contents: read
-# A newer push to a branch stops the run before it. On main, a run that has started ends.
+# A newer push to a branch stops the run before it. On main, each commit has its own group, because GitLab waits for the run
+# of each, and in a shared group a newer run replaces one that hasn't started, also without cancel-in-progress.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
