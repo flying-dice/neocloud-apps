@@ -10,14 +10,15 @@
    *
    * `value`, `placeholder`, `oninput(text)`, `onsend()`, `onstop()`, `disabled`.
    * `menu`: the + button's pull-down (menus.js: actions, checked choices and submenus, such as attachments, an
-   *   agent's effort and its permission mode); `menuLabel` its accessible name.
+   *   agent's effort and its permission mode); `menuLabel` its accessible name; `menuDisabled` when it differs from
+   *   `disabled` (a chat's settings can change while nothing can be sent).
    * `dictation`: the grey microphone in the empty field, as Messages. Tapping it dictates into the field (the
    *   browser's speech recognition), or calls `ondictate()` when given; it turns red while listening.
    * `attachments`: [{ id, title }] shown as chips above the field, each with ✕ (`onremove(attachment)`).
    * `error`: a line in red under the composer (`ondictateerror(message)` reports dictation's).
    */
   let { value = '', placeholder = 'Message', oninput = undefined, onsend = undefined, onstop = undefined, working = false, disabled = false,
-    menu = undefined, menuLabel = 'More', dictation = false, ondictate = undefined, attachments = [], onremove = undefined, error = '',
+    menu = undefined, menuLabel = 'More', menuDisabled = undefined, dictation = false, ondictate = undefined, attachments = [], onremove = undefined, error = '',
     testids = {}, class: className = '', ...rest } = $props();
 
   const plus = options => button => {
@@ -68,9 +69,10 @@
   {/if}
   {#if menu}
     <nc-button class="plus" {@attach attrs({ configuration: 'gray' })} image="plus" tint-color="secondaryLabel" corner-style="capsule" aria-label={menuLabel}
-      disabled={disabled || undefined} data-testid={testids.menu} {@attach plus(menu)}></nc-button>
+      disabled={(menuDisabled ?? disabled) || undefined} data-testid={testids.menu} {@attach plus(menu)}></nc-button>
   {/if}
-  <div class="field" class:disabled>
+  <!-- Not dimmed while working: Stop is in it, and still works when nothing can be sent. -->
+  <div class="field" class:disabled={disabled && !working}>
     <nc-text-field border-style="none" {placeholder} return-key-type="send" aria-label={disabled ? placeholder : 'Message'}
       disabled={disabled || undefined} data-testid={testids.field} {@attach field(value)}></nc-text-field>
     {#if working}

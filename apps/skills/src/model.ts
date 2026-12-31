@@ -27,13 +27,17 @@ export const orderedFiles = (skill: Skill): SkillFile[] =>
   [...skill.files].sort((a, b) => (isMain(b) ? 1 : 0) - (isMain(a) ? 1 : 0) || byName(a.path, b.path));
 export const mainFile = (skill: Skill | null): SkillFile | undefined => skill?.files.find(isMain);
 
-/** The text after SKILL.md's front matter (the lines between two `---` at its top): what Preview renders. */
+/**
+ * The text after SKILL.md's front matter (the lines between two `---` at its top): what Preview renders. As `split` and
+ * `read` in app/frontmatter.luau: the closing `---` starts its line, because an indented one is a line of a text under
+ * `|` or `>`. The spaces are those of Luau's `%s`, which are fewer than those of `\s` and `trim()`.
+ */
 export function withoutFrontMatter(text: string): string {
   const lines = text.split('\n');
-  if (lines[0]?.trim() !== '---') return text;
-  const end = lines.findIndex((line, index) => index > 0 && line.trim() === '---');
+  if (!/^[ \t\v\f\r]*---[ \t\v\f\r]*$/.test(lines[0])) return text;
+  const end = lines.findIndex((line, index) => index > 0 && /^---[ \t]*\r?$/.test(line));
   if (end < 0) return text;
-  return lines.slice(end + 1).join('\n').replace(/^\n+|\n+$/g, '');
+  return lines.slice(end + 1).join('\n').replace(/^[ \t\v\f\r\n]*\n/, '');
 }
 
 const title = (key: string): string => key.charAt(0).toUpperCase() + key.slice(1);

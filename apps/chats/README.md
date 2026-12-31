@@ -33,8 +33,9 @@ These answer 501 with `{ "error": … }`, before anything is written:
 | Images, Keychain items and skills to choose from (`GET /api/choices`) | No Docker, and no calls between the backends of apps |
 | Attaching a Keychain item that the assistant didn't have before | No Keychain. An edit can keep the references that are stored, which are names and never values |
 
-`providers` in `GET /api/agents` says for each kind that it isn't supported, and why. The page shows that and turns the
-composer off. A plain environment variable is stored as it is typed, and is no place for a secret.
+`providers` in `GET /api/agents` says for each kind that it isn't supported, and why. The page shows that, turns
+sending off and doesn't poll. A chat's permission mode and effort can still be changed from the composer's + menu, and
+Stop still ends a turn left open. A plain environment variable is stored as it is typed, and is no place for a secret.
 
 The host starts an app with an empty database of its own: the chats and assistants of the legacy host aren't copied. The
 tables and the KV keys are the same as there.

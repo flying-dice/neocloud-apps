@@ -199,6 +199,105 @@ test.describe('Compose messages', () => {
   });
 });
 
+test.describe('Chats whose assistant can’t run here', () => {
+  const reason = 'This server can’t run containers.';
+  // The board with these `providers`, and the requests the page makes.
+  async function openChats(page, { providers = { container: { supported: false, reason } }, working = false, intercept } = {}) {
+    const requests = [];
+    let board;
+    const api = await open(page, 'list', {
+      seed(fixture) { board = fixture; if (working) fixture('PATCH', 'chats/14', { working: true }); },
+      intercept(method, path) {
+        requests.push(method + ' ' + path);
+        return path === 'agents' ? { ...board('GET', 'agents'), providers } : intercept?.(method, path);
+      },
+    });
+    const reads = () => requests.filter(request => request === 'GET chats/14').length;
+    const writes = () => requests.filter(request => !request.startsWith('GET '));
+    // Longer than two polls.
+    const expectNoPolling = async () => {
+      const before = reads();
+      await page.waitForTimeout(2500);
+      expect(reads()).toBe(before);
+    };
+    return { api, reads, writes, expectNoPolling };
+  }
+
+  test('An imported working chat isn’t polled, and Stop ends its turn', async ({ page }) => {
+    const { api, reads, writes, expectNoPolling } = await openChats(page, { working: true });
+    // Once for the list.
+    await expect.poll(reads).toBe(1);
+    await expectNoPolling();
+    await page.getByTestId('chat-14').click();
+    await expect(page.getByText(reason)).toBeVisible();
+    // And once on opening it.
+    await expect.poll(reads).toBe(2);
+    await expectNoPolling();
+    await page.getByTestId('composer-stop').click();
+    await expect.poll(() => api('GET', 'chats/14').working).toBe(false);
+    await expect(page.getByTestId('composer-stop')).toBeHidden();
+    await expectNoPolling();
+    expect(writes()).toEqual(['POST chats/14/cancel']);
+  });
+
+  for (const [name, providers] of [['No providers', null], ['An unsupported provider without a reason', { container: { supported: false } }]]) {
+    test(name + ' leaves the chat unavailable', async ({ page }) => {
+      const { reads, expectNoPolling } = await openChats(page, { providers, working: true });
+      await page.getByTestId('chat-14').click();
+      await expect(page.getByText('This assistant can’t chat on this node.')).toBeVisible();
+      await expect(field(page)).toBeDisabled();
+      await expect.poll(reads).toBe(2);
+      await expectNoPolling();
+    });
+  }
+
+  test('A run the server can’t do isn’t polled', async ({ page }) => {
+    const error = 'This server can’t run assistants.';
+    const { reads, expectNoPolling } = await openChats(page, { providers: { container: { supported: true } },
+      intercept: (_, path) => path.endsWith('/run') ? { status: 501, body: { error } } : undefined });
+    await page.getByTestId('chat-14').click();
+    await expect.poll(reads).toBe(2);
+    await field(page).fill('Sample request');
+    await page.getByTestId('composer-send').click();
+    await expect(page.getByRole('alert')).toHaveText(error);
+    await expectNoPolling();
+    await expect(page.getByTestId('composer-stop')).toBeVisible();
+  });
+
+  test('Permission mode and effort are saved while sending stays off', async ({ page }) => {
+    const { api, writes } = await openChats(page);
+    const menu = page.getByTestId('composer-menu');
+    const choose = async (setting, value) => {
+      await menu.click();
+      await page.getByRole('menuitem', { name: setting }).click();
+      await page.getByRole('menuitemradio', { name: value, exact: true }).click();
+      await expect(page.getByRole('menuitemradio')).toHaveCount(0);
+    };
+    await page.getByTestId('chat-14').click();
+    await expect(page.getByText(reason)).toBeVisible();
+    await expect(field(page)).toBeDisabled();
+    await menu.click();
+    await expect(page.getByRole('menuitem', { name: 'Permission Mode' })).toBeVisible();
+    for (const name of ['Slash Commands', 'Add Folder', 'Add Files or Photos']) {
+      await expect(page.getByRole('menuitem', { name })).toHaveCount(0);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menuitem')).toHaveCount(0);
+    await choose('Permission Mode', 'Plan');
+    await expect.poll(() => api('GET', 'chats/14').mode).toBe('Plan');
+    await choose('Effort', 'High');
+    await expect.poll(() => api('GET', 'chats/14').effort).toBe('High');
+    await expect(field(page)).toBeDisabled();
+    await expect(page.getByTestId('composer-send')).toHaveCount(0);
+    expect(writes()).toEqual(['PATCH chats/14', 'PATCH chats/14']);
+    await page.reload();
+    await page.getByTestId('chat-14').click();
+    await menu.click();
+    await expect(page.getByRole('menuitem', { name: 'Permission Mode' })).toContainText('Plan');
+    await expect(page.getByRole('menuitem', { name: 'Effort' })).toContainText('High');
+  });
+});
+
 test.describe('Inspect conversations', () => {
   test('Saving a trimmed group name survives a fresh load', async ({ page }) => {
     const api = await open(page, 'group-details');

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openScreen, prototypeScreens } from '@neocloud/tooling/prototype-spec';
+import { withoutFrontMatter } from '../../src/model.ts';
 import { skillsApi } from './fixtures.js';
 
 async function open(page, id, device) {
@@ -141,6 +142,27 @@ test('Edit a file › save only the open file and return to reading', async ({ p
   await page.getByTestId('editor-save').click();
   await expect(page.getByText('Ready', { exact: true })).toBeVisible();
   expect(api('GET', 'skills/1').files).toEqual([{ ...files[0], text: '# Draft\n\nReady', revision: 2 }, ...files.slice(1)]);
+});
+
+test.describe('Edit a file › preview only what is behind the front matter', () => {
+  for (const [style, name] of [['>', 'folded'], ['|', 'literal']]) {
+    test(`with an indented --- in ${name} text`, async ({ page }) => {
+      await open(page, 'editor');
+      await editor(page).fill(`---\ndescription: ${style}\n  First\n  ---\n  Hidden\ntags: [release]\n--- \t\n\n# Shown\n`);
+      await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+      await expect(page.getByTestId('editor').getByRole('heading', { name: 'Shown', exact: true })).toBeVisible();
+      await expect(page.getByTestId('editor').locator('.markdown')).toHaveText('Shown');
+    });
+  }
+
+  // A text field has no Windows line ends, so these go to the rule itself. scripts/neoc2.host.test.mjs compares it with the backend.
+  test('with Windows line ends, at the end of the file, and without a closing line', () => {
+    expect(withoutFrontMatter('---\r\ndescription: |\r\n  First\r\n  ---\r\n  last\r\n---\t \r\n\r\n# Shown\r\n')).toBe('# Shown\r\n');
+    expect(withoutFrontMatter('---\ntags: [release]\n---')).toBe('');
+    expect(withoutFrontMatter('---\r\ntags: [release]\r\n--- ')).toBe('');
+    const open = '---\ntags: [release]\n  ---\n# Shown\n';
+    expect(withoutFrontMatter(open)).toBe(open);
+  });
 });
 
 test('Copy a file’s text › include all front matter without editing', async ({ page }) => {

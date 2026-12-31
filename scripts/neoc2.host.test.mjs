@@ -5,7 +5,10 @@
 // them, and an operation that this host can't do has to answer 501 before it touches any data: with SQL first, it would be a 500.
 
 import { afterEach, expect, test } from 'bun:test';
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { withoutFrontMatter } from '../apps/skills/src/model.ts';
 import { APPS, ROOT } from './neoc2-stage.mjs';
 
 const PROGRAM = process.env.NEOC2_HOST_BIN;
@@ -97,9 +100,9 @@ const running = [];
 afterEach(() => { for (const server of running.splice(0)) server.kill(); });
 
 /** Starts an app and returns its URL, which ends with a `/`. An app that doesn't start is an error with what neocloud says. */
-async function start(folder) {
+async function start(folder, home = join(ROOT, 'apps', folder, 'app')) {
   // Nothing of this environment, above all no database: `dev` would use the data of the app that is deployed there.
-  const server = Bun.spawn([PROGRAM, 'dev', '--listen', '127.0.0.1:0', join(ROOT, 'apps', folder, 'app')], {
+  const server = Bun.spawn([PROGRAM, 'dev', '--listen', '127.0.0.1:0', home], {
     env: { PATH: process.env.PATH ?? '' }, stdin: 'ignore', stdout: 'pipe', stderr: 'pipe',
   });
   running.push(server);
@@ -153,4 +156,59 @@ test('Containers says that there is no Docker, and offers no operation on it', a
   const url = await start('containers');
   const answer = await (await send(`${url}api/workspace/docker`)).json();
   expect(answer).toMatchObject({ supported: false, operations: [], reason: expect.stringMatching(/\w+ \w+/) });
+}, LONGEST_START + 20_000);
+
+/** An app of this test only, around the real frontmatter.luau: every route of Skills itself starts with SQL. */
+const READER = `local http = require("@neocloud/http")
+local json = require("@neocloud/json")
+local frontmatter = require("./frontmatter")
+http.on_request(function(req)
+	local front = frontmatter.read(req:json():get("text"))
+	local tags = json.array()
+	for _, tag in front.tags do tags:push(tag) end
+	local answer = json.object()
+	answer:set("present", front.present)
+	answer:set("description", front.description)
+	answer:set("tags", tags)
+	answer:set("markdown", front.markdown)
+	if front.problem then answer:set("problem", front.problem.message) end
+	return answer
+end)
+`;
+
+test('Skills ends front matter only at a --- that starts its line, and its page hides the same lines', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'neoc2-host-test-'));
+  try {
+    writeFileSync(join(home, 'neocloud.json'), JSON.stringify({ app: 'frontmatter', name: 'Front matter', version: '0.0.0-dev', apis: ['@neocloud/http', '@neocloud/json'] }));
+    writeFileSync(join(home, 'main.luau'), READER);
+    copyFileSync(join(ROOT, 'apps/skills/app/frontmatter.luau'), join(home, 'frontmatter.luau'));
+    const url = await start('frontmatter', home);
+
+    const block = style => `---\ndescription: ${style}\n  First\n  ---\n  last\ntags: [release, quality]\n---\n\n# Body\n`;
+    const tags = ['release', 'quality'];
+    const none = text => ({ present: false, description: '', tags: [], markdown: text });
+    const unclosed = '---\ntags: [release]\n  ---\n# Body\n';
+    const marked = `\ufeff${block('>')}`;
+    for (const [text, expected] of [
+      [block('>'), { present: true, description: 'First --- last\n', tags, markdown: '# Body\n' }],
+      [block('|'), { present: true, description: 'First\n---\nlast\n', tags, markdown: '# Body\n' }],
+      [block('|').replaceAll('\n', '\r\n'), { present: true, description: 'First\n---\nlast\n', tags, markdown: '# Body\r\n' }],
+      ['---\ntags: [release]\n--- \t\n# Body\n', { present: true, description: '', tags: ['release'], markdown: '# Body\n' }],
+      ['---\r\ntags: [release]\r\n---\t \r\n# Body\r\n', { present: true, description: '', tags: ['release'], markdown: '# Body\r\n' }],
+      ['---\ntags: [release]\n---', { present: true, description: '', tags: ['release'], markdown: '' }],
+      ['---\r\ntags: [release]\r\n--- ', { present: true, description: '', tags: ['release'], markdown: '' }],
+      [unclosed, none(unclosed)],
+      // Luau's %s has no byte order mark, so this is no front matter for either of them.
+      [marked, none(marked)],
+    ]) {
+      const response = await send(`${url}api/read`, 'POST', {}, { text });
+      expect([text, response.status]).toEqual([text, 200]);
+      expect([text, await response.json()]).toEqual([text, expected]);
+      expect([text, withoutFrontMatter(text)]).toEqual([text, expected.markdown]);
+    }
+  } finally {
+    // Before its files go: Windows keeps the folder of a program that still runs.
+    for (const server of running.splice(0)) { server.kill(); await server.exited; }
+    rmSync(home, { recursive: true, force: true });
+  }
 }, LONGEST_START + 20_000);

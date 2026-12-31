@@ -346,7 +346,8 @@ end
 -- ---- the file ----
 
 -- The lines between two `---` at the top, and the text behind them. As `withoutFrontMatter` in src/model.ts, so that the
--- app hides exactly what is read here. nil without them.
+-- app hides exactly what is read here. nil without them. The closing one starts its line: an indented `---` is a line of a
+-- text under `|` or `>`.
 local function split(text)
 	local first, from = text:match("^([^\n]*)\n()")
 	if not first or trim(first) ~= "---" then
@@ -357,7 +358,7 @@ local function split(text)
 		local stop = text:find("\n", from, true) or #text + 1
 		local line = text:sub(from, stop - 1):gsub("\r$", "")
 		from = stop + 1
-		if trim(line) == "---" then
+		if line:match("^%-%-%-[ \t]*$") then
 			return lines, text:sub(from)
 		end
 		table.insert(lines, line)
