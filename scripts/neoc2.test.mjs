@@ -204,9 +204,9 @@ test('a manifest that asks for what the host has not is refused, not changed', (
   expect(() => readApp('notes', root)).toThrow('neocloud.json: ');
 });
 
-test('native modules are refused by name', () => {
-  write('apps/notes/app/loom.config.luau', 'return { neoc = { allow = { "bollard", "keyring" } } }');
-  expect(() => readApp('notes', root)).toThrow('bollard, keyring');
+test('a Loom config and native modules are refused', () => {
+  write('apps/notes/app/loom.config.luau', 'return {}');
+  expect(() => readApp('notes', root)).toThrow('loom.config.luau: the NeoC2 host has no Loom packages');
   rmSync(join(root, 'apps/notes/app/loom.config.luau'));
   write('apps/notes/app/native/dns.so', BINARY);
   expect(() => stageNotes()).toThrow('native/dns.so');
@@ -783,7 +783,7 @@ test('GitHub runs the checks of GitLab on every branch, and can only read', () =
   });
   expect(text).not.toMatch(/secrets[.[]|github\.token|GITHUB_TOKEN|continue-on-error/);
 
-  expect(Object.keys(workflow.jobs)).toEqual(['app']);
+  expect(Object.keys(workflow.jobs)).toEqual(['app', 'host']);
   const { steps, ...job } = workflow.jobs.app;
   expect(job).toEqual({
     if: 'github.event.deleted == false', name: '${{ matrix.app }}', 'runs-on': 'ubuntu-24.04', container: ci.default.image,
@@ -812,6 +812,55 @@ test('GitHub runs the checks of GitLab on every branch, and can only read', () =
     with: { name: 'spec-${{ matrix.app }}', path: expect.any(String), 'retention-days': 3, overwrite: true },
   });
   expect(upload.with.path.trim().split('\n')).toEqual(ci.spec.artifacts.paths.map(path => path.replace('$APP', '${{ matrix.app }}')));
+});
+
+/** The lines of a file without its comments and empty lines. */
+const linesOf = path => readFileSync(join(ROOT, path), 'utf8').split(/\r?\n/).filter(line => line && !line.startsWith('#'));
+
+test('GitHub runs the handlers in the official image, and that blocks', () => {
+  const { app, host } = YAML.parse(readFileSync(WORKFLOW, 'utf8')).jobs;
+  const { scripts } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  // Exactly this: no condition but that of the apps, no container, and nothing that lets it fail.
+  expect(host).toEqual({
+    if: app.if, name: 'handlers', 'runs-on': 'ubuntu-24.04', 'timeout-minutes': 15,
+    steps: [app.steps[0], { run: scripts['neoc2:test:image'] }],
+  });
+  expect(scripts['neoc2:test:image']).toBe('node scripts/neoc2-host-image.mjs');
+  expect(scripts['neoc2:test:host']).toBe('bun test ./scripts/neoc2.host.test.mjs');
+});
+
+test('the image of the host test is the official one, pinned, with Bun and the test only', () => {
+  const { packageManager } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  const [from, bun, ...rest] = linesOf('scripts/neoc2.host.Dockerfile');
+  expect(from).toMatch(/^FROM flyingdice\/neocloud:neoc2-[0-9a-f]{40}@sha256:[0-9a-f]{64}$/);
+  expect(bun).toMatch(/^COPY --from=oven\/bun:[\d.]+@sha256:[0-9a-f]{64} \/usr\/local\/bin\/bun \/usr\/local\/bin\/bun$/);
+  expect(bun).toContain(`oven/${packageManager.replace('@', ':')}@`);
+  expect(rest).toEqual([
+    'WORKDIR /work',
+    'COPY --chown=65532:65532 apps apps',
+    'COPY --chown=65532:65532 scripts scripts',
+    'ENV HOME=/tmp NEOC2_HOST_BIN=/usr/local/bin/neocloud',
+    'USER 65532:65532',
+    'ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/bun", "test", "./scripts/neoc2.host.test.mjs"]',
+    'CMD []',
+  ]);
+  // Everything is left out first, so a new file, such as an .env, doesn't get in by itself.
+  expect(linesOf('scripts/neoc2.host.Dockerfile.dockerignore')).toEqual([
+    '*', '!apps/*/app/neocloud.json', '!apps/*/app/**/*.luau', '!apps/skills/src/model.ts',
+    '!scripts/neoc2-stage.mjs', '!scripts/neoc2.host.test.mjs',
+  ]);
+});
+
+test('the image test has no network, mount or setting of this computer', () => {
+  const source = readFileSync(join(ROOT, 'scripts/neoc2-host-image.mjs'), 'utf8');
+  const calls = [...source.matchAll(/^.*\bdocker\(\[(.*)\], '(?:pipe|inherit)'\)/gm)].map(([, list]) => list);
+  expect(calls).toEqual([
+    "'build', '--quiet', '--file', 'scripts/neoc2.host.Dockerfile', '.'",
+    "'run', '--rm', '--pull=never', '--network=none', '--read-only', '--tmpfs=/tmp', image",
+  ]);
+  // Without BuildKit, Docker doesn't read the list of files above.
+  expect(source).toContain("DOCKER_BUILDKIT: '1'");
+  expect(source).toContain('if (done.status !== 0) process.exit(done.status || 1);');
 });
 
 test('the default branch builds the docs by itself, and only a person publishes them', () => {

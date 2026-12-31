@@ -179,11 +179,7 @@ function checkImports({ apis = [], resource_allowlist: allowlist = [] }, files) 
 /** An app's own files from app/, checked against what the host offers. Needs no build. */
 export function readApp(folder, root = ROOT) {
   const files = readFiles(join(root, 'apps', folder, 'app'));
-  const loom = files.get('loom.config.luau')?.toString('utf8');
-  if (loom !== undefined) {
-    const allowed = /\ballow\s*=\s*\{([^}]*)\}/.exec(loom)?.[1].match(/[\w-]+/g)?.join(', ');
-    throw new Error(`loom.config.luau: the NeoC2 host has no Loom packages${allowed ? `, and loads no native modules (${allowed})` : ''}`);
-  }
+  if (files.has('loom.config.luau')) throw new Error('loom.config.luau: the NeoC2 host has no Loom packages, and loads no native modules');
   if (!files.has('neocloud.json')) throw new Error('there is no app/neocloud.json');
   let manifest;
   try { manifest = JSON.parse(files.get('neocloud.json').toString('utf8')); } catch (error) { throw new Error(`neocloud.json: ${error.message}`); }

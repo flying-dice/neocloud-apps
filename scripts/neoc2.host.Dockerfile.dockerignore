@@ -1,0 +1,7 @@
+# Nothing but what the host test reads: no .env, no Git data, no pages.
+*
+!apps/*/app/neocloud.json
+!apps/*/app/**/*.luau
+!apps/skills/src/model.ts
+!scripts/neoc2-stage.mjs
+!scripts/neoc2.host.test.mjs

@@ -1,5 +1,6 @@
 # The type check and the UI spec of each app with a prototype spec, as `check` and `spec` in .gitlab-ci.yml, whose
-# `github-actions:wait` waits for this run. It publishes nothing.
+# `github-actions:wait` waits for this run. And the handlers of all apps in the official NeoCloud image, which only this
+# workflow runs. It publishes nothing.
 name: NeoCloud apps CI
 on:
   push:
@@ -45,3 +46,15 @@ jobs:
             apps/${{ matrix.app }}/build/spec-report/
           retention-days: 3
           overwrite: true # when a person runs the job again
+
+  # On the runner itself, which has Docker and Node. Bun is in the image of the test.
+  host:
+    if: github.event.deleted == false
+    name: handlers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: node scripts/neoc2-host-image.mjs
