@@ -6,7 +6,6 @@
     "build": "vite build",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "dev": "vite --host 127.0.0.1",
-    "deploy:dev": "cd ../.. && bun scripts/deploy.mjs projects",
     "icons": "bun ../../packages/pwa/app-icon.mjs square_grid_2x2",
     "spec:extract": "bun ../../packages/tooling/prototype-spec/extract.mjs",
     "features:prototype": "bun ../../packages/tooling/prototype-features/run.mjs",

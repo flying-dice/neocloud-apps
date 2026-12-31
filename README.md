@@ -7,6 +7,7 @@ One Bun workspace for the NeoCloud desktop and every app that runs in it. It rep
 | `apps/*` | The apps built the house way (see AGENTS.md): `assistants`, `chats`, `containers`, `dns`, `keychain`, `notebooks`, `notes`, `pages`, `processes`, `projects`, `services`, `skills`, `terminal`, `todos` and the `notes-*` shell demos, and two exceptions built their own way: `desktop`, the launcher, and `pwadebug`, the install-debugging tool. Each keeps its own `app/` (manifest and Luau entry), `src/` and `requirements/`. |
 | `packages/tooling` | `@neocloud/tooling`: the prototype spec tools and their Playwright configuration. |
 | `packages/kit`, `packages/shell`, `packages/pwa`, `packages/docs` | The component kit, the app shell, the install configuration and the developer docs (see AGENTS.md). |
+| `scripts` | The tool that builds, checks and deploys the apps to a NeoCloud server, and its tests. |
 
 ## Working here
 
@@ -22,9 +23,9 @@ Dependency versions the apps share are pinned once, in `workspaces.catalog` in t
 
 `desktop` is the NeoCloud launcher (app id `apps`). The other folder names in `apps/` are the app ids.
 
-## Deploying to NeoC2's NeoCloud host
+## Deploying
 
-Nine apps run there: `desktop`, `notebooks`, `notes`, `projects`, `pwadebug`, `notes-vanilla`, `notes-svelte`, `notes-react` and `notes-vue`. `assistants` stays on the legacy host, because its UI needs Chats.
+All 20 apps run on NeoC2's NeoCloud host, and this is the only way to deploy them:
 
 ```sh
 bun run neoc2:test                            # the offline tests
@@ -32,9 +33,14 @@ bun run neoc2:stage -- --target dev --all     # build, and write build/neoc2/dev
 bun run neoc2:deploy -- --target dev --all    # build and stage again, then upload: only when you mean to
 ```
 
-Name app folders instead of `--all` for some of them. `notebooks`, `notes`, `projects` and `pwadebug` appear on the launcher, so deploy `desktop` before them or in the same command. The `notes-*` demos run without it.
+Name app folders instead of `--all` for some of them. The tool puts them in the right order:
 
-Only a deploy needs settings, from the environment or `.env`:
+- `desktop` first. Every other app but the four `notes-*` demos puts itself on the launcher when it starts, and a deploy fails if it isn't there afterwards.
+- `chats` before `assistants`, whose page uses the API of Chats. `assistants` alone needs a server where Chats answers.
+
+The host gives apps no Docker, terminals, processes, services, credential store, files or outgoing connections. Apps that are about these say so on their page and answer 501 for what they can't do. Each app's README has its list.
+
+Only a deploy needs settings, from the environment or `.env` (copy `.env.example`):
 
 | Target | Needs |
 | --- | --- |
@@ -43,4 +49,33 @@ Only a deploy needs settings, from the environment or `.env`:
 
 The two are separate servers with separate databases. If both tokens are set, they must differ. Neither target stands in for the other, and CI deploys to neither. Tokens never go into a commit.
 
-`bun run deploy:dev` and `deploy:main` are for the legacy host, which still has the other apps. AGENTS.md has the limits of both, under "CI and releases".
+### When a deploy stops
+
+It stops at the first app that fails, never sends an app twice, and ends with what happened to each:
+
+| Line | What it means |
+| --- | --- |
+| Accepted by the server | The server made this version. It stays, also if a check fails after that. |
+| Verified | The version is live, and its page, its handler and its place on the launcher are there. |
+| Not known | The answer doesn't tell whether the app was deployed, such as a 503 of a proxy or a connection that broke. The line has the version that is live now. |
+| Refused | The server didn't take it, and the version before is still live. |
+| Not attempted | Nothing was sent. |
+
+After "Not known", or "Accepted" without "Verified", look at the server before you send that app again.
+
+### Trying the handlers on this computer
+
+`bun run neoc2:test:host` starts each app in a `neocloud` of your own, without a database, and checks that what the host can't do answers 501. Build that from NeoC2's current `main`, because an older one can lack what the apps use:
+
+```sh
+# in a checkout of NeoC2, on an up-to-date main
+cargo build -p neocloud             # makes target/debug/neocloud
+# here, with the path of that checkout
+NEOC2_HOST_BIN=/path/to/neoc2/target/debug/neocloud bun run neoc2:test:host
+```
+
+It runs where that program does, so a Linux build needs Linux or WSL. CI doesn't run it.
+
+## Publishing the developer docs
+
+Each pipeline of `main` builds the docs in its `docs` job and keeps them as an artifact. To publish them on GitLab Pages, start the manual `pages` job of that pipeline. Nothing publishes them by itself.

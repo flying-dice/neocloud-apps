@@ -6,7 +6,6 @@ dist/
 .DS_Store
 
 node_modules/
-*.app.ntar
 
 /app/public/
 /build/storybook/

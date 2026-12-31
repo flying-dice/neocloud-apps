@@ -1,6 +1,8 @@
 // The tests of neoc2:stage and neoc2:deploy. They are offline: the apps are made in a temporary folder, their builds only
 // write files, and the server is a function in place of fetch. Only the last tests read the real apps, and build none.
+// neoc2.host.test.mjs runs the handlers of the real apps, for which it needs a neocloud.
 
+import { YAML } from 'bun';
 import { afterEach, beforeEach, expect, test } from 'bun:test';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { deployTarget } from './neoc2-deploy.mjs';
-import { APPS, ROOT, archivePath, importsOf, readApp, selectApps, stageApp, withoutTokens } from './neoc2-stage.mjs';
+import { APPS, NEEDS, ROOT, archivePath, importsOf, isPublisher, readApp, selectApps, stageApp, withoutTokens } from './neoc2-stage.mjs';
 import { parseArguments, run } from './neoc2.mjs';
 
 const VERSION = '0.0.0-dev.gabc';
@@ -16,8 +18,12 @@ const REGISTRY = 'kv://apps/registry';
 const PAGE = '<!doctype html><title>App</title>';
 const LONG = `assets/${'a'.repeat(60)}/${'b'.repeat(60)}.js`;
 const BINARY = Buffer.from([0, 255, 10, 13, 128]);
-// The apps that register themselves with the launcher. The demos don't.
-const PUBLISHERS = ['notebooks', 'notes', 'projects', 'pwadebug'];
+// The 15 apps that register themselves with the launcher. The demos don't.
+const PUBLISHERS = [
+  'assistants', 'chats', 'containers', 'dns', 'keychain', 'notebooks', 'notes', 'pages', 'processes', 'projects', 'pwadebug',
+  'services', 'skills', 'terminal', 'todos',
+];
+const DEMOS = ['notes-react', 'notes-svelte', 'notes-vanilla', 'notes-vue'];
 
 let root;
 
@@ -26,14 +32,18 @@ function write(path, content) {
   writeFileSync(join(root, path), content);
 }
 
-function writeApp(folder, change = {}, main = 'local http = require("@neocloud/http")\nhttp.on_request(function() end)\n') {
+const PUBLISH = `require("${REGISTRY}"):put("notes", {})\n`;
+const SERVE = 'local http = require("@neocloud/http")\nhttp.on_request(function() end)\n';
+
+function writeApp(folder, change = {}, main = PUBLISHERS.includes(folder) ? PUBLISH + SERVE : SERVE) {
   const id = APPS.get(folder) ?? folder;
-  const resources = id === 'apps' ? { resources: { kv: { registry: { share: '*' } } }, resource_allowlist: [REGISTRY] } : {};
+  const resources = {
+    ...(id === 'apps' && { resources: { kv: { registry: { share: '*' } } } }),
+    ...((id === 'apps' || PUBLISHERS.includes(folder)) && { resource_allowlist: [REGISTRY] }),
+  };
   write(`apps/${folder}/app/neocloud.json`, JSON.stringify({ app: id, version: '0', apis: ['@neocloud/http'], ...resources, ...change }));
   write(`apps/${folder}/app/main.luau`, main);
 }
-
-const writePublishers = () => PUBLISHERS.forEach(folder => writeApp(folder, { resource_allowlist: [REGISTRY] }));
 
 /** In place of Vite. */
 function build(home) {
@@ -86,17 +96,17 @@ test('a target must be named, and only dev and main are targets', () => {
   }
 });
 
-test('only the nine supported apps can be selected, launcher first', () => {
+test('all 20 apps can be selected, the launcher first and each app after those it needs', () => {
   const all = selectApps([], true, root);
+  expect(all).toHaveLength(20);
   expect(all[0]).toBe('desktop');
-  expect([...all].sort()).toEqual([
-    'desktop', 'notebooks', 'notes', 'notes-react', 'notes-svelte', 'notes-vanilla', 'notes-vue', 'projects', 'pwadebug',
-  ]);
+  expect([...all].sort()).toEqual(['desktop', ...PUBLISHERS, ...DEMOS].sort());
+  expect(all.filter(isPublisher).sort()).toEqual(PUBLISHERS);
   expect(selectApps(['notes', 'desktop', 'notes'], false, root)).toEqual(['desktop', 'notes']);
-  for (const folder of ['chats', 'assistants']) {
-    writeApp(folder);
-    expect(() => selectApps(['notes', folder], false, root)).toThrow(`${folder}: the NeoC2 host does not support this app`);
-  }
+  expect(selectApps(['assistants', 'chats'], false, root)).toEqual(['chats', 'assistants']);
+  for (const [folder, needed] of NEEDS) for (const other of needed) expect(all.indexOf(other)).toBeLessThan(all.indexOf(folder));
+  writeApp('clock');
+  expect(() => selectApps(['notes', 'clock'], false, root)).toThrow('clock: this app is not in APPS');
   expect(() => selectApps(['../notes'], false, root)).toThrow('no such app folder');
   expect(() => selectApps([], false, root)).toThrow('--all');
   expect(() => selectApps(['notes'], true, root)).toThrow('not both');
@@ -105,7 +115,7 @@ test('only the nine supported apps can be selected, launcher first', () => {
 // ---- Staging ----
 
 test('an archive has the files of app/ and of the build, at its root and byte for byte', () => {
-  writeApp('notes', { apis: ['@neocloud/http', '@neocloud/env'], vars: { KIND: 'plain' } }, 'require("@neocloud/env")\nrequire("./lib/text")\n');
+  writeApp('notes', { apis: ['@neocloud/http', '@neocloud/env'], vars: { KIND: 'plain' } }, `${PUBLISH}require("@neocloud/env")\nrequire("./lib/text")\n`);
   write('apps/notes/app/lib/text.luau', 'return {}');
   write('apps/notes/app/.env', 'SECRET=1');
   write('apps/notes/app/public/index.html', 'old');
@@ -122,6 +132,7 @@ test('an archive has the files of app/ and of the build, at its root and byte fo
   // The version and the target are stamped, and the grants are exactly those of the app.
   expect(JSON.parse(files.get('neocloud.json'))).toEqual({
     app: 'notes', version: VERSION, apis: ['@neocloud/http', '@neocloud/env'], vars: { KIND: 'plain', NAMESPACE: 'dev' },
+    resource_allowlist: [REGISTRY],
   });
   // Another program reads the same names.
   const listed = spawnSync('tar', ['-tzf', '-'], { input: archive, encoding: 'utf8' });
@@ -135,9 +146,10 @@ test('the same files make the same archive, and the app itself is not changed', 
   expect(readFileSync(join(root, 'apps/notes/app/neocloud.json'), 'utf8')).toBe(before);
 });
 
-test('--all writes the nine archives of its target, with the launcher as apps', async () => {
+test('--all writes the 20 archives of its target, with the launcher as apps', async () => {
   const staged = await run(['stage', '--target', 'main', '--all'], { root, build, version: VERSION, env: {}, log() {} });
-  expect(staged).toHaveLength(9);
+  expect(staged).toHaveLength(20);
+  expect(staged.filter(({ publishes }) => publishes).map(({ id }) => id).sort()).toEqual(PUBLISHERS);
   for (const [folder, id] of APPS) {
     const files = unpack(readFileSync(join(root, `build/neoc2/main/${id}.tar.gz`)));
     const manifest = JSON.parse(files.get('neocloud.json'));
@@ -215,13 +227,21 @@ test('each import must be declared, offered by the host, or a file of the app', 
     ['require("@neocloud/" .. name)', 'each require must be a call'],
     ['local text = `{require("@bollard")}`', 'each require must be a call'],
   ]) {
-    writeApp('notes', {}, main);
+    writeApp('notes', { resource_allowlist: [] }, main);
     expect(() => readApp('notes', root)).toThrow(problem);
   }
-  writeApp('notes', { resource_allowlist: [REGISTRY] }, `require("${REGISTRY}"):put("notes", {})\nrequire("./lib")\n`);
+  writeApp('notes', {}, `${PUBLISH}require("./lib")\n`);
   write('apps/notes/app/lib/init.luau', 'return require("@self/text")');
   write('apps/notes/app/lib/text.luau', 'return require("../main")');
   expect([...readApp('notes', root).files.keys()].sort()).toEqual(['lib/init.luau', 'lib/text.luau', 'main.luau', 'neocloud.json']);
+});
+
+test('an app that does not put itself on the launcher is refused, unless it is a demo', () => {
+  for (const folder of PUBLISHERS) {
+    writeApp(folder, {}, SERVE);
+    expect(() => readApp(folder, root)).toThrow('must put itself on the launcher when it starts');
+  }
+  for (const folder of ['desktop', ...DEMOS]) readApp(folder, root);
 });
 
 test('comments and texts are no imports', () => {
@@ -332,10 +352,11 @@ function serverWith(change = () => {}) {
 const deployWith = (server, folders = ['notes'], { target = 'dev', env = ENV, log = () => {} } = {}) =>
   run(['deploy', '--target', target, ...folders], { root, build, version: VERSION, env, fetcher: server.fetcher, log });
 
-async function failureOf(promise) {
-  try { await promise; } catch (error) { return error.message; }
+async function errorOf(promise) {
+  try { await promise; } catch (error) { return error; }
   throw new Error('It did not fail.');
 }
+const failureOf = async promise => (await errorOf(promise)).message;
 
 test('a deploy uploads what was staged, launcher first, and checks that it is live', async () => {
   const server = serverWith();
@@ -359,13 +380,14 @@ test('a deploy uploads what was staged, launcher first, and checks that it is li
   }
   expect(lines).toContain('Live: apps version 1');
   expect(lines.join('\n')).not.toContain('secret');
+  const all = [...APPS.values()].map(id => `${id} version 1`).join(', ');
+  expect(lines.at(-1)).toBe(`Accepted by the server: ${all}\nVerified: ${all}\nNot known: none\nRefused: none\nNot attempted: none`);
 });
 
 const LIST = 'GET /apps/apps/api/apps';
 const listReads = server => server.requests.filter(({ route }) => route === LIST).length;
 
 test('--all checks the entry of each publisher, right after its upload, and of no demo', async () => {
-  writePublishers();
   const server = serverWith();
   await deployWith(server, ['--all']);
   const readsAfter = new Map();
@@ -375,37 +397,68 @@ test('--all checks the entry of each publisher, right after its upload, and of n
     else if (route === LIST) readsAfter.set(current, (readsAfter.get(current) ?? 0) + 1);
   }
   // The launcher's own read shows that it answers.
-  expect(Object.fromEntries(readsAfter)).toEqual({ apps: 1, notebooks: 1, notes: 1, projects: 1, pwadebug: 1 });
+  expect(Object.fromEntries(readsAfter)).toEqual(Object.fromEntries(['apps', ...PUBLISHERS].map(id => [id, 1])));
+  // Each but the launcher says that it is well, also the demos.
+  const wellness = server.requests.filter(({ path }) => path.endsWith('/api/health')).map(({ path }) => path.split('/')[2]);
+  expect(wellness.sort()).toEqual([...PUBLISHERS, ...DEMOS].sort());
 });
 
 test('a single publisher is registered if the launcher is there', async () => {
-  writePublishers();
   for (const folder of PUBLISHERS) {
     const server = serverWith();
-    await deployWith(server, ['desktop']);
+    const before = ['desktop', ...(NEEDS.get(folder) ?? [])];
+    await deployWith(server, before);
     const lines = [];
     await deployWith(server, [folder], { log: line => lines.push(line) });
     expect(lines).toContain(`Live: ${folder} version 1`);
-    expect(listReads(server)).toBe(2);
+    expect(listReads(server)).toBe(before.length + 1);
   }
 });
 
 test('a single publisher on an empty server fails, and says what to do', async () => {
-  writePublishers();
-  for (const folder of PUBLISHERS) {
+  for (const folder of PUBLISHERS.filter(folder => !NEEDS.has(folder))) {
     const server = serverWith();
     const lines = [];
     const problem = await failureOf(deployWith(server, [folder], { log: line => lines.push(line) }));
-    expect(problem).toContain(`${folder}: Version 1 is live, but it is not registered with the launcher`);
+    expect(problem).toContain(`${folder}: Version 1 was accepted, but not verified: it is live, but not registered with the launcher`);
     expect(problem).toContain('there is no app `apps`');
     expect(problem).toContain('deploy desktop and then this app again');
-    expect(lines.join('\n')).not.toContain('Live:');
+    expect(lines).toEqual([expect.stringContaining('Staged: '), `Accepted: ${folder} version 1`]);
     expect(server.uploads()).toHaveLength(1);
   }
 });
 
+test('Assistants goes only where Chats is, or together with it', async () => {
+  const empty = serverWith();
+  const problem = await failureOf(run(['deploy', '--target', 'dev', 'desktop', 'assistants'], {
+    root, version: VERSION, env: ENV, fetcher: empty.fetcher, log() {}, build() { throw new Error('This is before the builds.'); },
+  }));
+  expect(problem).toContain('assistants needs chats, which does not answer');
+  expect(problem).toContain('there is no app `chats`');
+  expect(empty.uploads()).toEqual([]);
+
+  const broken = serverWith(({ route }) => (route === 'GET /apps/chats/api/health' ? Response.json({ status: 'broken' }) : undefined));
+  expect(await failureOf(deployWith(broken, ['assistants']))).toContain('assistants needs chats');
+  // In one deploy, Chats is first, and a Chats that fails stops it before Assistants.
+  const { report } = await errorOf(deployWith(broken, ['desktop', 'assistants', 'chats']));
+  expect(report).toMatchObject({ accepted: [{ id: 'apps' }, { id: 'chats' }], verified: [{ id: 'apps' }], unattempted: ['assistants'] });
+
+  const server = serverWith();
+  await deployWith(server, ['assistants', 'chats', 'desktop']);
+  await deployWith(server, ['assistants']);
+  expect(server.uploads().map(({ path }) => path.split('/')[3])).toEqual(['apps', 'chats', 'assistants', 'assistants']);
+});
+
+test('an entry that comes only with the first request to the app is too late', async () => {
+  let isServed = false;
+  const server = serverWith(({ route }) => {
+    if (route === 'GET /apps/notes/api/health') isServed = true;
+    return route === LIST ? Response.json(isServed ? [{ key: 'notes', value: { url: '/apps/notes/' } }] : []) : undefined;
+  });
+  expect(await failureOf(deployWith(server))).toContain('the launcher has no entry notes');
+});
+
 test('a publisher fails if its entry is missing or leads elsewhere', async () => {
-  writePublishers();
   for (const [list, problem] of [
     [[], 'the launcher has no entry notes'],
     [[{ key: 'projects', value: { url: '/apps/notes/' } }], 'the launcher has no entry notes'],
@@ -418,7 +471,7 @@ test('a publisher fails if its entry is missing or leads elsewhere', async () =>
     const server = serverWith(({ route }) => (route === LIST ? Response.json(list) : undefined));
     const message = await failureOf(deployWith(server, ['notes', 'projects']));
     expect(message).toContain(problem);
-    expect(message).toContain('Deployed: none. Not tried: projects.');
+    expect(message).toContain('Accepted by the server: notes version 1\nVerified: none\nNot known: none\nRefused: none\nNot attempted: projects');
     expect(server.uploads()).toHaveLength(1);
   }
 });
@@ -433,8 +486,8 @@ test('a demo needs no launcher', async () => {
 
 test('main gets its own server, token and stamp', async () => {
   const server = serverWith();
-  await deployWith(server, ['notes'], { target: 'main' });
-  const [upload] = server.uploads();
+  await deployWith(server, ['desktop', 'notes'], { target: 'main' });
+  const [, upload] = server.uploads();
   expect([upload.origin, upload.headers.Authorization]).toEqual([ENV.NEOC2_MAIN_ORIGIN, 'Bearer main-secret']);
   expect(JSON.parse(unpack(upload.body).get('neocloud.json')).vars.NAMESPACE).toBe('main');
 });
@@ -442,7 +495,7 @@ test('main gets its own server, token and stamp', async () => {
 test('nothing is sent if the settings are wrong, and nothing is uploaded if an app is', async () => {
   const server = serverWith();
   await failureOf(deployWith(server, ['notes'], { env: { ...ENV, NEOC2_DEV_ORIGIN: ENV.NEOC2_MAIN_ORIGIN } }));
-  await failureOf(deployWith(server, ['notes', 'chats']));
+  await failureOf(deployWith(server, ['notes', 'clock']));
   expect(server.requests).toEqual([]);
   writeApp('projects', { apis: ['@neocloud/http', '@bollard'] });
   expect(await failureOf(deployWith(server, ['notes', 'projects']))).toContain('@bollard');
@@ -466,7 +519,7 @@ test('a refused upload stops the deploy, and says what was done', async () => {
     ? Response.json({ error: 'notes: it failed, and dev-secret was sent' }, { status: 422 }) : undefined));
   const problem = await failureOf(deployWith(server, ['desktop', 'notes', 'projects']));
   expect(problem).toContain('notes: Not deployed: the server answered 422: notes: it failed, and [token] was sent');
-  expect(problem).toContain('Deployed: apps. Not tried: projects.');
+  expect(problem).toContain('Accepted by the server: apps version 1\nVerified: apps version 1\nNot known: none\nRefused: notes\nNot attempted: projects');
   expect(server.uploads()).toHaveLength(2);
 });
 
@@ -481,53 +534,106 @@ test('an upload with an unknown end is never sent again, and the live version is
   for (const answer of [
     () => Response.json({ error: 'the database of the server did not confirm the change: send it again' }, { status: 500 }),
     () => new Response('Bad gateway', { status: 502 }),
+    // A proxy can say this after it has passed the upload on, and it looks like that of the server without room.
+    () => new Response('Service unavailable', { status: 503, headers: { 'retry-after': '1' } }),
+    () => Response.json({ error: 'the server has no room for the upload now' }, { status: 503 }),
+    () => new Response('Gateway timeout', { status: 504 }),
     () => new Response('', { status: 200 }),
     () => Response.json({ name: 'projects', path: '/apps/projects/', version: 1 }, { status: 201 }),
     () => Response.json({ name: 'notes', path: '/apps/notes/', revision: '0123456789abcdef' }, { status: 201 }),
+    () => new Response(new ReadableStream({ pull(controller) { controller.error(new Error('dev-secret broke off')); } }), { status: 201 }),
     () => { throw new Error('the connection with dev-secret broke'); },
   ]) {
     const server = serverWith(({ method }, versions) => {
       versions.set('notes', 4);
       return method === 'POST' ? answer() : undefined;
     });
-    const problem = await failureOf(deployWith(server));
-    expect(problem).toContain('It is not known whether this was deployed');
-    expect(problem).toContain('The live version is now 4');
-    expect(problem).not.toContain('secret');
-    expect(server.uploads()).toHaveLength(1);
+    const lines = [];
+    const { message, report } = await errorOf(deployWith(server, ['notes', 'projects'], { log: line => lines.push(line) }));
+    expect(message).toContain('It is not known whether this was deployed');
+    expect(message).toContain('The live version is now 4');
+    expect(message).toContain('Accepted by the server: none\nVerified: none\nNot known: notes (the live version now: 4)\nRefused: none\nNot attempted: projects');
+    expect(message).not.toContain('secret');
+    expect(report).toEqual({ accepted: [], verified: [], unknown: [{ id: 'notes', live: 4 }], refused: [], unattempted: ['projects'] });
+    expect(lines.join('\n')).not.toContain('Accepted');
+    // One upload, then one look at the versions, and nothing more.
+    expect(server.requests.map(({ route }) => route)).toEqual(['GET /api/apps', 'POST /api/apps/notes/deployments', 'GET /api/apps/notes/deployments']);
   }
 });
 
-test('a deploy fails if the new version, its page or its handler is not there', async () => {
-  for (const [route, answer, problem] of [
-    ['GET /api/apps/notes/deployments', () => Response.json({ deployments: [{ version: 2, live: true }, { version: 1, live: false }] }), 'the live one is 2'],
+test('an unknown end stays unknown if the server does not tell its versions either', async () => {
+  const server = serverWith(({ path }) => (path === '/api/apps/notes/deployments' ? new Response('Service unavailable', { status: 503 }) : undefined));
+  const { message, report } = await errorOf(deployWith(server));
+  expect(message).toContain('The live version is now not known (GET /api/apps/notes/deployments answered 503');
+  expect(report.unknown.map(({ id }) => id)).toEqual(['notes']);
+  expect(server.uploads()).toHaveLength(1);
+});
+
+test('a deploy fails if the new version, its page or its handler is not there, and still tells the accepted version', async () => {
+  const launcher = { id: 'apps', version: 1 };
+  const notes = { id: 'notes', version: 1 };
+  for (const [route, answer, problem, accepted = [launcher, notes]] of [
+    ['GET /api/apps/notes/deployments', () => Response.json({ deployments: [{ version: 2, live: true }, { version: 1, live: false }] }), 'the live version is 2'],
+    ['GET /api/apps/notes/deployments', () => new Response('Service unavailable', { status: 503 }), '503'],
     ['GET /apps/notes/index.html', () => new Response('no', { status: 404 }), '404'],
     ['GET /apps/notes/index.html', () => Response.json({}), 'index.html is no page'],
     ['GET /apps/notes/api/health', () => new Response('the app could not answer this request', { status: 500 }), '500'],
     ['GET /apps/notes/api/health', () => Response.json({ status: 'broken' }), '/api/health'],
-    ['GET /apps/apps/api/apps', () => Response.json({ error: 'not found' }), 'no list of apps'],
+    ['GET /apps/notes/api/health', () => { throw new Error('the connection broke'); }, 'the connection broke'],
+    ['GET /apps/apps/api/apps', () => Response.json({ error: 'not found' }), 'no list of apps', [launcher]],
   ]) {
     const server = serverWith(request => (request.route === route ? answer() : undefined));
-    expect(await failureOf(deployWith(server, [route.includes('/apps/apps/') ? 'desktop' : 'notes']))).toContain(problem);
+    const lines = [];
+    const { message, report } = await errorOf(deployWith(server, ['desktop', 'notes', 'projects'], { log: line => lines.push(line) }));
+    const { id } = accepted.at(-1);
+    expect(message).toContain(`${id}: Version 1 was accepted, but not verified: `);
+    expect(message).toContain(problem);
+    expect(report).toEqual({
+      accepted, verified: accepted.slice(0, -1), unknown: [], refused: [], unattempted: ['apps', 'notes', 'projects'].slice(accepted.length),
+    });
+    expect(lines).toContain(`Accepted: ${id} version 1`);
+    expect(lines).not.toContain(`Live: ${id} version 1`);
+    expect(server.uploads()).toHaveLength(accepted.length);
   }
 });
 
 // ---- The real apps ----
 
-test('the nine apps name and import only what the host has, and four of them publish an entry', () => {
-  const publishers = [];
-  for (const [folder, id] of APPS) {
-    const { manifest } = readApp(folder);
-    expect([folder, manifest.app]).toEqual([folder, id]);
-    if (id !== 'apps' && manifest.resource_allowlist?.includes(REGISTRY)) publishers.push(folder);
-  }
-  // A deploy checks the entries of exactly these.
-  expect(publishers.sort()).toEqual(PUBLISHERS);
+/** The Luau sources of a real app, without its public/. */
+const scriptsOf = ({ files }) => [...files].filter(([path]) => /\.luau?$/.test(path) && !path.startsWith('public/')).map(([, content]) => content.toString('utf8'));
+
+test('APPS has every folder of apps/', () => {
+  const folders = readdirSync(join(ROOT, 'apps')).filter(folder => existsSync(join(ROOT, 'apps', folder, 'package.json')));
+  expect(folders.sort()).toEqual([...APPS.keys()].sort());
 });
 
-/** The calls in a page's source to the API of another app, as `../chats/api/` or `/apps/chats/api/`. */
+test.each([...APPS])('%s names and imports only what the host has', (folder, id) => {
+  const { manifest } = readApp(folder);
+  expect(manifest.app).toBe(id);
+  expect(manifest.resource_allowlist?.includes(REGISTRY) ?? false).toBe(folder === 'desktop' || PUBLISHERS.includes(folder));
+  for (const text of [manifest.name, manifest.description]) expect(text).toMatch(/\S/);
+  // It asks for nothing that it doesn't use.
+  const used = scriptsOf(readApp(folder)).flatMap(importsOf);
+  for (const api of manifest.apis ?? []) expect(used).toContain(api);
+});
+
+test.each(PUBLISHERS)('%s puts its own entry on the launcher when it starts, and has a health route', folder => {
+  const scripts = scriptsOf(readApp(folder));
+  const entries = scripts.flatMap(source => [...source.matchAll(/:put\(\s*["']([\w-]+)["']\s*,\s*\{([^}]*)\}/g)].map(match => ({ source, match })));
+  const [{ source, match }, ...more] = entries.filter(({ match: [, key] }) => key === folder);
+  expect(more).toEqual([]);
+  const fields = Object.fromEntries([...match[2].matchAll(/(\w+)\s*=\s*(["'])(.*?)\2/g)].map(([, name, , value]) => [name, value]));
+  expect(fields.url).toBe(`/apps/${folder}/`);
+  for (const name of ['title', 'icon', 'color']) expect(fields[name]).toMatch(/\S/);
+  // Not a proof, but an entry behind the handler or in it is found. A deploy checks it on the server, before any request.
+  const handler = source.indexOf('on_request(');
+  if (handler >= 0) expect(match.index).toBeLessThan(handler);
+  expect(scripts.some(script => script.includes('/api/health'))).toBe(true);
+});
+
+/** The apps whose API a page's source calls, as `../chats/api/` or `/apps/chats/api/`, without its own. */
 const callsToOthers = (source, id) =>
-  [...source.matchAll(/(?:\.\.|\/apps)\/([^/\s'"`]+)\/api(?![\w.-])/g)].filter(([, app]) => app !== id && app !== '..').map(([call]) => call);
+  [...source.matchAll(/(?:\.\.|\/apps)\/([^/\s'"`]+)\/api(?![\w.-])/g)].map(([, app]) => app).filter(app => app !== id && app !== '..');
 
 test('a call to the API of another app is found', () => {
   for (const source of ["new URL('../chats/api/' + path, document.baseURI)", 'fetch("../chats/api/agents")', 'fetch("/apps/chats/api")', 'fetch(`../${app}/api/items`)', "'../../chats/api/x'"]) {
@@ -538,16 +644,81 @@ test('a call to the API of another app is found', () => {
   }
 });
 
+/** The page's own sources of a real app, by their path. */
+function pageOf(folder) {
+  const home = join(ROOT, 'apps', folder);
+  const inside = ['src', 'variants'].filter(name => existsSync(join(home, name)))
+    .flatMap(name => readdirSync(join(home, name), { recursive: true }).map(path => join(name, path)));
+  const paths = ['index.html', ...inside].filter(path => /\.(html|svelte|vue|[cm]?[jt]sx?)$/.test(path));
+  expect(paths.length).toBeGreaterThan(1);
+  return new Map(paths.map(path => [path, readFileSync(join(home, path), 'utf8')]));
+}
+
 // Only literal calls in an app's own source: one put together from parts, or made in packages/, isn't seen.
-test('no page of the nine apps calls the API of another app, which may not be on this host', () => {
+test('only the page of Assistants calls the API of another app, and only that of Chats', () => {
+  expect([...NEEDS]).toEqual([['assistants', ['chats']]]);
   for (const [folder, id] of APPS) {
-    const home = join(ROOT, 'apps', folder);
-    const inside = ['src', 'variants'].filter(name => existsSync(join(home, name)))
-      .flatMap(name => readdirSync(join(home, name), { recursive: true }).map(path => join(name, path)));
-    const sources = ['index.html', ...inside].filter(path => /\.(html|svelte|vue|[cm]?[jt]sx?)$/.test(path));
-    expect(sources.length).toBeGreaterThan(1);
-    for (const path of sources) {
-      expect([folder, path, callsToOthers(readFileSync(join(home, path), 'utf8'), id)]).toEqual([folder, path, []]);
-    }
+    const called = new Set([...pageOf(folder).values()].flatMap(source => callsToOthers(source, id)));
+    expect([folder, [...called]]).toEqual([folder, NEEDS.get(folder) ?? []]);
+  }
+});
+
+test('Chats has the routes that Assistants calls, and takes its writes', () => {
+  const page = [...pageOf('assistants').values()].join('\n');
+  const called = new Set([...page.matchAll(/\bapi(?:<[^(]*>)?\((?:[^'"`,)]*\?\s*)?['"`]([a-z]+)/g)].map(([, name]) => name));
+  expect([...called].sort()).toEqual(['agents', 'choices']);
+  const chats = scriptsOf(readApp('chats')).join('\n');
+  for (const name of called) expect(chats).toContain(`/api/${name}`);
+  // Assistants writes with this header, which another site can't send.
+  expect(page).toMatch(/'X-Agents-Request', 'registry'/);
+  expect(chats).toMatch(/x-agents-request/i);
+  expect(chats).toContain('"registry"');
+});
+
+// ---- CI and the commands ----
+
+test('CI checks every app and deploys none', () => {
+  const text = readFileSync(join(ROOT, '.gitlab-ci.yml'), 'utf8');
+  const ci = YAML.parse(text);
+  const [{ APP: checked }] = ci['.spec-apps'].parallel.matrix;
+  const withSpec = [...APPS.keys()].filter(folder => existsSync(join(ROOT, 'apps', folder, 'requirements/prototype/spec/screens.json')));
+  expect([...checked].sort()).toEqual(withSpec.sort());
+  for (const job of ['build', 'check', 'spec', 'neoc2']) {
+    expect([job, ci[job].allow_failure, ci[job].rules]).toEqual([job, undefined, undefined]);
+  }
+  expect(ci.neoc2.script).toEqual(['bun run neoc2:test', 'bun run neoc2:stage -- --target dev --all']);
+  expect(ci.include).toEqual([{ component: expect.stringContaining('/barricade2/barricade@') }]);
+  const jobs = Object.values(ci).filter(job => job?.script);
+  expect(jobs.length).toBeGreaterThan(4);
+  for (const { script, environment } of jobs) {
+    expect(environment).toBeUndefined();
+    expect(script.join('\n')).not.toMatch(/deploy|curl|TOKEN|ORIGIN/);
+  }
+});
+
+test('the default branch builds the docs by itself, and only a person publishes them', () => {
+  const ci = YAML.parse(readFileSync(join(ROOT, '.gitlab-ci.yml'), 'utf8'));
+  const onDefault = '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH';
+
+  expect(ci.docs.rules).toEqual([{ if: onDefault }]);
+  expect(ci.docs.when).toBeUndefined();
+  expect(ci.docs.stage).not.toBe('deploy');
+  expect(ci.docs.script).toContain('bun run --filter @neocloud/docs build-storybook');
+  expect(ci.docs.artifacts.paths).toEqual(['public']);
+
+  // One rule, so no other pipeline has the job. Without allow_failure, a pipeline would wait for the person.
+  expect(ci.pages.rules).toEqual([{ if: onDefault, when: 'manual', allow_failure: true }]);
+  expect(ci.pages.needs).toEqual([{ job: 'docs', artifacts: true }]);
+  expect(ci.pages.artifacts.paths).toEqual(['public']);
+  expect(ci.pages.script.join('\n')).not.toContain('build');
+
+  // GitLab publishes from a job with this name, or from one that has `pages`.
+  expect(Object.keys(ci).filter(name => name === 'pages' || ci[name]?.pages || ci[name]?.stage === 'deploy')).toEqual(['pages']);
+});
+
+test('no package has another command to deploy', () => {
+  for (const path of ['package.json', ...[...APPS.keys()].map(folder => `apps/${folder}/package.json`)]) {
+    const { scripts } = JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+    expect([path, Object.keys(scripts).filter(name => name.includes('deploy'))]).toEqual([path, path === 'package.json' ? ['neoc2:deploy'] : []]);
   }
 });
