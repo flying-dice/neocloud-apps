@@ -1,8 +1,19 @@
 local http = require("@neocloud/http")
 local sql = require("@neocloud/sql")
-local json = require("@neoc/json")
-local unicode = require("@neoc/unicode")
-local yaml = require("@neoc/yaml")
+local json = require("@neocloud/json")
+local unicode = require("@neocloud/unicode")
+local frontmatter = require("./frontmatter")
+
+-- Show up on the desktop as soon as the app loads, before anyone opens it. The schema waits for the first request.
+do
+	local ok, problem = pcall(function()
+		require("kv://apps/registry"):put("skills", {
+			title = "Skills", url = "/apps/skills/", icon = "checkmark_seal", color = "#6437a8",
+			description = "Review and maintain the skills agents receive.",
+		})
+	end)
+	if not ok then print("not on the desktop: " .. tostring(problem)) end
+end
 
 local SCHEMA = [[
 CREATE TABLE IF NOT EXISTS skills (
@@ -53,6 +64,9 @@ END;
 $$;
 ]]
 
+-- Of a PostgreSQL integer, as ids and revisions are.
+local LARGEST_ID = 2147483647
+
 local initialized = false
 local function setup()
 	if initialized then return end
@@ -60,12 +74,6 @@ local function setup()
 		{ sql = "SELECT pg_advisory_xact_lock(hashtext(current_schema()))" },
 		{ sql = SCHEMA },
 	})
-	pcall(function()
-		require("kv://apps/registry"):put("skills", {
-			title = "Skills", url = "/apps/skills/", icon = "checkmark_seal", color = "#6437a8",
-			description = "Review and maintain the skills agents receive.",
-		})
-	end)
 	initialized = true
 end
 
@@ -89,10 +97,21 @@ local function within(value, limit)
 	return type(value) == "string" and unicode.grapheme_count(value) <= limit
 end
 
+-- The JSON object of a request. An array is a handle too, but has no fields to get.
 local function input(req)
 	local ok, body = pcall(req.json, req)
-	if ok and type(body) == "userdata" then return body end
+	if ok and type(body) == "userdata" and pcall(body.get, body, "name") then return body end
 	return nil
+end
+
+-- Why a file cannot hold this text, before anything is written: a failure response, or nil.
+local function text_problem(content, is_main)
+	if not within(content, 200000) then return fail(400, "A file is at most 200,000 characters.") end
+	if content:find("\0", 1, true) then return fail(400, "A file can’t hold the character U+0000.") end
+	if not is_main then return nil end
+	if trim(content) == "" then return fail(400, "SKILL.md cannot be blank.") end
+	local problem = frontmatter.read(content).problem
+	return problem and fail(problem.status, problem.message)
 end
 
 local function doc(query, params)
@@ -124,10 +143,7 @@ local function file_path(body)
 end
 
 local function metadata(content)
-	local front, markdown = content:match("^%-%-%-%s*\r?\n(.-)\r?\n%-%-%-%s*\r?\n(.*)$")
-	local parsed, error_message
-	if front then parsed, error_message = yaml.decode_string(front) end
-	if type(parsed) ~= "table" then parsed = {} end
+	local front = frontmatter.read(content)
 	local result = json.object()
 	local tags, seen = json.array(), {}
 	local function add_tag(value)
@@ -139,23 +155,15 @@ local function metadata(content)
 			tags:push(tag)
 		end
 	end
-	if type(parsed.tags) == "table" then
-		for _, tag in ipairs(parsed.tags) do add_tag(tag) end
-	elseif type(parsed.tags) == "string" then
-		for tag in parsed.tags:gmatch("[^,]+") do add_tag(tag) end
-	end
+	for _, tag in front.tags do add_tag(tag) end
 	result:set("tags", tags)
-	result:set("description", type(parsed.description) == "string" and parsed.description or "")
-	result:set("version", type(parsed.version) == "string" and parsed.version or "")
-	result:set("is_front_matter", front ~= nil and error_message == nil)
-	result:set("markdown", markdown or content)
-	local extras = json.object()
-	for key, value in parsed do
-		if type(key) == "string" and key ~= "description" and key ~= "version" and key ~= "tags" then
-			extras:set(key, value)
-		end
-	end
-	result:set("fields", extras)
+	result:set("description", front.description)
+	result:set("version", front.version)
+	result:set("is_front_matter", front.present and front.problem == nil)
+	-- Only for a text that was stored before such front matter was refused.
+	if front.problem then result:set("problem", front.problem.message) end
+	result:set("markdown", front.markdown)
+	result:set("fields", front.fields)
 	return result
 end
 
@@ -218,8 +226,8 @@ route("POST", "/api/skills", function(req)
 	if not within(description, 1000) then return fail(400, "A description is at most 1,000 characters.") end
 	local content = "# " .. name .. "\n"
 	if description ~= "" then
-		local front = yaml.encode({ description = description })
-		content = "---\n" .. front .. "---\n\n" .. content
+		-- A JSON text is a YAML text on one line, so nothing typed can add a field or a tag.
+		content = "---\ndescription: " .. json.encode(description) .. "\n---\n\n" .. content
 	end
 	local added = doc("SELECT create_skill($1, $2) AS doc", { name, content })
 	return added and http.response(201, added) or fail(409, "A skill already has the name “" .. name .. "”.")
@@ -244,7 +252,8 @@ route("POST", "/api/skills/:id/files", function(req, id)
 	local path, invalid = file_path(body)
 	if not path then return invalid end
 	local content = body:get("text") or ""
-	if not within(content, 200000) then return fail(400, "A file is at most 200,000 characters.") end
+	local refused = text_problem(content, false)
+	if refused then return refused end
 	local file = doc([[INSERT INTO files AS f (skill_id, path, text)
 		SELECT id, $2, $3 FROM skills WHERE id = $1 ON CONFLICT DO NOTHING RETURNING to_jsonb(f) AS doc]],
 		{ id, path, content })
@@ -270,11 +279,9 @@ route("PATCH", "/api/skills/:id/files/:id", function(req, skill, id)
 	end
 	local content = body:get("text")
 	local base = body:get("revision")
-	if not within(content, 200000) then return fail(400, "A file is at most 200,000 characters.") end
-	if entry:get("path") == "SKILL.md" and trim(content) == "" then
-		return fail(400, "SKILL.md cannot be blank.")
-	end
-	if type(base) ~= "number" or base < 1 or base % 1 ~= 0 then return fail(400, "Reload the file before saving.") end
+	local refused = text_problem(content, entry:get("path") == "SKILL.md")
+	if refused then return refused end
+	if type(base) ~= "number" or base < 1 or base > LARGEST_ID or base % 1 ~= 0 then return fail(400, "Reload the file before saving.") end
 	local updated = doc([[UPDATE files AS f SET text = $3, revision = revision + 1
 		WHERE skill_id = $1 AND id = $2 AND revision = $4 RETURNING to_jsonb(f) AS doc]],
 		{ skill, id, content, base })
@@ -316,35 +323,14 @@ http.on_request(function(req)
 		local one, two = req.path:match(item.pattern)
 		if one then
 			path_known = true
-			if req.method == item.method then setup(); return item.fn(req, tonumber(one), tonumber(two)) end
+			if req.method == item.method then
+				local id, second = tonumber(one), if two then tonumber(two) else nil
+				if (id and id > LARGEST_ID) or (second and second > LARGEST_ID) then return fail(404, "Not found.") end
+				setup()
+				return item.fn(req, id, second)
+			end
 		end
 	end
 	if path_known then return fail(405, "That method isn't allowed here.") end
 	return fail(404, "Not found.")
 end)
-
--- For the Agents app: the skill names, and one skill's files by name. Shared with agents alone (neocloud.json).
-local function name_of(input)
-	if type(input) == "table" then return trim(input.name) end
-	if type(input) == "userdata" then return trim(input:get("name")) end
-	return ""
-end
-
-return {
-	skills_list = function()
-		setup()
-		local rows = sql.query("SELECT name FROM skills ORDER BY lower(name)", {})
-		local names = {}
-		for i = 1, rows:len() do table.insert(names, rows:get(i):get("name")) end
-		return { skills = names }
-	end,
-	skill_files = function(input)
-		setup()
-		return doc([[SELECT json_build_object('name', s.name, 'text', entry.text, 'files',
-			(SELECT coalesce(json_agg(json_build_object('path', f.path, 'text', f.text) ORDER BY f.path), '[]')
-			 FROM files f WHERE f.skill_id = s.id AND f.path <> 'SKILL.md')) AS doc
-			FROM skills s JOIN files entry ON entry.skill_id = s.id AND entry.path = 'SKILL.md'
-			WHERE lower(s.name COLLATE pg_c_utf8) = lower($1 COLLATE pg_c_utf8)]], { name_of(input) })
-			or { error = "There is no such skill." }
-	end,
-}

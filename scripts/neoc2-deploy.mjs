@@ -3,7 +3,7 @@
 // The host has no namespaces: an app deployed under its name replaces the live one. So dev and main are separate servers,
 // and an upload starts only once the settings show that they are.
 
-import { TARGETS } from './neoc2-stage.mjs';
+import { APPS, NEEDS, TARGETS } from './neoc2-stage.mjs';
 
 // Changes wait for each other, and an app starts in one VM for each core, so an answer can take minutes.
 const LONGEST_CHANGE = 10 * 60_000;
@@ -68,10 +68,13 @@ export function connect({ origin, token }, fetcher = fetch) {
       method: body ? 'POST' : 'GET', headers, body, redirect: 'manual', signal: AbortSignal.timeout(longest),
       timeout: false, // Bun's own limit is shorter than LONGEST_CHANGE
     });
-    const text = await response.text();
+    let text = '';
+    let broken;
+    // The status of an answer that breaks off still counts, above all a 201.
+    try { text = await response.text(); } catch (error) { broken = clean(error.message); }
     let json;
     try { json = JSON.parse(text); } catch { /* a proxy can answer too, and not in JSON */ }
-    return { status: response.status, type: response.headers.get('content-type') ?? '', text, json };
+    return { status: response.status, type: response.headers.get('content-type') ?? '', text, json, broken };
   }
 
   /** A GET that has to answer 200. */
@@ -79,6 +82,7 @@ export function connect({ origin, token }, fetcher = fetch) {
     let answer;
     try { answer = await send(path, { longest }); } catch (error) { throw new Error(`GET ${path} failed: ${clean(error.message)}`); }
     if (answer.status !== 200) throw new Error(`GET ${path} answered ${answer.status}: ${clean(answer.json?.error ?? answer.text)}`);
+    if (answer.broken) throw new Error(`GET ${path} failed: ${answer.broken}`);
     return answer;
   }
 
@@ -96,6 +100,29 @@ export async function checkServer(server) {
   if (!Array.isArray(json?.apps)) throw new Error('This is no NeoC2 NeoCloud server: GET /api/apps gave no list of apps.');
 }
 
+async function health(server, id) {
+  const { json } = await server.read(`/apps/${id}/api/health`);
+  if (json?.status !== 'ok') throw new Error(`/apps/${id}/api/health does not say that it is ok`);
+}
+
+/** The apps that the given ones need are in the same deploy, which has them first, or already answer on the server. */
+export async function checkNeeds(folders, server) {
+  for (const folder of folders) {
+    for (const needed of NEEDS.get(folder) ?? []) {
+      if (folders.includes(needed)) continue;
+      try {
+        await health(server, APPS.get(needed));
+      } catch (error) {
+        throw new Error(`${folder} needs ${needed}, which does not answer: ${error.message}. Deploy ${needed} before it or in the same command. Nothing was sent.`);
+      }
+    }
+  }
+}
+
+/**
+ * Sends an app once, and never again. Its `outcome` is `accepted` with the new `version`, or `refused` or `unknown` with the
+ * `problem`. With `unknown`, `live` is what the server says after it.
+ */
 async function upload(server, { id, archive }) {
   let answer;
   let problem;
@@ -105,28 +132,29 @@ async function upload(server, { id, archive }) {
     problem = server.clean(error.message);
   }
   if (answer?.status === 201) {
-    const { name, path, version } = answer.json ?? {};
-    if (name === id && path === `/apps/${id}/` && Number.isSafeInteger(version) && version > 0) return version;
-    problem = 'the answer names no new version of this app';
+    const { name, version } = answer.json ?? {};
+    if (name === id && Number.isSafeInteger(version) && version > 0) return { outcome: 'accepted', version };
+    problem = `the server answered 201, but ${answer.broken ? `its answer broke off (${answer.broken})` : 'names no new version of this app'}`;
   } else if (answer) {
     problem = `the server answered ${answer.status}: ${server.clean(answer.json?.error ?? answer.text)}`;
     if (answer.status >= 300 && answer.status < 400) problem = `the server answered ${answer.status}, a redirect, which is never followed`;
-    // Refusals change nothing. A success that isn't 201, or a failure of the database or of a proxy, says too little.
-    if ((answer.status >= 300 && answer.status < 500) || answer.status === 503) throw new Error(`Not deployed: ${problem}.`);
+    // Refusals change nothing. A success that isn't 201 or a 5xx says too little, also a 503: the server itself has no room
+    // then, but a proxy can say the same after it has passed the upload on, and nothing tells the two apart.
+    if (answer.status >= 300 && answer.status < 500) return { outcome: 'refused', problem };
   }
   // The server ends a change that has arrived, so this one may be live. A second upload could undo another person's.
   let live;
-  try { live = await server.liveVersion(id); } catch (error) { live = `unknown (${error.message})`; }
-  throw new Error(`It is not known whether this was deployed: ${problem}. The live version is now ${live ?? 'none'}. Look at the server before you send it again.`);
+  try { live = await server.liveVersion(id) ?? 'none'; } catch (error) { live = `not known (${error.message})`; }
+  return { outcome: 'unknown', problem, live };
 }
 
 /**
  * The launcher lists the app. An app starts, and is live, also if it couldn't publish its entry: it only prints that. The
  * host shows an entry as soon as its version is live, so nothing has to be waited for here.
  */
-async function verifyEntry(server, id, version) {
+async function verifyEntry(server, id) {
   const refuse = problem => {
-    throw new Error(`Version ${version} is live, but it is not registered with the launcher: ${problem}. If desktop was not live before it, deploy desktop and then this app again.`);
+    throw new Error(`it is live, but not registered with the launcher: ${problem}. If desktop was not live before it, deploy desktop and then this app again`);
   };
   let entries;
   try { entries = (await server.read('/apps/apps/api/apps')).json; } catch (error) { refuse(error.message); }
@@ -139,33 +167,62 @@ async function verifyEntry(server, id, version) {
 
 async function verify(server, { id, publishes }, version) {
   const live = await server.liveVersion(id);
-  if (live !== version) throw new Error(`Version ${version} was deployed, but the live one is ${live ?? 'none'}.`);
+  if (live !== version) throw new Error(`the live version is ${live ?? 'none'}`);
   const page = await server.read(`/apps/${id}/index.html`);
-  if (!page.type.startsWith('text/html') || !page.text) throw new Error(`Version ${version} is live, but its index.html is no page.`);
+  if (!page.type.startsWith('text/html') || !page.text) throw new Error('its index.html is no page');
   if (id === 'apps') {
     // The launcher has no health route. Its list needs its handler and the registry.
     const { json } = await server.read('/apps/apps/api/apps');
-    if (!Array.isArray(json)) throw new Error(`Version ${version} is live, but the launcher gives no list of apps.`);
+    if (!Array.isArray(json)) throw new Error('the launcher gives no list of apps');
     return;
   }
-  const { json } = await server.read(`/apps/${id}/api/health`);
-  if (json?.status !== 'ok') throw new Error(`Version ${version} is live, but /api/health does not say that it is ok.`);
-  // The demos are opened by their URL only, and publish nothing.
-  if (publishes) await verifyEntry(server, id, version);
+  // Before the first request to its handler, because an app has to publish its entry when it starts. The demos have none.
+  if (publishes) await verifyEntry(server, id);
+  await health(server, id);
 }
 
-/** Deploys staged apps one after the other, and stops at the first that fails. */
+/** What happened to each app of a deploy, one line for each kind. */
+export function summaryOf({ accepted, verified, unknown, refused, unattempted }) {
+  const versions = apps => apps.map(({ id, version }) => `${id} version ${version}`);
+  return [
+    ['Accepted by the server', versions(accepted)],
+    ['Verified', versions(verified)],
+    ['Not known', unknown.map(({ id, live }) => `${id} (the live version now: ${live})`)],
+    ['Refused', refused],
+    ['Not attempted', unattempted],
+  ].map(([name, apps]) => `${name}: ${apps.join(', ') || 'none'}`).join('\n');
+}
+
+/**
+ * Deploys staged apps one after the other, and stops at the first that fails. Returns what happened to each app. An error has
+ * the same in `report`, and in its message.
+ */
 export async function deploy(staged, server, log = console.log) {
-  const done = [];
+  const report = { accepted: [], verified: [], unknown: [], refused: [], unattempted: staged.map(({ id }) => id) };
+  const stop = message => { throw Object.assign(new Error(`${message}\n${summaryOf(report)}`), { report }); };
   for (const app of staged) {
-    try {
-      const version = await upload(server, app);
-      await verify(server, app, version);
-      log(`Live: ${app.id} version ${version}`);
-      done.push(app.id);
-    } catch (error) {
-      const rest = staged.slice(done.length + 1).map(({ id }) => id);
-      throw new Error(`${app.id}: ${error.message}\nDeployed: ${done.join(', ') || 'none'}. Not tried: ${rest.join(', ') || 'none'}.`, { cause: error });
+    const { id } = app;
+    report.unattempted.shift();
+    const { outcome, version, problem, live } = await upload(server, app);
+    if (outcome === 'refused') {
+      report.refused.push(id);
+      stop(`${id}: Not deployed: ${problem}.`);
     }
+    if (outcome === 'unknown') {
+      report.unknown.push({ id, live });
+      stop(`${id}: It is not known whether this was deployed: ${problem}. The live version is now ${live}. Look at the server before you send it again.`);
+    }
+    // From here on the version exists, whatever the checks say. It is told at once, in case that they never end.
+    report.accepted.push({ id, version });
+    log(`Accepted: ${id} version ${version}`);
+    try {
+      await verify(server, app, version);
+    } catch (error) {
+      stop(`${id}: Version ${version} was accepted, but not verified: ${error.message}. Look at the server before you send it again.`);
+    }
+    report.verified.push({ id, version });
+    log(`Live: ${id} version ${version}`);
   }
+  log(summaryOf(report));
+  return report;
 }

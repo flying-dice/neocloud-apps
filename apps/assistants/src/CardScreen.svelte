@@ -1,12 +1,13 @@
 <script lang="ts">
   import AssistantCard from './AssistantCard.svelte';
-  import { checkAssistant, editAssistant, shareAssistant, showLogs } from './store.svelte.ts';
+  import { chatBlocker } from './model.ts';
+  import { app, checkAssistant, editAssistant, shareAssistant, showLogs } from './store.svelte.ts';
   import type { Assistant, CardAction, CardRow } from './types.ts';
 
   let { assistant }: { assistant: Assistant } = $props();
 
-  // Only a container assistant can chat on this node.
-  const runs = $derived(assistant.kind === 'container');
+  // One that can't chat on this node has no messages or logs; its card says why.
+  const runs = $derived(!chatBlocker(assistant, app.providers));
   // Message and Start Chat open Chats with this assistant on the To: line.
   const chat = () => { location.href = new URL('../chats/?to=' + assistant.id, document.baseURI).href; };
 

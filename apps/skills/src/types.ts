@@ -25,6 +25,8 @@ export interface Metadata {
   description: string;
   version: string;
   is_front_matter: boolean;
+  /** Why the front matter there is can't be read, and at which line. */
+  problem?: string;
   /** The text after the front matter. */
   markdown: string;
   /** Every other field. */

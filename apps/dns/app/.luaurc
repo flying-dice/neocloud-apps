@@ -1,5 +1,0 @@
-{
-	"aliases": {
-		"dns": "./native/dns"
-	}
-}

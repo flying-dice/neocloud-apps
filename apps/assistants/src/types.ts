@@ -85,6 +85,8 @@ export interface LogsState { id: number; lines: string[] | null; note: string }
 export interface AppState {
   assistants: Assistant[];
   choices: Choices;
+  /** Why the choices couldn't be read, or ''. */
+  choicesError: string;
   providers: Providers;
   loaded: boolean;
   failed: string;

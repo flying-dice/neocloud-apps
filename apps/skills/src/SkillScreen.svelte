@@ -87,8 +87,8 @@
             </nc-row>
           {/each}
         </nc-section>
-        <nc-section header="Files" footer={skill.metadata?.is_front_matter === false
-          ? 'SKILL.md has no front matter. Add a description between two --- lines at its top, so agents know when to use this skill.' : undefined}>
+        <nc-section header="Files" footer={skill.metadata?.problem ?? (skill.metadata?.is_front_matter === false
+          ? 'SKILL.md has no front matter. Add a description between two --- lines at its top, so agents know when to use this skill.' : undefined)}>
           {#each orderedFiles(skill) as file (file.id)}
             <nc-row accessory="chevron" contentConfiguration={fileRow(file)}
               aria-label={`${file.path}, ${fileSummary(file)}`} data-testid={'file-' + file.path} onselect={() => showFile(file.id)}></nc-row>

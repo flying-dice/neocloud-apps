@@ -11,15 +11,26 @@ import { gzipSync } from 'node:zlib';
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const TARGETS = ['dev', 'main'];
 
+/** The shell demos. They are opened by their URL only, so they are not on the launcher. */
+export const DEMOS = ['notes-vanilla', 'notes-svelte', 'notes-react', 'notes-vue'];
+
 /**
- * The nine app folders for this host, with their app ids. The launcher comes first: it shares the registry with the others.
- * Assistants isn't here, although its own backend would run: its UI calls the API of Chats, which needs native modules.
+ * Every app folder with its app id, in the order of a deploy. The launcher comes first, because it shares the registry with
+ * the others, and an app comes after those that it needs (NEEDS).
  */
 export const APPS = new Map([
   ['desktop', 'apps'],
-  ...['notebooks', 'notes', 'projects', 'pwadebug', 'notes-vanilla', 'notes-svelte', 'notes-react', 'notes-vue']
-    .map(folder => [folder, folder]),
+  ...[
+    'chats', 'assistants', 'containers', 'dns', 'keychain', 'notebooks', 'notes', 'pages', 'processes', 'projects', 'pwadebug',
+    'services', 'skills', 'terminal', 'todos', ...DEMOS,
+  ].map(folder => [folder, folder]),
 ]);
+
+/** The apps whose page calls the API of another app. Any other such call is an error in the tests. */
+export const NEEDS = new Map([['assistants', ['chats']]]);
+
+/** Whether an app has to be on the launcher: all but the launcher itself and the demos. */
+export const isPublisher = folder => folder !== 'desktop' && !DEMOS.includes(folder);
 
 // What the host has (crates/neocloud/src/manifest.rs and app.rs in NeoC2).
 const MODULES = ['env', 'http', 'json', 'kv', 'log', 'sql', 'unicode', 'url', 'uuid'].map(name => `@neocloud/${name}`);
@@ -43,7 +54,7 @@ export function selectApps(folders, all, root = ROOT) {
   for (const folder of folders) {
     if (APPS.has(folder)) continue;
     const isApp = /^[a-z0-9-]+$/.test(folder) && existsSync(join(root, 'apps', folder, 'app', 'neocloud.json'));
-    throw new Error(`${folder}: ${isApp ? 'the NeoC2 host does not support this app' : 'there is no such app folder'}. Supported: ${[...APPS.keys()].join(', ')}.`);
+    throw new Error(`${folder}: ${isApp ? 'this app is not in APPS of scripts/neoc2-stage.mjs' : 'there is no such app folder'}. The apps are ${[...APPS.keys()].join(', ')}.`);
   }
   return [...APPS.keys()].filter(folder => folders.includes(folder));
 }
@@ -141,13 +152,16 @@ function isOwnFile(name, from, files) {
   return ['.luau', '.lua', '/init.luau', '/init.lua'].filter(suffix => files.has(path + suffix)).length === 1;
 }
 
+/** Refuses an import that the host would refuse, and returns the names of all. */
 function checkImports({ apis = [], resource_allowlist: allowlist = [] }, files) {
+  const all = new Set();
   for (const [path, content] of files) {
     if (!LUAU.test(path) || path.startsWith('public/')) continue;
     const refuse = problem => { throw new Error(`${path}: ${problem}`); };
     let imports;
     try { imports = importsOf(content.toString('utf8')); } catch (error) { refuse(error.message); }
     for (const name of imports) {
+      all.add(name);
       if (MODULES.includes(name)) {
         if (!apis.includes(name)) refuse(`${name} is not in the "apis" of neocloud.json`);
       } else if (name === REGISTRY) {
@@ -159,6 +173,7 @@ function checkImports({ apis = [], resource_allowlist: allowlist = [] }, files) 
       }
     }
   }
+  return all;
 }
 
 /** An app's own files from app/, checked against what the host offers. Needs no build. */
@@ -173,7 +188,10 @@ export function readApp(folder, root = ROOT) {
   let manifest;
   try { manifest = JSON.parse(files.get('neocloud.json').toString('utf8')); } catch (error) { throw new Error(`neocloud.json: ${error.message}`); }
   checkManifest(manifest, APPS.get(folder), files);
-  checkImports(manifest, files);
+  // The import is only allowed if the manifest names the registry, so this checks both.
+  if (!checkImports(manifest, files).has(REGISTRY) && isPublisher(folder)) {
+    throw new Error(`the app must put itself on the launcher when it starts, with ${REGISTRY} in "resource_allowlist" and require("${REGISTRY}"):put("${folder}", ...)`);
+  }
   return { manifest, files };
 }
 
@@ -212,7 +230,7 @@ function pack(files) {
 }
 
 /**
- * Builds one app and returns its id, its files, its archive, and whether it publishes itself to the launcher (`publishes`).
+ * Builds one app and returns its id, its files, its archive, and whether it has to be on the launcher (`publishes`).
  * `build` gets the app's folder.
  */
 export function stageApp(folder, { target, version, root = ROOT, build = runBuild }) {
@@ -239,9 +257,7 @@ export function stageApp(folder, { target, version, root = ROOT, build = runBuil
   if (files.size > MOST_FILES || size > MOST_BYTES || archive.length > MOST_BYTES) {
     throw new Error(`an app may have ${MOST_FILES} files and 8 MiB, and this one has ${files.size} files and ${(size / (1 << 20)).toFixed(1)} MiB`);
   }
-  const id = APPS.get(folder);
-  const publishes = id !== 'apps' && (manifest.resource_allowlist ?? []).includes(REGISTRY);
-  return { folder, id, files, archive, publishes };
+  return { folder, id: APPS.get(folder), files, archive, publishes: isPublisher(folder) };
 }
 
 /** Where the archive of an app goes. */

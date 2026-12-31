@@ -29,7 +29,9 @@
 
 <nc-screen title="Log" ground="plain" data-screen="log" data-testid="log">
   <ItemBar />
-  {#if down}
+  {#if app.load === 'unavailable'}
+    {@render empty({ image: 'globe', text: 'Hosting Unavailable', 'secondary-text': app.unavailable })}
+  {:else if down}
     {@render empty({ image: 'exclamationmark.triangle', text: 'Docker Isn’t Answering', 'secondary-text': 'The log can’t be read until Docker answers. You can choose another Docker in Settings.',
       'button-title': 'Open Settings', 'button-style': 'gray', onbuttonTapped: () => openPlace('settings') })}
   {:else if none}

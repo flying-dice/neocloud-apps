@@ -3,6 +3,7 @@
   import { app, askDelete, choose, load, newName, records, showPlaces, shown } from './store.svelte.ts';
   import ProblemRow from './ProblemRow.svelte';
   import RowLabel from './RowLabel.svelte';
+  import type { Problem } from './types.ts';
 
   // Names: every name the server answers for, one row per name and address, as Contacts lists people: a plain list
   // under the page's search field, each row its name over its address in grey, the count at the foot of the list.
@@ -11,7 +12,10 @@
   let { wide }: { wide: boolean } = $props();
 
   const list = $derived(shown());
-  const problem = $derived(app.board ? problemOf(serverState(app.board.server, app.changing), app.board.server) : null);
+  /** Where no server can run, the names are only kept: said here too, since the app opens here (story 016). */
+  const NOT_SERVED: Problem = { title: 'Names Aren’t Served Here', reason: 'This host can’t run the server. Names are only kept.', note: null, choosesDocker: false };
+  const server = $derived(app.board ? serverState(app.board.server, app.changing) : null);
+  const problem = $derived(!app.board || !server ? null : server.kind === 'unavailable' ? NOT_SERVED : problemOf(server, app.board.server));
   const openKey = $derived(app.open?.kind === 'name' ? app.open.key : null);
   /** Each record's place in the whole list, for its test id (the prototype's sample ids count from 1 in this order). */
   const position = (key: string) => records().findIndex(record => keyOf(record) === key) + 1;

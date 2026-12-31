@@ -1,6 +1,6 @@
-// The backend's API, beside the page (app/main.luau). The reads are served today; the changes (start, stop, restart,
-// settings, register, unregister) are the routes the change stories need, offered only when the manager says it makes
-// changes (`manager.changes`).
+// The backend's API, beside the page (app/main.luau). On NeoCloud every route answers 501 with the reason, since the
+// host has no service manager for apps. The changes (start, stop, restart, settings, register, unregister) are the
+// routes the change stories need, offered only when the manager says it makes changes (`manager.changes`).
 import type { Inventory, Registration, ServiceRecord } from './types.ts';
 
 /** A failed request: the backend's message, its code and the HTTP status. */

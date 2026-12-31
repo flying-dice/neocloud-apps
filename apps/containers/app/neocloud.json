@@ -1,14 +1,13 @@
 {
   "app": "containers",
   "name": "Containers",
-  "description": "The containers on this node's Docker, and image recipes.",
+  "description": "Image recipes, and the containers of hosts that share their Docker.",
   "version": "0.1.0-recipe-preview.1",
   "entry": "main.luau",
   "apis": [
     "@neocloud/http",
-    "@neocloud/sql",
-    "@neoc/json",
-    "@neoc/tracing"
+    "@neocloud/json",
+    "@neocloud/sql"
   ],
   "resource_allowlist": [
     "kv://apps/registry"

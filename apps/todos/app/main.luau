@@ -1,6 +1,17 @@
-local http = require("neocloud:http")
-local sql = require("neocloud:sql")
-local unicode = require("@neoc/unicode")
+local http = require("@neocloud/http")
+local sql = require("@neocloud/sql")
+local unicode = require("@neocloud/unicode")
+
+-- Show up on the desktop as soon as the app loads, before anyone opens it. The schema waits for the first request.
+do
+	local ok, problem = pcall(function()
+		require("kv://apps/registry"):put("todos", {
+			title = "Todos", url = "/apps/todos/", icon = "checkmark_circle", color = "#2671c4",
+			description = "Keep track of tasks with smart lists and lists of your own.",
+		})
+	end)
+	if not ok then print("not on the desktop: " .. tostring(problem)) end
+end
 
 local colours = { blue = true, red = true, orange = true, yellow = true, green = true, purple = true, brown = true }
 local list_lock = "SELECT pg_advisory_xact_lock(hashtext(current_schema() || ':todo-lists'))"
@@ -39,6 +50,9 @@ CREATE OR REPLACE TRIGGER todo_list_created AFTER INSERT ON todo_lists
   FOR EACH ROW EXECUTE FUNCTION todo_count_list();
 ]]
 
+-- Of a PostgreSQL integer, as ids are.
+local LARGEST_ID = 2147483647
+
 local initialized = false
 local function setup()
 	if not initialized then
@@ -53,7 +67,6 @@ end
 
 local function read(value, key)
 	if value == nil then return nil end
-	if type(value) == "table" then return value[key] end
 	return value:get(key)
 end
 
@@ -111,69 +124,39 @@ SELECT json_build_object(
 ) AS doc]])
 end
 
-local function add_todo(input, as_agent)
+local function add_todo(input)
 	local params, problem = values(input)
-	if not params then return nil, problem, 400 end
+	if not params then return fail(400, problem) end
 	local target = read(input, "list")
-	local name, id = "", 0
-	if as_agent then
-		if target ~= nil and type(target) ~= "string" then return nil, "A list name must be text.", 400 end
-		name = trim(target)
-	elseif target ~= nil then
-		if type(target) ~= "number" or target < 1 or target > 2147483647 or target % 1 ~= 0 then
-			return nil, "There is no such list.", 404
-		end
-		id = target
+	if target ~= nil and (type(target) ~= "number" or target < 1 or target > LARGEST_ID or target % 1 ~= 0) then
+		return fail(404, "There is no such list.")
 	end
-	table.insert(params, name)
-	table.insert(params, id)
+	-- 0 is the first list.
+	table.insert(params, target or 0)
 	local doc = document([[
 INSERT INTO todo_items(list_id, title, notes, due, flagged)
  SELECT l.id, $1, $2, nullif($3,'')::date, $4
- FROM todo_lists l WHERE ($5 = '' OR lower(l.name COLLATE pg_c_utf8) = lower($5 COLLATE pg_c_utf8))
-   AND ($6::integer = 0 OR l.id = $6)
+ FROM todo_lists l WHERE ($5::integer = 0 OR l.id = $5)
  ORDER BY l.id LIMIT 1 FOR KEY SHARE
  RETURNING json_build_object('id', id, 'list', (SELECT name FROM todo_lists WHERE id = list_id)) AS doc
 ]], params)
-	if doc then return doc end
-	if name ~= "" then return nil, "There is no list called " .. name .. ".", 404 end
-	if id ~= 0 then return nil, "There is no such list.", 404 end
-	return nil, "There are no lists yet.", 409
-end
-
-local function list_todos(input)
-	local raw = read(input, "list")
-	if raw ~= nil and type(raw) ~= "string" then return nil, "A list name must be text.", 400 end
-	local name = trim(raw)
-	local done = read(input, "completed")
-	if done ~= nil and type(done) ~= "boolean" then return nil, "Completed must be true or false.", 400 end
-	if name ~= "" and not first("SELECT id FROM todo_lists WHERE lower(name COLLATE pg_c_utf8) = lower($1 COLLATE pg_c_utf8)", { name }) then
-		return nil, "There is no list called " .. name .. ".", 404
-	end
-	local order = if done then "t.completed_order DESC" else "t.id"
-	local limit = if done then " LIMIT 500" else ""
-	return document([[
-SELECT json_build_object('todos', coalesce(json_agg(result.doc), '[]')) AS doc FROM (
- SELECT json_build_object('id', t.id, 'title', t.title, 'list', l.name, 'notes', t.notes,
-    'due', coalesce(to_char(t.due,'YYYY-MM-DD'), ''), 'flagged', t.flagged, 'done', $2::boolean) AS doc
- FROM todo_items t JOIN todo_lists l ON l.id = t.list_id
- WHERE t.removed_at IS NULL AND (t.completed_order IS NOT NULL) = $2
-   AND ($1 = '' OR lower(l.name COLLATE pg_c_utf8) = lower($1 COLLATE pg_c_utf8))
- ORDER BY ]] .. order .. limit .. ") result", { name, done == true })
+	if doc then return http.response(201, doc) end
+	return if target then fail(404, "There is no such list.") else fail(409, "There are no lists yet.")
 end
 
 local function complete(id, done)
-	return document([[
+	local row = first([[
 UPDATE todo_items SET completed_order = CASE WHEN $2::boolean THEN coalesce(completed_order, nextval('todo_completions')) END
- WHERE id = $1 AND removed_at IS NULL
- RETURNING json_build_object('id', id, 'title', title, 'done', $2::boolean) AS doc
+ WHERE id = $1 AND removed_at IS NULL RETURNING id
 ]], { id, done })
+	return if row then board() else fail(404, "There is no such todo.")
 end
 
+-- The JSON object of a request, or nil. An array is a handle too, but has no fields to get.
 local function body(req)
 	local ok, input = pcall(req.json, req)
-	if not ok or not input then return nil end
-	return input
+	if ok and type(input) == "userdata" and pcall(input.get, input, "name") then return input end
+	return nil
 end
 
 local function add_list(input)
@@ -252,58 +235,39 @@ UPDATE todo_items SET undo_token = NULL, removed_at = NULL
 	return if row then board() else fail(404, "This todo can no longer be restored.")
 end
 
-local function agent(f, ...)
-	setup()
-	local result, problem = f(...)
-	return result or { error = problem or "There is no such todo." }
+local routes = {}
+local function route(method, path, handler)
+	local pattern = "^" .. path:gsub(":id", "(%%d+)") .. "$"
+	table.insert(routes, { method = method, pattern = pattern, handler = handler })
 end
 
-local function agent_id(input)
-	local id = read(input, "id")
-	if type(id) ~= "number" or id < 1 or id > 2147483647 or id % 1 ~= 0 then return nil end
-	return id
-end
-
-pcall(function()
-	require("kv://apps/registry"):put("todos", {
-		title = "Todos", url = "/apps/todos/", icon = "checkmark_circle", color = "#2671c4",
-		description = "Keep track of tasks with smart lists and lists of your own.",
-	})
-end)
+route("GET", "/api/board", function() return board() end)
+route("POST", "/api/lists", function(req) return add_list(body(req)) end)
+route("PUT", "/api/lists/:id", function(req, id) return change_list(id, body(req)) end)
+route("DELETE", "/api/lists/:id", function(_, id) return delete_list(id) end)
+route("POST", "/api/todos", function(req) return add_todo(body(req)) end)
+route("POST", "/api/todos/undo", function(req) return undo(body(req)) end)
+route("PUT", "/api/todos/:id", function(req, id) return update(id, body(req)) end)
+route("DELETE", "/api/todos/:id", function(_, id) return remove(id) end)
+route("POST", "/api/todos/:id/complete", function(_, id) return complete(id, true) end)
+route("POST", "/api/todos/:id/restore", function(_, id) return complete(id, false) end)
 
 http.on_request(function(req)
-	local method, path = req.method, req.path
-	if method == "GET" and path == "/api/health" then return { status = "ok" } end
-	if not path:match("^/api/") then return fail(404, "Not found") end
-	setup()
-	if method == "GET" and path == "/api/board" then return board() end
-	if method == "POST" and path == "/api/lists" then return add_list(body(req)) end
-	if method == "POST" and path == "/api/todos" then
-		local result, problem, status = add_todo(body(req), false)
-		return if result then http.response(201, result) else fail(status, problem)
-	end
-	if method == "POST" and path == "/api/todos/undo" then return undo(body(req)) end
-	local list = tonumber(path:match("^/api/lists/(%d+)$"))
-	if list and list <= 2147483647 and method == "DELETE" then return delete_list(list) end
-	if list and list <= 2147483647 and method == "PUT" then return change_list(list, body(req)) end
-	local id, action = path:match("^/api/todos/(%d+)/?(%a*)$")
-	id = tonumber(id)
-	if id and id <= 2147483647 then
-		if action == "" and method == "PUT" then return update(id, body(req)) end
-		if action == "" and method == "DELETE" then return remove(id) end
-		if method == "POST" and (action == "complete" or action == "restore") then
-			if complete(id, action == "complete") then return board() end
-			return fail(404, "There is no such todo.")
+	local path_known = req.path == "/api/health"
+	-- Without the database, so it answers for the app alone.
+	if path_known and req.method == "GET" then return { status = "ok" } end
+	for _, item in routes do
+		local match = req.path:match(item.pattern)
+		if match then
+			path_known = true
+			if req.method == item.method then
+				local id = tonumber(match)
+				if id and id > LARGEST_ID then return fail(404, "Not found") end
+				setup()
+				return item.handler(req, id)
+			end
 		end
 	end
+	if path_known then return fail(405, "That method isn't allowed here.") end
 	return fail(404, "Not found")
 end)
-
-return {
-	tools_list_todos = function(input) return agent(list_todos, input) end,
-	tools_add_todo = function(input) return agent(add_todo, input, true) end,
-	tools_complete_todo = function(input)
-		local id = agent_id(input)
-		return if id then agent(complete, id, true) else { error = "There is no such todo." }
-	end,
-}

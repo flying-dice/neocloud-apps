@@ -32,7 +32,7 @@ in those places (`packages/pwa`, the kit), never here.
   scrolling, tap-the-status-bar-to-top, the fade under the status bar on iOS 27 and Safari scrolling a focused field
   into view; inner scroll gets independent scrolling areas (split views, stacks that keep each screen's place).
 - **Log**: every page and variant writes what it saw (loads, viewport changes, focus, colour changes, snapshots) to the
-  app's own Postgres schema on the node.
+  app's own PostgreSQL database on the server.
 
 ## Findings
 
@@ -75,8 +75,10 @@ keeps a page's tags as they were when it was added.
 
 ## Reading the log from a computer
 
+With the server's origin in `NEOC2_DEV_ORIGIN`:
+
 ```bash
-curl -s https://vos-dev.beluga-sirius.ts.net:8444/apps/pwadebug/api/log | jq -r '.[] | "\(.page) \(.session) \(.at) \(.text)"'
+curl -s "$NEOC2_DEV_ORIGIN/apps/pwadebug/api/log" | jq -r '.[] | "\(.page) \(.session) \(.at) \(.text)"'
 ```
 
 `GET api/log` returns the newest 500 entries, newest first. Writes (`POST`, `DELETE`) need the `x-pwadebug: log` header
@@ -84,9 +86,10 @@ and a same-origin request, so only the app's pages make them.
 
 ## Commands
 
-- `bun run dev`: the app and the variants on a dev server (the log needs the node).
+- `bun run dev`: the app and the variants on a dev server (the log needs a NeoCloud server).
 - `bun run build`: `build/public/`, with the variants under `variants/`.
-- `bun run deploy:dev`: deploy to the dev namespace (`scripts/deploy.mjs`).
+- `bun run neoc2:stage -- --target dev pwadebug` (from the root): build and check its archive for NeoCloud. Only a person
+  deploys it, with `bun run neoc2:deploy -- --target dev pwadebug`.
 - `bun run icons`: the home-screen icons (`app-icon/`).
 
 ## Requirements

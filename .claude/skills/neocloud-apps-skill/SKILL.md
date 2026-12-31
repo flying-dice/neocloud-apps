@@ -28,7 +28,8 @@ from its stories.
 3. **Build.** Implement the prototype in the web UI on the shell, and the routes it needs in the backend. The build
    implements the design; it doesn't redesign it.
 4. **Check.** `bun run check`, `bun run features:prototype`, `bun run test:spec`, and the app running live on the simulators, beside the prototype
-   and the iOS 18 app it is nearest to. Deploy with `bun run deploy:dev`.
+   and the iOS 18 app it is nearest to. Then `bun run neoc2:stage -- --target dev <name>` at the root checks that the
+   host takes it. Only a person deploys, with `bun run neoc2:deploy` ([deploying](references/neocloud.md#deploying)).
 
 Steps 1 and 2 are product design and stay separate from the implementation. Skip them only when the user asks for a
 quick change to an app that is already built this way.
@@ -62,7 +63,8 @@ quick change to an app that is already built this way.
 ## Starting an app
 
 1. Copy `apps/notes-svelte` to `apps/<name>/` (the folder name is the app id). Rename the package `@neocloud/<name>`,
-   set the title in `index.html` and `vite.config.js`, and write `app/neocloud.json`.
+   set the title in `index.html` and `vite.config.js`, write `app/neocloud.json`, have `app/main.luau` register the app
+   [on the launcher](references/neocloud.md#on-the-launcher), and add the folder to `APPS` in `scripts/neoc2-stage.mjs`.
 2. Make its icon: `bun run icons` with an icon name the generator knows (`packages/pwa`'s README).
 3. Write the vault (from `assets/vault/`), then the prototype, then replace the Notes demo in `src/` with the app.
 4. Add `tests/spec/` and `playwright.spec.config.js`, and the app to the `spec` matrix in `.gitlab-ci.yml`.

@@ -1,11 +1,11 @@
 {
   "app": "terminal",
   "name": "Terminal",
-  "description": "Open a terminal session on the attached machine.",
+  "description": "Terminal sessions on a machine. NeoCloud offers apps no terminals, so this host opens none.",
   "version": "0.1.0-preview.1",
   "entry": "main.luau",
   "apis": [
-    "neocloud:http"
+    "@neocloud/http"
   ],
   "resource_allowlist": [
     "kv://apps/registry"

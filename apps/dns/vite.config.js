@@ -5,7 +5,7 @@ import { kit } from '@neocloud/kit/vite';
 
 // Svelte renders the shell's elements (src/App.svelte). `neocloudApp` is the whole build: one bundle in build/public/
 // with the manifest, icons and page head, which the deploy packages as the app's public/; `kit` keeps only the kit's
-// components and SF Symbols the source names. `DNS_API_ORIGIN` proxies the dev server's API to a running node.
+// components and SF Symbols the source names. `DNS_API_ORIGIN` proxies the dev server's API to a NeoCloud server.
 export default defineConfig(neocloudApp({
   name: 'DNS', icons: new URL('./app-icon/', import.meta.url),
   plugins: [kit(), svelte()],

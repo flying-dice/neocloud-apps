@@ -55,7 +55,8 @@
     { id: 'kind', footer: KINDS[draft.kind].how, rows: [{ id: 'kind', kind: 'choice', label: 'Kind', value: draft.kind, onchange: set('kind'),
       testid: 'field-kind', options: REGISTERABLE.map(id => ({ value: id, label: KINDS[id].title })) }] },
     // Contacts' edit fields: each label small and tinted over its field.
-    { id: 'fields', rows: [
+    // If the images, secrets and skills couldn't be read, the server's reason is here, under the image.
+    { id: 'fields', errors: draft.kind === 'container' && app.choicesError ? [app.choicesError] : [], rows: [
       ...(draft.kind === 'remote' ? [{ id: 'endpoint', stacked: true, label: 'address', placeholder: 'wss://host/acp', value: draft.endpoint,
         oninput: set('endpoint'), keyboard: 'URL', autocapitalize: 'none', testid: 'field-endpoint' }] : []),
       ...(draft.kind === 'container' ? [
@@ -67,11 +68,11 @@
     ] },
     ...(draft.kind === 'container' ? [
       // Contacts' repeating fields: each with a red −, and a green ⊕ row offering the ones not yet given.
-      { id: 'secrets', footer: app.choices.secrets.length ? undefined : 'Keychain has no items yet.',
+      { id: 'secrets', footer: app.choicesError || app.choices.secrets.length ? undefined : 'Keychain has no items yet.',
         repeating: { addTitle: 'add secret', choices: secrets.map(secret => ({ label: secretLabel(secret), secret })),
           onpick: (choice: { secret: SecretRef }) => toggleSecret(choice.secret)(true), onremove: (item: { secret: SecretRef }) => toggleSecret(item.secret)(false),
           items: draft.env.filter(isSecret).map(entry => ({ id: 'secret-' + secretLabel(entry.secret), label: 'secret', value: secretLabel(entry.secret), secret: entry.secret })) } },
-      { id: 'skills', footer: app.choices.skills.length ? undefined : 'The Skills app has no skills yet.',
+      { id: 'skills', footer: app.choicesError || app.choices.skills.length ? undefined : 'The Skills app has no skills yet.',
         repeating: { addTitle: 'add skill', choices: [...new Set([...app.choices.skills, ...draft.skills])].map(skill => ({ label: skill })),
           onpick: (choice: { label: string }) => toggleSkill(choice.label)(true), onremove: (item: { value: string }) => toggleSkill(item.value)(false),
           items: draft.skills.map(skill => ({ id: 'skill-' + skill, label: 'skill', value: skill })) } },

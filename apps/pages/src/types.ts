@@ -30,10 +30,11 @@ export interface Site {
   problem: string | null;
 }
 
-/** GET workspace/sites. `hosting: false`: this node offers no way to publish sites. */
+/** GET workspace/sites. `hosting: false`: this node offers no way to publish sites, and `reason` says why. A 501 says the same. */
 export interface Board {
   hosting: boolean;
-  server: Server;
+  reason?: string;
+  server: Server | null;
   sites: Site[];
 }
 

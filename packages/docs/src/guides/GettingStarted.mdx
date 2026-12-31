@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Getting started
 
-A new app, from nothing to running on the dev node. NeoCloud apps are written in Svelte: `apps/notes-svelte` is this,
+A new app, from nothing to running on a NeoCloud server. NeoCloud apps are written in Svelte: `apps/notes-svelte` is this,
 finished, and the place to start (copy it when in doubt). The same Notes app in `notes-vanilla`, `notes-react` and
 `notes-vue` shows the shell works anywhere. Coming from iOS? Read **Start here/Coming from SwiftUI** too.
 
@@ -37,14 +37,28 @@ apps/notes-pro/
   "version": "0.0.0-dev",
   "description": "What it is, in one line.",
   "entry": "main.luau",
-  "apis": ["neocloud:http"]
+  "apis": ["@neocloud/http"],
+  "resource_allowlist": ["kv://apps/registry"]
 }
 ```
 
-`app/main.luau` for a page with no backend yet:
+`app/main.luau` for a page with no backend yet. It puts the app on the launcher as it starts:
 
 ```lua
-local http = require("neocloud:http")
+local http = require("@neocloud/http")
+
+local ok, problem = pcall(function()
+	require("kv://apps/registry"):put("notes-pro", {
+		title = "Notes Pro",
+		url = "/apps/notes-pro/",
+		icon = "square_pencil",
+		color = "#f5b400",
+		description = "What it is, in one line.",
+	})
+end)
+if not ok then
+	print("not on the desktop: " .. tostring(problem))
+end
 
 http.on_request(function(request)
 	if request.method == "GET" and request.path == "/api/health" then
@@ -144,11 +158,23 @@ bun run icons    # writes app-icon/icon-180.png, icon-192.png, icon-512.png
 bun install                  # once, at the root
 bun run dev                  # in the app's folder
 bun run build
-bun run deploy:dev -- notes-pro   # at the root: seals the app and installs it on the dev node
 ```
 
-It is then at `https://vos-dev.beluga-sirius.ts.net:8444/apps/notes-pro/`. On a phone, open it in Safari and use Add to
-Home Screen.
+Add the folder to `APPS` in `scripts/neoc2-stage.mjs`. Then, at the root:
+
+```sh
+bun run neoc2:stage -- --target dev notes-pro    # builds it, checks it and writes build/neoc2/dev/notes-pro.tar.gz
+bun run neoc2:deploy -- --target dev notes-pro   # does that again and uploads it
+```
+
+Staging needs no server. A deploy is always started by a person, never by CI, and needs the settings in the root
+`AGENTS.md` (`NEOC2_DEV_ORIGIN`, `NEOC2_DEV_TOKEN` and `NEOC2_MAIN_ORIGIN` for `dev`). `--target` has no default. The
+launcher (`desktop`) must be live first, or in the same command, for the app to appear on it.
+
+For a server of your own, run `cargo build -p neocloud` in a checkout of NeoC2's current `main`, and start `neocloud
+serve` with `NEOCLOUD_DATABASE_URL` (a PostgreSQL) and `NEOCLOUD_API_TOKEN`.
+
+The app is then at `/apps/notes-pro/` on that server. On a phone, open it in Safari and use Add to Home Screen.
 
 ## 6. Before you design a screen
 

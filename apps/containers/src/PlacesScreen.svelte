@@ -22,7 +22,7 @@
     configuration.imageProperties.preferredSymbolConfiguration = SYMBOL_SIZE;
     row.contentConfiguration = configuration;
   };
-  const footer = $derived([
+  const footer = $derived(app.unsupported ?? [
     `Docker ${app.docker.version} on ${app.docker.address || 'this node'}`,
     ...[notShared(app.docker.operations, ALL_CAPABILITIES)].filter(Boolean).map(line => line + ' Its operator decides what it shares.'),
   ].join('\n\n'));

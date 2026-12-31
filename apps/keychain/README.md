@@ -35,10 +35,23 @@ the spec's `item-<n>` are the prototype's numbers.
 
 ## The backend
 
-`POST /api/items` with no password lists an item the keychain already holds (story 007), and refuses with 404 when it
-has none; with a password it adds one, and refuses with 409 when the keychain already holds that service and account. A
-refusal from the keychain itself is 423 (locked or said no) or 422 (not text); each reply carries the design's sentence.
-Deleting an item the keychain no longer holds only takes it off the list.
+**Keychain keeps no passwords on NeoC2's NeoCloud host.** The host gives apps no credential store, and its SQL and KV are
+no place for secrets, so nothing is stored, not even the names of items.
+
+- `GET /api/health` and `GET /api/capabilities` answer `status: "ok"` with `credential_access: false` and the `reason`. The
+  window shows "No Keychain" with that reason, and offers nothing that needs one (story 014).
+- `GET /api/items` and `POST /api/items`, `/api/items/reveal` and `/api/items/remove` answer 501 with a sentence in `error`.
+  The body, which can hold a password, is not read. The list is a 501 too, because an empty one would say that there are
+  no items.
+- The host has no exports, so other apps can't ask for a password: `secrets_get` and `secrets_list` are gone (story 015).
+
+Passwords in the credential store of a legacy host stay there; nothing here reads or moves them.
+
+What the web UI is built for, and `tests/spec/fixtures.js` answers, is a host with a credential store: `POST /api/items`
+with no password lists an item the keychain already holds (story 007), and refuses with 404 when it has none; with a
+password it adds one, and refuses with 409 when the keychain already holds that service and account. A refusal from the
+keychain itself is 423 (locked or said no) or 422 (not text); each reply carries the design's sentence. Deleting an item
+the keychain no longer holds only takes it off the list.
 
 ## Where the design departs from iOS 18 Passwords and the style guide
 
@@ -57,7 +70,7 @@ Deleting an item the keychain no longer holds only takes it off the list.
 
 ## Not built yet, or not verified
 
-- Story 015 (giving another app a password) is the backend's `secrets_get` export; Keychain shows no list of which apps
-  may take one (an open question in the index).
+- Every story that needs a credential store (001 to 013 and 015) waits for a host that gives apps one. For story 015,
+  Keychain also shows no list of which apps may take a password (an open question in the index).
 - The iPad layout is checked by eye in Chromium (three columns, the brief panel, expand), not by the spec, which covers
   the iPhone; it hasn't been run on the iPad simulator.

@@ -14,13 +14,12 @@ export const KINDS: Record<AssistantKind, KindInfo> = {
 export const KIND_IDS = Object.keys(KINDS) as AssistantKind[];
 export const REGISTERABLE: AssistantKind[] = ['remote', 'container'];
 
-/** Why an assistant can't chat on this node, or null: only a container assistant can (no WebSocket client for a
- *  remote one; no runner for a program). */
+/** Why an assistant can't chat on this node, or null when it can: what Chats says about its kind, and otherwise only a
+ *  container assistant can (no WebSocket client for a remote one; no runner for a program). */
 export function chatBlocker(assistant: Assistant, providers: Providers = {}): string | null {
-  if (assistant.kind === 'container') return null;
   const provider = providers[assistant.kind];
-  if (provider?.supported === false) return provider.reason ?? null;
-  return 'Only a container assistant can chat on this node.';
+  if (provider?.supported === false) return provider.reason ?? 'This assistant can’t chat on this node.';
+  return assistant.kind === 'container' ? null : 'Only a container assistant can chat on this node.';
 }
 
 /** An environment variable that names a Keychain item. */

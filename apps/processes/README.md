@@ -14,8 +14,23 @@ laid out as `apps/notes-svelte`; `bun run test:spec` checks it against the proto
   iPadOS Notes. `bun run spec:extract` captures its screens into `requirements/prototype/spec/`.
 - `app/`: manifest (`neocloud.json`) and Luau backend (`main.luau`).
 - `src/`: the web UI. `bun run dev` for the dev server (`PROCESSES_API_ORIGIN=<node> bun run dev` proxies the API to a
-  node), `bun run build` for the release build, `bun run check` to type-check, `bun run deploy:dev -- processes` (from
-  the root) to deploy to the dev namespace.
+  node), `bun run build` for the release build, `bun run check` to type-check.
+
+## What works on NeoCloud
+
+**No program or machine can be read, and no program ended.** NeoCloud's host gives apps neither the machine's processes
+nor its measurements, and the native `sysinfo` module that Processes used doesn't load there. What is left is the page,
+its entry on the desktop and an API that says so. All Processes and This Machine show "Readings Unavailable" with the
+host's sentence and Try Again.
+
+| Route | Answer |
+| --- | --- |
+| `GET api/health` | 200 `{ "status": "ok" }` |
+| `GET api/processes`, `GET api/machine` | 501 `{ "error", "code": "unsupported" }` |
+| `POST api/processes/<id>/terminate` and `/force-terminate` | 501 `{ "error", "code": "unsupported" }`, before the request is read; nothing is signalled |
+
+The list, a program's page, endings and the machine's parts (stories 001 to 012) are therefore not available. The web
+UI for them is kept, and the UI spec plays it against sample data, which doesn't mean that it works on this host.
 
 ## How it's built
 
@@ -35,7 +50,8 @@ the program's header row and its parent and child rows (one line each, the name 
 
 ## What the API carries
 
-The backend's routes are unchanged. Two optional fields the web UI reads, which the backend doesn't send yet:
+The web UI speaks the routes [above](#what-works-on-neocloud), for a node that gives readings. The shapes are in
+`src/types.ts`. Two of the fields are optional:
 
 - a program's `refusal` (`permission_denied`, `own_process`, `too_soon`, `released`): why the node won't end it, said
   before the person tries (story 010). Without it the reason is said when the ending is refused, from the error's code;

@@ -2,27 +2,12 @@
   "app": "keychain",
   "name": "Keychain",
   "version": "0.1.0-preview.1",
-  "description": "Store and reveal credentials for the apps and agents on this machine.",
+  "description": "Passwords for your apps, on hosts with a credential store.",
   "entry": "main.luau",
   "apis": [
-    "neocloud:http",
-    "neocloud:sql"
+    "@neocloud/http"
   ],
   "resource_allowlist": [
     "kv://apps/registry"
-  ],
-  "exports": {
-    "secrets_get": {
-      "share": [
-        "agents",
-        "chats"
-      ]
-    },
-    "secrets_list": {
-      "share": [
-        "agents",
-        "chats"
-      ]
-    }
-  }
+  ]
 }

@@ -19,6 +19,16 @@ The stories, decisions and open questions are in [`requirements/index.md`](requi
 
 The backend's `PUT /api/lists/<id>` (a list's name and colour, story 015) was added for List Info.
 
+It runs on [NeoC2's NeoCloud host](../../AGENTS.md#neoc2s-neocloud-host), with its own PostgreSQL database. Only a person
+deploys it, with `bun run neoc2:deploy -- --target dev todos`.
+
+## Not available on this host
+
+**The agents' operations** (stories 011–013): the exports `tools_list_todos`, `tools_add_todo` and `tools_complete_todo` are
+gone, because the host has no calls between apps. Nothing replaces them yet, so agents can't find a list by its name, or
+list, add or complete todos as [their design](requirements/designs/002-agent-operations.md) says. The window still follows
+every change to the board that another client makes (story 010).
+
 ## Behaviour checks
 
 Run `bun run features:prototype` on a Mac with the iPhone 16 Pro simulator. Commit
@@ -29,7 +39,7 @@ Then run `bun run test:spec`. A changed scenario needs a fresh prototype pass be
   through subsequent reads in that test, so a poll can expose a lost edit.
 - [Board checks](tests/spec/board.spec.js) exercise things the shared steps cannot observe, including saved fields,
   keyboard undo, retry requests and a second writer (010). They simulate the node. Agent tool contracts (011–013)
-  need separate checks against the running service.
+  aren't checked, because the host can't offer them.
 - [Issue #28](https://gitlab.beluga-sirius.ts.net/flying-dice/nc/neocloud-apps/-/issues/28) tracks the missing draft
   after a refused addition. The web test runs on every build. Remove its expected failure once the draft survives.
 

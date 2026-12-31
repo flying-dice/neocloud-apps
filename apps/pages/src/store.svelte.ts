@@ -12,6 +12,8 @@ export type Alert =
 
 interface AppState {
   load: Load;
+  /** Why this node can't publish sites, shown while `load` is `unavailable` (story 019). */
+  unavailable: string;
   server: Server | null;
   sites: Site[];
   /** A refresh after the first load failed: the sites shown are the last known. */
@@ -36,8 +38,10 @@ interface AppState {
   expanded: boolean;
 }
 
+const NO_HOSTING = 'This node has no way to publish sites. Whoever runs it can turn hosting on.';
+
 export const app: AppState = $state({
-  load: 'loading', server: null, sites: [], stale: false,
+  load: 'loading', unavailable: NO_HOSTING, server: null, sites: [], stale: false,
   place: 'all', listPlace: 'all', selected: null, setting: null, query: '',
   form: null, alert: null, changing: null, writing: false,
   log: { lines: null, failed: false }, compact: true, expanded: false,
@@ -63,10 +67,16 @@ export async function load(): Promise<void> {
     if (localChange()) return;
     app.server = board.server;
     app.sites = board.sites;
+    app.unavailable = board.reason || NO_HOSTING;
     app.load = board.hosting === false ? 'unavailable' : 'ready';
     app.stale = false;
     if (app.selected !== null && !siteById(app.selected)) app.selected = null;
   } catch (error) {
+    // 501: this node can't publish sites at all, in its own words (story 019).
+    if ((error as ApiError).status === 501) {
+      Object.assign(app, { load: 'unavailable', unavailable: messageOf(error), server: null, sites: [], selected: null, stale: false });
+      return;
+    }
     console.warn('Pages didn’t load:', error);
     if (app.load === 'ready') app.stale = true;
     else app.load = 'failed';
@@ -268,6 +278,7 @@ export async function saveSetting(): Promise<void> {
 
 /** Reads the server's log; a failed read keeps the last text and says so (story 013). */
 export async function readLog(): Promise<void> {
+  if (app.load === 'unavailable') return; // no server, so no log to ask for
   try {
     const log = await api.log();
     app.log = { lines: log.lines, failed: false };

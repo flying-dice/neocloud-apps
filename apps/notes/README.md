@@ -14,8 +14,9 @@ add to them. App id `notes`. Rules and commands are in the [root AGENTS.md](../.
   answered by `tests/spec/fixtures.js` (the prototype's sample notes). Reports and the web's screenshots go to
   `build/spec/`.
 
-`bun run dev` for the dev server (`NOTES_API_ORIGIN=https://<node>` proxies `/api` to a node), `bun run build`,
-`bun run check`, and `bun run deploy:dev` (from this folder) to deploy it to the dev namespace.
+`bun run dev` for the dev server (`NOTES_API_ORIGIN=https://<server>` proxies `/api` to a NeoCloud server), `bun run
+build` and `bun run check`. From the root, `bun run neoc2:stage -- --target dev notes` builds and checks its archive for
+NeoCloud. Only a person deploys it, with `bun run neoc2:deploy -- --target dev notes`.
 
 ## Checking the stories
 
@@ -29,9 +30,9 @@ Each browser test gets a fresh copy of the sample board at the captured time. Ch
 windows, retries and the second writer in story 010. The SwiftUI sample has no agent connection, so the
 browser test simulates an agent editing and creating notes during a connection drop.
 
-Stories 011–014 need integration tests against a node for the agent operations, including validation,
+Stories 011–014 need integration tests against a server for the agent operations, including validation,
 folder lookup, append semantics and the 20,000-character limit. Database expiry after 30 days, recovery
-when the original folder is gone and delivery between live clients also need a node.
+when the original folder is gone and delivery between live clients also need a server.
 
 ## How it's built
 

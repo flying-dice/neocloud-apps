@@ -124,6 +124,9 @@
       'button-title': 'Try Again', 'button-style': 'gray', onbuttonTapped: retry })}
   {:else if !app.loaded}
     {@render empty({ configuration: 'loading', text: 'Loading' })}
+  {:else if !shared && app.unsupported !== null}
+    <!-- The host gives apps no Docker: said with its reason, not shown as an empty or failing one (story 025). -->
+    {@render empty({ image: placeSymbol(place), text: `${place === 'all' ? 'Containers' : placeTitle(place)} Aren’t Available`, 'secondary-text': app.unsupported })}
   {:else if !shared}
     <!-- A place this node's Docker doesn't share says so where the person looks for it (story 025). -->
     {@render empty({ image: placeSymbol(place), text: `${placeTitle(place)} Aren’t Shared`,

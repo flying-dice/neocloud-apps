@@ -7,6 +7,7 @@ import type { AppState, Assistant, Board, CheckResult, Choices, Draft, LogsResul
 export const app: AppState = $state({
   assistants: [],
   choices: { images: [], secrets: [], skills: [] },
+  choicesError: '',
   providers: {},
   loaded: false,
   failed: '',
@@ -29,7 +30,8 @@ export async function load(): Promise<void> {
     app.providers = board.providers ?? {};
     app.loaded = true;
     app.failed = '';
-    app.choices = await api<Choices>('choices').catch(() => app.choices);
+    try { app.choices = await api<Choices>('choices'); app.choicesError = ''; }
+    catch (error) { app.choicesError = messageOf(error); }
     // Opened from Chats' "Open in Assistants" (?assistant=<id>): that assistant's card.
     const linked = Number(new URLSearchParams(location.search).get('assistant'));
     if (linked && assistantById(linked) && !app.selected) { app.scope = 'all'; app.selected = linked; }

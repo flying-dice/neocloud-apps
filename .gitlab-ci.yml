@@ -1,6 +1,7 @@
 # NeoCloud apps monorepo: one install, then the build of every app in apps/*, the type check and UI spec of each app with
-# a SwiftUI prototype spec (checked against it), the offline checks of the NeoC2 packages, the developer docs on Pages
-# (packages/docs), and dev previews of the apps still on the legacy host, on vos-dev. Nothing here deploys to NeoC2.
+# a SwiftUI prototype spec (checked against it), the offline checks of the packages for NeoCloud, and the developer docs
+# (packages/docs). Nothing is deployed by itself: a person starts the `pages` job for the docs, and runs
+# `bun run neoc2:deploy` for the apps, which no job does.
 
 include:
   # Claude and Codex review what passed every other job, with the results of those jobs, as in the neoc2 repository.
@@ -25,9 +26,6 @@ default:
 
 variables:
   BUN_INSTALL_CACHE_DIR: "$CI_PROJECT_DIR/.bun-cache"
-  DEV_APPS:
-    value: ""
-    description: "Manual legacy deploy only: app folders to deploy, separated by spaces, or all. The manual jobs refuse a blank."
 
 # The component brings the job. It has no tags, so the runner for untagged jobs takes it, and it needs none of the image,
 # install and cache that the jobs of this file share.
@@ -40,20 +38,12 @@ build:
   stage: build
   script:
     - bun run build
-  rules:
-    - if: '$DEV_APPS'
-      when: never
-    - when: on_success
 
-# Each app with a prototype spec (requirements/prototype/spec), one job per app.
+# Each app with a prototype spec (requirements/prototype/spec), one job per app. scripts/neoc2.test.mjs checks this list.
 .spec-apps:
   parallel:
     matrix:
       - APP: [assistants, chats, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
-  rules:
-    - if: '$DEV_APPS'
-      when: never
-    - when: on_success
 
 # The type check (svelte-check, TypeScript) of each app. It blocks: the build doesn't type-check.
 check:
@@ -80,24 +70,19 @@ spec:
       - apps/$APP/build/spec/
       - apps/$APP/build/spec-report/
 
-# The apps for NeoC2's NeoCloud host: the tests of both deploy tools, then the package of every supported app, built and
-# written to build/neoc2/dev/. It has no origin and no token, and uploads nothing: a person runs `bun run neoc2:deploy`.
+# The apps for NeoCloud: the tests of the deploy tool and of what the apps ask the host for, then the package of every app,
+# built and written to build/neoc2/dev/. It has no origin and no token, and uploads nothing. It blocks.
 neoc2:
   stage: test
   needs: []
   script:
-    - bun test ./scripts/legacy.test.mjs
     - bun run neoc2:test
     - bun run neoc2:stage -- --target dev --all
-  rules:
-    - if: '$DEV_APPS'
-      when: never
-    - when: on_success
 
 # The developer docs (packages/docs): how to build an app with the shell and the kit, every component, the patterns
-# and the style guide, as one Storybook on the Pages site.
-pages:
-  stage: deploy
+# and the style guide, as one Storybook. The default branch builds it by itself and keeps it as an artifact, unpublished.
+docs:
+  stage: test
   needs: []
   script:
     - bun run --filter @neocloud/docs build-storybook
@@ -107,93 +92,23 @@ pages:
     paths:
       - public
   rules:
-    - if: '$DEV_APPS'
-      when: never
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
-# Legacy dev previews: each app's app/ folder, with its build output, uploaded to the shared dev~<app> namespace on
-# vos-dev. A merge request or a push to main deploys the apps it changed (all of them when packages/ or the lockfile
-# changed), and never one that moved to NeoC2 (scripts/neoc2-stage.mjs). A change to this file, the root package.json or
-# the scripts deploys nothing by itself; a manual run names the apps. The last deploy of an app replaces its previous one,
-# and deploys run one at a time.
-# NEOCLOUD_API_TOKEN and VOS_DEV_HOST are group variables.
-.neocloud-dev:
+# Publishes what `docs` built as the Pages site, only when a person starts it. It builds and installs nothing, and a
+# pipeline in which nobody starts it still passes.
+pages:
   stage: deploy
-  resource_group: neocloud-dev
-  variables:
-    GIT_DEPTH: "0"
-  cache:
-    - key:
-        files: [bun.lock]
-      paths: [.bun-cache/]
-    - key: neoc-0.4.0-alpha.2
-      paths: [.neoc-cache/]
-  environment:
-    name: dev
-    url: https://$VOS_DEV_HOST:8444/apps/apps
+  needs:
+    - job: docs
+      artifacts: true
+  before_script: []
+  cache: []
   script:
-    - |
-      set -euo pipefail
-      fail() { echo "$1" >&2; exit 1; }
-      # Only the automatic job may pick the apps itself.
-      [[ "$CI_JOB_NAME" == deploy-dev || -n "${DEV_APPS:-}" ]] || fail "Set DEV_APPS to the app folders to deploy, or all."
-      # VOS_DEV_HOST confirms the fixed destination. A different host must never receive the token.
-      [[ "${VOS_DEV_HOST:?Set VOS_DEV_HOST to the vos-dev hostname}" == vos-dev.beluga-sirius.ts.net ]] || fail "VOS_DEV_HOST must be the bare hostname vos-dev.beluga-sirius.ts.net."
-      : "${NEOCLOUD_API_TOKEN:?Set NEOCLOUD_API_TOKEN in GitLab CI}"
-
-      # Merged-result pipelines check out a synthetic merge. Deploy the commit the person pushed.
-      sha="${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-$CI_COMMIT_SHA}"
-      if [[ "$sha" != "$CI_COMMIT_SHA" ]]; then
-        git fetch --no-tags origin "$sha"
-        git checkout --detach "$sha"
-        bun install --frozen-lockfile --ignore-scripts
-      fi
-
-      # The same script a developer runs with `bun run deploy:dev`: it picks the apps (DEV_APPS, else those changed since
-      # DEPLOY_BASE), seals each with the pinned neoc CLI, uploads it and waits for the dev listener to serve it.
-      export DEPLOY_SHA="$sha" DEPLOY_LABEL="gitlab:$sha" DEPLOY_BASE="${CI_MERGE_REQUEST_DIFF_BASE_SHA:-${CI_COMMIT_BEFORE_SHA:-}}"
-      bun run deploy:dev
-
-deploy-dev:
-  extends: .neocloud-dev
-  needs: [build]
+    - test -s public/index.html
+  artifacts:
+    paths:
+      - public
   rules:
-    - if: '$DEV_APPS'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID'
-      changes: &legacy_apps # what they share, and every app that is not on NeoC2; scripts/legacy.test.mjs checks this list
-        - packages/**/*
-        - bun.lock
-        - apps/assistants/**/*
-        - apps/chats/**/*
-        - apps/containers/**/*
-        - apps/dns/**/*
-        - apps/keychain/**/*
-        - apps/pages/**/*
-        - apps/processes/**/*
-        - apps/services/**/*
-        - apps/skills/**/*
-        - apps/terminal/**/*
-        - apps/todos/**/*
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      changes: *legacy_apps
-
-deploy-dev-manual:
-  extends: .neocloud-dev
-  needs: []
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: manual
-
-# The same legacy deploy to the main namespace (bare app ids, listener 8443). Manual, from a web or API pipeline with DEV_APPS set.
-deploy-main:
-  extends: .neocloud-dev
-  needs: []
-  variables:
-    DEPLOY_NAMESPACE: main
-  environment:
-    name: main
-    url: https://$VOS_DEV_HOST:8443/apps/apps
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
-      when: manual
+      allow_failure: true

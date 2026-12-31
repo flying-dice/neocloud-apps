@@ -13,7 +13,8 @@ laid out as `apps/notes-svelte`; `bun run test:spec` checks it against the proto
 - `src/`: the web UI. `bun run dev` for the dev server (`NOTEBOOKS_API_ORIGIN` proxies its `/api` to a deployed
   Notebooks), `bun run build` for the release build, `bun run check` to type-check.
 - `tests/spec/`: the UI spec; `fixtures.js` answers the API with the prototype's sample data.
-- `bun run deploy:dev -- notebooks` (from the root) deploys it to the dev namespace.
+- `bun run neoc2:stage -- --target dev notebooks` (from the root) builds and checks its archive for NeoCloud. Only a
+  person deploys it, with `bun run neoc2:deploy -- --target dev notebooks`.
 
 ## How it's built
 

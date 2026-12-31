@@ -7,6 +7,8 @@
   let shown: number | null = $state(null);
   $effect(() => { if (app.info != null) shown = app.info; });
   const session = $derived(sessionByN(shown));
+  // A session that couldn't start runs in nothing, so none of these is claimed for it.
+  const ranIn = (value: string) => (session?.state.kind === 'failed' ? 'Unavailable' : value);
 </script>
 
 {#if shown != null && session}
@@ -17,9 +19,9 @@
         <nc-bar-item system-item="done" prominent data-testid="info-done" onclick={() => (app.info = null)}></nc-bar-item>
         <nc-list>
           <nc-section>
-            <nc-row text="Shell" value={SHELL}></nc-row>
-            <nc-row text="Started In" value={FOLDER}></nc-row>
-            <nc-row text="Terminal Type" value={TERMINAL_TYPE}></nc-row>
+            <nc-row text="Shell" value={ranIn(SHELL)}></nc-row>
+            <nc-row text="Started In" value={ranIn(FOLDER)}></nc-row>
+            <nc-row text="Terminal Type" value={ranIn(TERMINAL_TYPE)}></nc-row>
           </nc-section>
           <nc-section footer="Closing Terminal ends its sessions.">
             <nc-row text="Size" value={sizeText(session.columns, session.rows)}></nc-row>

@@ -64,7 +64,7 @@
       {/if}
       <Attach bind:this={picker} key="new" />
       <Composer value={app.drafts.new ?? ''} placeholder={recipient ? `Message ${recipient.name}` : 'Message'} disabled={!live}
-        {menu} menuLabel="Add and options" dictation error={app.error}
+        {menu} menuLabel="Add and options" dictation error={app.error || (recipient && reasonFor(recipient.id)) || ''}
         attachments={app.attachments.new ?? []} onremove={(attachment: Attachment) => detach('new', attachment)}
         oninput={(text: string) => (app.drafts.new = text)} onsend={() => recipient && startChat(recipient.id)}
         testids={{ field: 'compose-field', send: 'compose-send' }} />
