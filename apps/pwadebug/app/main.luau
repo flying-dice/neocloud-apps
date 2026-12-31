@@ -1,8 +1,7 @@
 -- PWA Debug: NeoCloud serves the built page (and the install variants under variants/) from public/ and hands every
 -- other request to this handler, which keeps the shared log that every page and variant writes to.
-local http = require("neocloud:http")
-local sql = require("neocloud:sql")
-local json = require("@neoc/json")
+local http = require("@neocloud/http")
+local sql = require("@neocloud/sql")
 
 -- Show up on the desktop: the launcher owns the `registry` KV namespace and shares it with every app.
 do

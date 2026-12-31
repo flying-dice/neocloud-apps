@@ -3,6 +3,6 @@
   "name": "Notebooks",
   "description": "Read and write Markdown notes with links, backlinks and tags.",
   "version": "0.0.0-dev",
-  "apis": ["neocloud:http", "neocloud:sql", "@neoc/json", "@neoc/unicode"],
+  "apis": ["@neocloud/http", "@neocloud/sql", "@neocloud/json", "@neocloud/unicode"],
   "resource_allowlist": ["kv://apps/registry"]
 }

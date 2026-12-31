@@ -1,6 +1,18 @@
-local http = require("neocloud:http")
-local sql = require("neocloud:sql")
-local unicode = require("@neoc/unicode")
+local http = require("@neocloud/http")
+local sql = require("@neocloud/sql")
+local unicode = require("@neocloud/unicode")
+
+-- Show up on the desktop as soon as the app loads, before anyone opens it. The schema waits for the first request.
+do
+	local ok, failure = pcall(function()
+		require("kv://apps/registry"):put("projects", {
+			title = "Projects", url = "/apps/projects/",
+			icon = "square_grid_2x2", color = "#4644ae",
+			description = "Boards, issues and pages for your projects.",
+		})
+	end)
+	if not ok then print("not on the desktop: " .. tostring(failure)) end
+end
 
 local SCHEMA = [[
 CREATE TABLE IF NOT EXISTS projects (
@@ -58,13 +70,6 @@ local function setup()
 		{ sql = "SELECT pg_advisory_xact_lock(hashtext(current_schema()))" },
 		{ sql = SCHEMA },
 	})
-	pcall(function()
-		require("kv://apps/registry"):put("projects", {
-			title = "Projects", url = "/apps/projects/",
-			icon = "square_grid_2x2", color = "#4644ae",
-			description = "Boards, issues and pages for your projects.",
-		})
-	end)
 	initialized = true
 end
 

@@ -1,10 +1,12 @@
 #!/usr/bin/env bun
-// Deploy apps to the NeoCloud dev namespace: one sealed package per app, built by the pinned neoc CLI and uploaded to
-// dev~<app>. The pipeline's deploy jobs run this same script, so a local run and CI do the same thing.
+// Deploy apps to the legacy NeoCloud host's dev namespace: one sealed package per app, built by the pinned neoc CLI and
+// uploaded to dev~<app>. The pipeline's deploy jobs run this same script, so a local run and CI do the same thing.
+// NeoC2's NeoCloud host has its own command, `bun run neoc2:deploy`, with its own origins and tokens.
 //
-//   bun run deploy:dev                   the apps changed since origin/main, committed or not
-//   bun run deploy:dev -- agents dns     the named apps (folders under apps/)
-//   bun run deploy:dev:all               every app
+//   bun run deploy:dev                   the apps changed since origin/main, committed or not (all after a change to
+//                                        packages/ or bun.lock), without those on NeoC2 (scripts/neoc2-stage.mjs)
+//   bun run deploy:dev -- chats dns      the named apps (folders under apps/), also those on NeoC2
+//   bun run deploy:dev:all               every app, also those on NeoC2
 //   bun run deploy:dev -- --dry-run      show what would be deployed
 //   bun run deploy:dev -- --seal-only    build and seal the packages without uploading them
 //
@@ -19,6 +21,7 @@ import { createHash } from 'node:crypto';
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { NEOC2_APPS, legacyManifest, legacyStage, previewApps } from './legacy.mjs';
 
 const RUNTIME = '0.4.0-alpha.2';
 const TARGET = 'linux_x64';
@@ -44,8 +47,6 @@ const MODULES = {
 };
 const MODULE_ABI = 'neoc-module/1 luau/740 mlua/0.12.2';
 const CACHE = '.neoc-cache';
-// A change to any of these touches every app.
-const SHARED = /^(packages\/|package\.json$|bun\.lock$|\.gitlab-ci\.yml$|scripts\/deploy\.mjs$)/;
 
 const fail = message => { console.error(message); process.exit(1); };
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
@@ -65,13 +66,11 @@ function changedApps() {
   if (!base) {
     try { base = git('merge-base', 'HEAD', 'origin/main'); } catch { fail('No origin/main to compare with: name the apps, or use --all.'); }
   }
-  if (/^0+$/.test(base)) return allApps;
-  const changed = [
+  if (/^0+$/.test(base)) fail('No commit to compare with: name the apps, or use --all.');
+  return previewApps(allApps, [
     ...git('diff', '--name-only', base).split('\n'),
     ...git('ls-files', '--others', '--exclude-standard').split('\n'),
-  ].filter(Boolean);
-  if (changed.some(path => SHARED.test(path))) return allApps;
-  return allApps.filter(dir => changed.some(path => path.startsWith(`${folderOf.get(dir)}/`)));
+  ].filter(Boolean));
 }
 
 function selection() {
@@ -87,7 +86,10 @@ function selection() {
 }
 
 const selected = selection();
-if (!selected.length) { console.log('No app changed: nothing to deploy.'); process.exit(0); }
+if (!selected.length) {
+  console.log('Nothing to deploy: no app changed, other than those on NeoC2. Name an app to deploy it to the legacy host.');
+  process.exit(0);
+}
 
 // ---- Version and label ----
 
@@ -162,7 +164,9 @@ async function moduleLibrary(name, scratch) {
 
 async function sealApp(dir, scratch) {
   const folder = folderOf.get(dir);
-  const manifest = JSON.parse(readFileSync(`${folder}/app/neocloud.json`, 'utf8'));
+  const onNeoc2 = NEOC2_APPS.includes(dir);
+  const source = JSON.parse(readFileSync(`${folder}/app/neocloud.json`, 'utf8'));
+  const manifest = onNeoc2 ? legacyManifest(source) : source;
   const id = manifest.app;
   if (!/^[a-z][a-z0-9-]{0,47}$/.test(id)) throw new Error(`Bad app id in ${folder}/app/neocloud.json: ${id}`);
 
@@ -172,6 +176,7 @@ async function sealApp(dir, scratch) {
   // The app folder, with the build laid over its public/ when the build is not written there.
   const stage = mkdtempSync(join(scratch, `${dir}-`));
   cpSync(`${folder}/app`, stage, { recursive: true });
+  if (onNeoc2) legacyStage(stage); // the legacy host has older names for the same modules
   if (existsSync(`${folder}/build/public`)) cpSync(`${folder}/build/public`, join(stage, 'public'), { recursive: true });
   const page = join(stage, 'public', 'index.html');
   if (!existsSync(page) || statSync(page).size === 0) throw new Error(`${folder} has no public/index.html.`);

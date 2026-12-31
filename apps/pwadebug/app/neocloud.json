@@ -5,9 +5,8 @@
   "description": "The reference install configuration for NeoCloud web apps, with tools for debugging how they install and lay out.",
   "entry": "main.luau",
   "apis": [
-    "neocloud:http",
-    "neocloud:sql",
-    "@neoc/json"
+    "@neocloud/http",
+    "@neocloud/sql"
   ],
   "resource_allowlist": [
     "kv://apps/registry"

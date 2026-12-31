@@ -10,7 +10,7 @@
 --
 -- An entry: `title` and `url` (where its window opens), and optionally `icon` (a launcher symbol name such as pencil or square_pencil), `color` (the
 -- icon's background, any CSS colour) and `description`. Deleting the key takes the app off the desktop.
-local http = require("neocloud:http")
+local http = require("@neocloud/http")
 local registry = require("kv://apps/registry")
 
 http.on_request(function(req)
