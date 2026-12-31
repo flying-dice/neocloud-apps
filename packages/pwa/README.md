@@ -17,7 +17,7 @@ That is `apps/notes-svelte`'s config, the house way. Another framework passes it
 (`apps/notes-react`, `apps/notes-vue`).
 
 - `neocloudApp()` is the framework's plugins, then `pwa()`, and the build every app shares (one bundle in
-  `build/public/` with relative paths, which `scripts/deploy.mjs` packages).
+  `build/public/` with relative paths, which `bun run neoc2:stage` packages).
 - `pwa()` alone writes the page's `<head>` (viewport, colour scheme, the background before the app loads, the
   trailing-slash redirect, the manifest link and the home-screen tags), serves the manifest and icons in development
   and emits them with the build. An app's `index.html` needs only its `<title>` and its script.

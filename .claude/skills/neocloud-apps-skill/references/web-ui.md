@@ -8,7 +8,7 @@ developer docs (`packages/docs`, `bun run docs` on port 6006), and the look in `
 
 | File | What it holds |
 | --- | --- |
-| `package.json` | Dependency `@neocloud/shell`. Dev dependencies `@neocloud/kit`, `@neocloud/pwa`, `@neocloud/tooling`, `svelte`, `@sveltejs/vite-plugin-svelte`, `@sveltejs/ts-content-mapper`, `svelte-check`, `typescript`, `vite`, `@playwright/test`: `workspace:*` or `catalog:`, never a version. Scripts: `dev`, `build`, `check`, `icons`, `spec:extract`, `features:prototype`, `test:spec`, `test:spec:built`, `deploy:dev` (as in `apps/chats`). |
+| `package.json` | Dependency `@neocloud/shell`. Dev dependencies `@neocloud/kit`, `@neocloud/pwa`, `@neocloud/tooling`, `svelte`, `@sveltejs/vite-plugin-svelte`, `@sveltejs/ts-content-mapper`, `svelte-check`, `typescript`, `vite`, `@playwright/test`: `workspace:*` or `catalog:`, never a version. Scripts: `dev`, `build`, `check`, `icons`, `spec:extract`, `features:prototype`, `test:spec`, `test:spec:built` (as in `apps/chats`). Staging and deploying run from the root ([NeoCloud](neocloud.md#deploying)). |
 | `vite.config.js` | `defineConfig(neocloudApp({ name, icons: new URL('./app-icon/', import.meta.url), plugins: [kit(), svelte()] }))`: `neocloudApp` from `@neocloud/pwa/vite` is the whole build (one bundle in `build/public/`, the manifest, icons and page head); `kit` from `@neocloud/kit/vite` keeps only the components and SF Symbols the source names (a symbol name that only arrives from the server needs `kit({ symbols: [...] })`). |
 | `index.html` | A `<title>` and the module script. `@neocloud/pwa` writes the rest of the head; don't add tags. |
 | `tsconfig.json` | Extends `../../packages/tooling/tsconfig.svelte.json` (as `apps/chats`), so `bun run check` type-checks it. |
