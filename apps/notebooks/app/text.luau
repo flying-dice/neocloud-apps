@@ -1,4 +1,4 @@
-local unicode = require("@neoc/unicode")
+local unicode = require("@neocloud/unicode")
 local backtick = string.char(96)
 
 local text = { fold = unicode.fold }

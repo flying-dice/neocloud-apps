@@ -1,7 +1,7 @@
-local http = require("neocloud:http")
-local sql = require("neocloud:sql")
-local json = require("@neoc/json")
-local text = require("text")
+local http = require("@neocloud/http")
+local sql = require("@neocloud/sql")
+local json = require("@neocloud/json")
+local text = require("./text")
 
 local SCHEMA = [[
 CREATE TABLE IF NOT EXISTS notebooks (
@@ -73,12 +73,13 @@ local function setup()
 		{ sql = SCHEMA },
 		{ sql = "INSERT INTO notebooks (name) SELECT 'Notebook' WHERE NOT EXISTS (SELECT 1 FROM notebooks)" },
 	})
-	pcall(function()
+	local ok, problem = pcall(function()
 		require("kv://apps/registry"):put("notebooks", {
 			title = "Notebooks", url = "/apps/notebooks/", icon = "book_closed", color = "#08745f",
 			description = "Markdown notebooks with tags and backlinks.",
 		})
 	end)
+	if not ok then print("not on the desktop: " .. tostring(problem)) end
 	started = true
 end
 

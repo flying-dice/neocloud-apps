@@ -6,13 +6,13 @@ From the product requirements: plain text in folders, saved as it is typed, pinn
 edit, pin, move or delete.
 
 Reference first: Postgres builds every response document (json_build_object / json_agg) and the handler hands the
-@neoc/json handle straight back, so no row ever becomes a Lua table.
+@neocloud/json handle straight back, so no row ever becomes a Lua table.
 ]]
 
-local http = require("neocloud:http")
-local sql = require("neocloud:sql")
-local json = require("@neoc/json")
-local unicode = require("@neoc/unicode")
+local http = require("@neocloud/http")
+local sql = require("@neocloud/sql")
+local json = require("@neocloud/json")
+local unicode = require("@neocloud/unicode")
 
 -- Show up on the desktop (flying-dice/neocloud-apps): it owns the `registry` KV namespace and shares it with every app,
 -- and this app allowlists its URI in neocloud.json. The entry updates whenever the app loads.

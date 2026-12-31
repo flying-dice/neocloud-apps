@@ -1,7 +1,7 @@
 -- Assistants: an empty skeleton for now. NeoCloud serves the built page from public/ and hands every other request
 -- to this handler. The design is the SwiftUI prototype in requirements/prototype; the web UI comes after its review.
-local http = require("neocloud:http")
-local json = require("@neoc/json")
+local http = require("@neocloud/http")
+local json = require("@neocloud/json")
 
 -- Show up on the desktop: the launcher owns the `registry` KV namespace and shares it with every app, and this app
 -- allowlists its URI in neocloud.json. The entry updates whenever the app loads.
