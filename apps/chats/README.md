@@ -7,7 +7,37 @@ laid out as `apps/notes-svelte`; `bun run test:spec` checks it against the proto
 `requirements/stories/`.
 
 - `bun run dev` for the dev server, `bun run build` for the release build, `bun run check` to type-check.
-- `bun run deploy:dev -- chats` (from the root) deploys it to the dev namespace.
+- `bun run neoc2:deploy -- --target dev chats` (from the root) deploys it to the dev server. Only a person starts it.
+
+## What works on NeoC2's NeoCloud host
+
+The backend (`app/`) uses HTTP, JSON, SQL, KV, URL and Unicode only. It keeps the assistants, which the Assistants app
+edits through this API, and the chats with them. The host runs no containers and lets no app connect to anything, so
+**no assistant can answer here**: this server is for reading and organising the records.
+
+| Works | |
+| --- | --- |
+| Chats | Read them with their history. Rename, pin, archive, mute, mark read or unread, move to Recently Deleted, restore, delete for good, set the permission mode and effort, and take an assistant out of a group |
+| Assistants | List, register, edit and delete them, with their notes and pictures. Deleting one deletes its chats |
+| `POST /api/chats/:id/cancel` | Only ends a turn that the record still shows as going on, such as in data from another server. There is nothing running to stop |
+| `GET /api/agents/:id/check` | Always `ok: false`, with the reason. It reads the registration and checks nothing else |
+
+These answer 501 with `{ "error": … }`, before anything is written:
+
+| Not available | Why |
+| --- | --- |
+| Starting a chat (`POST /api/chats`), sending a message (`/messages`), running a turn (`/run`) | No containers, no outgoing connections and no queue. A message isn't stored either, attached files included |
+| Answering a permission request (`/permissions/:item`) | No assistant waits for the answer |
+| Adding an assistant to a group (`members` of `PATCH /api/chats/:id`) | None can take part |
+| An assistant's logs (`GET /api/agents/:id/logs`) | They are the container's |
+| Images, Keychain items and skills to choose from (`GET /api/choices`) | No Docker, and no calls between the backends of apps |
+| Attaching a Keychain item that the assistant didn't have before | No Keychain. An edit can keep the references that are stored, which are names and never values |
+
+`providers` in `GET /api/agents` says for each kind that it isn't supported, and why. The page shows that and turns the
+composer off. A plain environment variable is stored as it is typed, and is no place for a secret.
+
+The host starts an app with an empty database of its own: the chats and assistants of the legacy host aren't copied. The
+tables and the KV keys are the same as there.
 
 ## How it's built
 
@@ -44,5 +74,6 @@ The other groups describe behaviour inferred from the SwiftUI prototype in `requ
 - 005 covers ChatDetailsView and the assistant card.
 
 The browser checks use a fresh in-memory board for each test. They cover browser file selection,
-failed writes and polling without contacting an assistant. Real agent execution, provider permissions,
-durable storage, speech recognition and remote delivery still require integration checks.
+failed writes and polling without contacting an assistant. The board is one of a server that can run container
+assistants, which NeoC2's host can't. Durable storage, the 501 answers and speech recognition still require
+integration checks.

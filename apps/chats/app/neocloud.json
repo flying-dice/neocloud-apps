@@ -5,20 +5,14 @@
   "description": "Chat with assistants, one to one or in groups, as Messages does.",
   "entry": "main.luau",
   "apis": [
-    "neocloud:http",
-    "neocloud:kv",
-    "neocloud:sql",
-    "@neoc/url",
-    "@neoc/unicode",
-    "@neoc/task",
-    "@neoc/json",
-    "neocloud:queue"
+    "@neocloud/http",
+    "@neocloud/json",
+    "@neocloud/kv",
+    "@neocloud/sql",
+    "@neocloud/unicode",
+    "@neocloud/url"
   ],
   "resource_allowlist": [
-    "kv://apps/registry",
-    "ipc://keychain/secrets_get",
-    "ipc://keychain/secrets_list",
-    "ipc://skills/skills_list",
-    "ipc://skills/skill_files"
+    "kv://apps/registry"
   ]
 }

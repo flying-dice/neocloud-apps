@@ -6,7 +6,25 @@ The design is the SwiftUI prototype in `requirements/prototype/`, and the web UI
 laid out as `apps/notes-svelte`; `bun run test:spec` checks it against the prototype screen by screen.
 
 - `bun run dev` for the dev server, `bun run build` for the release build, `bun run check` to type-check.
-- `bun run deploy:dev -- assistants` (from the root) deploys it to the dev namespace.
+- `bun run neoc2:deploy -- --target dev chats assistants` (from the root) deploys it to the dev server, with Chats, which
+  it needs. Only a person starts it.
+
+## What works on NeoC2's NeoCloud host
+
+The page reads and writes the registry through Chats' API (`/apps/chats/api/`) on the same server, so without Chats the
+list says that it couldn't load. This app's own backend stores nothing. It only answers `GET /api/health`, and 501 for
+`GET /api/items`, which was always empty.
+
+Listing, editing, deleting and sharing assistants work, and so does registering a remote one. Not available, because
+the host has no containers, outgoing connections, Keychain or calls between backends:
+
+- **Chatting.** No kind of assistant can. The card says why, and Message, Start Chat and Logs are off.
+- **Choosing an image, a Keychain item or a skill.** The server can't list any, and the editor shows its reason. An
+  existing container assistant keeps its image, secrets and skills when it is edited. A new one can't be completed in
+  the editor, because it has no image to choose.
+- **A real check.** Check always says Not Ready, with the reason. It contacts nothing.
+
+[Chats' README](../chats/README.md#what-works-on-neoc2s-neocloud-host) has the answers of each operation.
 
 ## How it's built
 
