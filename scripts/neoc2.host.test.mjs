@@ -1,5 +1,6 @@
 // Runs the handlers of the real apps in a neocloud on this computer: bun run neoc2:test:host, with NEOC2_HOST_BIN as the
-// path of the program, such as ../cloud-host/target/debug/neocloud after `cargo build -p neocloud` there.
+// path of the program, such as ../cloud-host/target/debug/neocloud after `cargo build -p neocloud` there. Or in the official
+// image, with Docker only: bun run neoc2:test:image. A file that this test needs must be in neoc2.host.Dockerfile.dockerignore.
 //
 // Each app runs on its own with `neocloud dev`, without a database, a token or another app. So an app has to start without
 // them, and an operation that this host can't do has to answer 501 before it touches any data: with SQL first, it would be a 500.

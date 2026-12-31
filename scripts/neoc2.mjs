@@ -6,6 +6,7 @@
 //   bun run neoc2:deploy -- --target dev --all         stage them again, upload them, and check that they are live
 //   bun run neoc2:test                                 the tests, without a server
 //   bun run neoc2:test:host                            the handlers in a neocloud of this computer (NEOC2_HOST_BIN)
+//   bun run neoc2:test:image                           the same in the official NeoCloud image, which needs only Docker
 //
 // --target is dev or main, and has no default. Only a deploy needs settings, from the environment or .env:
 //   NEOC2_DEV_ORIGIN, NEOC2_MAIN_ORIGIN  two separate servers, with https (http only on this computer). A dev deploy needs both.

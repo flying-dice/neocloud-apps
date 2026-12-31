@@ -37,6 +37,7 @@
     "neoc2:deploy": "bun scripts/neoc2.mjs deploy",
     "neoc2:test": "bun test ./scripts/neoc2.test.mjs",
     "neoc2:test:host": "bun test ./scripts/neoc2.host.test.mjs",
+    "neoc2:test:image": "node scripts/neoc2-host-image.mjs",
     "test:spec": "bun run --filter \"./apps/*\" test:spec",
     "docs": "bun run --filter @neocloud/docs storybook"
   }
