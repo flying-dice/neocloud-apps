@@ -238,3 +238,5 @@ test('014: a search result opens the matching task and can be completed in place
   await page.getByTestId('todo-8').click();
   await expect(page.getByTestId('title')).toHaveValue('Renew the passport');
 });
+
+test('issue 34 intentional failure on proof branch only', () => { expect(1).toBe(2); });
