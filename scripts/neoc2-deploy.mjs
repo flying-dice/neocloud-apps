@@ -120,7 +120,24 @@ async function upload(server, { id, archive }) {
   throw new Error(`It is not known whether this was deployed: ${problem}. The live version is now ${live ?? 'none'}. Look at the server before you send it again.`);
 }
 
-async function verify(server, id, version) {
+/**
+ * The launcher lists the app. An app starts, and is live, also if it couldn't publish its entry: it only prints that. The
+ * host shows an entry as soon as its version is live, so nothing has to be waited for here.
+ */
+async function verifyEntry(server, id, version) {
+  const refuse = problem => {
+    throw new Error(`Version ${version} is live, but it is not registered with the launcher: ${problem}. If desktop was not live before it, deploy desktop and then this app again.`);
+  };
+  let entries;
+  try { entries = (await server.read('/apps/apps/api/apps')).json; } catch (error) { refuse(error.message); }
+  if (!Array.isArray(entries)) refuse('the launcher gives no list of apps');
+  const entry = entries.find(item => item?.key === id);
+  if (!entry) refuse(`the launcher has no entry ${id}`);
+  const url = `/apps/${id}/`;
+  if (entry.value?.url !== url) refuse(`its entry has the url ${server.clean(JSON.stringify(entry.value?.url))}, not "${url}"`);
+}
+
+async function verify(server, { id, publishes }, version) {
   const live = await server.liveVersion(id);
   if (live !== version) throw new Error(`Version ${version} was deployed, but the live one is ${live ?? 'none'}.`);
   const page = await server.read(`/apps/${id}/index.html`);
@@ -133,6 +150,8 @@ async function verify(server, id, version) {
   }
   const { json } = await server.read(`/apps/${id}/api/health`);
   if (json?.status !== 'ok') throw new Error(`Version ${version} is live, but /api/health does not say that it is ok.`);
+  // The demos are opened by their URL only, and publish nothing.
+  if (publishes) await verifyEntry(server, id, version);
 }
 
 /** Deploys staged apps one after the other, and stops at the first that fails. */
@@ -141,7 +160,7 @@ export async function deploy(staged, server, log = console.log) {
   for (const app of staged) {
     try {
       const version = await upload(server, app);
-      await verify(server, app.id, version);
+      await verify(server, app, version);
       log(`Live: ${app.id} version ${version}`);
       done.push(app.id);
     } catch (error) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Builds, stages and deploys the apps that NeoC2's NeoCloud host supports. The legacy host has scripts/deploy.mjs.
 //
-//   bun run neoc2:stage -- --target dev --all          build all ten, and write build/neoc2/dev/<id>.tar.gz
+//   bun run neoc2:stage -- --target dev --all          build all nine, and write build/neoc2/dev/<id>.tar.gz
 //   bun run neoc2:stage -- --target dev notes desktop  only these folders of apps/
 //   bun run neoc2:deploy -- --target dev --all         stage them again, upload them, and check that they are live
 //   bun run neoc2:test                                 the tests, without a server

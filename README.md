@@ -24,7 +24,7 @@ Dependency versions the apps share are pinned once, in `workspaces.catalog` in t
 
 ## Deploying to NeoC2's NeoCloud host
 
-Ten apps run there: `assistants`, `desktop`, `notebooks`, `notes`, `projects`, `pwadebug`, `notes-vanilla`, `notes-svelte`, `notes-react` and `notes-vue`.
+Nine apps run there: `desktop`, `notebooks`, `notes`, `projects`, `pwadebug`, `notes-vanilla`, `notes-svelte`, `notes-react` and `notes-vue`. `assistants` stays on the legacy host, because its UI needs Chats.
 
 ```sh
 bun run neoc2:test                            # the offline tests
@@ -32,7 +32,9 @@ bun run neoc2:stage -- --target dev --all     # build, and write build/neoc2/dev
 bun run neoc2:deploy -- --target dev --all    # build and stage again, then upload: only when you mean to
 ```
 
-Name app folders instead of `--all` for some of them. Only a deploy needs settings, from the environment or `.env`:
+Name app folders instead of `--all` for some of them. `notebooks`, `notes`, `projects` and `pwadebug` appear on the launcher, so deploy `desktop` before them or in the same command. The `notes-*` demos run without it.
+
+Only a deploy needs settings, from the environment or `.env`:
 
 | Target | Needs |
 | --- | --- |

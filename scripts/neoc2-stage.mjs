@@ -11,10 +11,13 @@ import { gzipSync } from 'node:zlib';
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const TARGETS = ['dev', 'main'];
 
-/** The app folders that the host can run, with their app ids. The launcher comes first: it shares the registry with the others. */
+/**
+ * The nine app folders for this host, with their app ids. The launcher comes first: it shares the registry with the others.
+ * Assistants isn't here, although its own backend would run: its UI calls the API of Chats, which needs native modules.
+ */
 export const APPS = new Map([
   ['desktop', 'apps'],
-  ...['assistants', 'notebooks', 'notes', 'projects', 'pwadebug', 'notes-vanilla', 'notes-svelte', 'notes-react', 'notes-vue']
+  ...['notebooks', 'notes', 'projects', 'pwadebug', 'notes-vanilla', 'notes-svelte', 'notes-react', 'notes-vue']
     .map(folder => [folder, folder]),
 ]);
 
@@ -208,7 +211,10 @@ function pack(files) {
   return gzipSync(Buffer.concat([...parts, Buffer.alloc(1024)]), { level: 9 });
 }
 
-/** Builds one app and returns its id, its files and its archive. `build` gets the app's folder. */
+/**
+ * Builds one app and returns its id, its files, its archive, and whether it publishes itself to the launcher (`publishes`).
+ * `build` gets the app's folder.
+ */
 export function stageApp(folder, { target, version, root = ROOT, build = runBuild }) {
   if (!TARGETS.includes(target)) throw new Error('the target must be dev or main');
   if (typeof version !== 'string' || !version || Buffer.byteLength(version) > LONGEST_VERSION) throw new Error(`the version must have 1 to ${LONGEST_VERSION} bytes`);
@@ -233,7 +239,9 @@ export function stageApp(folder, { target, version, root = ROOT, build = runBuil
   if (files.size > MOST_FILES || size > MOST_BYTES || archive.length > MOST_BYTES) {
     throw new Error(`an app may have ${MOST_FILES} files and 8 MiB, and this one has ${files.size} files and ${(size / (1 << 20)).toFixed(1)} MiB`);
   }
-  return { folder, id: APPS.get(folder), files, archive };
+  const id = APPS.get(folder);
+  const publishes = id !== 'apps' && (manifest.resource_allowlist ?? []).includes(REGISTRY);
+  return { folder, id, files, archive, publishes };
 }
 
 /** Where the archive of an app goes. */

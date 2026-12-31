@@ -84,6 +84,13 @@ test.each(NEOC2_APPS)('%s requires only what its legacy manifest lists', dir => 
 describe('an automatic preview', () => {
   const legacyApps = apps.filter(dir => !NEOC2_APPS.includes(dir));
 
+  test('knows the nine apps on NeoC2, and keeps Assistants with Chats, which its UI needs', () => {
+    expect([...NEOC2_APPS].sort()).toEqual([
+      'desktop', 'notebooks', 'notes', 'notes-react', 'notes-svelte', 'notes-vanilla', 'notes-vue', 'projects', 'pwadebug',
+    ]);
+    expect(previewApps(apps, ['apps/assistants/app/main.luau'])).toEqual(['assistants']);
+  });
+
   test('ignores CI, the root package.json, the scripts and the NeoC2 apps', () => {
     expect(previewApps(apps, [
       '.gitlab-ci.yml', 'package.json', 'scripts/deploy.mjs', 'scripts/legacy.mjs', 'AGENTS.md', 'README.md',

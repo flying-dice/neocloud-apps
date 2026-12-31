@@ -164,6 +164,7 @@ deploy-dev:
       changes: &legacy_apps # what they share, and every app that is not on NeoC2; scripts/legacy.test.mjs checks this list
         - packages/**/*
         - bun.lock
+        - apps/assistants/**/*
         - apps/chats/**/*
         - apps/containers/**/*
         - apps/dns/**/*
