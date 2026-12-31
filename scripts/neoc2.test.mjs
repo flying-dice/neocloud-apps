@@ -677,23 +677,112 @@ test('Chats has the routes that Assistants calls, and takes its writes', () => {
 
 // ---- CI and the commands ----
 
+const WORKFLOW = join(ROOT, '.github/workflows/ci.yml');
+
 test('CI checks every app and deploys none', () => {
-  const text = readFileSync(join(ROOT, '.gitlab-ci.yml'), 'utf8');
-  const ci = YAML.parse(text);
-  const [{ APP: checked }] = ci['.spec-apps'].parallel.matrix;
+  const ci = YAML.parse(readFileSync(join(ROOT, '.gitlab-ci.yml'), 'utf8'));
+  const [{ APP: onGitLab }] = ci['.spec-apps'].parallel.matrix;
+  const onGitHub = YAML.parse(readFileSync(WORKFLOW, 'utf8')).jobs.app.strategy.matrix.app;
   const withSpec = [...APPS.keys()].filter(folder => existsSync(join(ROOT, 'apps', folder, 'requirements/prototype/spec/screens.json')));
-  expect([...checked].sort()).toEqual(withSpec.sort());
-  for (const job of ['build', 'check', 'spec', 'neoc2']) {
-    expect([job, ci[job].allow_failure, ci[job].rules]).toEqual([job, undefined, undefined]);
+  for (const checked of [onGitLab, onGitHub]) expect([...checked].sort()).toEqual(withSpec.sort());
+  for (const job of ['build', 'neoc2']) {
+    expect([job, ci[job].allow_failure, ci[job].rules, ci[job].when]).toEqual([job, undefined, undefined, undefined]);
   }
+  expect(ci.build.script).toEqual(['bun run build']);
   expect(ci.neoc2.script).toEqual(['bun run neoc2:test', 'bun run neoc2:stage -- --target dev --all']);
-  expect(ci.include).toEqual([{ component: expect.stringContaining('/barricade2/barricade@') }]);
+  expect(ci.include).toEqual([
+    { component: expect.stringContaining('/barricade2/barricade@') },
+    { component: '$CI_SERVER_FQDN/flying-dice/github-actions/wait@2.0.0', inputs: { minutes: 45, repository: 'flying-dice/neocloud-apps' } },
+  ]);
   const jobs = Object.values(ci).filter(job => job?.script);
   expect(jobs.length).toBeGreaterThan(4);
   for (const { script, environment } of jobs) {
     expect(environment).toBeUndefined();
     expect(script.join('\n')).not.toMatch(/deploy|curl|TOKEN|ORIGIN/);
   }
+});
+
+/** The first rule that holds, for an `if` made only of `&&`, `==` and variables. */
+const ruleFor = (rules, variables) => rules.find(rule => (rule.if ?? '').split(' && ').filter(Boolean).every(part => {
+  const [left, ...right] = part.split(' == ').map(term => (term.startsWith('$') ? variables[term.slice(1)] : term.slice(1, -1)));
+  return right.length ? left === right[0] : Boolean(left);
+}));
+
+test('the apps are checked on GitHub or on GitLab, and one of them blocks', () => {
+  const ci = YAML.parse(readFileSync(join(ROOT, '.gitlab-ci.yml'), 'utf8'));
+  const wait = ci['github-actions:wait'];
+  expect([wait.timeout, wait.allow_failure, wait.when]).toEqual(['50m', undefined, undefined]);
+  for (const job of ['check', 'spec']) {
+    expect([ci[job].extends, ci[job].rules, ci[job].allow_failure, ci[job].when]).toEqual(['.spec-apps', undefined, undefined, undefined]);
+  }
+
+  const mirrored = {
+    GH_ACTIONS_READ_TOKEN: 'read', CI_PIPELINE_SOURCE: 'merge_request_event', CI_MERGE_REQUEST_EVENT_TYPE: 'detached',
+    CI_PROJECT_ID: '89', CI_MERGE_REQUEST_PROJECT_ID: '89', CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '89',
+  };
+  const { if: condition, ...waits } = ruleFor(wait.rules, mirrored);
+  expect(waits).toEqual({});
+  expect(ruleFor(ci['.spec-apps'].rules, mirrored)).toEqual({ if: condition, when: 'manual', allow_failure: true });
+
+  for (const variables of [
+    { GH_ACTIONS_READ_TOKEN: 'read', CI_PROJECT_ID: '89', CI_PIPELINE_SOURCE: 'push' },
+    { GH_ACTIONS_READ_TOKEN: 'read', CI_PROJECT_ID: '89', CI_PIPELINE_SOURCE: 'web' },
+    { GH_ACTIONS_READ_TOKEN: 'read', CI_PROJECT_ID: '89', CI_PIPELINE_SOURCE: 'api' },
+    { ...mirrored, GH_ACTIONS_READ_TOKEN: undefined },
+    { ...mirrored, GH_ACTIONS_READ_TOKEN: '' },
+    { ...mirrored, CI_MERGE_REQUEST_EVENT_TYPE: 'merged_result' },
+    { ...mirrored, CI_MERGE_REQUEST_EVENT_TYPE: 'merge_train' },
+    // A merge request from a fork, with its pipeline here and in the fork.
+    { ...mirrored, CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '90' },
+    { ...mirrored, CI_PROJECT_ID: '90', CI_MERGE_REQUEST_SOURCE_PROJECT_ID: '90' },
+  ]) {
+    expect(ruleFor(wait.rules, variables)).toBeUndefined();
+    expect(ruleFor(ci['.spec-apps'].rules, variables)).toEqual({ when: 'on_success' });
+  }
+});
+
+test('GitHub runs the checks of GitLab on every branch, and can only read', () => {
+  const text = readFileSync(WORKFLOW, 'utf8');
+  const workflow = YAML.parse(text);
+  const ci = YAML.parse(readFileSync(join(ROOT, '.gitlab-ci.yml'), 'utf8'));
+  const { packageManager } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+
+  expect(workflow.on).toEqual({ push: { branches: ['**'] } });
+  expect(workflow.permissions).toEqual({ contents: 'read' });
+  expect(workflow.concurrency).toEqual({
+    group: '${{ github.workflow }}-${{ github.ref }}', 'cancel-in-progress': "${{ github.ref != 'refs/heads/main' }}",
+  });
+  expect(text).not.toMatch(/secrets[.[]|github\.token|GITHUB_TOKEN|continue-on-error/);
+
+  expect(Object.keys(workflow.jobs)).toEqual(['app']);
+  const { steps, ...job } = workflow.jobs.app;
+  expect(job).toEqual({
+    if: 'github.event.deleted == false', name: '${{ matrix.app }}', 'runs-on': 'ubuntu-24.04', container: ci.default.image,
+    'timeout-minutes': 35, strategy: { 'fail-fast': false, matrix: { app: expect.any(Array) } },
+  });
+
+  // Exactly these commands, without an expression in any, and no condition that could skip one.
+  const inApp = { 'working-directory': 'apps/${{ matrix.app }}' };
+  expect(ci.default.before_script[0]).toBe(`npm install --global ${packageManager}`);
+  expect(steps.filter(({ run }) => run)).toEqual([
+    ...ci.default.before_script.map(run => ({ run })),
+    ...[...ci.check.script, ...ci.spec.script].filter(run => run !== 'cd apps/$APP').map(run => ({ run, ...inApp })),
+  ]);
+  expect(steps.filter(({ run }) => run).map(({ run }) => run).slice(2)).toEqual([
+    'bun run check', 'bunx playwright install --with-deps --only-shell chromium', 'bun run test:spec',
+  ]);
+
+  const [checkout, upload, ...more] = steps.filter(({ uses }) => uses);
+  expect(more).toEqual([]);
+  expect(steps[0]).toBe(checkout);
+  expect(steps.at(-1)).toBe(upload);
+  expect(checkout).toEqual({ uses: expect.stringMatching(/^actions\/checkout@[0-9a-f]{40}$/), with: { 'persist-credentials': false } });
+  expect(upload).toEqual({
+    uses: expect.stringMatching(/^actions\/upload-artifact@[0-9a-f]{40}$/),
+    if: 'always()',
+    with: { name: 'spec-${{ matrix.app }}', path: expect.any(String), 'retention-days': 3, overwrite: true },
+  });
+  expect(upload.with.path.trim().split('\n')).toEqual(ci.spec.artifacts.paths.map(path => path.replace('$APP', '${{ matrix.app }}')));
 });
 
 test('the default branch builds the docs by itself, and only a person publishes them', () => {

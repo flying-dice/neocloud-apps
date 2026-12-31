@@ -6,6 +6,11 @@
 include:
   # Claude and Codex review what passed every other job, with the results of those jobs, as in the neoc2 repository.
   - component: $CI_SERVER_FQDN/flying-dice/barricade2/barricade@main
+  # Waits for .github/workflows/ci.yml, which GitHub runs on the same commit.
+  - component: $CI_SERVER_FQDN/flying-dice/github-actions/wait@2.0.0
+    inputs:
+      minutes: 45
+      repository: flying-dice/neocloud-apps
 
 workflow:
   rules:
@@ -39,13 +44,28 @@ build:
   script:
     - bun run build
 
-# Each app with a prototype spec (requirements/prototype/spec), one job per app. scripts/neoc2.test.mjs checks this list.
+# GitHub has the source commit only of a detached pipeline of a merge request within this project, and only with the token
+# can we ask for its result. There, GitHub's checks block, and a person can still start `check` and `spec` here.
+github-actions:wait:
+  timeout: 50m
+  inherit:
+    default: false
+  rules:
+    - if: &on_github '$GH_ACTIONS_READ_TOKEN && $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_EVENT_TYPE == "detached" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID && $CI_MERGE_REQUEST_PROJECT_ID == $CI_PROJECT_ID'
+
+# Each app with a prototype spec (requirements/prototype/spec), one job per app. .github/workflows/ci.yml has the same list,
+# and scripts/neoc2.test.mjs checks both. Where GitHub doesn't check them, these jobs run by themselves and block.
 .spec-apps:
+  rules:
+    - if: *on_github
+      when: manual
+      allow_failure: true
+    - when: on_success
   parallel:
     matrix:
       - APP: [assistants, chats, containers, desktop, dns, keychain, notebooks, notes, pages, processes, projects, services, skills, terminal, todos]
 
-# The type check (svelte-check, TypeScript) of each app. It blocks: the build doesn't type-check.
+# The type check (svelte-check, TypeScript) of each app. The build doesn't type-check.
 check:
   extends: .spec-apps
   stage: test
@@ -54,7 +74,7 @@ check:
     - bun run check
 
 # The UI spec: each app built and checked screen by screen against its SwiftUI prototype
-# (packages/tooling/prototype-spec), and its features played on it (packages/tooling/prototype-features). This is the check that the product matches the design, and it blocks.
+# (packages/tooling/prototype-spec), and its features played on it (packages/tooling/prototype-features). This is the check that the product matches the design.
 spec:
   extends: .spec-apps
   stage: test
