@@ -776,8 +776,10 @@ test('GitHub runs the checks of GitLab on every branch, and can only read', () =
 
   expect(workflow.on).toEqual({ push: { branches: ['**'] } });
   expect(workflow.permissions).toEqual({ contents: 'read' });
+  // One group for each commit of main, so that no run there replaces another, and one for each other branch.
   expect(workflow.concurrency).toEqual({
-    group: '${{ github.workflow }}-${{ github.ref }}', 'cancel-in-progress': "${{ github.ref != 'refs/heads/main' }}",
+    group: "${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}",
+    'cancel-in-progress': "${{ github.ref != 'refs/heads/main' }}",
   });
   expect(text).not.toMatch(/secrets[.[]|github\.token|GITHUB_TOKEN|continue-on-error/);
 
