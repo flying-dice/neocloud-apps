@@ -9,11 +9,12 @@ export const KINDS: Record<AssistantKind, KindInfo> = {
   container: { title: 'Container', symbol: 'shippingbox', tint: 'systemPurple', how: 'Runs the assistant in a container on this node.' },
   program: { title: 'Program', symbol: 'apple.terminal', tint: 'systemTeal', how: 'Runs a program on this node.' },
 };
-/** Why an assistant can't chat on this node, or null when it can. Only a container assistant chats today. */
+/** Why an assistant can't chat on this node, or null when it can. Only a container assistant chats today, and only when
+ *  the node says that it supports them. */
 export function unavailable(assistant: Assistant | undefined, providers: Providers = {}): string | null {
   if (!assistant) return 'This assistant was removed.';
   const provider = providers[assistant.kind];
-  if (provider?.supported === false) return provider.reason ?? null;
+  if (provider?.supported !== true) return provider?.reason || 'This assistant can’t chat on this node.';
   if (assistant.kind !== 'container') return 'Only a container assistant can chat on this node.';
   return null;
 }

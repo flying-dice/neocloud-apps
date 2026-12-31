@@ -102,13 +102,18 @@ export function showHeader(chat: Chat): void {
 
 // ---- A round: store the message, run it from the queue, and poll the chat until it stops working ----
 const watching = new Set<number>();
+/** Whether a chat's assistant can run here. When it can't, a turn still marked as working (an imported one) never ends
+ *  by itself, so there is nothing to poll for: only Stop ends it. */
+const canRun = (id: number): boolean => { const chat = chatById(id); return !!chat && canChatWith(chat.agent); };
 async function watch(id: number): Promise<void> {
-  if (watching.has(id)) return;
+  if (watching.has(id) || !canRun(id)) return;
   watching.add(id);
   let failures = 0;
   try {
     while (true) {
       await new Promise(resolve => setTimeout(resolve, 1000));
+      // A load() since the last poll may have found the provider offline.
+      if (!canRun(id)) break;
       try {
         const chat = put(await api<ChatDoc>('chats/' + id));
         failures = 0;
@@ -126,7 +131,11 @@ async function watch(id: number): Promise<void> {
   }
 }
 async function run(id: number): Promise<void> {
-  try { put(await api<ChatDoc>(`chats/${id}/run`, { method: 'POST' })); } catch (error) { if ((error as ApiError).status) app.error = messageOf(error); }
+  try { put(await api<ChatDoc>(`chats/${id}/run`, { method: 'POST' })); } catch (error) {
+    if ((error as ApiError).status) app.error = messageOf(error);
+    // This server can't run it, so no reply will come.
+    if ((error as ApiError).status === 501) return;
+  }
   watch(id);
 }
 
@@ -140,6 +149,7 @@ function compose(key: DraftKey): string {
 const MESSAGE_LIMIT = 16000;
 
 export async function send(chatId: number): Promise<void> {
+  if (!canRun(chatId)) return;
   const text = compose(chatId);
   if (!text) return;
   if (text.length > MESSAGE_LIMIT) { app.error = 'That’s too long to send: attach fewer or smaller files.'; return; }
