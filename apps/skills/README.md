@@ -15,8 +15,40 @@ The design is the SwiftUI prototype in `requirements/prototype/` (`xcodegen` the
 - `bun run spec:extract -- --udid <simulator>` writes the prototype's spec and screenshots to
   `requirements/prototype/spec/<device>/`; `bun run test:spec` builds and checks every screen, with the API answered by
   `tests/spec/fixtures.js` (the prototype's sample data); reports and the web's screenshots go to `build/spec/`.
-- `bun run deploy:dev -- skills` (from the root) deploys it to the dev namespace.
-- `app/`: the manifest (`neocloud.json`) and the Luau backend (`main.luau`), unchanged by the move onto the shell.
+- `app/`: the manifest (`neocloud.json`) and the Luau backend: `main.luau` has the routes and the data,
+  `frontmatter.luau` reads SKILL.md's front matter.
+
+It runs on [NeoC2's NeoCloud host](../../AGENTS.md#neoc2s-neocloud-host), with its own PostgreSQL database. Only a person
+deploys it, with `bun run neoc2:deploy -- --target dev skills`.
+
+## Front matter
+
+The host has no YAML module, so `app/frontmatter.luau` reads the part of YAML that skills use. It never writes: a file is
+stored exactly as it was sent, with its comments, its order and the fields the app doesn't know. It reads:
+
+- `name: value` fields, and fields in fields by indentation, up to eight levels;
+- plain values, and values in single or double quotes (with JSON's escapes) that end on their line;
+- text over several lines under `|`, `|-`, `|+`, `>`, `>-` and `>+`;
+- lists of plain or quoted values, on one line (`[a, b]`) or a line for each (`- a`), and `tags: a, b`;
+- comments, and Windows line ends.
+
+`true`, `false`, `null` and numbers have their types in `metadata.fields`. A number that would read differently afterwards,
+such as `1.10`, stays text. `version`, `description` and tags are always text, as written.
+
+Saving a SKILL.md with any other front matter is refused before anything is written, and the message names the line and what
+to write instead: 501 for YAML that isn't supported here (anchors, tags, `{ }`, lists of fields, lists or quotes over
+several lines), 400 for what is no YAML (such as a plain value with `: ` in it, or a field that is there twice). The editor
+shows the message and keeps the draft. A text without two `---` lines at its top has no front matter, and can be saved.
+
+A SKILL.md that was stored with such front matter before can still be opened and corrected: `metadata.problem` says what
+is wrong, and the skill's page shows it under Files.
+
+## Not available on this host
+
+- **The exports `skills_list` and `skill_files`** (`ipc://skills/…`), which Chats and Agents called: the host has no calls
+  between apps. The same data is at `GET /api/agent/skills` and `GET /api/agent/skill?name=…`, for clients that can send
+  HTTP requests. An app's backend on this host cannot.
+- **YAML beyond the list above.**
 
 ## How it's built
 

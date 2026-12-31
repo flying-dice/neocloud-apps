@@ -6,25 +6,10 @@
   "apis": [
     "@neocloud/http",
     "@neocloud/sql",
-    "@neoc/json",
-    "@neoc/unicode",
-    "@neoc/yaml"
+    "@neocloud/json",
+    "@neocloud/unicode"
   ],
   "resource_allowlist": [
     "kv://apps/registry"
-  ],
-  "exports": {
-    "skills_list": {
-      "share": [
-        "agents",
-        "chats"
-      ]
-    },
-    "skill_files": {
-      "share": [
-        "agents",
-        "chats"
-      ]
-    }
-  }
+  ]
 }

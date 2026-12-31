@@ -64,6 +64,8 @@ async function loadSkill(id: number): Promise<void> {
   } catch (error) {
     if (app.selected !== id) return;
     if ((error as ApiError).status === 404) { closeSkill(); app.alert = { kind: 'notice', title: 'Skill Not Found', message: 'There is no such skill. It may have been deleted in another window.' }; }
+    // Without its files yet, it would say Loading for good. One that is open already stays as it is.
+    else if (!app.skill) { closeSkill(); app.alert = { kind: 'notice', title: 'Couldn’t Open', message: messageOf(error) }; }
   }
 }
 
