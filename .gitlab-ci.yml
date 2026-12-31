@@ -44,20 +44,26 @@ build:
   script:
     - bun run build
 
-# GitHub has the source commit only of a detached pipeline of a merge request within this project, and only with the token
-# can we ask for its result. There, GitHub's checks block, and a person can still start `check` and `spec` here.
+# GitHub mirrors the branches of this project only, so it has the commit of a pipeline of a branch, and of a detached one of
+# a merge request within the project. With the token we can ask for its result. There, GitHub's checks block, and a person
+# can still start `check` and `spec` here. A fork, a merged result, a merge train and a tag have no such commit.
 github-actions:wait:
   timeout: 50m
   inherit:
     default: false
   rules:
-    - if: &on_github '$GH_ACTIONS_READ_TOKEN && $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_EVENT_TYPE == "detached" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID && $CI_MERGE_REQUEST_PROJECT_ID == $CI_PROJECT_ID'
+    - if: &merge_request_on_github '$GH_ACTIONS_READ_TOKEN && $CI_PROJECT_PATH == "flying-dice/nc/neocloud-apps" && $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_EVENT_TYPE == "detached" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID && $CI_MERGE_REQUEST_PROJECT_ID == $CI_PROJECT_ID && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME'
+    # Not for a merge request, also if it has this variable: only the rule above decides on those.
+    - if: &branch_on_github '$GH_ACTIONS_READ_TOKEN && $CI_PROJECT_PATH == "flying-dice/nc/neocloud-apps" && $CI_PIPELINE_SOURCE != "merge_request_event" && $CI_COMMIT_BRANCH'
 
 # Each app with a prototype spec (requirements/prototype/spec), one job per app. .github/workflows/ci.yml has the same list,
 # and scripts/neoc2.test.mjs checks both. Where GitHub doesn't check them, these jobs run by themselves and block.
 .spec-apps:
   rules:
-    - if: *on_github
+    - if: *merge_request_on_github
+      when: manual
+      allow_failure: true
+    - if: *branch_on_github
       when: manual
       allow_failure: true
     - when: on_success
